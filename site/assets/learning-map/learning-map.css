@@ -95,6 +95,19 @@
   color: #211c15;
   transform: translateY(-1px);
 }
+.map-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: .46;
+  box-shadow: none;
+  transform: none;
+}
+.map-level {
+  align-self: center;
+  padding: .4rem .15rem;
+  color: #fff4d0;
+  font-size: .92rem;
+  font-weight: 800;
+}
 .map-toolbar button:focus-visible,
 .map-toolbar a:focus-visible,
 .map-action:focus-visible,
@@ -262,6 +275,11 @@
 .map-detail dd { margin: .1rem 0 0; font-weight: 850; }
 .map-detail__actions { display: grid; gap: .55rem; }
 .map-action { width: 100%; }
+.map-action--primary {
+  border-color: #183d2c;
+  background: var(--campaign-forest-light);
+  color: #fff;
+}
 .map-detail__note {
   margin-top: 1rem;
   padding-top: .8rem;

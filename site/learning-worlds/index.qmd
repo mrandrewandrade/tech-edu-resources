@@ -1,7 +1,7 @@
 ---
 title: "Technology Commons Campaign Map"
-subtitle: "Choose a course and follow one clear path at a time."
-description: "A left-to-right campaign map generated from TEJ and design-and-fabrication lessons."
+subtitle: "Choose a route, inspect the quest card, and enter new maps."
+description: "A branching campaign map generated from TEJ and design-and-fabrication lessons."
 page-layout: full
 toc: false
 body-classes: "learning-worlds-page"
@@ -15,7 +15,7 @@ format:
 
 ::: {.learning-worlds-intro}
 ::: {}
-This is a **campaign map for the real course website**. Start at Technology Commons and move from left to right. Select a course to reveal its strands, then select a strand to reveal its lesson path.
+This is a **campaign map for the real course website**. Start at Technology Commons, choose a branch, and enter a new map. Select a symbol to read its quest card; lesson titles never need to fit inside tiny map nodes.
 :::
 
 ::: {.learning-worlds-reminder}
@@ -26,9 +26,11 @@ This is a **campaign map for the real course website**. Start at Technology Comm
 ::: {.map-toolbar aria-label="Campaign map controls"}
 ::: {.map-toolbar__group aria-label="Map controls"}
 <button type="button" data-map-home>Campaign start</button>
+<button type="button" data-map-back disabled>Back one map</button>
 <button type="button" data-fit-map>Fit current path</button>
 <button type="button" data-view="list" aria-pressed="false">All lessons</button>
 <a href="print.html">Printable overview</a>
+<span class="map-level" data-map-level>Technology Commons</span>
 :::
 
 ::: {.map-toolbar__group .map-toolbar__group--wide aria-label="Find a lesson"}
@@ -44,7 +46,7 @@ This is a **campaign map for the real course website**. Start at Technology Comm
 ::: {.map-layout}
 <div class="learning-map-stage" aria-label="Expandable learning graph">
   <div class="learning-graph" data-cytoscape role="application" aria-label="Linear learning campaign. Select a node to reveal the next stage. Drag to pan and use the mouse wheel to zoom."></div>
-  <p class="learning-map-help">Move from left to right. Select a course or strand to reveal the next stage.</p>
+  <p class="learning-map-help">Select a large map symbol. Its name and description will appear in the quest card.</p>
 </div>
 
 <aside class="map-detail" data-node-detail aria-live="polite" aria-label="Selected learning stop">
@@ -56,9 +58,9 @@ This is a **campaign map for the real course website**. Start at Technology Comm
 <div class="map-list-view" data-map-list aria-label="All lessons by strand"></div>
 
 ::: {.map-legend aria-label="Connection legend"}
-<span>Gold path: campaign sequence</span>
-<span>Green path: opens the next stage</span>
-<span>Outlined stop: currently selected</span>
+<span>Gold road: campaign sequence</span>
+<span>Green road: opens another map</span>
+<span>Orange ring: currently selected</span>
 <span>Checkmark: explored on this browser</span>
 :::
 

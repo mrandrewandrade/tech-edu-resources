@@ -66,7 +66,7 @@ class LearningMapTests(unittest.TestCase):
         self.assertIn("cytoscape.min.js", page)
         self.assertIn("cytoscape-dagre", page)
         self.assertIn('name: "dagre"', script)
-        self.assertIn('rankDir: "LR"', script)
+        self.assertIn('rankDir: "BT"', script)
 
 
 class LearningGraphTests(unittest.TestCase):

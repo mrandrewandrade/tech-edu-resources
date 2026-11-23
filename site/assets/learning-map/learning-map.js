@@ -12,17 +12,33 @@
   const search = $("[data-map-search]");
   const searchResults = $("[data-search-results]");
   const viewButton = $("[data-view='list']");
+  const backButton = $("[data-map-back]");
+  const levelLabel = $("[data-map-level]");
 
   const state = {
     data: window.TECHNOLOGY_COMMONS_LEARNING_GRAPH,
     nodes: new Map(),
     children: new Map(),
     parent: new Map(),
+    strands: new Map(),
+    currentRootId: "commons-hub",
+    stack: [],
     selectedId: "commons-hub",
-    expanded: new Set(["commons-hub"]),
     visited: new Set(["commons-hub"]),
     cy: null,
     view: "map",
+  };
+
+  const strandIcons = {
+    circuits: "⚡",
+    programming: "{ }",
+    linux: ">_",
+    systems: "▦",
+    portfolio: "★",
+    "design-process": "✦",
+    "visual-design": "◉",
+    fabrication: "⚒",
+    culture: "☾",
   };
 
   function announce(message) {
@@ -37,6 +53,7 @@
 
   function indexGraph() {
     state.nodes = new Map(state.data.nodes.map((node) => [node.id, node]));
+    state.strands = new Map(state.data.strands.map((strand) => [strand.id, strand]));
     state.children = new Map(state.data.nodes.map((node) => [node.id, []]));
     for (const edge of state.data.edges) {
       if (edge.type !== "contains") continue;
@@ -55,7 +72,6 @@
   function loadProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(state.data.storage_key));
-      if (saved?.selectedId && state.nodes.has(saved.selectedId)) state.selectedId = saved.selectedId;
       if (Array.isArray(saved?.visited)) {
         state.visited = new Set(saved.visited.filter((id) => state.nodes.has(id)));
         state.visited.add("commons-hub");
@@ -67,85 +83,64 @@
 
   function saveProgress() {
     try {
-      localStorage.setItem(state.data.storage_key, JSON.stringify({
-        selectedId: state.selectedId,
-        visited: [...state.visited],
-      }));
+      localStorage.setItem(state.data.storage_key, JSON.stringify({visited: [...state.visited]}));
     } catch (_) {
       // The campaign remains usable without storage.
     }
   }
 
-  function collapseBranch(id) {
-    state.expanded.delete(id);
-    for (const child of state.children.get(id) || []) collapseBranch(child);
-  }
-
-  function expandExclusive(id) {
-    const parentId = state.parent.get(id);
-    if (parentId) {
-      for (const sibling of state.children.get(parentId) || []) {
-        if (sibling !== id) collapseBranch(sibling);
-      }
-    }
-    state.expanded.add(id);
-  }
-
-  function revealPath(id) {
+  function ancestors(id) {
+    const result = [];
     let current = id;
-    const ancestors = [];
     while (current) {
-      ancestors.unshift(current);
+      result.unshift(current);
       current = state.parent.get(current);
     }
-    for (const ancestor of ancestors.slice(0, -1)) expandExclusive(ancestor);
+    return result;
   }
 
-  function visibleIds() {
-    const visible = new Set(["commons-hub"]);
-    const visit = (id) => {
-      if (!state.expanded.has(id)) return;
-      const children = state.children.get(id) || [];
-      const activeChildren = children.filter((child) => state.expanded.has(child));
-      const childrenToShow = activeChildren.length ? activeChildren : children;
-      for (const child of childrenToShow) {
-        visible.add(child);
-        visit(child);
-      }
-    };
-    visit("commons-hub");
-    return visible;
+  function breadcrumb(node) {
+    return ancestors(node.id).map((id) => state.nodes.get(id)?.title).filter(Boolean).join(" / ");
   }
 
-  function nodeLabel(node) {
-    const mark = state.visited.has(node.id) ? "✓  " : "";
-    return `${mark}${node.title}`;
+  function mapNodeIds() {
+    return [state.currentRootId, ...(state.children.get(state.currentRootId) || [])];
+  }
+
+  function nodeIcon(node, index) {
+    if (node.kind === "hub") return "⌂";
+    if (node.kind === "course") return node.id.includes("tej") ? "⚡" : "⚒";
+    if (node.kind === "track") return strandIcons[node.strands?.[0]] || "◆";
+    return String(index);
   }
 
   function graphElements() {
-    const visible = visibleIds();
-    const nodes = [...visible].map((id) => {
+    const ids = mapNodeIds();
+    const visible = new Set(ids);
+    const graphNodes = ids.map((id, index) => {
       const node = state.nodes.get(id);
       return {
         group: "nodes",
-        data: {id, label: nodeLabel(node), kind: node.kind},
+        data: {id, icon: nodeIcon(node, Math.max(1, index)), kind: node.kind},
         classes: [
           node.kind,
-          state.selectedId === id ? "selected" : "",
+          id === state.currentRootId ? "map-root" : "",
+          id === state.selectedId ? "selected" : "",
           state.visited.has(id) ? "explored" : "",
-          state.expanded.has(id) ? "expanded" : "",
+          (state.children.get(id) || []).length ? "portal" : "",
         ].filter(Boolean).join(" "),
       };
     });
 
-    const edges = state.data.edges
+    const currentRoot = state.nodes.get(state.currentRootId);
+    const graphEdges = state.data.edges
       .filter((edge) => {
-        if (edge.type === "related" || !visible.has(edge.from) || !visible.has(edge.to)) return false;
-        const source = state.nodes.get(edge.from);
-        if (edge.type === "contains" && source?.kind === "track") {
-          return state.children.get(edge.from)?.[0] === edge.to;
+        if (!visible.has(edge.from) || !visible.has(edge.to)) return false;
+        if (currentRoot.kind === "track") {
+          if (edge.type === "sequence") return true;
+          return edge.type === "contains" && state.children.get(state.currentRootId)?.[0] === edge.to;
         }
-        return true;
+        return edge.type === "contains" && edge.from === state.currentRootId;
       })
       .map((edge, index) => ({
         group: "edges",
@@ -156,29 +151,26 @@
         },
         classes: edge.type,
       }));
-    return [...nodes, ...edges];
+    return [...graphNodes, ...graphEdges];
   }
 
   const graphStyle = [
     {
       selector: "node",
       style: {
-        "background-color": "#fff4cf",
-        "border-color": "#493a24",
-        "border-width": 3,
+        "background-color": "#fff5d8",
+        "border-color": "#4b3b26",
+        "border-width": 4,
         color: "#211c15",
-        label: "data(label)",
+        label: "data(icon)",
         "font-family": "Source Sans 3, system-ui, sans-serif",
-        "font-size": 16,
-        "font-weight": 750,
-        "text-wrap": "wrap",
-        "text-max-width": 160,
+        "font-size": 26,
+        "font-weight": 850,
         "text-valign": "center",
         "text-halign": "center",
-        shape: "round-rectangle",
-        width: 178,
-        height: 68,
-        padding: 5,
+        shape: "ellipse",
+        width: 76,
+        height: 76,
         "overlay-opacity": 0,
       },
     },
@@ -187,10 +179,9 @@
       style: {
         "background-color": "#f2bd48",
         "border-color": "#fff1b8",
-        "border-width": 5,
-        width: 190,
-        height: 82,
-        "font-size": 18,
+        width: 94,
+        height: 94,
+        "font-size": 38,
       },
     },
     {
@@ -199,9 +190,9 @@
         "background-color": "#3e7555",
         "border-color": "#d9f0c8",
         color: "#ffffff",
-        width: 205,
-        height: 80,
-        "font-size": 17,
+        width: 92,
+        height: 92,
+        "font-size": 34,
       },
     },
     {
@@ -210,7 +201,9 @@
         "background-color": "#315b70",
         "border-color": "#c3e4e8",
         color: "#ffffff",
-        width: 190,
+        width: 82,
+        height: 82,
+        "font-size": 27,
       },
     },
     {
@@ -218,38 +211,53 @@
       style: {
         "background-color": "#fff8df",
         "border-color": "#9a7a3f",
-        width: 185,
+        width: 72,
+        height: 72,
+        "font-size": 24,
+      },
+    },
+    {
+      selector: "node.portal",
+      style: {
+        "border-style": "double",
+        "border-width": 8,
+      },
+    },
+    {
+      selector: "node.explored",
+      style: {
+        "background-blacken": -0.04,
       },
     },
     {
       selector: "node.selected",
       style: {
         "border-color": "#ff6b35",
-        "border-width": 7,
+        "border-width": 8,
         "underlay-color": "#ffca62",
-        "underlay-opacity": 0.22,
-        "underlay-padding": 10,
+        "underlay-opacity": 0.35,
+        "underlay-padding": 12,
       },
     },
     {
       selector: "edge",
       style: {
-        width: 5,
-        "line-color": "#7fa272",
-        "target-arrow-color": "#7fa272",
+        width: 7,
+        "line-color": "#719467",
+        "target-arrow-color": "#719467",
         "target-arrow-shape": "triangle",
-        "arrow-scale": 1.2,
+        "arrow-scale": 1.25,
         "curve-style": "taxi",
-        "taxi-direction": "rightward",
-        "taxi-turn": 36,
-        "taxi-turn-min-distance": 10,
-        opacity: 0.9,
+        "taxi-direction": "upward",
+        "taxi-turn": 38,
+        "taxi-turn-min-distance": 12,
+        opacity: 0.96,
       },
     },
     {
       selector: "edge.sequence",
       style: {
-        width: 8,
+        width: 9,
         "line-color": "#e2ad42",
         "target-arrow-color": "#e2ad42",
         "line-outline-color": "#4c3b22",
@@ -258,37 +266,43 @@
     },
   ];
 
-  function runLayout(fit = true) {
-    if (!state.cy) return;
-    const shouldFit = fit && visibleIds().size <= 5;
+  function runLayout() {
+    const count = mapNodeIds().length;
+    const shouldFit = count <= 11;
     const layout = state.cy.layout({
       name: "dagre",
-      rankDir: "LR",
+      rankDir: "BT",
       ranker: "network-simplex",
-      nodeSep: 34,
-      edgeSep: 20,
-      rankSep: 115,
+      nodeSep: 46,
+      edgeSep: 24,
+      rankSep: 105,
       padding: 70,
       animate: true,
-      animationDuration: 280,
+      animationDuration: 260,
       fit: shouldFit,
     });
     layout.on("layoutstop", () => {
       if (shouldFit) return;
-      state.cy.zoom(0.82);
+      state.cy.zoom(0.9);
       const selected = state.cy.$id(state.selectedId);
-      if (selected.length) state.cy.center(selected);
+      state.cy.center(selected.length ? selected : state.cy.$id(state.currentRootId));
     });
     layout.run();
   }
 
-  function renderGraph({fit = true} = {}) {
+  function updateLevelLabel() {
+    const current = state.nodes.get(state.currentRootId);
+    levelLabel.textContent = breadcrumb(current);
+    backButton.disabled = state.stack.length === 0;
+  }
+
+  function renderGraph() {
     if (state.cy) state.cy.destroy();
     state.cy = window.cytoscape({
       container: stage,
       elements: graphElements(),
       style: graphStyle,
-      minZoom: 0.35,
+      minZoom: 0.45,
       maxZoom: 1.8,
       wheelSensitivity: 0.18,
       boxSelectionEnabled: false,
@@ -297,59 +311,84 @@
     });
 
     state.cy.on("tap", "node", (event) => {
-      const id = event.target.id();
-      const hasChildren = (state.children.get(id) || []).length > 0;
-      state.selectedId = id;
-      state.visited.add(id);
-      if (hasChildren) {
-        if (state.expanded.has(id) && id !== "commons-hub") collapseBranch(id);
-        else expandExclusive(id);
-      }
+      state.selectedId = event.target.id();
+      state.visited.add(state.selectedId);
       saveProgress();
-      showDetail(state.nodes.get(id));
-      renderGraph({fit: true});
+      showDetail(state.nodes.get(state.selectedId));
+      state.cy.nodes().removeClass("selected");
+      state.cy.$id(state.selectedId).addClass("selected explored");
+      announce(`${state.nodes.get(state.selectedId).title} selected. Read the quest card for details.`);
     });
 
-    runLayout(fit);
-    announce(`Campaign ready. ${visibleIds().size} stops are visible.`);
+    runLayout();
+    updateLevelLabel();
+    announce(`Map ready. ${mapNodeIds().length - 1} routes are available.`);
   }
 
-  function breadcrumb(node) {
-    const names = [];
-    let current = node?.id;
-    while (current) {
-      names.unshift(state.nodes.get(current)?.title);
-      current = state.parent.get(current);
+  function enterMap(id) {
+    if (!(state.children.get(id) || []).length) return;
+    state.stack.push(state.currentRootId);
+    state.currentRootId = id;
+    state.selectedId = id;
+    state.visited.add(id);
+    saveProgress();
+    showDetail(state.nodes.get(id));
+    renderGraph();
+  }
+
+  function backMap() {
+    if (!state.stack.length) return;
+    state.currentRootId = state.stack.pop();
+    state.selectedId = state.currentRootId;
+    showDetail(state.nodes.get(state.currentRootId));
+    renderGraph();
+  }
+
+  function navigateToNode(id) {
+    const node = state.nodes.get(id);
+    if (!node) return;
+    const path = ancestors(id);
+    if (node.kind === "hub" || node.kind === "course") {
+      state.currentRootId = "commons-hub";
+      state.stack = [];
+    } else if (node.kind === "track") {
+      state.currentRootId = state.parent.get(id);
+      state.stack = ["commons-hub"];
+    } else {
+      state.currentRootId = state.parent.get(id);
+      state.stack = path.slice(0, -2);
     }
-    return names.filter(Boolean).join(" / ");
+    state.selectedId = id;
+    state.visited.add(id);
+    saveProgress();
+    setView("map");
+    showDetail(node);
+    renderGraph();
   }
 
   function showDetail(node) {
     if (!node) return;
     const childCount = (state.children.get(node.id) || []).length;
-    const canExpand = childCount > 0;
-    const expanded = state.expanded.has(node.id);
+    const canEnter = childCount > 0 && node.id !== state.currentRootId;
+    const enterLabel = node.kind === "course" ? "Enter course map" : "Enter this path";
     detail.innerHTML = `
-      <p class="map-detail__eyebrow">${escapeText(node.kind)} stop</p>
+      <p class="map-detail__eyebrow">${escapeText(node.kind)} ${childCount ? "portal" : "stop"}</p>
       <h2>${escapeText(node.title)}</h2>
       <p class="map-detail__path">${escapeText(breadcrumb(node))}</p>
       <p>${escapeText(node.summary)}</p>
       <dl>
-        <div><dt>Next stage</dt><dd>${childCount || "Lesson"}</dd></div>
+        <div><dt>Routes beyond</dt><dd>${childCount || "Final stop"}</dd></div>
         <div><dt>Status</dt><dd>${state.visited.has(node.id) ? "Explored" : "New"}</dd></div>
       </dl>
       <div class="map-detail__actions">
-        ${node.href ? `<a class="map-action" href="${escapeText(node.href)}">Open lesson</a>` : ""}
-        ${canExpand ? `<button class="map-action" type="button" data-detail-expand>${expanded ? "Collapse stage" : "Reveal next stage"}</button>` : ""}
+        ${canEnter ? `<button class="map-action map-action--primary" type="button" data-enter-map>${enterLabel}</button>` : ""}
+        ${node.href ? `<a class="map-action" href="${escapeText(node.href)}">Open lesson page</a>` : ""}
+        ${state.stack.length ? `<button class="map-action" type="button" data-detail-back>Back one map</button>` : ""}
       </div>
-      <p class="map-detail__note">The map records exploration only. It does not lock lessons or assign grades.</p>
+      <p class="map-detail__note">Map symbols stay short. The complete title and explanation always appear here.</p>
     `;
-    detail.querySelector("[data-detail-expand]")?.addEventListener("click", () => {
-      if (state.expanded.has(node.id) && node.id !== "commons-hub") collapseBranch(node.id);
-      else expandExclusive(node.id);
-      renderGraph({fit: true});
-      showDetail(node);
-    });
+    detail.querySelector("[data-enter-map]")?.addEventListener("click", () => enterMap(node.id));
+    detail.querySelector("[data-detail-back]")?.addEventListener("click", backMap);
   }
 
   function renderList() {
@@ -376,7 +415,12 @@
     viewButton.setAttribute("aria-pressed", String(view === "list"));
     if (view === "map") requestAnimationFrame(() => {
       state.cy?.resize();
-      state.cy?.fit(undefined, 70);
+      if (!state.cy) return;
+      if (mapNodeIds().length <= 11) state.cy.fit(undefined, 70);
+      else {
+        state.cy.zoom(0.9);
+        state.cy.center(state.cy.$id(state.selectedId));
+      }
     });
   }
 
@@ -396,14 +440,7 @@
     searchResults.hidden = false;
     searchResults.querySelectorAll("[data-search-id]").forEach((button) => {
       button.addEventListener("click", () => {
-        const id = button.dataset.searchId;
-        revealPath(id);
-        state.selectedId = id;
-        state.visited.add(id);
-        saveProgress();
-        setView("map");
-        renderGraph({fit: true});
-        showDetail(state.nodes.get(id));
+        navigateToNode(button.dataset.searchId);
         searchResults.hidden = true;
       });
     });
@@ -411,12 +448,14 @@
 
   function installControls() {
     $("[data-map-home]").addEventListener("click", () => {
-      state.expanded = new Set(["commons-hub"]);
+      state.currentRootId = "commons-hub";
+      state.stack = [];
       state.selectedId = "commons-hub";
       setView("map");
       showDetail(state.nodes.get("commons-hub"));
-      renderGraph({fit: true});
+      renderGraph();
     });
+    backButton.addEventListener("click", backMap);
     $("[data-fit-map]").addEventListener("click", () => state.cy?.fit(undefined, 70));
     viewButton.addEventListener("click", () => setView(state.view === "map" ? "list" : "map"));
     search.addEventListener("input", () => renderSearchResults(search.value));
@@ -434,13 +473,24 @@
       window.cytoscape.use(window.cytoscapeDagre);
       indexGraph();
       loadProgress();
-      const requestedFocus = new URLSearchParams(window.location.search).get("focus");
-      if (requestedFocus && state.nodes.has(requestedFocus)) state.selectedId = requestedFocus;
-      revealPath(state.selectedId);
       renderList();
       installControls();
-      showDetail(state.nodes.get(state.selectedId));
-      renderGraph({fit: true});
+      const query = new URLSearchParams(window.location.search);
+      const requestedMap = query.get("map");
+      const requestedFocus = query.get("focus");
+      if (requestedMap && state.nodes.has(requestedMap) && (state.children.get(requestedMap) || []).length) {
+        state.currentRootId = requestedMap;
+        state.stack = ancestors(requestedMap).slice(0, -1);
+        state.selectedId = requestedFocus && state.parent.get(requestedFocus) === requestedMap
+          ? requestedFocus
+          : requestedMap;
+        showDetail(state.nodes.get(state.selectedId));
+        renderGraph();
+      } else if (requestedFocus && state.nodes.has(requestedFocus)) navigateToNode(requestedFocus);
+      else {
+        showDetail(state.nodes.get(state.selectedId));
+        renderGraph();
+      }
       setView(window.matchMedia("(max-width: 760px)").matches ? "list" : "map");
       root.classList.add("is-ready");
     } catch (error) {
