@@ -16,6 +16,7 @@ GRAPH_OUTPUT = ROOT / "site" / "assets" / "learning-map" / "learning-graph.json"
 GRAPH_SCRIPT_OUTPUT = ROOT / "site" / "assets" / "learning-map" / "learning-graph-data.js"
 SEQUENCE_OUTPUT = ROOT / "site" / "assets" / "bs-learn-sequence.json"
 JS = ROOT / "site" / "assets" / "learning-map" / "learning-map.js"
+PAGE = ROOT / "site" / "learning-worlds" / "index.qmd"
 
 
 class LearningMapTests(unittest.TestCase):
@@ -58,6 +59,14 @@ class LearningMapTests(unittest.TestCase):
                 self.assertTrue(node["reference"]["url"].startswith("https://"))
         script = JS.read_text(encoding="utf-8").lower()
         self.assertNotIn("autoplay", script)
+
+    def test_campaign_uses_cytoscape_with_dagre_layout(self):
+        page = PAGE.read_text(encoding="utf-8")
+        script = JS.read_text(encoding="utf-8")
+        self.assertIn("cytoscape.min.js", page)
+        self.assertIn("cytoscape-dagre", page)
+        self.assertIn('name: "dagre"', script)
+        self.assertIn('rankDir: "LR"', script)
 
 
 class LearningGraphTests(unittest.TestCase):

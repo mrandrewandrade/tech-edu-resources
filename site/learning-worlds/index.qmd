@@ -1,7 +1,7 @@
 ---
-title: "Technology Commons Learning Web"
-subtitle: "Expand a world, follow a quest path, or discover where ideas connect."
-description: "An expandable graph generated from TEJ and design-and-fabrication lessons, sequences, strands, and internal links."
+title: "Technology Commons Campaign Map"
+subtitle: "Choose a course and follow one clear path at a time."
+description: "A left-to-right campaign map generated from TEJ and design-and-fabrication lessons."
 page-layout: full
 toc: false
 body-classes: "learning-worlds-page"
@@ -15,7 +15,7 @@ format:
 
 ::: {.learning-worlds-intro}
 ::: {}
-This is a **quest map for the real course website**. Start in the centre, expand one world, and open only the route you need. **Connected Web** groups related ideas; **Quest Paths** straightens them into the normal teaching sequence.
+This is a **campaign map for the real course website**. Start at Technology Commons and move from left to right. Select a course to reveal its strands, then select a strand to reveal its lesson path.
 :::
 
 ::: {.learning-worlds-reminder}
@@ -23,30 +23,15 @@ This is a **quest map for the real course website**. Start in the centre, expand
 :::
 :::
 
-::: {.map-toolbar aria-label="Learning web controls"}
-::: {.map-toolbar__group aria-label="View controls"}
-<button type="button" class="is-active" data-view="map" aria-pressed="true">Map</button>
-<button type="button" data-view="list" aria-pressed="false">Lesson list</button>
-<button type="button" class="is-active" data-layout="web" aria-pressed="true">Connected web</button>
-<button type="button" data-layout="path" aria-pressed="false">Quest paths</button>
-:::
-
-::: {.map-toolbar__group aria-label="Graph controls"}
-<button type="button" data-focus-selected>Focus selected</button>
-<button type="button" data-show-all>Show full web</button>
-<button type="button" data-fit-map>Fit map</button>
-<button type="button" data-reset-map>Start over</button>
-<button type="button" data-reset-progress>Reset checkmarks</button>
+::: {.map-toolbar aria-label="Campaign map controls"}
+::: {.map-toolbar__group aria-label="Map controls"}
+<button type="button" data-map-home>Campaign start</button>
+<button type="button" data-fit-map>Fit current path</button>
+<button type="button" data-view="list" aria-pressed="false">All lessons</button>
 <a href="print.html">Printable overview</a>
 :::
 
-::: {.map-toolbar__group .map-toolbar__group--wide aria-label="Search and filters"}
-<label class="map-select-wrap">Course
-<select data-course-filter><option value="">All courses</option></select>
-</label>
-<label class="map-select-wrap">Strand
-<select data-strand-filter><option value="">All strands</option></select>
-</label>
+::: {.map-toolbar__group .map-toolbar__group--wide aria-label="Find a lesson"}
 <label class="map-search-wrap">Find a stop
 <input type="search" data-map-search placeholder="Try capacitor, Linux, logo…" autocomplete="off">
 <span class="map-search-results" data-search-results hidden></span>
@@ -58,14 +43,8 @@ This is a **quest map for the real course website**. Start in the centre, expand
 
 ::: {.map-layout}
 <div class="learning-map-stage" aria-label="Expandable learning graph">
-  <svg class="learning-graph" data-graph-svg role="application" aria-label="Learning graph. Select nodes with a pointer or keyboard. Use the mouse wheel to zoom and drag the background to pan.">
-    <defs data-graph-defs></defs>
-    <g data-graph-viewport>
-      <g data-edge-layer aria-hidden="true"></g>
-      <g data-node-layer></g>
-    </g>
-  </svg>
-  <p class="learning-map-help">Select a node for details. Double-select a world or strand to expand it. Drag to pan; use the mouse wheel to zoom.</p>
+  <div class="learning-graph" data-cytoscape role="application" aria-label="Linear learning campaign. Select a node to reveal the next stage. Drag to pan and use the mouse wheel to zoom."></div>
+  <p class="learning-map-help">Move from left to right. Select a course or strand to reveal the next stage.</p>
 </div>
 
 <aside class="map-detail" data-node-detail aria-live="polite" aria-label="Selected learning stop">
@@ -77,12 +56,10 @@ This is a **quest map for the real course website**. Start in the centre, expand
 <div class="map-list-view" data-map-list aria-label="All lessons by strand"></div>
 
 ::: {.map-legend aria-label="Connection legend"}
-<span>Thick line: next lesson</span>
-<span>Thin line: belongs to this strand</span>
-<span>Dashed curve: related page link</span>
-<span>Blended node: connects more than one strand</span>
-<span>+ / −: expandable region</span>
-<span>✓: explored on this browser</span>
+<span>Gold path: campaign sequence</span>
+<span>Green path: opens the next stage</span>
+<span>Outlined stop: currently selected</span>
+<span>Checkmark: explored on this browser</span>
 :::
 
 ::: {.source-note}
@@ -95,5 +72,8 @@ JavaScript is required for the expandable graph. Use the [TEJ course notes](../t
 
 :::
 
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.33.1/dist/cytoscape.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.js" defer></script>
 <script src="../assets/learning-map/learning-graph-data.js" defer></script>
 <script src="../assets/learning-map/learning-map.js" defer></script>
