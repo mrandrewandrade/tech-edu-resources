@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.json"
 SCRIPT = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.js"
+WORLD_ART = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-overworld-v2.png"
 
 
 class PcEngWorldPilotTests(unittest.TestCase):
@@ -49,6 +50,10 @@ class PcEngWorldPilotTests(unittest.TestCase):
     def test_unlocked_route_nodes_open_their_lesson(self):
         script = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("window.location.assign(item.steps[state.selectedStep].href)", script)
+
+    def test_low_poly_overworld_art_is_packaged(self):
+        self.assertTrue(WORLD_ART.exists())
+        self.assertGreater(WORLD_ART.stat().st_size, 100_000)
 
 
 if __name__ == "__main__":
