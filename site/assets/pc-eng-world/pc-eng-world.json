@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "storage_key": "technology-commons-pc-eng-world-pilot-v1",
+  "missions": [
+    {
+      "id": "stamp-forge",
+      "course": "TAS | Design and Fabrication",
+      "title": "Build the Stamp Forge",
+      "landmark": "Stamp Forge",
+      "summary": "Turn a traced mark into an original, tested physical stamp, then carry the same design language into a faux-enamel badge.",
+      "achievement": "Stamp Forge Online",
+      "completion_line": "The mark survived the trip from pixels to matter. The Stamp Forge is now part of PC ENG World.",
+      "characters": ["mr-a", "andraoid", "drew", "crue", "vale"],
+      "steps": [
+        {
+          "id": "tas-trace-aa",
+          "classroom": "2.2",
+          "title": "Trace a clean mark",
+          "description": "Trace the guided AA artwork and learn what makes an outline usable.",
+          "href": "../design-fabrication/logo-design/rough-sketch-to-svg-photopea.html"
+        },
+        {
+          "id": "tas-multilayer",
+          "classroom": "2.3",
+          "title": "Separate the layers",
+          "description": "Build a controlled multilayer trace instead of one flattened image.",
+          "href": "../design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.html"
+        },
+        {
+          "id": "tas-original-logo",
+          "classroom": "2.5",
+          "title": "Create an original logo",
+          "description": "Apply the tracing skills to a personal, original mark.",
+          "href": "../design-fabrication/02-digital-design/03-logos-lettermarks.html"
+        },
+        {
+          "id": "tas-guided-stamp",
+          "classroom": "3.2A",
+          "title": "Build the guided AA stamp",
+          "description": "Follow the known route once: import, mirror, size, combine and prepare the model.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-logo-stamp.html"
+        },
+        {
+          "id": "tas-original-stamp",
+          "classroom": "3.2B",
+          "title": "Build the original stamp",
+          "description": "Repeat the process with the original logo and solve the new geometry problems.",
+          "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html"
+        },
+        {
+          "id": "tas-test-revise",
+          "classroom": "3.2B",
+          "title": "Print, test and revise",
+          "description": "Make a real impression, collect evidence and improve weak details.",
+          "href": "../design-fabrication/04-3d-printing/onshape-logo-stamp.html"
+        },
+        {
+          "id": "tas-faux-enamel",
+          "classroom": "3.3 | Boss",
+          "title": "Transform the mark again",
+          "description": "Use the same design system to complete the required faux-enamel badge extension.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html"
+        }
+      ]
+    },
+    {
+      "id": "circuit-foundry",
+      "course": "TEJ | Computer Engineering",
+      "title": "Bring the Circuit Foundry Online",
+      "landmark": "Circuit Foundry",
+      "summary": "Move from passive circuit analysis to a simulated and physical controlled output suitable for a vehicle or robot.",
+      "achievement": "Circuit Foundry Online",
+      "completion_line": "The signal crossed the boundary between computation and power. The Circuit Foundry is online.",
+      "characters": ["mr-a", "andraoid", "crue", "drew", "vale"],
+      "steps": [
+        {
+          "id": "tej-series-parallel",
+          "classroom": "1.4",
+          "title": "Read the network",
+          "description": "Identify series and parallel sections before measuring or calculating.",
+          "href": "../tej3-4/circuits/series-parallel-circuits.html"
+        },
+        {
+          "id": "tej-kcl-kvl",
+          "classroom": "1.5",
+          "title": "Account for every volt and amp",
+          "description": "Use KCL at nodes and KVL around loops.",
+          "href": "../tej3-4/circuits/kirchhoffs-laws.html"
+        },
+        {
+          "id": "tej-matrix",
+          "classroom": "1.7",
+          "title": "Turn the loops into a matrix",
+          "description": "Represent the two-loop system and solve it computationally.",
+          "href": "../tej3-4/circuits/linear-algebra-circuits.html"
+        },
+        {
+          "id": "tej-capacitors",
+          "classroom": "1.9–1.11",
+          "title": "Control change over time",
+          "description": "Measure and model capacitor charging, discharge and RC behaviour.",
+          "href": "../tej3-4/electronics-library/components/capacitors.html"
+        },
+        {
+          "id": "tej-tinkercad-gate",
+          "classroom": "1.12",
+          "title": "Pass the simulation gate",
+          "description": "Make an LED, resistor and pushbutton behave correctly before physical construction.",
+          "href": "../tej3-4/circuits/tinkercad-circuits.html"
+        },
+        {
+          "id": "tej-physical-network",
+          "classroom": "Physical lab",
+          "title": "Build and measure the trainer",
+          "description": "Wire the protected 5 V analysis network and compare measurements with the model.",
+          "href": "../tej3-4/circuits/led-capacitor-build-sequence.html"
+        },
+        {
+          "id": "tej-relay-boss",
+          "classroom": "Boss project",
+          "title": "Control a 12 V output",
+          "description": "Use a protected driver and automotive relay to control a lamp, buzzer or supervised horn.",
+          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html"
+        }
+      ]
+    }
+  ],
+  "characters": {
+    "mr-a": {
+      "name": "Mr. A",
+      "role": "Navigator",
+      "avatar": "A",
+      "line": "Start with the next real step. We can improve the route after we have evidence."
+    },
+    "andraoid": {
+      "name": "Dr. Andraoid",
+      "role": "Mission authority",
+      "avatar": "DA",
+      "line": "Specifications are not suggestions, Crüe. Meet the constraint—then show me what else you learned."
+    },
+    "drew": {
+      "name": "Mista Drew",
+      "role": "Improvisation specialist",
+      "avatar": "D",
+      "line": "Do today what is due today. Trust the Drew—but test the Drew."
+    },
+    "crue": {
+      "name": "Crüe",
+      "role": "Learner collective",
+      "avatar": "C",
+      "line": "You control the mission. You do not control what we learn from it."
+    },
+    "vale": {
+      "name": "Commander Vale",
+      "role": "Custodian of the Light",
+      "avatar": "V",
+      "line": "Leave the path clearer for the next person. May the light never be lacking."
+    }
+  }
+}

@@ -1,0 +1,148 @@
+---
+title: "PC ENG World | Small Playable Pilot"
+subtitle: "The overworld grows when real missions are completed."
+description: "A small browser-local prototype connecting TEJ and TAS mission routes to a persistent PC Engineering overworld."
+page-layout: full
+toc: false
+body-classes: "pc-eng-world-page"
+execute: {enabled: false}
+resources:
+  - ../assets/pc-eng-world/pc-eng-world.json
+format:
+  html:
+    css: ../assets/pc-eng-world/pc-eng-world.css
+---
+
+```{=html}
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json">
+
+<header class="pc-world-topbar">
+<div class="pc-world-brand">
+<span class="pc-world-brand__eyebrow">Technology Commons Tactical Network</span>
+<strong>PC ENG WORLD</strong>
+<span>A growing record of what Crüe has learned, built and shared.</span>
+</div>
+
+<nav class="pc-world-controls" aria-label="Pilot controls">
+<button type="button" data-overworld-home>Overworld</button>
+<button type="button" data-achievement-log>Accomplishments <span data-achievement-count>0</span></button>
+<button type="button" data-reset-pilot>Reset pilot</button>
+</nav>
+</header>
+
+<p class="pc-world-status" data-world-status role="status" aria-live="polite">Loading PC ENG World…</p>
+
+<section class="pc-screen pc-overworld" data-screen="overworld" aria-label="PC Engineering overworld">
+  <div class="pc-sky" aria-hidden="true">
+    <span class="cloud cloud--one"></span>
+    <span class="cloud cloud--two"></span>
+    <span class="far-island far-island--one"></span>
+    <span class="far-island far-island--two"></span>
+  </div>
+
+  <div class="pc-island" aria-label="Growing PC Engineering world">
+    <svg class="pc-world-roads" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M500 342 C390 330 330 370 240 420" />
+      <path d="M500 342 C615 330 690 365 790 420" />
+    </svg>
+
+    <div class="pc-foundry" aria-label="Technology Commons Foundry">
+      <span class="pc-foundry__roof"></span>
+      <span class="pc-foundry__gear">⚙</span>
+      <strong>THE FOUNDRY</strong>
+      <small>Crüe starts here</small>
+    </div>
+
+    <button class="pc-landmark pc-landmark--stamp" type="button" data-mission-id="stamp-forge" data-stage="surveyed">
+      <span class="pc-landmark__flag">TAS</span>
+      <span class="pc-landmark__icon" aria-hidden="true">◆</span>
+      <strong>Stamp Forge</strong>
+      <span data-landmark-state>Site surveyed</span>
+      <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
+    </button>
+
+    <button class="pc-landmark pc-landmark--circuits" type="button" data-mission-id="circuit-foundry" data-stage="surveyed">
+      <span class="pc-landmark__flag">TEJ</span>
+      <span class="pc-landmark__icon" aria-hidden="true">⚡</span>
+      <strong>Circuit Foundry</strong>
+      <span data-landmark-state>Site surveyed</span>
+      <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
+    </button>
+
+    <div class="pc-portal" data-world-portal aria-label="Locked future world">
+      <span>?</span>
+      <strong>Next world</strong>
+      <small>Complete a project to reveal a new route.</small>
+    </div>
+  </div>
+
+  <aside class="pc-world-panel" aria-live="polite">
+    <p class="pc-kicker">WORLD STATE</p>
+    <h2 data-world-heading>Choose a mission site</h2>
+    <p data-world-summary>Select a landmark to inspect its current construction stage and enter its linear mission route.</p>
+    <div class="pc-world-panel__actions" data-world-actions></div>
+    <div class="pc-achievement-preview">
+      <strong>Latest accomplishment</strong>
+      <span data-latest-achievement>No accomplishments recorded yet.</span>
+    </div>
+  </aside>
+</section>
+
+<section class="pc-screen pc-mission" data-screen="mission" hidden aria-label="Selected mission route">
+  <header class="pc-mission-header">
+    <div>
+      <p class="pc-kicker" data-mission-course>MISSION ROUTE</p>
+      <h2 data-mission-title>Mission</h2>
+      <p data-mission-summary></p>
+    </div>
+    <div class="pc-mission-progress" aria-label="Mission progress">
+      <strong data-mission-fraction>0 / 0</strong>
+      <span>steps completed</span>
+    </div>
+  </header>
+
+  <div class="pc-mission-grid">
+    <ol class="pc-step-route" data-step-route></ol>
+
+    <aside class="pc-comms" data-comms-panel>
+      <p class="pc-kicker">INCOMING TRANSMISSION</p>
+      <div class="pc-comms__portrait" data-character-avatar aria-hidden="true">A</div>
+      <div>
+        <strong data-character-name>Mr. A</strong>
+        <span data-character-role>Navigator</span>
+      </div>
+      <blockquote data-character-line>Choose a route and begin with the next real step.</blockquote>
+      <div class="pc-comms__actions" data-step-actions></div>
+      <p class="pc-pilot-note">Pilot control: completing a step simulates a teacher-issued accomplishment code. Grades remain separate.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="pc-screen pc-log" data-screen="log" hidden aria-label="Accomplishment log">
+  <header>
+    <p class="pc-kicker">CRÜE FIELD RECORD</p>
+    <h2>Accomplishments</h2>
+    <p>These browser-local records only demonstrate how the world can grow. They contain no grades or student identifiers.</p>
+  </header>
+  <div class="pc-achievement-grid" data-achievement-grid></div>
+</section>
+
+<div class="pc-cutscene" data-cutscene hidden role="dialog" aria-modal="true" aria-labelledby="cutscene-title">
+  <div class="pc-cutscene__beam" aria-hidden="true"></div>
+  <div class="pc-cutscene__card">
+    <p class="pc-kicker">WORLD UPDATE</p>
+    <h2 id="cutscene-title" data-cutscene-title>Mission complete</h2>
+    <p data-cutscene-copy></p>
+    <strong data-cutscene-reward></strong>
+    <button type="button" data-close-cutscene>Return to PC ENG World</button>
+  </div>
+</div>
+
+<noscript>
+This pilot requires JavaScript. The normal <a href="index.html">Technology Commons campaign map</a>, TEJ notes and Design and Fabrication notes remain available without it.
+</noscript>
+
+</main>
+
+<script src="../assets/pc-eng-world/pc-eng-world.js" defer></script>
+```
