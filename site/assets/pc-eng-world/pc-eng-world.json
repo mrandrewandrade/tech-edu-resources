@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "storage_key": "technology-commons-pc-eng-world-pilot-v2",
+  "version": 2,
+  "generated_from": "learning-world front matter in site/**/*.qmd",
+  "storage_key": "technology-commons-pc-eng-world-v3",
   "missions": [
     {
       "id": "stamp-forge",
@@ -10,95 +11,125 @@
       "summary": "Follow the work from early marks and name plates through personal branding, animation, a tested physical stamp and a faux-enamel badge.",
       "achievement": "Stamp Forge Online",
       "completion_line": "The mark survived the trip from pixels to matter. The Stamp Forge is now part of PC ENG World.",
-      "characters": ["mr-a", "andraoid", "drew", "crue", "vale"],
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "drew",
+        "crue",
+        "vale"
+      ],
+      "map": {
+        "order": 10,
+        "flag": "TAS",
+        "x": 2.5,
+        "y": 43,
+        "width": 31,
+        "height": 45
+      },
+      "art": {
+        "src": "../assets/onshape-logo-stamp/onshape-reference-proof.jpg",
+        "alt": "Finished 3D model of the circular AA logo stamp in Onshape, showing the raised mirrored stamping face."
+      },
+      "defined_by": "design-fabrication/04-3d-printing/logo-stamp-mission.qmd",
       "steps": [
         {
-          "id": "tas-land-mark",
+          "id": "stamp-forge-design-fabrication-logo-design-index",
           "phase": "Earlier design missions",
           "classroom": "2.0",
-          "title": "Find a meaningful mark",
-          "description": "Explore land-based marks, seals and symbols before choosing a direction.",
-          "href": "../design-fabrication/logo-design/index.html"
+          "title": "Photopea: Name Tag and Personal Brand",
+          "description": "Learn Photopea with a guided name-and-logo build, then apply the skills in an open-ended personal-brand graphic.",
+          "href": "../design-fabrication/logo-design/index.html",
+          "source": "design-fabrication/logo-design/index.qmd"
         },
         {
-          "id": "tas-nameplate",
+          "id": "stamp-forge-design-fabrication-logo-design-nameplate-text-photopea",
           "phase": "Earlier design missions",
           "classroom": "2.1",
-          "title": "Build a basic name plate",
-          "description": "Arrange readable type, spacing and simple shapes in Photopea.",
-          "href": "../design-fabrication/logo-design/nameplate-text-photopea.html"
+          "title": "Lesson 1: Build the Nameplate Text in Photopea",
+          "description": "Make an 11 × 4 inch transparent nameplate, try several fonts, and export editable and finished files.",
+          "href": "../design-fabrication/logo-design/nameplate-text-photopea.html",
+          "source": "design-fabrication/logo-design/nameplate-text-photopea.qmd"
         },
         {
-          "id": "tas-trace-aa",
+          "id": "stamp-forge-design-fabrication-logo-design-rough-sketch-to-svg-photopea",
           "phase": "Earlier design missions",
           "classroom": "2.2",
-          "title": "Trace a clean mark",
-          "description": "Trace the guided AA artwork and learn what makes an outline usable.",
-          "href": "../design-fabrication/logo-design/rough-sketch-to-svg-photopea.html"
+          "title": "Lesson 2A: Warm-Up: Trace the AA Logo in Photopea",
+          "description": "Practise Photopea's vector tools by rebuilding a simple hand-drawn AA mark with four editable lines.",
+          "href": "../design-fabrication/logo-design/rough-sketch-to-svg-photopea.html",
+          "source": "design-fabrication/logo-design/rough-sketch-to-svg-photopea.qmd"
         },
         {
-          "id": "tas-multilayer",
+          "id": "stamp-forge-design-fabrication-logo-design-02b-advanced-multilayer-tracing-photopea",
           "phase": "Earlier design missions",
           "classroom": "2.3",
-          "title": "Separate the layers",
-          "description": "Build a controlled multilayer trace instead of one flattened image.",
-          "href": "../design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.html"
+          "title": "Lesson 2B: Trace a Multi-Layer Logo in Photopea",
+          "description": "Turn a rough sketch into separate vector shapes, add colour, and export an SVG that is ready for animation.",
+          "href": "../design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.html",
+          "source": "design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.qmd"
         },
         {
-          "id": "tas-personal-brand",
+          "id": "stamp-forge-design-fabrication-logo-design-personal-brand-graphic-photopea",
           "phase": "Earlier design missions",
           "classroom": "2.4",
-          "title": "Develop a personal brand graphic",
-          "description": "Combine image, type, colour and layout into one intentional graphic.",
-          "href": "../design-fabrication/logo-design/personal-brand-graphic-photopea.html"
+          "title": "Open-Ended Personal Brand Graphic in Photopea",
+          "description": "After the guided name-tag project, make an original banner, thumbnail, logo, or another personal-brand graphic.",
+          "href": "../design-fabrication/logo-design/personal-brand-graphic-photopea.html",
+          "source": "design-fabrication/logo-design/personal-brand-graphic-photopea.qmd"
         },
         {
-          "id": "tas-original-logo",
+          "id": "stamp-forge-design-fabrication-02-digital-design-03-logos-lettermarks",
           "phase": "Earlier design missions",
           "classroom": "2.5",
-          "title": "Create an original logo",
-          "description": "Apply the tracing skills to a personal, original mark.",
-          "href": "../design-fabrication/02-digital-design/03-logos-lettermarks.html"
+          "title": "Logo Design",
+          "description": "Create an original logo or lettermark that can travel from screen graphics into animation and fabrication.",
+          "href": "../design-fabrication/02-digital-design/03-logos-lettermarks.html",
+          "source": "design-fabrication/02-digital-design/03-logos-lettermarks.qmd"
         },
         {
-          "id": "tas-animate-logo",
+          "id": "stamp-forge-design-fabrication-02-digital-design-animate-your-logo",
           "phase": "Earlier design missions",
           "classroom": "2.6",
-          "title": "Animate the logo",
-          "description": "Turn the mark into a short, readable motion sequence.",
-          "href": "../design-fabrication/02-digital-design/animate-your-logo.html"
+          "title": "Bring Your Brand to Life: Animate Your Logo",
+          "description": "Turn the logo you already designed into a clear 5–8 second animated intro.",
+          "href": "../design-fabrication/02-digital-design/animate-your-logo.html",
+          "source": "design-fabrication/02-digital-design/animate-your-logo.qmd"
         },
         {
-          "id": "tas-guided-stamp",
+          "id": "stamp-forge-design-fabrication-04-3d-printing-tinkercad-logo-stamp",
           "phase": "Current fabrication missions",
           "classroom": "3.2A",
-          "title": "Build the guided AA stamp",
-          "description": "Follow the known route once: import, mirror, size, combine and prepare the model.",
-          "href": "../design-fabrication/04-3d-printing/tinkercad-logo-stamp.html"
+          "title": "Tinkercad Logo Stamp | Step-by-Step",
+          "description": "Build a mirrored 38 mm circular logo stamp in Tinkercad and export an STL for impression testing.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-logo-stamp.html",
+          "source": "design-fabrication/04-3d-printing/tinkercad-logo-stamp.qmd"
         },
         {
-          "id": "tas-original-stamp",
+          "id": "stamp-forge-design-fabrication-04-3d-printing-logo-stamp-mission",
           "phase": "Current fabrication missions",
           "classroom": "3.2B",
-          "title": "Build the original stamp",
-          "description": "Repeat the process with the original logo and solve the new geometry problems.",
-          "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html"
+          "title": "Mission 2 | Turn Your Logo into a Stamp",
+          "description": "Convert an original logo into a mirrored 38 mm relief stamp, test the impression, and prepare the flat back for a later lighthouse handle.",
+          "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html",
+          "source": "design-fabrication/04-3d-printing/logo-stamp-mission.qmd"
         },
         {
-          "id": "tas-test-revise",
+          "id": "stamp-forge-design-fabrication-04-3d-printing-onshape-logo-stamp",
           "phase": "Current fabrication missions",
           "classroom": "3.2B",
-          "title": "Print, test and revise",
-          "description": "Make a real impression, collect evidence and improve weak details.",
-          "href": "../design-fabrication/04-3d-printing/onshape-logo-stamp.html"
+          "title": "Onshape Logo Stamp | Photopea to Parametric CAD",
+          "description": "Turn original raster artwork into clean Photopea vector layers, prepare a mirrored DXF and build a 38 mm parametric stamp in Onshape.",
+          "href": "../design-fabrication/04-3d-printing/onshape-logo-stamp.html",
+          "source": "design-fabrication/04-3d-printing/onshape-logo-stamp.qmd"
         },
         {
-          "id": "tas-faux-enamel",
+          "id": "stamp-forge-design-fabrication-04-3d-printing-tinkercad-faux-enamel-logo",
           "phase": "Boss mission",
           "classroom": "3.3 | Boss",
-          "title": "Transform the mark again",
-          "description": "Use the same design system to complete the required faux-enamel badge extension.",
-          "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html"
+          "title": "Tinkercad Faux-Enamel Badge | PCSS V1 → Original V2",
+          "description": "A photographed Photopea-to-Tinkercad workflow: print one white PLA badge, then add faux-enamel colour after printing.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html",
+          "source": "design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd"
         }
       ]
     },
@@ -110,119 +141,149 @@
       "summary": "Follow the work from resistor measurement and Linux through circuit analysis, RC modelling and a controlled output for a vehicle or robot.",
       "achievement": "Circuit Foundry Online",
       "completion_line": "The signal crossed the boundary between computation and power. The Circuit Foundry is online.",
-      "characters": ["mr-a", "andraoid", "crue", "drew", "vale"],
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "order": 20,
+        "flag": "TEJ",
+        "x": 63.5,
+        "y": 39,
+        "width": 35,
+        "height": 46
+      },
+      "art": null,
+      "defined_by": "tej3-4/capstone/projects/automotive-relay-trainer.qmd",
       "steps": [
         {
-          "id": "tej-resistance-lab",
+          "id": "circuit-foundry-tej3-4-circuits-hands-on-circuit-stations",
           "phase": "Earlier circuit missions",
           "classroom": "Resistance lab",
-          "title": "Decode and measure resistors",
-          "description": "Read the colour bands, then verify disconnected resistors with the orange and black meters.",
-          "href": "../tej3-4/circuits/hands-on-circuit-stations.html"
+          "title": "Hands-On Circuit Stations",
+          "description": "A component-sorting station and two reusable breadboard setups for measurement, Kirchhoff verification, and RC charging and discharging.",
+          "href": "../tej3-4/circuits/hands-on-circuit-stations.html",
+          "source": "tej3-4/circuits/hands-on-circuit-stations.qmd"
         },
         {
-          "id": "tej-ohms-law",
+          "id": "circuit-foundry-tej3-4-02-basic-electronics-03-ohms-law",
           "phase": "Earlier circuit missions",
           "classroom": "Ohm's law",
-          "title": "Connect voltage, current and resistance",
-          "description": "Use measured or known values to calculate the missing electrical quantity.",
-          "href": "../tej3-4/02-basic-electronics/03-ohms-law.html"
+          "title": "2.3 Ohm's Law",
+          "description": "Use voltage, current, and resistance to predict circuit behaviour.",
+          "href": "../tej3-4/02-basic-electronics/03-ohms-law.html",
+          "source": "tej3-4/02-basic-electronics/03-ohms-law.qmd"
         },
         {
-          "id": "tej-series",
+          "id": "circuit-foundry-tej3-4-circuits-series-circuits",
           "phase": "Earlier circuit missions",
           "classroom": "Series circuits",
-          "title": "Follow one current path",
-          "description": "Calculate total resistance, current and every voltage drop in a series circuit.",
-          "href": "../tej3-4/circuits/series-circuits.html"
+          "title": "Series Circuits",
+          "description": "Student notes, equations, slides, and questions for one-path direct-current circuits.",
+          "href": "../tej3-4/circuits/series-circuits.html",
+          "source": "tej3-4/circuits/series-circuits.qmd"
         },
         {
-          "id": "tej-parallel",
+          "id": "circuit-foundry-tej3-4-circuits-parallel-circuits",
           "phase": "Earlier circuit missions",
           "classroom": "Parallel circuits",
-          "title": "Track the branch currents",
-          "description": "Use common voltage and confirm that the branch currents add to source current.",
-          "href": "../tej3-4/circuits/parallel-circuits.html"
+          "title": "Parallel Circuits",
+          "description": "Student notes, equations, slides, and questions for direct-current parallel circuits.",
+          "href": "../tej3-4/circuits/parallel-circuits.html",
+          "source": "tej3-4/circuits/parallel-circuits.qmd"
         },
         {
-          "id": "tej-linux",
+          "id": "circuit-foundry-tej3-4-linux-operating-systems-index",
           "phase": "Earlier computer missions",
           "classroom": "Linux Mint + Bashcrawl",
-          "title": "Prepare the engineering computer",
-          "description": "Install or explore Linux, use the terminal and document the working environment.",
-          "href": "../tej3-4/linux-operating-systems/index.html"
+          "title": "Linux and Operating Systems",
+          "description": "Choose, install, explore, administer, program, and measure a Linux computer in a linear sequence.",
+          "href": "../tej3-4/linux-operating-systems/index.html",
+          "source": "tej3-4/linux-operating-systems/index.qmd"
         },
         {
-          "id": "tej-series-parallel",
+          "id": "circuit-foundry-tej3-4-circuits-series-parallel-circuits",
           "phase": "Current circuit missions",
           "classroom": "1.4",
-          "title": "Read the network",
-          "description": "Identify series and parallel sections before measuring or calculating.",
-          "href": "../tej3-4/circuits/series-parallel-circuits.html"
+          "title": "Series-Parallel Combination Circuits, Part A",
+          "description": "Student notes, equations, slides, questions, and chapter support for reducing and solving mixed resistor networks.",
+          "href": "../tej3-4/circuits/series-parallel-circuits.html",
+          "source": "tej3-4/circuits/series-parallel-circuits.qmd"
         },
         {
-          "id": "tej-kcl-kvl",
+          "id": "circuit-foundry-tej3-4-circuits-kirchhoffs-laws",
           "phase": "Current circuit missions",
           "classroom": "1.5",
-          "title": "Account for every volt and amp",
-          "description": "Use KCL at nodes and KVL around loops.",
-          "href": "../tej3-4/circuits/kirchhoffs-laws.html"
+          "title": "Kirchhoff's Laws",
+          "description": "Student notes for current, voltage, nodes, loops, and sign conventions.",
+          "href": "../tej3-4/circuits/kirchhoffs-laws.html",
+          "source": "tej3-4/circuits/kirchhoffs-laws.qmd"
         },
         {
-          "id": "tej-matrix",
+          "id": "circuit-foundry-tej3-4-circuits-linear-algebra-circuits",
           "phase": "Current circuit missions",
           "classroom": "1.7",
-          "title": "Turn the loops into a matrix",
-          "description": "Represent the two-loop system and solve it computationally.",
-          "href": "../tej3-4/circuits/linear-algebra-circuits.html"
+          "title": "Linear Algebra for Circuits",
+          "description": "Student notes for turning Kirchhoff equations into matrix systems.",
+          "href": "../tej3-4/circuits/linear-algebra-circuits.html",
+          "source": "tej3-4/circuits/linear-algebra-circuits.qmd"
         },
         {
-          "id": "tej-capacitors",
+          "id": "circuit-foundry-tej3-4-electronics-library-components-capacitors",
           "phase": "Current circuit missions",
           "classroom": "1.9",
-          "title": "Store and release energy",
-          "description": "Identify capacitor value, polarity and safe charge and discharge behaviour.",
-          "href": "../tej3-4/electronics-library/components/capacitors.html"
+          "title": "Capacitors 1: Capacitors from Zero",
+          "description": "Learn what a capacitor is, read its value and ratings, and calculate stored charge and energy.",
+          "href": "../tej3-4/electronics-library/components/capacitors.html",
+          "source": "tej3-4/electronics-library/components/capacitors.qmd"
         },
         {
-          "id": "tej-capacitor-graph",
+          "id": "circuit-foundry-tej3-4-electronics-library-components-rc-charge-discharge",
           "phase": "Current circuit missions",
           "classroom": "1.10",
-          "title": "Graph charge and discharge",
-          "description": "Collect voltage-time data and recognize the capacitor's changing rate.",
-          "href": "../tej3-4/electronics-library/components/rc-charge-discharge.html"
+          "title": "Capacitors 2: RC Charging and Discharging",
+          "description": "Predict how capacitor voltage and current change after a switch opens or closes.",
+          "href": "../tej3-4/electronics-library/components/rc-charge-discharge.html",
+          "source": "tej3-4/electronics-library/components/rc-charge-discharge.qmd"
         },
         {
-          "id": "tej-rc-jupyter",
+          "id": "circuit-foundry-tej3-4-electronics-library-components-rc-time-constant-design",
           "phase": "Current circuit missions",
           "classroom": "1.11",
-          "title": "Model RC data in Jupyter",
-          "description": "Use functions and a graph to compare the model with measured capacitor behaviour.",
-          "href": "../tej3-4/electronics-library/components/rc-time-constant-design.html"
+          "title": "Capacitors 3: RC Time Constants and Design",
+          "description": "Calculate an RC time constant, choose real component values, and verify the result.",
+          "href": "../tej3-4/electronics-library/components/rc-time-constant-design.html",
+          "source": "tej3-4/electronics-library/components/rc-time-constant-design.qmd"
         },
         {
-          "id": "tej-tinkercad-gate",
+          "id": "circuit-foundry-tej3-4-circuits-tinkercad-circuits",
           "phase": "Current circuit missions",
           "classroom": "1.12",
-          "title": "Pass the simulation gate",
-          "description": "Make an LED, resistor and pushbutton behave correctly before physical construction.",
-          "href": "../tej3-4/circuits/tinkercad-circuits.html"
+          "title": "Build and Measure Circuits in Tinkercad",
+          "description": "Build a low-voltage circuit, run the simulation, measure it, and compare the evidence with your calculation.",
+          "href": "../tej3-4/circuits/tinkercad-circuits.html",
+          "source": "tej3-4/circuits/tinkercad-circuits.qmd"
         },
         {
-          "id": "tej-physical-network",
+          "id": "circuit-foundry-tej3-4-circuits-led-capacitor-build-sequence",
           "phase": "Build missions",
           "classroom": "Physical lab",
-          "title": "Build and measure the trainer",
-          "description": "Wire the protected 5 V analysis network and compare measurements with the model.",
-          "href": "../tej3-4/circuits/led-capacitor-build-sequence.html"
+          "title": "LED to Capacitor: Simulation-First Build Sequence",
+          "description": "Move from a pushbutton LED to capacitor fade, KVL, KCL, Jupyter functions, and physical verification.",
+          "href": "../tej3-4/circuits/led-capacitor-build-sequence.html",
+          "source": "tej3-4/circuits/led-capacitor-build-sequence.qmd"
         },
         {
-          "id": "tej-relay-boss",
+          "id": "circuit-foundry-tej3-4-capstone-projects-automotive-relay-trainer",
           "phase": "Boss mission",
           "classroom": "Boss project",
-          "title": "Control a 12 V output",
-          "description": "Use a protected driver and automotive relay to control a lamp, buzzer or supervised horn.",
-          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html"
+          "title": "Automotive Relay Trainer",
+          "description": "Trace, test, and troubleshoot a fused 12 V relay circuit before adding computer control.",
+          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
+          "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
         }
       ]
     }

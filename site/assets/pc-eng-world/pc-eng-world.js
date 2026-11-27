@@ -73,6 +73,32 @@
     return {id: "online", label: "ONLINE"};
   }
 
+  function renderLandmarks() {
+    const holder = $("[data-world-landmarks]");
+    const fallbackSlots = [
+      {x: 3, y: 43, width: 31, height: 45},
+      {x: 64, y: 39, width: 35, height: 46},
+      {x: 35, y: 12, width: 26, height: 30},
+      {x: 36, y: 62, width: 25, height: 30},
+    ];
+    holder.innerHTML = state.data.missions.map((item, index) => `
+      <button class="pc-landmark" type="button" data-mission-id="${escapeText(item.id)}" data-stage="surveyed">
+        <span class="pc-landmark__flag">${escapeText(item.map?.flag || item.course.split("|")[0].trim())}</span>
+        <strong>${escapeText(item.landmark)}</strong>
+        <span data-landmark-state>Site surveyed</span>
+        <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
+      </button>
+    `).join("");
+    $$('[data-mission-id]').forEach((button, index) => {
+      const item = state.data.missions[index];
+      const slot = {...fallbackSlots[index % fallbackSlots.length], ...(item.map || {})};
+      button.style.left = `${Number(slot.x)}%`;
+      button.style.top = `${Number(slot.y)}%`;
+      button.style.width = `${Number(slot.width)}%`;
+      button.style.height = `${Number(slot.height)}%`;
+    });
+  }
+
   function renderOverworld() {
     for (const item of state.data.missions) {
       const landmark = $(`[data-mission-id="${item.id}"]`);
@@ -136,6 +162,14 @@
   function renderMission() {
     const item = mission(state.selectedMissionId);
     const progress = progressFor(item);
+    const art = $("[data-mission-art]");
+    if (item.art?.src) {
+      $("[data-mission-art-image]").src = item.art.src;
+      $("[data-mission-art-image]").alt = item.art.alt || `${item.landmark} mission graphic`;
+      art.hidden = false;
+    } else {
+      art.hidden = true;
+    }
     $("[data-mission-course]").textContent = item.course;
     $("[data-mission-title]").textContent = item.title;
     $("[data-mission-summary]").textContent = item.summary;
@@ -246,7 +280,7 @@
     $("[data-overworld-home]").addEventListener("click", () => {
       showScreen("overworld");
       renderOverworld();
-      inspectMission(state.selectedMissionId || "stamp-forge");
+      inspectMission(state.selectedMissionId || state.data.missions[0].id);
       announce("Returned to PC ENG World.");
     });
     $("[data-achievement-log]").addEventListener("click", () => {
@@ -258,7 +292,7 @@
       $("[data-cutscene]").hidden = true;
       showScreen("overworld");
       renderOverworld();
-      inspectMission(state.selectedMissionId || "stamp-forge");
+      inspectMission(state.selectedMissionId || state.data.missions[0].id);
     });
     $("[data-reset-pilot]").addEventListener("click", () => {
       if (!window.confirm("Reset this browser-local pilot progress?")) return;
@@ -267,7 +301,7 @@
       saveProgress();
       showScreen("overworld");
       renderOverworld();
-      inspectMission("stamp-forge");
+      inspectMission(state.data.missions[0].id);
       announce("Pilot progress reset.");
     });
   }
@@ -278,9 +312,10 @@
       if (!response.ok) throw new Error(`Manifest returned ${response.status}`);
       state.data = await response.json();
       loadProgress();
+      renderLandmarks();
       installControls();
       renderOverworld();
-      inspectMission("stamp-forge");
+      inspectMission(state.data.missions[0].id);
       root.classList.add("is-ready");
     } catch (error) {
       root.classList.add("has-error");

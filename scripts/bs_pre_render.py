@@ -15,6 +15,13 @@ def run(command: list[str]) -> None:
 
 
 def main() -> int:
+    print("Generating PC ENG World from Quarto notes.")
+    run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_pc_eng_world.py"),
+        ]
+    )
     print("Generating the TEJ curriculum roadmap.")
     run(
         [

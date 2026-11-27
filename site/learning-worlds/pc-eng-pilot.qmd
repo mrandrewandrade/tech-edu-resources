@@ -9,13 +9,15 @@ execute: {enabled: false}
 resources:
   - ../assets/pc-eng-world/pc-eng-world.json
   - ../assets/pc-eng-world/pc-eng-overworld-v2.png
+  - ../assets/onshape-logo-stamp/onshape-reference-proof.jpg
 format:
   html:
     css: ../assets/pc-eng-world/pc-eng-world.css
 ---
 
 ```{=html}
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json">
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=4">
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=4">
 
 <header class="pc-world-topbar">
 <div class="pc-world-brand">
@@ -54,21 +56,7 @@ format:
       <small>Crüe starts here</small>
     </div>
 
-    <button class="pc-landmark pc-landmark--stamp" type="button" data-mission-id="stamp-forge" data-stage="surveyed">
-      <span class="pc-landmark__flag">TAS</span>
-      <span class="pc-landmark__icon" aria-hidden="true">◆</span>
-      <strong>Stamp Forge</strong>
-      <span data-landmark-state>Site surveyed</span>
-      <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
-    </button>
-
-    <button class="pc-landmark pc-landmark--circuits" type="button" data-mission-id="circuit-foundry" data-stage="surveyed">
-      <span class="pc-landmark__flag">TEJ</span>
-      <span class="pc-landmark__icon" aria-hidden="true">⚡</span>
-      <strong>Circuit Foundry</strong>
-      <span data-landmark-state>Site surveyed</span>
-      <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
-    </button>
+    <div data-world-landmarks></div>
 
     <div class="pc-portal" data-world-portal aria-label="Locked future world">
       <span>?</span>
@@ -91,6 +79,9 @@ format:
 
 <section class="pc-screen pc-mission" data-screen="mission" hidden aria-label="Selected mission route">
   <header class="pc-mission-header">
+    <figure class="pc-mission-art" data-mission-art hidden>
+      <img data-mission-art-image alt="">
+    </figure>
     <div>
       <p class="pc-kicker" data-mission-course>MISSION ROUTE</p>
       <h2 data-mission-title>Mission</h2>
@@ -145,5 +136,5 @@ This pilot requires JavaScript. The normal <a href="index.html">Technology Commo
 
 </main>
 
-<script src="../assets/pc-eng-world/pc-eng-world.js" defer></script>
+<script src="../assets/pc-eng-world/pc-eng-world.js?v=4" defer></script>
 ```
