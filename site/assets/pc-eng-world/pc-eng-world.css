@@ -299,6 +299,22 @@
 .pc-mission-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(18rem, .7fr); gap: 1rem; margin-top: 1rem; }
 .pc-step-route { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .pc-step-route li { position: relative; }
+.pc-step-route .pc-route-phase {
+  margin: .75rem 0 0;
+  color: #ffe09a;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pc-step-route .pc-route-phase span {
+  display: inline-block;
+  padding: .35rem .65rem;
+  border: 2px solid currentColor;
+  background: #332b29;
+  box-shadow: 3px 3px 0 #15110f;
+}
+.pc-step-route .pc-route-phase::after { display: none; }
 .pc-step-route li:not(:last-child)::after {
   content: "";
   position: absolute;

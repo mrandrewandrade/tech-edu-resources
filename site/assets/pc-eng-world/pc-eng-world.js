@@ -141,9 +141,15 @@
     $("[data-mission-summary]").textContent = item.summary;
     $("[data-mission-fraction]").textContent = `${progress.done} / ${progress.total}`;
 
+    let previousPhase = null;
     $("[data-step-route]").innerHTML = item.steps.map((step, index) => {
       const currentState = stepState(item, index);
+      const phaseHeading = step.phase !== previousPhase
+        ? `<li class="pc-route-phase"><span>${escapeText(step.phase)}</span></li>`
+        : "";
+      previousPhase = step.phase;
       return `
+        ${phaseHeading}
         <li>
           <button type="button" data-step-index="${index}" data-state="${currentState}" ${currentState === "locked" ? "disabled" : ""} aria-current="${index === state.selectedStep ? "step" : "false"}">
             <span class="pc-step-number">${index + 1}</span>

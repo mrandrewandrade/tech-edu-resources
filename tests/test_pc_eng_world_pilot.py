@@ -36,6 +36,15 @@ class PcEngWorldPilotTests(unittest.TestCase):
         for mission in self.payload["missions"]:
             self.assertTrue(set(mission["characters"]).issubset(characters))
 
+    def test_previous_classwork_is_part_of_each_route(self):
+        missions = {mission["id"]: mission for mission in self.payload["missions"]}
+        tas_ids = {step["id"] for step in missions["stamp-forge"]["steps"]}
+        tej_ids = {step["id"] for step in missions["circuit-foundry"]["steps"]}
+        self.assertTrue({"tas-land-mark", "tas-nameplate", "tas-personal-brand", "tas-animate-logo"}.issubset(tas_ids))
+        self.assertTrue({"tej-resistance-lab", "tej-series", "tej-parallel", "tej-linux"}.issubset(tej_ids))
+        for mission in missions.values():
+            self.assertTrue(all(step.get("phase") for step in mission["steps"]))
+
 
 if __name__ == "__main__":
     unittest.main()
