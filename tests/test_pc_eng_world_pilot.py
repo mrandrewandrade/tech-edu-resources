@@ -9,6 +9,8 @@ SCRIPT = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.js"
 WORLD_ART = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-overworld-v2.png"
 STAMP_ART = ROOT / "site" / "assets" / "pc-eng-world" / "stamp-forge-inner-world-v1.png"
 GAME_FILE = ROOT / "site" / "assets" / "pc-eng-world" / "game-worlds.yml"
+PHASER = ROOT / "site" / "assets" / "pc-eng-world" / "vendor" / "phaser-3.90.0.min.js"
+PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-pilot.qmd"
 GENERATOR = ROOT / "scripts" / "build_pc_eng_world.py"
 
 
@@ -92,6 +94,15 @@ class PcEngWorldPilotTests(unittest.TestCase):
     def test_low_poly_overworld_art_is_packaged(self):
         self.assertTrue(WORLD_ART.exists())
         self.assertGreater(WORLD_ART.stat().st_size, 100_000)
+
+    def test_overworld_uses_vendored_game_engine(self):
+        self.assertTrue(PHASER.exists())
+        self.assertGreater(PHASER.stat().st_size, 500_000)
+        page = PAGE.read_text(encoding="utf-8")
+        script = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("phaser-3.90.0.min.js", page)
+        self.assertIn("new Phaser.Game", script)
+        self.assertIn("Phaser.Scale.RESIZE", script)
 
 
 if __name__ == "__main__":

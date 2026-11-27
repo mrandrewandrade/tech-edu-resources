@@ -12,8 +12,8 @@ format:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=7">
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=7">
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=9">
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=9">
 
 <header class="pc-world-topbar">
   <div class="pc-world-brand"><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
@@ -33,9 +33,8 @@ format:
   </header>
   <div class="pc-overworld-stage">
     <div class="pc-overworld-map" data-overworld-map>
-      <div class="pc-map-horizon" aria-hidden="true"></div>
-      <svg class="pc-map-route" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path data-overworld-path></path></svg>
-      <div data-region-landmarks></div>
+      <div class="pc-phaser-stage" data-phaser-stage role="img" aria-label="Interactive PC ENG overworld"></div>
+      <div class="pc-region-menu" data-region-menu aria-label="Overworld regions"></div>
     </div>
     <aside class="pc-inspector" data-region-inspector>
       <p class="pc-kicker">REGION DATA</p>
@@ -83,5 +82,6 @@ format:
 
 <noscript>JavaScript is required for the game map. All lessons remain available through the normal course navigation.</noscript>
 </main>
-<script src="../assets/pc-eng-world/pc-eng-world.js?v=7" defer></script>
+<script src="../assets/pc-eng-world/vendor/phaser-3.90.0.min.js" defer></script>
+<script src="../assets/pc-eng-world/pc-eng-world.js?v=9" defer></script>
 ```

@@ -4,7 +4,7 @@
   if (!root) return;
   const $ = (selector) => root.querySelector(selector);
   const $$ = (selector) => [...root.querySelectorAll(selector)];
-  const state = {data: null, mission: null, page: 0, selected: 0, explored: {}, achievements: []};
+  const state = {data: null, mission: null, page: 0, selected: 0, explored: {}, achievements: [], worldGame: null, worldMarkers: new Map()};
   const PAGE_SIZE = 8;
   const routeSlots = [
     [9, 78], [22, 61], [35, 73], [47, 50], [60, 60], [70, 35], [82, 46], [91, 20]
@@ -28,31 +28,87 @@
     root.style.setProperty("--world-accent", world.colour);
     $("[data-overworld-title]").textContent = world.title;
     $("[data-overworld-summary]").textContent = world.summary;
-    const map = $("[data-overworld-map]");
-    map.style.backgroundImage = `linear-gradient(#0c172633,#0c172655), url('${world.art.src}')`;
-    map.setAttribute("aria-label", world.art.alt);
-    renderRegions();
-    inspectRegion(world.regions[0].id);
     show("overworld");
+    $("[data-phaser-stage]").setAttribute("aria-label", world.art.alt);
+    renderRegions();
+    ensureWorldGame();
+    inspectRegion(world.regions[0].id);
     say(`${world.title} opened. ${world.regions.length} regions available.`);
   }
 
   function renderRegions() {
     const regions = state.data.world.regions;
-    const points = regions.map((r) => `${r.x * 10},${r.y * 5.6}`);
-    $("[data-overworld-path]").setAttribute("d", points.length ? `M ${points.join(" L ")}` : "");
-    $("[data-region-landmarks]").innerHTML = regions.map((region, index) => {
+    $("[data-region-menu]").innerHTML = regions.map((region) => {
       const item = mission(region.mission_id); const p = progress(item);
-      return `<button class="pc-region" type="button" data-region="${text(region.id)}" style="--x:${region.x};--y:${region.y}" aria-label="${text(region.title)}, ${region.note_count} notes">
-        <span class="pc-region__marker">${text(region.symbol || "◆")}</span><strong>${text(region.title)}</strong><small>${p.done}/${p.total}</small></button>`;
+      return `<button type="button" data-region="${text(region.id)}" aria-label="${text(region.title)}, ${region.note_count} notes">
+        <span aria-hidden="true">${text(region.symbol || "◆")}</span><strong>${text(region.title)}</strong><small>${p.done}/${p.total}</small></button>`;
     }).join("");
     $$('[data-region]').forEach((button) => button.addEventListener("click", () => inspectRegion(button.dataset.region)));
+  }
+
+  function ensureWorldGame() {
+    const parent = $("[data-phaser-stage]");
+    if (state.worldGame) {
+      requestAnimationFrame(() => state.worldGame.scale.resize(parent.clientWidth, parent.clientHeight));
+      return;
+    }
+    if (!window.Phaser) {
+      parent.innerHTML = "<p>The interactive map engine could not load. Choose a region below.</p>";
+      return;
+    }
+
+    class WorldScene extends Phaser.Scene {
+      constructor() { super("PCENGOverworld"); }
+      preload() { this.load.image("pc-overworld", state.data.world.art.src); }
+      create() {
+        this.background = this.add.image(0, 0, "pc-overworld").setOrigin(0.5);
+        for (const region of state.data.world.regions) {
+          const marker = this.add.circle(0, 0, 25, 0xf0a44b).setStrokeStyle(4, 0xfff0b0);
+          const symbol = this.add.text(0, 0, region.symbol || "◆", {fontFamily: "Georgia, serif", fontSize: "22px", color: "#111b2b", fontStyle: "bold"}).setOrigin(0.5);
+          const label = this.add.text(0, 34, region.title, {fontFamily: "Arial, sans-serif", fontSize: "15px", color: "#fff3bd", backgroundColor: "#101923e8", padding: {x: 8, y: 5}, align: "center"}).setOrigin(0.5, 0).setResolution(2);
+          const group = this.add.container(0, 0, [marker, symbol, label]).setSize(132, 82).setInteractive(new Phaser.Geom.Rectangle(-66, -32, 132, 82), Phaser.Geom.Rectangle.Contains);
+          group.on("pointerdown", () => inspectRegion(region.id));
+          group.on("pointerover", () => group.setScale(1.08));
+          group.on("pointerout", () => group.setScale(1));
+          state.worldMarkers.set(region.id, {group, marker, label, region});
+        }
+        this.scale.on("resize", this.layout, this);
+        this.layout(this.scale.gameSize);
+      }
+      layout(gameSize) {
+        const width = Number(gameSize.width); const height = Number(gameSize.height);
+        const imageWidth = 1600; const imageHeight = 900;
+        const scale = Math.min(width / imageWidth, height / imageHeight);
+        const drawnWidth = imageWidth * scale; const drawnHeight = imageHeight * scale;
+        const left = (width - drawnWidth) / 2; const top = (height - drawnHeight) / 2;
+        this.background.setPosition(width / 2, height / 2).setDisplaySize(drawnWidth, drawnHeight);
+        const compact = width < 650;
+        for (const {group, label, region} of state.worldMarkers.values()) {
+          group.setPosition(left + (Number(region.x) / 100) * drawnWidth, top + (Number(region.y) / 100) * drawnHeight);
+          label.setVisible(!compact);
+        }
+      }
+    }
+
+    state.worldGame = new Phaser.Game({
+      type: Phaser.AUTO,
+      parent,
+      transparent: true,
+      render: {antialias: true, roundPixels: true},
+      scale: {mode: Phaser.Scale.RESIZE, width: parent.clientWidth, height: parent.clientHeight},
+      scene: WorldScene,
+    });
   }
 
   function inspectRegion(track) {
     const region = state.data.world.regions.find((item) => item.id === track);
     const item = mission(region.mission_id); state.mission = item;
     $$('[data-region]').forEach((button) => button.classList.toggle("is-selected", button.dataset.region === track));
+    for (const [id, marker] of state.worldMarkers) {
+      const active = id === track;
+      marker.marker.setFillStyle(active ? 0xffe795 : 0xf0a44b);
+      marker.group.setScale(active ? 1.08 : 1);
+    }
     $("[data-region-title]").textContent = region.title;
     $("[data-region-summary]").textContent = item.summary;
     $("[data-region-count]").textContent = item.steps.length;
