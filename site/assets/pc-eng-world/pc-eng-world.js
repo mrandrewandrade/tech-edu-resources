@@ -125,7 +125,10 @@
     try {
       const response = await fetch(root.dataset.manifest); if (!response.ok) throw new Error(response.status);
       state.data = await response.json(); load(); install(); $("[data-achievement-count]").textContent = state.achievements.length;
-      openWorld(); root.classList.add("is-ready");
+      const requestedMission = new URLSearchParams(window.location.search).get("mission");
+      if (requestedMission && mission(requestedMission)) openMission(requestedMission);
+      else openWorld();
+      root.classList.add("is-ready");
     } catch (error) { root.classList.add("has-error"); say("The game map could not load. Use the normal course navigation."); console.error(error); }
   }
   init();

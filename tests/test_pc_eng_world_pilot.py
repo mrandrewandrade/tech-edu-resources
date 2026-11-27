@@ -87,6 +87,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
     def test_unlocked_route_nodes_open_their_lesson(self):
         script = SCRIPT.read_text(encoding="utf-8")
         self.assertIn('href="${text(step.href)}"', script)
+        self.assertIn('get("mission")', script)
 
     def test_low_poly_overworld_art_is_packaged(self):
         self.assertTrue(WORLD_ART.exists())
