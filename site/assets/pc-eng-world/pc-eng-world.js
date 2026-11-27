@@ -158,7 +158,7 @@
               <strong>${escapeText(step.title)}</strong>
               <span>${escapeText(step.description)}</span>
             </span>
-            <span class="pc-step-state">${currentState === "complete" ? "Complete" : currentState === "current" ? "Available" : "Locked"}</span>
+            <span class="pc-step-state">${currentState === "complete" ? "Open again" : currentState === "current" ? "Open lesson" : "Locked"}</span>
           </button>
         </li>`;
     }).join("");
@@ -166,7 +166,7 @@
     $$("[data-step-index]").forEach((button) => {
       button.addEventListener("click", () => {
         state.selectedStep = Number(button.dataset.stepIndex);
-        renderMission();
+        window.location.assign(item.steps[state.selectedStep].href);
       });
     });
     renderComms();

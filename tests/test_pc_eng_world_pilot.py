@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.json"
+SCRIPT = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.js"
 
 
 class PcEngWorldPilotTests(unittest.TestCase):
@@ -44,6 +45,10 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertTrue({"tej-resistance-lab", "tej-series", "tej-parallel", "tej-linux"}.issubset(tej_ids))
         for mission in missions.values():
             self.assertTrue(all(step.get("phase") for step in mission["steps"]))
+
+    def test_unlocked_route_nodes_open_their_lesson(self):
+        script = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("window.location.assign(item.steps[state.selectedStep].href)", script)
 
 
 if __name__ == "__main__":
