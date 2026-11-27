@@ -1,140 +1,88 @@
 ---
-title: "PC ENG World | Small Playable Pilot"
-subtitle: "The overworld grows when real missions are completed."
-description: "A small browser-local prototype connecting TEJ and TAS mission routes to a persistent PC Engineering overworld."
+title: "PC ENG World"
+subtitle: "Every note becomes a place. Every project becomes a route."
+description: "A generated game world for all Design and Fabrication and Computer Engineering course notes."
 page-layout: full
 toc: false
 body-classes: "pc-eng-world-page"
 execute: {enabled: false}
-resources:
-  - ../assets/pc-eng-world/pc-eng-world.json
-  - ../assets/pc-eng-world/pc-eng-overworld-v2.png
-  - ../assets/onshape-logo-stamp/onshape-reference-proof.jpg
 format:
   html:
     css: ../assets/pc-eng-world/pc-eng-world.css
 ---
 
 ```{=html}
-<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=4">
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=4">
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=5">
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=5">
 
 <header class="pc-world-topbar">
-<div class="pc-world-brand">
-<span class="pc-world-brand__eyebrow">Technology Commons Tactical Network</span>
-<strong>PC ENG WORLD</strong>
-<span>A growing record of what Crüe has learned, built and shared.</span>
-</div>
-
-<nav class="pc-world-controls" aria-label="Pilot controls">
-<button type="button" data-overworld-home>Overworld</button>
-<button type="button" data-achievement-log>Accomplishments <span data-achievement-count>0</span></button>
-<button type="button" data-reset-pilot>Reset pilot</button>
-</nav>
+  <div class="pc-world-brand"><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
+  <nav aria-label="Game controls">
+    <button type="button" data-overworld-home>World map</button>
+    <button type="button" data-achievement-log>Field record <b data-achievement-count>0</b></button>
+  </nav>
 </header>
 
-<p class="pc-world-status" data-world-status role="status" aria-live="polite">Loading PC ENG World…</p>
+<p class="pc-world-status" data-world-status role="status" aria-live="polite">Loading the world…</p>
 
-<section class="pc-screen pc-overworld" data-screen="overworld" aria-label="PC Engineering overworld">
-  <div class="pc-sky" aria-hidden="true">
-    <span class="cloud cloud--one"></span>
-    <span class="cloud cloud--two"></span>
-    <span class="far-island far-island--one"></span>
-    <span class="far-island far-island--two"></span>
-  </div>
-
-  <div class="pc-island" aria-label="Growing PC Engineering world">
-    <svg class="pc-world-roads" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M500 342 C390 330 330 370 240 420" />
-      <path d="M500 342 C615 330 690 365 790 420" />
-    </svg>
-
-    <div class="pc-foundry" aria-label="Technology Commons Foundry">
-      <span class="pc-foundry__roof"></span>
-      <span class="pc-foundry__gear">⚙</span>
-      <strong>THE FOUNDRY</strong>
-      <small>Crüe starts here</small>
-    </div>
-
-    <div data-world-landmarks></div>
-
-    <div class="pc-portal" data-world-portal aria-label="Locked future world">
-      <span>?</span>
-      <strong>Next world</strong>
-      <small>Complete a project to reveal a new route.</small>
-    </div>
-  </div>
-
-  <aside class="pc-world-panel" aria-live="polite">
-    <p class="pc-kicker">WORLD STATE</p>
-    <h2 data-world-heading>Choose a mission site</h2>
-    <p data-world-summary>Select a landmark to inspect its current construction stage and enter its linear mission route.</p>
-    <div class="pc-world-panel__actions" data-world-actions></div>
-    <div class="pc-achievement-preview">
-      <strong>Latest accomplishment</strong>
-      <span data-latest-achievement>No accomplishments recorded yet.</span>
-    </div>
-  </aside>
-</section>
-
-<section class="pc-screen pc-mission" data-screen="mission" hidden aria-label="Selected mission route">
-  <header class="pc-mission-header">
-    <figure class="pc-mission-art" data-mission-art hidden>
-      <img data-mission-art-image alt="">
-    </figure>
-    <div>
-      <p class="pc-kicker" data-mission-course>MISSION ROUTE</p>
-      <h2 data-mission-title>Mission</h2>
-      <p data-mission-summary></p>
-    </div>
-    <div class="pc-mission-progress" aria-label="Mission progress">
-      <strong data-mission-fraction>0 / 0</strong>
-      <span>steps completed</span>
-    </div>
+<section class="pc-screen pc-overworld" data-screen="overworld">
+  <header class="pc-screen-heading">
+    <p class="pc-kicker">SELECT WORLD</p>
+    <h1 data-overworld-title>PC ENG World</h1>
+    <p data-overworld-summary>Choose a course world, then choose a region.</p>
+    <div class="pc-course-tabs" data-course-tabs></div>
   </header>
-
-  <div class="pc-mission-grid">
-    <ol class="pc-step-route" data-step-route></ol>
-
-    <aside class="pc-comms" data-comms-panel>
-      <p class="pc-kicker">INCOMING TRANSMISSION</p>
-      <div class="pc-comms__portrait" data-character-avatar aria-hidden="true">A</div>
-      <div>
-        <strong data-character-name>Mr. A</strong>
-        <span data-character-role>Navigator</span>
-      </div>
-      <blockquote data-character-line>Choose a route and begin with the next real step.</blockquote>
-      <div class="pc-comms__actions" data-step-actions></div>
-      <p class="pc-pilot-note">Pilot control: completing a step simulates a teacher-issued accomplishment code. Grades remain separate.</p>
+  <div class="pc-overworld-stage">
+    <div class="pc-overworld-map" data-overworld-map>
+      <div class="pc-map-horizon" aria-hidden="true"></div>
+      <svg class="pc-map-route" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path data-overworld-path></path></svg>
+      <div data-region-landmarks></div>
+    </div>
+    <aside class="pc-inspector" data-region-inspector>
+      <p class="pc-kicker">REGION DATA</p>
+      <h2 data-region-title>Choose a region</h2>
+      <p data-region-summary>Each region is generated from a strand of course notes.</p>
+      <dl><div><dt>Notes</dt><dd data-region-count>—</dd></div><div><dt>Status</dt><dd data-region-status>Unexplored</dd></div></dl>
+      <div data-region-actions></div>
     </aside>
   </div>
 </section>
 
-<section class="pc-screen pc-log" data-screen="log" hidden aria-label="Accomplishment log">
-  <header>
-    <p class="pc-kicker">CRÜE FIELD RECORD</p>
-    <h2>Accomplishments</h2>
-    <p>These browser-local records only demonstrate how the world can grow. They contain no grades or student identifiers.</p>
+<section class="pc-screen pc-inner" data-screen="mission" hidden>
+  <header class="pc-mission-bar">
+    <button type="button" data-back-to-world>← World map</button>
+    <div><p class="pc-kicker" data-mission-course>MISSION ROUTE</p><h1 data-mission-title>Mission</h1></div>
+    <div class="pc-mission-progress"><strong data-mission-fraction>0 / 0</strong><span>explored</span></div>
   </header>
-  <div class="pc-achievement-grid" data-achievement-grid></div>
+
+  <div class="pc-inner-stage" data-inner-stage>
+    <img class="pc-inner-art" data-mission-art-image alt="" hidden>
+    <div class="pc-inner-fallback" data-inner-fallback aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <svg class="pc-inner-route" viewBox="0 0 1000 610" preserveAspectRatio="none" aria-hidden="true"><path data-inner-path></path></svg>
+    <div class="pc-route-nodes" data-route-nodes></div>
+    <button class="pc-page-button pc-page-button--previous" type="button" data-route-previous aria-label="Previous route section">‹</button>
+    <button class="pc-page-button pc-page-button--next" type="button" data-route-next aria-label="Next route section">›</button>
+    <div class="pc-route-chapter" data-route-chapter></div>
+  </div>
+
+  <aside class="pc-mission-console">
+    <div>
+      <p class="pc-kicker">CURRENT OBJECTIVE</p>
+      <h2 data-step-title>Select a route marker</h2>
+      <p data-step-description>Open a lesson directly from the world.</p>
+      <small data-step-source></small>
+    </div>
+    <div class="pc-mission-actions" data-step-actions></div>
+  </aside>
 </section>
 
-<div class="pc-cutscene" data-cutscene hidden role="dialog" aria-modal="true" aria-labelledby="cutscene-title">
-  <div class="pc-cutscene__beam" aria-hidden="true"></div>
-  <div class="pc-cutscene__card">
-    <p class="pc-kicker">WORLD UPDATE</p>
-    <h2 id="cutscene-title" data-cutscene-title>Mission complete</h2>
-    <p data-cutscene-copy></p>
-    <strong data-cutscene-reward></strong>
-    <button type="button" data-close-cutscene>Return to PC ENG World</button>
-  </div>
-</div>
+<section class="pc-screen pc-log" data-screen="log" hidden>
+  <header class="pc-screen-heading"><p class="pc-kicker">CRÜE FIELD RECORD</p><h1>Accomplishments</h1><p>Browser-local exploration only. Grades and student identities are separate.</p></header>
+  <div class="pc-achievement-grid" data-achievement-grid></div>
+  <button type="button" class="pc-reset" data-reset-pilot>Reset this browser’s exploration</button>
+</section>
 
-<noscript>
-This pilot requires JavaScript. The normal <a href="index.html">Technology Commons campaign map</a>, TEJ notes and Design and Fabrication notes remain available without it.
-</noscript>
-
+<noscript>JavaScript is required for the game map. All lessons remain available through the normal course navigation.</noscript>
 </main>
-
-<script src="../assets/pc-eng-world/pc-eng-world.js?v=4" defer></script>
+<script src="../assets/pc-eng-world/pc-eng-world.js?v=5" defer></script>
 ```

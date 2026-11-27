@@ -1,8 +1,2812 @@
 {
-  "version": 2,
-  "generated_from": "learning-world front matter in site/**/*.qmd",
+  "version": 3,
+  "generated_from": "all course Quarto notes via learning-graph.json plus game-worlds.yml",
   "storage_key": "technology-commons-pc-eng-world-v3",
+  "courses": [
+    {
+      "id": "design-fabrication",
+      "title": "Maker Archipelago",
+      "course": "Design & Fabrication",
+      "short": "TAS",
+      "summary": "Travel from observation and design thinking to graphics, tools, and finished physical builds.",
+      "colour": "#f0a44b",
+      "regions": [
+        {
+          "track": "culture-land",
+          "title": "Moonwater Coast",
+          "landmark": "Observation Camp",
+          "x": 9,
+          "y": 62,
+          "mission_id": "region-design-fabrication-culture-land",
+          "note_count": 3
+        },
+        {
+          "track": "design-process",
+          "title": "Design Trail",
+          "landmark": "Briefing Lodge",
+          "x": 23,
+          "y": 38,
+          "mission_id": "region-design-fabrication-design-process",
+          "note_count": 13
+        },
+        {
+          "track": "emotions-visual-communication",
+          "title": "Signal Gardens",
+          "landmark": "Meaning Studio",
+          "x": 38,
+          "y": 62,
+          "mission_id": "region-design-fabrication-emotions-visual-communication",
+          "note_count": 11
+        },
+        {
+          "track": "logo-design",
+          "title": "Vector Village",
+          "landmark": "Identity Workshop",
+          "x": 51,
+          "y": 37,
+          "mission_id": "region-design-fabrication-logo-design",
+          "note_count": 17
+        },
+        {
+          "track": "logo-animation",
+          "title": "Animation Tower",
+          "landmark": "Motion Observatory",
+          "x": 64,
+          "y": 17,
+          "mission_id": "region-design-fabrication-logo-animation",
+          "note_count": 1
+        },
+        {
+          "track": "accessible-design",
+          "title": "Access Harbour",
+          "landmark": "Inclusive Design Lab",
+          "x": 66,
+          "y": 61,
+          "mission_id": "region-design-fabrication-accessible-design",
+          "note_count": 5
+        },
+        {
+          "track": "fabrication-tools",
+          "title": "Fabrication Frontier",
+          "landmark": "Tool Depot",
+          "x": 79,
+          "y": 42,
+          "mission_id": "region-design-fabrication-fabrication-tools",
+          "note_count": 52
+        },
+        {
+          "track": "phone-holder-project",
+          "title": "Prototype Pass",
+          "landmark": "Phone Holder Works",
+          "x": 87,
+          "y": 66,
+          "mission_id": "region-design-fabrication-phone-holder-project",
+          "note_count": 4
+        },
+        {
+          "track": "advanced-making",
+          "title": "Stamp Forge",
+          "landmark": "The Stamp Forge",
+          "x": 88,
+          "y": 20,
+          "art": {
+            "src": "../assets/pc-eng-world/stamp-forge-inner-world-v1.png",
+            "alt": "Low-poly Stamp Forge island with a winding route through Vector Village and Animation Tower."
+          },
+          "mission_id": "region-design-fabrication-advanced-making",
+          "note_count": 12
+        }
+      ]
+    },
+    {
+      "id": "tej",
+      "title": "Systems Frontier",
+      "course": "Computer Engineering",
+      "short": "TEJ",
+      "summary": "Follow electricity from components and measurements into code, computers, networks, and control systems.",
+      "colour": "#61c8d4",
+      "regions": [
+        {
+          "track": "circuits-electronics",
+          "title": "Circuit Foundry",
+          "landmark": "Relay & Measurement Works",
+          "x": 13,
+          "y": 58,
+          "mission_id": "region-tej-circuits-electronics",
+          "note_count": 65
+        },
+        {
+          "track": "programming-interfacing",
+          "title": "Python Port",
+          "landmark": "Interface Terminal",
+          "x": 32,
+          "y": 34,
+          "mission_id": "region-tej-programming-interfacing",
+          "note_count": 16
+        },
+        {
+          "track": "linux-operating-systems",
+          "title": "Linux Ridge",
+          "landmark": "Command Station",
+          "x": 49,
+          "y": 62,
+          "mission_id": "region-tej-linux-operating-systems",
+          "note_count": 17
+        },
+        {
+          "track": "computer-systems",
+          "title": "Hardware Yard",
+          "landmark": "Systems Hangar",
+          "x": 64,
+          "y": 35,
+          "mission_id": "region-tej-computer-systems",
+          "note_count": 20
+        },
+        {
+          "track": "networking",
+          "title": "Network Reach",
+          "landmark": "Signal Relay",
+          "x": 79,
+          "y": 58,
+          "mission_id": "region-tej-networking",
+          "note_count": 4
+        },
+        {
+          "track": "portfolio",
+          "title": "Evidence Citadel",
+          "landmark": "Capstone Archive",
+          "x": 89,
+          "y": 26,
+          "mission_id": "region-tej-portfolio",
+          "note_count": 10
+        }
+      ]
+    }
+  ],
   "missions": [
+    {
+      "id": "region-design-fabrication-culture-land",
+      "course_id": "design-fabrication",
+      "region_id": "culture-land",
+      "course": "Design & Fabrication",
+      "title": "Moonwater Coast",
+      "landmark": "Observation Camp",
+      "summary": "Connect design decisions to place, story, seasons, and respectful observation.",
+      "achievement": "Moonwater Coast route complete",
+      "completion_line": "Moonwater Coast is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 9,
+        "y": 62
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-culture-land-based-learning-grandmother-moon-seasons-qmd",
+          "phase": "Culture and Land-Based Learning",
+          "classroom": "Course note",
+          "title": "Grandmother Moon, Seasons, and Turtle's Back",
+          "description": "Read seasonal patterns and use a turtle-shell model to organize observations.",
+          "href": "../design-fabrication/culture-land-based-learning/grandmother-moon-seasons.html",
+          "source": "design-fabrication/culture-land-based-learning/grandmother-moon-seasons.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-culture-land-based-learning-land-lettermark-qmd",
+          "phase": "Culture and Land-Based Learning",
+          "classroom": "Course note",
+          "title": "Land Lettermark",
+          "description": "Build a lettermark from a place-based observation and document the design choice.",
+          "href": "../design-fabrication/culture-land-based-learning/land-lettermark.html",
+          "source": "design-fabrication/culture-land-based-learning/land-lettermark.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-culture-land-based-learning-index-qmd",
+          "phase": "Culture and Land-Based Learning",
+          "classroom": "Course note",
+          "title": "Culture & Land-Based Learning",
+          "description": "Place, community knowledge, seasonal observation, and respectful design.",
+          "href": "../design-fabrication/culture-land-based-learning/index.html",
+          "source": "design-fabrication/culture-land-based-learning/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-design-process",
+      "course_id": "design-fabrication",
+      "region_id": "design-process",
+      "course": "Design & Fabrication",
+      "title": "Design Trail",
+      "landmark": "Briefing Lodge",
+      "summary": "Understand the situation, spot an opportunity to improve it, then move through needs, ideas, feedback, and revision.",
+      "achievement": "Design Trail route complete",
+      "completion_line": "Design Trail is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 23,
+        "y": 38
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-design-process-situation-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Understand the Situation & Opportunity",
+          "description": "Separate facts, assumptions, and interpretations, then identify an opportunity to improve the situation.",
+          "href": "../design-fabrication/design-process/situation.html",
+          "source": "design-fabrication/design-process/situation.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-user-needs-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Record User Needs",
+          "description": "Observe and record what people actually need in the setting.",
+          "href": "../design-fabrication/design-process/user-needs.html",
+          "source": "design-fabrication/design-process/user-needs.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-necessities-nice-to-haves-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Necessities and Nice-to-Haves",
+          "description": "Separate non-negotiable constraints from preferences.",
+          "href": "../design-fabrication/design-process/necessities-nice-to-haves.html",
+          "source": "design-fabrication/design-process/necessities-nice-to-haves.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-rank-priorities-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Rank Priorities",
+          "description": "Rank preferences so the most valuable improvements stay visible.",
+          "href": "../design-fabrication/design-process/rank-priorities.html",
+          "source": "design-fabrication/design-process/rank-priorities.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-investigate-inquire-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Investigate and Inquire",
+          "description": "Research, observe, measure, collect precedents, and generate several ideas.",
+          "href": "../design-fabrication/design-process/investigate-inquire.html",
+          "source": "design-fabrication/design-process/investigate-inquire.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-create-communicate-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Create and Communicate",
+          "description": "Develop an idea, make the proposal understandable, pitch it, and collect feedback.",
+          "href": "../design-fabrication/design-process/create-communicate.html",
+          "source": "design-fabrication/design-process/create-communicate.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-evaluate-repeat-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Evaluate and Repeat",
+          "description": "Score ideas against necessities and priorities, then revise the strongest option.",
+          "href": "../design-fabrication/design-process/evaluate-repeat.html",
+          "source": "design-fabrication/design-process/evaluate-repeat.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-01-nice-design-process-01-needs-necessities-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Needs & Necessities | Define a Technology Design Problem",
+          "description": "Help students define a user need, requirements, restrictions, necessities and nice-to-haves before selecting a technological solution.",
+          "href": "../design-fabrication/01-nice-design-process/01-needs-necessities.html",
+          "source": "design-fabrication/01-nice-design-process/01-needs-necessities.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-01-nice-design-process-02-investigate-inquire-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Investigate & Inquire | Research Existing Design Solutions",
+          "description": "A technology education lesson for asking useful questions, comparing existing solutions and making evidence-based design decisions.",
+          "href": "../design-fabrication/01-nice-design-process/02-investigate-inquire.html",
+          "source": "design-fabrication/01-nice-design-process/02-investigate-inquire.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-01-nice-design-process-03-create-communicate-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Create & Communicate | Minimal Product, Pitch and Feedback",
+          "description": "Generate alternatives, create the simplest pitchable or viable product, pitch the idea clearly, and collect focused feedback.",
+          "href": "../design-fabrication/01-nice-design-process/03-create-communicate.html",
+          "source": "design-fabrication/01-nice-design-process/03-create-communicate.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-01-nice-design-process-04-prototype-evaluate-iterate-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "Evaluate, Re-question & Iterate | Synthesize Feedback",
+          "description": "Synthesize feedback and test evidence, reconsider the situation, problem and needs, judge the proposal, and define the next iteration.",
+          "href": "../design-fabrication/01-nice-design-process/04-prototype-evaluate-iterate.html",
+          "source": "design-fabrication/01-nice-design-process/04-prototype-evaluate-iterate.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-01-nice-design-process-index-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "S.O. N.I.C.E. Design Process",
+          "description": "Open S.O. N.I.C.E. Design Process and continue this learning route.",
+          "href": "../design-fabrication/01-nice-design-process/index.html",
+          "source": "design-fabrication/01-nice-design-process/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-design-process-index-qmd",
+          "phase": "S.O. N.I.C.E. Design Process",
+          "classroom": "Course note",
+          "title": "S.O. N.I.C.E. Design Process",
+          "description": "A visual table of contents for the S.O. N.I.C.E. human-centred design process.",
+          "href": "../design-fabrication/design-process/index.html",
+          "source": "design-fabrication/design-process/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-emotions-visual-communication",
+      "course_id": "design-fabrication",
+      "region_id": "emotions-visual-communication",
+      "course": "Design & Fabrication",
+      "title": "Signal Gardens",
+      "landmark": "Meaning Studio",
+      "summary": "Understand what emotions do and use emotional signals deliberately in visual communication.",
+      "achievement": "Signal Gardens route complete",
+      "completion_line": "Signal Gardens is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 38,
+        "y": 62
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-emotions-fear-anxiety-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Fear and Anxiety",
+          "description": "Notice danger, uncertainty, preparation, and the urge to escape, avoid, or freeze.",
+          "href": "../design-fabrication/emotions/fear-anxiety.html",
+          "source": "design-fabrication/emotions/fear-anxiety.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-anger-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Anger",
+          "description": "Connect anger with blocked goals, unfairness, boundaries, and action.",
+          "href": "../design-fabrication/emotions/anger.html",
+          "source": "design-fabrication/emotions/anger.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-disgust-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Disgust",
+          "description": "Notice signals of danger, harm, or a conflict with values.",
+          "href": "../design-fabrication/emotions/disgust.html",
+          "source": "design-fabrication/emotions/disgust.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-envy-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Envy",
+          "description": "Turn comparison and desire into a specific healthy goal.",
+          "href": "../design-fabrication/emotions/envy.html",
+          "source": "design-fabrication/emotions/envy.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-jealousy-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Jealousy",
+          "description": "Distinguish fear of losing a relationship, role, place, or attention from envy.",
+          "href": "../design-fabrication/emotions/jealousy.html",
+          "source": "design-fabrication/emotions/jealousy.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-guilt-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Guilt",
+          "description": "Use guilt to notice when behaviour may not match values.",
+          "href": "../design-fabrication/emotions/guilt.html",
+          "source": "design-fabrication/emotions/guilt.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-shame-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Shame",
+          "description": "Separate a mistaken action from a belief that something is wrong with the whole person.",
+          "href": "../design-fabrication/emotions/shame.html",
+          "source": "design-fabrication/emotions/shame.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-happiness-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Happiness",
+          "description": "Notice reward, connection, celebration, and momentum.",
+          "href": "../design-fabrication/emotions/happiness.html",
+          "source": "design-fabrication/emotions/happiness.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-love-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Love",
+          "description": "Connect love with care, belonging, values, boundaries, and support.",
+          "href": "../design-fabrication/emotions/love.html",
+          "source": "design-fabrication/emotions/love.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-sadness-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "Sadness",
+          "description": "Notice loss, meaning, support, and the need to slow down.",
+          "href": "../design-fabrication/emotions/sadness.html",
+          "source": "design-fabrication/emotions/sadness.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-emotions-index-qmd",
+          "phase": "Emotions and Visual Communication",
+          "classroom": "Course note",
+          "title": "What Do Emotions Do?",
+          "description": "A short lesson on how emotions motivate us, communicate with us, and communicate with other people.",
+          "href": "../design-fabrication/emotions/index.html",
+          "source": "design-fabrication/emotions/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-logo-design",
+      "course_id": "design-fabrication",
+      "region_id": "logo-design",
+      "course": "Design & Fabrication",
+      "title": "Vector Village",
+      "landmark": "Identity Workshop",
+      "summary": "Learn browser-based graphic design by building a nameplate and logo in five short projects.",
+      "achievement": "Vector Village route complete",
+      "completion_line": "Vector Village is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 51,
+        "y": 37
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-logo-design-nameplate-text-photopea-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Build the Nameplate Text",
+          "description": "Make an 11 by 4 inch file, leave room for a logo, and choose readable type.",
+          "href": "../design-fabrication/logo-design/nameplate-text-photopea.html",
+          "source": "design-fabrication/logo-design/nameplate-text-photopea.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-rough-sketch-to-svg-photopea-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Warm-Up: Trace the AA Logo",
+          "description": "Rebuild a simple hand-drawn mark with four clean vector lines.",
+          "href": "../design-fabrication/logo-design/rough-sketch-to-svg-photopea.html",
+          "source": "design-fabrication/logo-design/rough-sketch-to-svg-photopea.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-02b-advanced-multilayer-tracing-photopea-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Trace a Multi-Layer Logo",
+          "description": "Trace a landscape sketch as four named vector shapes and export an animation-ready SVG.",
+          "href": "../design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.html",
+          "source": "design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-03-combine-logo-nameplate-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Combine Logo and Nameplate",
+          "description": "Combine the ANDRADE logo and nameplate, then export the complete design.",
+          "href": "../design-fabrication/logo-design/03-combine-logo-nameplate.html",
+          "source": "design-fabrication/logo-design/03-combine-logo-nameplate.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-01-name-logo-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Design Your Own Name Tag",
+          "description": "Apply the tutorial skills to an original name-and-logo design and defend the choices.",
+          "href": "../design-fabrication/03-laser-cutting/01-name-logo.html",
+          "source": "design-fabrication/03-laser-cutting/01-name-logo.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-01-raster-vector-svg-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Raster, Vector & SVG | Digital Design Foundations",
+          "description": "Teach pixels, resolution, vector paths, fill, stroke and SVG so students choose appropriate graphics for screens, engraving and digital fabrication.",
+          "href": "../design-fabrication/02-digital-design/01-raster-vector-svg.html",
+          "source": "design-fabrication/02-digital-design/01-raster-vector-svg.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-02-vector-geometry-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Vector Geometry & Exact Construction | Paths, Nodes and Boolean Operations",
+          "description": "Build precise SVG geometry with shapes, nodes, Boolean operations, alignment, duplication, arrays and exact dimensions.",
+          "href": "../design-fabrication/02-digital-design/02-vector-geometry.html",
+          "source": "design-fabrication/02-digital-design/02-vector-geometry.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-03-logos-lettermarks-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Logo Design",
+          "description": "Create an original logo or lettermark that can travel from screen graphics into animation and fabrication.",
+          "href": "../design-fabrication/02-digital-design/03-logos-lettermarks.html",
+          "source": "design-fabrication/02-digital-design/03-logos-lettermarks.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-04-layout-typography-colour-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Layout, Typography & Colour | Visual Hierarchy for Technology Projects",
+          "description": "Teach readable typography, spacing, alignment, hierarchy, contrast and purposeful colour for signs, interfaces, diagrams and fabrication graphics.",
+          "href": "../design-fabrication/02-digital-design/04-layout-typography-colour.html",
+          "source": "design-fabrication/02-digital-design/04-layout-typography-colour.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-05-animation-ui-ux-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "2D Animation with Pencil2D | Frames, Timing & Short Loops",
+          "description": "Create a 2–4 second logo or simple-object animation using frames, keyframes, a timeline, onion skinning, timing and export.",
+          "href": "../design-fabrication/02-digital-design/05-animation-ui-ux.html",
+          "source": "design-fabrication/02-digital-design/05-animation-ui-ux.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-06-blender-artistic-3d-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Blender for Artistic 3D Design | Mesh, Rendering & Animation",
+          "description": "Use Blender for artistic forms, mesh editing, sculptural geometry, materials, rendering and 3D animation, not as the default fabrication CAD tool.",
+          "href": "../design-fabrication/02-digital-design/06-blender-artistic-3d.html",
+          "source": "design-fabrication/02-digital-design/06-blender-artistic-3d.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-07-website-ui-ux-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Small Website & UI/UX Portfolio | Audience, Hierarchy & Publishing",
+          "description": "Plan and publish a small responsive page that reuses student identity, graphics and animation without becoming a full web-programming course.",
+          "href": "../design-fabrication/02-digital-design/07-website-ui-ux.html",
+          "source": "design-fabrication/02-digital-design/07-website-ui-ux.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-animate-your-logo-teacher-guide-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Teacher Guide: Bring Your Brand to Life",
+          "description": "Four-day delivery notes, checkpoints, differentiation, assessment, and verified tool limitations for the TAS logo-animation assignment.",
+          "href": "../design-fabrication/02-digital-design/animate-your-logo-teacher-guide.html",
+          "source": "design-fabrication/02-digital-design/animate-your-logo-teacher-guide.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-02-digital-design-index-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Digital Design & Communication | Graphics, Animation, Blender & UI/UX",
+          "description": "Reusable lessons for raster and vector graphics, logos, browser-based logo animation, Pencil2D, artistic Blender work and a small website/UI-UX portfolio.",
+          "href": "../design-fabrication/02-digital-design/index.html",
+          "source": "design-fabrication/02-digital-design/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "_Rename Downloaded File",
+          "description": "Open _Rename Downloaded File and continue this learning route.",
+          "href": "../design-fabrication/logo-design/_rename-downloaded-file.html",
+          "source": "design-fabrication/logo-design/_rename-downloaded-file.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-index-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Photopea: Name Tag and Personal Brand",
+          "description": "Learn Photopea with a guided name-and-logo build, then apply the skills in an open-ended personal-brand graphic.",
+          "href": "../design-fabrication/logo-design/index.html",
+          "source": "design-fabrication/logo-design/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-logo-design-personal-brand-graphic-photopea-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "Course note",
+          "title": "Open-Ended Personal Brand Graphic in Photopea",
+          "description": "After the guided name-tag project, make an original banner, thumbnail, logo, or another personal-brand graphic.",
+          "href": "../design-fabrication/logo-design/personal-brand-graphic-photopea.html",
+          "source": "design-fabrication/logo-design/personal-brand-graphic-photopea.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-logo-animation",
+      "course_id": "design-fabrication",
+      "region_id": "logo-animation",
+      "course": "Design & Fabrication",
+      "title": "Animation Tower",
+      "landmark": "Motion Observatory",
+      "summary": "Apply animation foundations in a four-day browser project using the logo students already designed.",
+      "achievement": "Animation Tower route complete",
+      "completion_line": "Animation Tower is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 64,
+        "y": 17
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-02-digital-design-animate-your-logo-qmd",
+          "phase": "Logo Animation",
+          "classroom": "Course note",
+          "title": "Bring Your Brand to Life: Animate Your Logo",
+          "description": "Create a 5–8 second animated logo intro with intentional changes, a complete sequence, feedback, and improvement.",
+          "href": "../design-fabrication/02-digital-design/animate-your-logo.html",
+          "source": "design-fabrication/02-digital-design/animate-your-logo.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-accessible-design",
+      "course_id": "design-fabrication",
+      "region_id": "accessible-design",
+      "course": "Design & Fabrication",
+      "title": "Access Harbour",
+      "landmark": "Inclusive Design Lab",
+      "summary": "Build accessibility checks into graphic design instead of adding them at the end.",
+      "achievement": "Access Harbour route complete",
+      "completion_line": "Access Harbour is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 66,
+        "y": 61
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-accessible-design-access-and-alt-text-qmd",
+          "phase": "Accessible Design",
+          "classroom": "Course note",
+          "title": "Access and Alt Text",
+          "description": "Describe the instructional purpose of an image and identify barriers to access.",
+          "href": "../design-fabrication/accessible-design/access-and-alt-text.html",
+          "source": "design-fabrication/accessible-design/access-and-alt-text.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-accessible-design-fonts-and-text-effects-qmd",
+          "phase": "Accessible Design",
+          "classroom": "Course note",
+          "title": "Fonts and Text Effects",
+          "description": "Compare typefaces and test backgrounds, outlines, shadows, and decorative effects.",
+          "href": "../design-fabrication/accessible-design/fonts-and-text-effects.html",
+          "source": "design-fabrication/accessible-design/fonts-and-text-effects.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-accessible-design-understanding-colour-qmd",
+          "phase": "Accessible Design",
+          "classroom": "Course note",
+          "title": "Understanding Colour",
+          "description": "Use hue, saturation, value, opacity, and colour models deliberately.",
+          "href": "../design-fabrication/accessible-design/understanding-colour.html",
+          "source": "design-fabrication/accessible-design/understanding-colour.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-accessible-design-contrast-and-output-qmd",
+          "phase": "Accessible Design",
+          "classroom": "Course note",
+          "title": "Contrast and Output",
+          "description": "Check contrast, real size, file type, and final screen, print, or fabrication output.",
+          "href": "../design-fabrication/accessible-design/contrast-and-output.html",
+          "source": "design-fabrication/accessible-design/contrast-and-output.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-accessible-design-index-qmd",
+          "phase": "Accessible Design",
+          "classroom": "Course note",
+          "title": "Accessible Design",
+          "description": "Make graphics easier to see, read, understand, print, and fabricate.",
+          "href": "../design-fabrication/accessible-design/index.html",
+          "source": "design-fabrication/accessible-design/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-fabrication-tools",
+      "course_id": "design-fabrication",
+      "region_id": "fabrication-tools",
+      "course": "Design & Fabrication",
+      "title": "Fabrication Frontier",
+      "landmark": "Tool Depot",
+      "summary": "Use measured drawings, joint design, adhesives, finishing choices, builders, and reusable files to make laser-cut projects.",
+      "achievement": "Fabrication Frontier route complete",
+      "completion_line": "Fabrication Frontier is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 79,
+        "y": 42
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-02-make-it-stand-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Make It Stand",
+          "description": "Compare ways to support a flat design as a stable object.",
+          "href": "../design-fabrication/03-laser-cutting/02-make-it-stand.html",
+          "source": "design-fabrication/03-laser-cutting/02-make-it-stand.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-03-measure-place-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Measure and Place",
+          "description": "Measure a real object and place openings and supports from evidence.",
+          "href": "../design-fabrication/03-laser-cutting/03-measure-place.html",
+          "source": "design-fabrication/03-laser-cutting/03-measure-place.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-04-material-fit-calibration-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Material Fit and Calibration",
+          "description": "Test material thickness, kerf, and fit before cutting a full project.",
+          "href": "../design-fabrication/03-laser-cutting/04-material-fit-calibration.html",
+          "source": "design-fabrication/03-laser-cutting/04-material-fit-calibration.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-05-assemblies-hybrid-fabrication-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Assemblies and Hybrid Fabrication",
+          "description": "Combine cut parts, fasteners, and other processes into an assembly.",
+          "href": "../design-fabrication/03-laser-cutting/05-assemblies-hybrid-fabrication.html",
+          "source": "design-fabrication/03-laser-cutting/05-assemblies-hybrid-fabrication.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-assembly-adhesives-finishing-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Laser-Cut Assembly, Adhesives & Finishing",
+          "description": "Select joints, adhesives, cleanup tools, sanding, stain, and surface details as connected design decisions.",
+          "href": "../design-fabrication/03-laser-cutting/assembly-adhesives-finishing.html",
+          "source": "design-fabrication/03-laser-cutting/assembly-adhesives-finishing.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-07-wall-bench-module-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Wall and Bench Tool Module",
+          "description": "Design a visible, labelled, stable holder for a wall or workbench.",
+          "href": "../design-fabrication/03-laser-cutting/07-wall-bench-module.html",
+          "source": "design-fabrication/03-laser-cutting/07-wall-bench-module.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-08-capstone-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Design and Fabrication Capstone",
+          "description": "Plan, prototype, test, and document an original fabricated solution.",
+          "href": "../design-fabrication/03-laser-cutting/08-capstone.html",
+          "source": "design-fabrication/03-laser-cutting/08-capstone.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-holiday-ornament-reindeer-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Holiday Ornament / Reindeer | Compact Laser Project",
+          "description": "Design or adapt an original laser-cut ornament while checking licences, simplifying SVGs, controlling scale and distinguishing cut from engrave.",
+          "href": "../design-fabrication/03-laser-cutting/holiday-ornament-reindeer.html",
+          "source": "design-fabrication/03-laser-cutting/holiday-ornament-reindeer.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Laser Cutting for Technology Education | SVG, Kerf, Fits & Fabrication",
+          "description": "Laser-cutting projects, lessons, SVG files and design tools.",
+          "href": "../design-fabrication/03-laser-cutting/index.html",
+          "source": "design-fabrication/03-laser-cutting/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-active-sequence-slides-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "First Laser Projects",
+          "description": "Measure · build · test · revise",
+          "href": "../design-fabrication/03-laser-cutting/resources/active-sequence-slides.html",
+          "source": "design-fabrication/03-laser-cutting/resources/active-sequence-slides.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-fabrication-planning-worksheet-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Fabrication Planning Worksheet",
+          "description": "A reusable print-friendly planning sheet connecting a real need, measured orthographic views, parts, operations, assembly, testing and revision.",
+          "href": "../design-fabrication/03-laser-cutting/resources/fabrication-planning-worksheet.html",
+          "source": "design-fabrication/03-laser-cutting/resources/fabrication-planning-worksheet.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "First Laser Projects | Classroom Toolkit",
+          "description": "Student templates, exact-size Inkscape component palettes, organizer references, planning sheets and teacher slides for the first laser-fabrication sequence.",
+          "href": "../design-fabrication/03-laser-cutting/resources/index.html",
+          "source": "design-fabrication/03-laser-cutting/resources/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-paper-to-inkscape-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Paper to Inkscape | Student Workflow",
+          "description": "A concise student workflow for translating measured front, top and side plans into clean, exact, cut-ready Inkscape files.",
+          "href": "../design-fabrication/03-laser-cutting/resources/paper-to-inkscape.html",
+          "source": "design-fabrication/03-laser-cutting/resources/paper-to-inkscape.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-pill-bottle-organizer-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Pill-Bottle Organizer | Five Reference Assemblies",
+          "description": "Configurable laser-cut pill-bottle organizer references for auto-shop organization, with parts, exploded diagrams, BOMs, measured parameters and honest test status.",
+          "href": "../design-fabrication/03-laser-cutting/resources/pill-bottle-organizer.html",
+          "source": "design-fabrication/03-laser-cutting/resources/pill-bottle-organizer.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-03-laser-cutting-resources-reverse-engineer-improve-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Good Idea, Better Product | Reverse-Engineering Design Challenge",
+          "description": "A classroom assignment for studying an existing tool holder or organizer, identifying opportunities, and developing a faster, cheaper, clearer, more ergonomic, or more delightful original solution.",
+          "href": "../design-fabrication/03-laser-cutting/resources/reverse-engineer-improve.html",
+          "source": "design-fabrication/03-laser-cutting/resources/reverse-engineer-improve.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-05-cnc-digital-machining-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "CNC & Digital Machining for Technology Education",
+          "description": "A general technology education reference for CNC routers and mills, CAM, work coordinates, workholding, toolpaths, end mills, pockets, profiles and drilling.",
+          "href": "../design-fabrication/05-cnc-digital-machining/index.html",
+          "source": "design-fabrication/05-cnc-digital-machining/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-06-textiles-soft-goods-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Textiles & Soft Goods for Technology Education",
+          "description": "A general design and fabrication reference for sewing, patterns, seam allowance, fasteners, embroidery, heat transfer, wearables and soft goods.",
+          "href": "../design-fabrication/06-textiles-soft-goods/index.html",
+          "source": "design-fabrication/06-textiles-soft-goods/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-07-other-fabrication-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Other Fabrication Methods for Technology Education",
+          "description": "A general reference for vinyl cutting, plasma cutting, sheet metal, bending, vacuum forming, molding, casting and composites.",
+          "href": "../design-fabrication/07-other-fabrication/index.html",
+          "source": "design-fabrication/07-other-fabrication/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-01-capabilities-limits-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "What AI Can and Cannot Do | Give It a Limited Job",
+          "description": "Use AI as a bounded assistant while preserving human criteria, verification and responsibility.",
+          "href": "../design-fabrication/ai/01-capabilities-limits.html",
+          "source": "design-fabrication/ai/01-capabilities-limits.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-02-evaluate-output-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Critically Evaluate an AI Output | Evidence Before Confidence",
+          "description": "Evaluate AI output for accuracy, feasibility, omissions, bias, accessibility, privacy and design fit.",
+          "href": "../design-fabrication/ai/02-evaluate-output.html",
+          "source": "design-fabrication/ai/02-evaluate-output.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-03-verify-sources-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Find and Verify the Source | Trace Claims to Evidence",
+          "description": "Replace AI-supplied citations and unsupported claims with current, original and authoritative sources.",
+          "href": "../design-fabrication/ai/03-verify-sources.html",
+          "source": "design-fabrication/ai/03-verify-sources.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-04-reproducible-workflow-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Write a Reproducible AI Prompt and Workflow",
+          "description": "Document inputs, criteria, tool/model, prompt, output, checks and decisions so another person can follow the work.",
+          "href": "../design-fabrication/ai/04-reproducible-workflow.html",
+          "source": "design-fabrication/ai/04-reproducible-workflow.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-05-iterate-purposefully-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Iterate with Purpose | Change the Prompt Because of Evidence",
+          "description": "Connect each AI-assisted revision to a discovered problem, new evidence or changed criterion.",
+          "href": "../design-fabrication/ai/05-iterate-purposefully.html",
+          "source": "design-fabrication/ai/05-iterate-purposefully.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-06-document-disclose-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Document and Disclose AI Use | Show the Student's Decisions",
+          "description": "Create a concise evidence package showing AI's role, meaningful versions, sources, licences and student judgement.",
+          "href": "../design-fabrication/ai/06-document-disclose.html",
+          "source": "design-fabrication/ai/06-document-disclose.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-07-ai-design-audit-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "AI Design Audit | Verify a Fabrication Answer",
+          "description": "A practical activity for critiquing, sourcing, measuring, re-prompting and documenting an AI-assisted fabrication decision.",
+          "href": "../design-fabrication/ai/07-ai-design-audit.html",
+          "source": "design-fabrication/ai/07-ai-design-audit.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-ai-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "AI Literacy & Reproducible Workflows | General Design & Fabrication",
+          "description": "Durable student practices for evaluating, verifying, documenting and disclosing AI-assisted design work.",
+          "href": "../design-fabrication/ai/index.html",
+          "source": "design-fabrication/ai/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-communications-technology-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Communications Technology Project Ideas",
+          "description": "Communications Technology projects for branded displays, production templates, props, and accessible wayfinding.",
+          "href": "../design-fabrication/applications/communications-technology/index.html",
+          "source": "design-fabrication/applications/communications-technology/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-computer-technology-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Computer Technology / Engineering Project Ideas",
+          "description": "Computer Technology projects for PCB fixtures, cable management, electronics enclosures, and test-lead modules.",
+          "href": "../design-fabrication/applications/computer-technology/index.html",
+          "source": "design-fabrication/applications/computer-technology/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-construction-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Construction Technology Project Ideas",
+          "description": "Construction projects for layout templates, joinery models, scale details, and portable site modules.",
+          "href": "../design-fabrication/applications/construction/index.html",
+          "source": "design-fabrication/applications/construction/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-exploring-technologies-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Exploring Technologies Project Ideas",
+          "description": "Transferable Exploring Technologies projects using organizers, displays, gauges, and portable work modules.",
+          "href": "../design-fabrication/applications/exploring-technologies/index.html",
+          "source": "design-fabrication/applications/exploring-technologies/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-green-industries-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Green Industries Project Ideas",
+          "description": "Green Industries projects for plant labels, propagation organizers, field aids, and habitat displays.",
+          "href": "../design-fabrication/applications/green-industries/index.html",
+          "source": "design-fabrication/applications/green-industries/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-hairstyling-aesthetics-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Hairstyling & Aesthetics Project Ideas",
+          "description": "Hairstyling and Aesthetics projects for organizers, displays, sectioning aids, and portable work modules.",
+          "href": "../design-fabrication/applications/hairstyling-aesthetics/index.html",
+          "source": "design-fabrication/applications/hairstyling-aesthetics/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-health-care-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Health Care Project Ideas",
+          "description": "Health Care projects for non-clinical teaching models, PPE communication, accessibility prototypes, and workflow simulations.",
+          "href": "../design-fabrication/applications/health-care/index.html",
+          "source": "design-fabrication/applications/health-care/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-hospitality-tourism-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Hospitality & Tourism Project Ideas",
+          "description": "Hospitality and Tourism projects for menu stands, table markers, service organizers, and visitor-information modules.",
+          "href": "../design-fabrication/applications/hospitality-tourism/index.html",
+          "source": "design-fabrication/applications/hospitality-tourism/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Design & Fabrication Ideas by Technology Area",
+          "description": "Substantial Ontario Broad-Based Technological Education project ideas for Exploring Technologies, Design, Manufacturing, Construction, Transportation, Computer, Communications, Green Industries, Hairstyling, Hospitality, and Health Care.",
+          "href": "../design-fabrication/applications/index.html",
+          "source": "design-fabrication/applications/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-manufacturing-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Manufacturing Technology Project Ideas",
+          "description": "Manufacturing projects for setup gauges, shadow boards, inspection templates, and small production systems.",
+          "href": "../design-fabrication/applications/manufacturing/index.html",
+          "source": "design-fabrication/applications/manufacturing/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-technological-design-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Technological Design Project Ideas",
+          "description": "Technological Design projects for ergonomic products, test fixtures, scale displays, and configurable systems.",
+          "href": "../design-fabrication/applications/technological-design/index.html",
+          "source": "design-fabrication/applications/technological-design/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-applications-transportation-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Transportation Technology Project Ideas",
+          "description": "Transportation projects for socket organization, service gauges, wiring aids, and component displays.",
+          "href": "../design-fabrication/applications/transportation/index.html",
+          "source": "design-fabrication/applications/transportation/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-hand-tools-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Phone Holder: Tools and Building",
+          "description": "See the tools, then follow the phone-holder build steps.",
+          "href": "../design-fabrication/hand-tools/index.html",
+          "source": "design-fabrication/hand-tools/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Design & Fabrication",
+          "description": "A generated learning path for design, visual communication, accessibility, hand tools, laser cutting, and fabrication.",
+          "href": "../design-fabrication/index.html",
+          "source": "design-fabrication/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-laser-cutting-gallery-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Laser-Cut Gallery",
+          "description": "A dedicated visual gallery of reusable laser-cut shapes, organizers, stands, joints, French-cleat modules, calibration tools and themed starters.",
+          "href": "../design-fabrication/laser-cutting/gallery.html",
+          "source": "design-fabrication/laser-cutting/gallery.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-laser-cutting-headphone-stand-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "3 mm Baltic-Birch Headphone Stand",
+          "description": "Open 3 mm Baltic-Birch Headphone Stand and continue this learning route.",
+          "href": "../design-fabrication/laser-cutting/headphone-stand.html",
+          "source": "design-fabrication/laser-cutting/headphone-stand.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-laser-cutting-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Laser-Cutting Ideas & Tools",
+          "description": "A visual gallery of tool-organizer ideas, two fabrication builders, and reusable SVG starting points.",
+          "href": "../design-fabrication/laser-cutting/index.html",
+          "source": "design-fabrication/laser-cutting/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-laser-cutting-turkey-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Standing Turkey",
+          "description": "Open Standing Turkey and continue this learning route.",
+          "href": "../design-fabrication/laser-cutting/turkey.html",
+          "source": "design-fabrication/laser-cutting/turkey.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-resources-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Resource Directory Moved",
+          "description": "Redirect to the work-in-progress Free Online Design & Fabrication Resource Directory.",
+          "href": "../design-fabrication/resources/index.html",
+          "source": "design-fabrication/resources/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-resources-work-in-progress-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Work in Progress | Free Online Design & Fabrication Resources",
+          "description": "Work-in-progress research notes for free and mixed-access design and fabrication resources. Every entry requires further teacher, technical, licensing, and classroom review.",
+          "href": "../design-fabrication/resources/work-in-progress/index.html",
+          "source": "design-fabrication/resources/work-in-progress/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-systems-design-fabrication-track-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Systems Design & Fabrication Track",
+          "description": "A broad design and fabrication reference covering technical drawings, standards, GD&T, fits, machine design, fastening, wood, metal, welding, machining, CNC, laser cutting, 3D printing, and plasma cutting.",
+          "href": "../design-fabrication/systems-design-fabrication-track/index.html",
+          "source": "design-fabrication/systems-design-fabrication-track/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-tools-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "CAD Tools",
+          "description": "Browser-based CAD helpers and design examples for measured fabrication projects.",
+          "href": "../design-fabrication/tools/index.html",
+          "source": "design-fabrication/tools/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-tools-leg-builder-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Laser-Cut Leg & Support Builder",
+          "description": "Choose a support, see how its flat parts assemble, and generate a true-size SVG including a wide single easel back.",
+          "href": "../design-fabrication/tools/leg-builder/index.html",
+          "source": "design-fabrication/tools/leg-builder/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-tools-plate-builder-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Fabrication Plate Builder",
+          "description": "Create a measured plate with repeated holes, validate the layout, and download a clean true-size SVG for Inkscape and laser-cut preparation.",
+          "href": "../design-fabrication/tools/plate-builder/index.html",
+          "source": "design-fabrication/tools/plate-builder/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-tools-tool-organizer-gallery-grade-9-knife-holder-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Portable Utility-Knife Organizer",
+          "description": "An annotated full-size photograph and design review of a portable, freestanding Grade 9 utility-knife organizer.",
+          "href": "../design-fabrication/tools/tool-organizer-gallery/grade-9-knife-holder.html",
+          "source": "design-fabrication/tools/tool-organizer-gallery/grade-9-knife-holder.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-tools-tool-organizer-gallery-index-qmd",
+          "phase": "Laser Cutting and Fabrication Tools",
+          "classroom": "Course note",
+          "title": "Tool Organizer Gallery",
+          "description": "Finished tool organizers, with one page for each documented build, plus criteria students can use to evaluate their own designs.",
+          "href": "../design-fabrication/tools/tool-organizer-gallery/index.html",
+          "source": "design-fabrication/tools/tool-organizer-gallery/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-phone-holder-project",
+      "course_id": "design-fabrication",
+      "region_id": "phone-holder-project",
+      "course": "Design & Fabrication",
+      "title": "Prototype Pass",
+      "landmark": "Phone Holder Works",
+      "summary": "Choose a phone holder, make the CAD, learn the tools, and build it.",
+      "achievement": "Prototype Pass route complete",
+      "completion_line": "Prototype Pass is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 87,
+        "y": 66
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-cad-parametric-modeling-phone-holder-design-qmd",
+          "phase": "Making the Phone Holder",
+          "classroom": "Course note",
+          "title": "Choose Your Phone Holder",
+          "description": "Choose the simple Level 3 holder or create a Level 4 design.",
+          "href": "../design-fabrication/cad-parametric-modeling/phone-holder-design.html",
+          "source": "design-fabrication/cad-parametric-modeling/phone-holder-design.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-cad-parametric-modeling-introduction-to-cad-qmd",
+          "phase": "Making the Phone Holder",
+          "classroom": "Course note",
+          "title": "CAD You Need",
+          "description": "Sketch, size, extrude, assemble, and draw the parts.",
+          "href": "../design-fabrication/cad-parametric-modeling/introduction-to-cad.html",
+          "source": "design-fabrication/cad-parametric-modeling/introduction-to-cad.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-hand-tools-tools-machines-qmd",
+          "phase": "Making the Phone Holder",
+          "classroom": "Course note",
+          "title": "Tools and Machines",
+          "description": "See what each possible tool does in this project.",
+          "href": "../design-fabrication/hand-tools/tools-machines.html",
+          "source": "design-fabrication/hand-tools/tools-machines.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-hand-tools-phone-holder-qmd",
+          "phase": "Making the Phone Holder",
+          "classroom": "Course note",
+          "title": "Build Steps",
+          "description": "Lay out, cut, drill, notch, sand, fit, and finish the holder.",
+          "href": "../design-fabrication/hand-tools/phone-holder.html",
+          "source": "design-fabrication/hand-tools/phone-holder.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-design-fabrication-advanced-making",
+      "course_id": "design-fabrication",
+      "region_id": "advanced-making",
+      "course": "Design & Fabrication",
+      "title": "Stamp Forge",
+      "landmark": "The Stamp Forge",
+      "summary": "Turn an original logo into a tested stamp, then reuse it as faux-enamel jewellery.",
+      "achievement": "Stamp Forge route complete",
+      "completion_line": "Stamp Forge is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 88,
+        "y": 20
+      },
+      "art": {
+        "src": "../assets/pc-eng-world/stamp-forge-inner-world-v1.png",
+        "alt": "Low-poly Stamp Forge island with a winding route through Vector Village and Animation Tower."
+      },
+      "steps": [
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-logo-stamp-mission-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Mission 2: Logo Stamp",
+          "description": "Convert an original logo into a mirrored 38 mm relief stamp and test its impression.",
+          "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html",
+          "source": "design-fabrication/04-3d-printing/logo-stamp-mission.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-tinkercad-logo-stamp-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Tinkercad Logo Stamp",
+          "description": "Import, mirror, align, group, export, and test the stamp in Tinkercad.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-logo-stamp.html",
+          "source": "design-fabrication/04-3d-printing/tinkercad-logo-stamp.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-onshape-logo-stamp-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Onshape Logo Stamp",
+          "description": "Rebuild the stamp with variables, constrained sketches, and named features.",
+          "href": "../design-fabrication/04-3d-printing/onshape-logo-stamp.html",
+          "source": "design-fabrication/04-3d-printing/onshape-logo-stamp.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-tinkercad-faux-enamel-logo-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Mission 3: Tinkercad Faux-Enamel Brooch",
+          "description": "Turn the logo into enclosed colour cavities for a printed brooch or earring.",
+          "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html",
+          "source": "design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-faux-enamel-pin-jewellery-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Onshape Faux-Enamel Jewellery",
+          "description": "Develop the fillable jewellery design as an editable parametric Onshape model.",
+          "href": "../design-fabrication/04-3d-printing/faux-enamel-pin-jewellery.html",
+          "source": "design-fabrication/04-3d-printing/faux-enamel-pin-jewellery.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-01-additive-cad-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "3D Modelling Foundations | Onshape CAD vs Blender Mesh",
+          "description": "Choose parametric solid CAD for dimension-driven fabrication, understand artistic mesh modelling, and move editable source through STEP, STL/3MF, slicer and printer.",
+          "href": "../design-fabrication/04-3d-printing/01-additive-cad.html",
+          "source": "design-fabrication/04-3d-printing/01-additive-cad.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-02-slicing-orientation-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "3D Printing Slicing | Layer Height, Walls, Infill, Orientation & Supports",
+          "description": "Connect slicer settings and print orientation to toolpaths, time, strength, surface quality, support material and risk.",
+          "href": "../design-fabrication/04-3d-printing/02-slicing-orientation.html",
+          "source": "design-fabrication/04-3d-printing/02-slicing-orientation.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-03-tolerances-functional-parts-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "3D Printing Tolerances | Fits, Holes, Fasteners and Functional Parts",
+          "description": "Test printed clearance, holes, press fits, fasteners and assemblies before designing brackets, adapters, repair parts and tool holders.",
+          "href": "../design-fabrication/04-3d-printing/03-tolerances-functional-parts.html",
+          "source": "design-fabrication/04-3d-printing/03-tolerances-functional-parts.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-04-design-challenge-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "3D Printing Design Challenge | Prototype a Functional Part",
+          "description": "Identify a measured need and design, slice, print, test and revise a functional bracket, adapter, repair part, organizer or assembly component.",
+          "href": "../design-fabrication/04-3d-printing/04-design-challenge.html",
+          "source": "design-fabrication/04-3d-printing/04-design-challenge.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-index-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "3D Modelling + 3D Printing | Tinkercad, Onshape, Stamps & Faux-Enamel Jewellery",
+          "description": "A progressive 3D-modelling sequence from a basic keychain to a mirrored logo stamp and fillable faux-enamel jewellery, with Tinkercad and parametric Onshape pathways.",
+          "href": "../design-fabrication/04-3d-printing/index.html",
+          "source": "design-fabrication/04-3d-printing/index.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-advanced-making-stamp-faux-enamel-jewellery-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Stamp or Faux-Enamel Jewellery",
+          "description": "Optional advanced 3D-printing project links.",
+          "href": "../design-fabrication/advanced-making/stamp-faux-enamel-jewellery.html",
+          "source": "design-fabrication/advanced-making/stamp-faux-enamel-jewellery.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-cad-parametric-modeling-index-qmd",
+          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "classroom": "Course note",
+          "title": "Making the Phone Holder",
+          "description": "Choose a design, make the CAD, learn the tools, and build the phone holder.",
+          "href": "../design-fabrication/cad-parametric-modeling/index.html",
+          "source": "design-fabrication/cad-parametric-modeling/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-circuits-electronics",
+      "course_id": "tej",
+      "region_id": "circuits-electronics",
+      "course": "Computer Engineering",
+      "title": "Circuit Foundry",
+      "landmark": "Relay & Measurement Works",
+      "summary": "Move from measurement and notation to progressively harder circuit analysis packages.",
+      "achievement": "Circuit Foundry route complete",
+      "completion_line": "Circuit Foundry is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 13,
+        "y": 58
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-electronics-library-components-schematic-basics-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Component Foundations: Circuits and Schematics",
+          "description": "Start from zero with circuit roles, schematic symbols, wires, nodes, junctions, ground, and one complete current path.",
+          "href": "../tej3-4/electronics-library/components/schematic-basics.html",
+          "source": "tej3-4/electronics-library/components/schematic-basics.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-resistors-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Component Foundations: Resistors",
+          "description": "Distinguish resistance from a resistor and use value, tolerance, power, Ohm's law, and current limiting.",
+          "href": "../tej3-4/electronics-library/components/resistors.html",
+          "source": "tej3-4/electronics-library/components/resistors.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-capacitors-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Capacitors 1: Capacitors from Zero",
+          "description": "Learn capacitor structure, symbols, units, polarity, voltage rating, stored charge, and energy.",
+          "href": "../tej3-4/electronics-library/components/capacitors.html",
+          "source": "tej3-4/electronics-library/components/capacitors.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-rc-charge-discharge-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Capacitors 2: RC Charging and Discharging",
+          "description": "Predict starting conditions, steady state, charging curves, and discharging curves.",
+          "href": "../tej3-4/electronics-library/components/rc-charge-discharge.html",
+          "source": "tej3-4/electronics-library/components/rc-charge-discharge.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-rc-time-constant-design-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Capacitors 3: RC Time Constants and Design",
+          "description": "Calculate a time constant, solve for a part value, select a standard part, and verify the actual result.",
+          "href": "../tej3-4/electronics-library/components/rc-time-constant-design.html",
+          "source": "tej3-4/electronics-library/components/rc-time-constant-design.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-diodes-leds-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Component Foundations: Diodes and LEDs",
+          "description": "Learn diode direction, polarity, forward voltage, reverse blocking, LED current limiting, and diode-mode testing.",
+          "href": "../tej3-4/electronics-library/components/diodes-leds.html",
+          "source": "tej3-4/electronics-library/components/diodes-leds.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-transistors-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Component Foundations: Transistors",
+          "description": "Introduce NPN and PNP transistor terminals, switching, ratings, pinout verification, and controlled load current.",
+          "href": "../tej3-4/electronics-library/components/transistors.html",
+          "source": "tej3-4/electronics-library/components/transistors.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-op-amps-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Component Foundations: Operational Amplifiers",
+          "description": "Explain differential inputs, supply rails, negative feedback, voltage followers, real limits, and the optional XL741.",
+          "href": "../tej3-4/electronics-library/components/op-amps.html",
+          "source": "tej3-4/electronics-library/components/op-amps.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-parallel-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Package 1: Basic Electricity and Parallel Circuits",
+          "description": "Connect basic electrical quantities, components, measurement, computer loads, and parallel-circuit calculations.",
+          "href": "../tej3-4/circuits/parallel-circuits.html",
+          "source": "tej3-4/circuits/parallel-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-series-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Package 2: Parallel Review and Series Circuits",
+          "description": "Review one parallel calculation, then calculate current, voltage drops, resistance, and power in one-path circuits.",
+          "href": "../tej3-4/circuits/series-circuits.html",
+          "source": "tej3-4/circuits/series-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-series-parallel-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Series-Parallel Combination Circuits, Part A",
+          "description": "Assignment 1.4: reduce mixed networks in stages and verify currents and voltages.",
+          "href": "../tej3-4/circuits/series-parallel-circuits.html",
+          "source": "tej3-4/circuits/series-parallel-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-kirchhoffs-laws-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Kirchhoff's Laws",
+          "description": "Write current and voltage equations for circuits that cannot be reduced directly.",
+          "href": "../tej3-4/circuits/kirchhoffs-laws.html",
+          "source": "tej3-4/circuits/kirchhoffs-laws.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-linear-algebra-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Linear Algebra for Circuits",
+          "description": "Solve simultaneous circuit equations by substitution, elimination, and matrices.",
+          "href": "../tej3-4/circuits/linear-algebra-circuits.html",
+          "source": "tej3-4/circuits/linear-algebra-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-tinkercad-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Build and Measure Circuits in Tinkercad",
+          "description": "Build a low-voltage circuit, run the simulation, measure it, and compare the evidence with a calculation.",
+          "href": "../tej3-4/circuits/tinkercad-circuits.html",
+          "source": "tej3-4/circuits/tinkercad-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-00-expectations-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "0. Expectations",
+          "description": "Course expectations.",
+          "href": "../tej3-4/00-expectations/index.html",
+          "source": "tej3-4/00-expectations/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-00-getting-to-know-you-01-identity-listening-communication-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "0. Expectations",
+          "description": "Compatibility link for a retired lesson route.",
+          "href": "../tej3-4/00-getting-to-know-you/01-identity-listening-communication.html",
+          "source": "tej3-4/00-getting-to-know-you/01-identity-listening-communication.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-00-getting-to-know-you-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "0. Expectations",
+          "description": "Compatibility link for the former Unit 0 route.",
+          "href": "../tej3-4/00-getting-to-know-you/index.html",
+          "source": "tej3-4/00-getting-to-know-you/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-00-getting-to-know-you-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "0. Expectations",
+          "description": "Compatibility link for the former Unit 0 route.",
+          "href": "../tej3-4/00-getting-to-know-you.html",
+          "source": "tej3-4/00-getting-to-know-you.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-measurement-basic-circuits-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1. Number Systems",
+          "description": "The former combined page has been split into the Number Systems unit and lesson pages.",
+          "href": "../tej3-4/01-measurement-basic-circuits.html",
+          "source": "tej3-4/01-measurement-basic-circuits.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-01-significant-figures-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.1 Significant Figures",
+          "description": "Significant figures and rounding.",
+          "href": "../tej3-4/01-number-systems/01-significant-figures.html",
+          "source": "tej3-4/01-number-systems/01-significant-figures.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-02-powers-of-10-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.2 Powers of 10",
+          "description": "Base 10 and exponent rules.",
+          "href": "../tej3-4/01-number-systems/02-powers-of-10.html",
+          "source": "tej3-4/01-number-systems/02-powers-of-10.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-03-scientific-notation-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.4 Scientific Notation",
+          "description": "A coefficient from 1 to less than 10 times a power of 10.",
+          "href": "../tej3-4/01-number-systems/03-scientific-notation.html",
+          "source": "tej3-4/01-number-systems/03-scientific-notation.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-04-engineering-notation-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.5 Engineering Notation",
+          "description": "A coefficient from 1 to less than 1000 and an exponent that is a multiple of 3.",
+          "href": "../tej3-4/01-number-systems/04-engineering-notation.html",
+          "source": "tej3-4/01-number-systems/04-engineering-notation.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-05-metric-prefixes-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.6 Metric Prefixes",
+          "description": "Metric prefixes for powers of 10.",
+          "href": "../tej3-4/01-number-systems/05-metric-prefixes.html",
+          "source": "tej3-4/01-number-systems/05-metric-prefixes.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-06-scientific-calculator-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.3 Scientific Calculator",
+          "description": "Entering powers of 10 with EXP, EE, or ×10ˣ.",
+          "href": "../tej3-4/01-number-systems/06-scientific-calculator.html",
+          "source": "tej3-4/01-number-systems/06-scientific-calculator.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-01-number-systems-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1. Number Systems",
+          "description": "Significant figures, powers of 10, calculator entry, scientific notation, engineering notation, and metric prefixes.",
+          "href": "../tej3-4/01-number-systems/index.html",
+          "source": "tej3-4/01-number-systems/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-02-basic-electronics-01-charge-voltage-current-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "2.1 Charge, Voltage & Current",
+          "description": "Coulombs, potential difference, current, reference voltage, and a first connection to capacitors.",
+          "href": "../tej3-4/02-basic-electronics/01-charge-voltage-current.html",
+          "source": "tej3-4/02-basic-electronics/01-charge-voltage-current.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-02-basic-electronics-02-circuits-opens-shorts-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "2.2 Closed, Open & Short Circuits",
+          "description": "Complete paths, open circuits, short circuits, fuses, and basic troubleshooting.",
+          "href": "../tej3-4/02-basic-electronics/02-circuits-opens-shorts.html",
+          "source": "tej3-4/02-basic-electronics/02-circuits-opens-shorts.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-02-basic-electronics-03-ohms-law-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "2.3 Ohm's Law",
+          "description": "Use voltage, current, and resistance to predict circuit behaviour.",
+          "href": "../tej3-4/02-basic-electronics/03-ohms-law.html",
+          "source": "tej3-4/02-basic-electronics/03-ohms-law.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-02-basic-electronics-04-power-energy-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "2.4 Power & Energy",
+          "description": "Calculate electrical power, total computer power draw, and energy used over time.",
+          "href": "../tej3-4/02-basic-electronics/04-power-energy.html",
+          "source": "tej3-4/02-basic-electronics/04-power-energy.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-02-basic-electronics-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "2. Basic Electronics",
+          "description": "Charge, voltage, current, circuits, Ohm's law, power, and energy using practical computer-electronics examples.",
+          "href": "../tej3-4/02-basic-electronics/index.html",
+          "source": "tej3-4/02-basic-electronics/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-01-digital-levels-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.1 Digital Voltage Levels and Logic States",
+          "description": "Interpret high, low, indeterminate, and unsafe GPIO voltages before connecting a switch or sensor.",
+          "href": "../tej3-4/03-digital-logic-inputs/01-digital-levels.html",
+          "source": "tej3-4/03-digital-logic-inputs/01-digital-levels.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-02-switches-floating-inputs-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.2 Switches and Floating Inputs",
+          "description": "Explain why an open switch needs a pull resistor to establish a defined GPIO state.",
+          "href": "../tej3-4/03-digital-logic-inputs/02-switches-floating-inputs.html",
+          "source": "tej3-4/03-digital-logic-inputs/02-switches-floating-inputs.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-03-pull-down-inputs-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.3 External Pull-Down Resistors",
+          "description": "Use a resistor to establish a low state while an open switch disconnects the positive rail.",
+          "href": "../tej3-4/03-digital-logic-inputs/03-pull-down-inputs.html",
+          "source": "tej3-4/03-digital-logic-inputs/03-pull-down-inputs.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-04-pull-up-active-low-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.4 External Pull-Ups and Active-Low Logic",
+          "description": "Use a switch to ground with a pull-up resistor and interpret the pressed state as active-low.",
+          "href": "../tej3-4/03-digital-logic-inputs/04-pull-up-active-low.html",
+          "source": "tej3-4/03-digital-logic-inputs/04-pull-up-active-low.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-05-debounce-protection-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.5 Internal Pull-Ups, Debouncing, and Protection",
+          "description": "Compare internal and external pull-ups, control contact bounce, and protect a GPIO input.",
+          "href": "../tej3-4/03-digital-logic-inputs/05-debounce-protection.html",
+          "source": "tej3-4/03-digital-logic-inputs/05-debounce-protection.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-06-circuits-culminating-project-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.6 Circuits Culminating Project",
+          "description": "Combine logic gates, stable switch inputs, indicators, and an output-driver circuit before microcontrollers.",
+          "href": "../tej3-4/03-digital-logic-inputs/06-circuits-culminating-project.html",
+          "source": "tej3-4/03-digital-logic-inputs/06-circuits-culminating-project.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-06-logic-gates-truth-tables-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "3.6 Logic Gates, Truth Tables, and Binary Test Order",
+          "description": "Read logic symbols and build complete three-input, two-output truth tables by counting in binary.",
+          "href": "../tej3-4/03-digital-logic-inputs/06-logic-gates-truth-tables.html",
+          "source": "tej3-4/03-digital-logic-inputs/06-logic-gates-truth-tables.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-03-digital-logic-inputs-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "6. Digital Logic and Stable Inputs",
+          "description": "Logic gates, truth tables, pull resistors, active-low signals, debouncing, GPIO protection, and a circuits culminating project.",
+          "href": "../tej3-4/03-digital-logic-inputs/index.html",
+          "source": "tej3-4/03-digital-logic-inputs/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-04-microcontrollers-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "11. Microcontrollers and Physical Computing",
+          "description": "A planned hardware-neutral pathway after stable inputs and programming fundamentals.",
+          "href": "../tej3-4/04-microcontrollers/index.html",
+          "source": "tej3-4/04-microcontrollers/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c01-control-system-anatomy-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C01 Control-System Anatomy",
+          "description": "Identify input, controller, output, process, disturbance, feedback, setpoint, and error.",
+          "href": "../tej3-4/05-control-systems/c01-control-system-anatomy.html",
+          "source": "tej3-4/05-control-systems/c01-control-system-anatomy.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c02-open-loop-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C02 Open-Loop Control",
+          "description": "Predict fixed-command systems that do not measure the result.",
+          "href": "../tej3-4/05-control-systems/c02-open-loop.html",
+          "source": "tej3-4/05-control-systems/c02-open-loop.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c03-closed-loop-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C03 Closed-Loop Feedback",
+          "description": "Use measured output and negative feedback to calculate and reduce error.",
+          "href": "../tej3-4/05-control-systems/c03-closed-loop.html",
+          "source": "tej3-4/05-control-systems/c03-closed-loop.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c04-hysteresis-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C04 On-Off Control and Hysteresis",
+          "description": "Reduce rapid switching by using separate upper and lower thresholds.",
+          "href": "../tej3-4/05-control-systems/c04-hysteresis.html",
+          "source": "tej3-4/05-control-systems/c04-hysteresis.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c05-proportional-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C05 Proportional Control",
+          "description": "Relate controller output to present error and investigate proportional gain.",
+          "href": "../tej3-4/05-control-systems/c05-proportional.html",
+          "source": "tej3-4/05-control-systems/c05-proportional.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c06-pid-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C06 Integral, Derivative, and PID Control",
+          "description": "Compare P, PI, PD, and PID control using a sampled high-school model.",
+          "href": "../tej3-4/05-control-systems/c06-pid.html",
+          "source": "tej3-4/05-control-systems/c06-pid.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c07-state-machines-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C07 Sequential Control and State Machines",
+          "description": "Define states, transitions, outputs, timers, reset behaviour, and fault states.",
+          "href": "../tej3-4/05-control-systems/c07-state-machines.html",
+          "source": "tej3-4/05-control-systems/c07-state-machines.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c08-safety-interlocks-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C08 Safety Controls and Interlocks",
+          "description": "Model normally closed stops, guard interlocks, limits, faults, and fail-safe behaviour.",
+          "href": "../tej3-4/05-control-systems/c08-safety-interlocks.html",
+          "source": "tej3-4/05-control-systems/c08-safety-interlocks.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c09-motion-control-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C09 Motor and Motion Control",
+          "description": "Connect DC motors, PWM, H-bridges, servos, steppers, encoders, and driver boards.",
+          "href": "../tej3-4/05-control-systems/c09-motion-control.html",
+          "source": "tej3-4/05-control-systems/c09-motion-control.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c10-cnc-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C10 CNC as a Control System",
+          "description": "Relate CAD, CAM, G-code, controllers, drives, motors, axes, limits, offsets, interlocks, and LinuxCNC.",
+          "href": "../tej3-4/05-control-systems/c10-cnc.html",
+          "source": "tej3-4/05-control-systems/c10-cnc.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-c11-culminating-project-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "C11 Control-Systems and CNC Culminating Project",
+          "description": "Apply control evidence to a simulation, controller, motion system, or supervised CNC subsystem.",
+          "href": "../tej3-4/05-control-systems/c11-culminating-project.html",
+          "source": "tej3-4/05-control-systems/c11-culminating-project.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-05-control-systems-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Bonus Pathway: Control Systems and CNC",
+          "description": "An optional specialized pathway covering feedback, PID, state machines, safety controls, motion, CNC, and LinuxCNC.",
+          "href": "../tej3-4/05-control-systems/index.html",
+          "source": "tej3-4/05-control-systems/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-hands-on-circuit-stations-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Hands-On Circuit Stations",
+          "description": "A component-sorting station and two reusable breadboard setups for measurement, Kirchhoff verification, and RC charging and discharging.",
+          "href": "../tej3-4/circuits/hands-on-circuit-stations.html",
+          "source": "tej3-4/circuits/hands-on-circuit-stations.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Circuits",
+          "description": "A concise reference for circuit calculations and the class resources used with them.",
+          "href": "../tej3-4/circuits/index.html",
+          "source": "tej3-4/circuits/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-circuits-led-capacitor-build-sequence-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "LED to Capacitor: Simulation-First Build Sequence",
+          "description": "Move from a pushbutton LED to capacitor fade, KVL, KCL, Jupyter functions, and physical verification.",
+          "href": "../tej3-4/circuits/led-capacitor-build-sequence.html",
+          "source": "tej3-4/circuits/led-capacitor-build-sequence.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-components-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "TEJ Component Index",
+          "description": "Component roles, modules, selection fields, and source boundaries.",
+          "href": "../tej3-4/electronics-library/components/index.html",
+          "source": "tej3-4/electronics-library/components/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "TEJ Electronics Library",
+          "description": "A focused table of contents for coordinated notes, slides, problem sets, references, and restricted teacher answers.",
+          "href": "../tej3-4/electronics-library/index.html",
+          "source": "tej3-4/electronics-library/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-labs-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "TEJ Lab Index",
+          "description": "Search-ready hardware labs and Tinkercad activities.",
+          "href": "../tej3-4/electronics-library/labs/index.html",
+          "source": "tej3-4/electronics-library/labs/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-modules-h01-safety-lab-practice-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "H01 Safety and Lab Practice",
+          "description": "Calculate, simulate, build, measure, troubleshoot, and reflect using a protected low-voltage circuit.",
+          "href": "../tej3-4/electronics-library/modules/h01-safety-lab-practice.html",
+          "source": "tej3-4/electronics-library/modules/h01-safety-lab-practice.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-modules-h09-series-circuits-a-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "H09 Package 2: Parallel Review and Series Circuits",
+          "description": "One parallel review followed by a five-question series-circuit progression.",
+          "href": "../tej3-4/electronics-library/modules/h09-series-circuits-a.html",
+          "source": "tej3-4/electronics-library/modules/h09-series-circuits-a.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-modules-h11-series-parallel-circuits-a-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "1.4 Series-Parallel Combination Circuits, Part A",
+          "description": "Identify, redraw, reduce, solve, expand, and check series-parallel resistor networks.",
+          "href": "../tej3-4/electronics-library/modules/h11-series-parallel-circuits-a.html",
+          "source": "tej3-4/electronics-library/modules/h11-series-parallel-circuits-a.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-electronics-library-projects-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "15. Culminating Projects",
+          "description": "Published and planned project pathways indexed by context, components, equipment, difficulty, and safety.",
+          "href": "../tej3-4/electronics-library/projects/index.html",
+          "source": "tej3-4/electronics-library/projects/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-engineering-preparation-track-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Engineering Preparation Track",
+          "description": "A concise extension from practical TEJ work to college and university analysis.",
+          "href": "../tej3-4/engineering-preparation-track/index.html",
+          "source": "tej3-4/engineering-preparation-track/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "TEJ3/4 Computer Engineering",
+          "description": "A concise, generated table of contents for the complete TEJ learning pathway.",
+          "href": "../tej3-4/index.html",
+          "source": "tej3-4/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-waterloo-engineering-track-index-qmd",
+          "phase": "Circuits and Electronics",
+          "classroom": "Course note",
+          "title": "Engineering Preparation Track",
+          "description": "This page has moved to the Engineering Preparation Track.",
+          "href": "../tej3-4/waterloo-engineering-track/index.html",
+          "source": "tej3-4/waterloo-engineering-track/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-programming-interfacing",
+      "course_id": "tej",
+      "region_id": "programming-interfacing",
+      "course": "Computer Engineering",
+      "title": "Python Port",
+      "landmark": "Interface Terminal",
+      "summary": "Use browser-based or locally installed Python notebooks to calculate, graph, test, debug, and explain engineering evidence.",
+      "achievement": "Python Port route complete",
+      "completion_line": "Python Port is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 32,
+        "y": 34
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-computational-engineering-jupyterlite-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Python Engineering Notebooks with JupyterLite",
+          "description": "Open, run, edit, save, download, and submit engineering notebooks in a browser.",
+          "href": "../tej3-4/computational-engineering/jupyterlite.html",
+          "source": "tej3-4/computational-engineering/jupyterlite.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-circuit-quest-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Circuit Quest: Power the Grid",
+          "description": "Rotate circuit tiles, complete three paths, light lamps, and see how a branch carries power.",
+          "href": "../tej3-4/computational-engineering/circuit-quest.html",
+          "source": "tej3-4/computational-engineering/circuit-quest.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-python-first-steps-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Assignment: Python First Steps",
+          "description": "Start from zero with notebook cells, printing, calculator operations, variables, four basic types, lists, and one small NumPy array.",
+          "href": "../tej3-4/computational-engineering/python-first-steps.html",
+          "source": "tej3-4/computational-engineering/python-first-steps.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-local-python-jupyter-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Run Python and Jupyter on Your Own Computer",
+          "description": "Choose a Jupyter route for Windows with WSL, macOS, Linux, native Windows, or Google Colab.",
+          "href": "../tej3-4/computational-engineering/local-python-jupyter.html",
+          "source": "tej3-4/computational-engineering/local-python-jupyter.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-python-numpy-foundations-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Assignment: Python and NumPy Foundations",
+          "description": "Continue from Python basics to NumPy arrays, plotting, documentation lookup, and evidence-based debugging before circuit linear algebra.",
+          "href": "../tej3-4/computational-engineering/python-numpy-foundations.html",
+          "source": "tej3-4/computational-engineering/python-numpy-foundations.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-finding-documentation-and-asking-for-help-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Find Documentation and Ask for Programming Help",
+          "description": "Reproduce a problem, search official documentation and Stack Overflow, and ask a complete technical question.",
+          "href": "../tej3-4/computational-engineering/finding-documentation-and-asking-for-help.html",
+          "source": "tej3-4/computational-engineering/finding-documentation-and-asking-for-help.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-kirchhoff-jupyter-assignment-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Assignment: From Two Loops to a Matrix",
+          "description": "Derive two signed KVL equations, arrange them in matrix form, and solve the same system numerically and symbolically.",
+          "href": "../tej3-4/computational-engineering/kirchhoff-jupyter-assignment.html",
+          "source": "tej3-4/computational-engineering/kirchhoff-jupyter-assignment.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-jupyter-electronics-lab-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Jupyter Electronics Lab",
+          "description": "Complete a simulation-first electronics pathway while components, instruments, or soldered kits are unavailable.",
+          "href": "../tej3-4/computational-engineering/jupyter-electronics-lab.html",
+          "source": "tej3-4/computational-engineering/jupyter-electronics-lab.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-midterm-circuit-investigation-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Life Checkpoint Upgrade: Jupyter + Tinkercad",
+          "description": "Digitize and correct the Life Checkpoint, solve it with NumPy, and verify the same circuit in Tinkercad.",
+          "href": "../tej3-4/computational-engineering/midterm-circuit-investigation.html",
+          "source": "tej3-4/computational-engineering/midterm-circuit-investigation.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-data-extension-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Log and Graph Control Events",
+          "description": "Record state changes in a portable CSV and distinguish synthetic, simulated, and physical evidence.",
+          "href": "../tej3-4/capstone/platform/data-extension.html",
+          "source": "tej3-4/capstone/platform/data-extension.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "GPIO Progression: Inspect, Verify, Then Connect",
+          "description": "Move from a Linux-controlled onboard LED to one protected external input and output.",
+          "href": "../tej3-4/capstone/platform/gpio-progression.html",
+          "source": "tej3-4/capstone/platform/gpio-progression.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-index-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Linux, Python, and BeagleBone Platform",
+          "description": "A reusable, simulation-first control platform for the night light, alarm, relay trainer, and traffic light.",
+          "href": "../tej3-4/capstone/platform/index.html",
+          "source": "tej3-4/capstone/platform/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Linux and Python Start",
+          "description": "Use the terminal, organize project files, run Python, inspect errors, and preserve useful evidence.",
+          "href": "../tej3-4/capstone/platform/linux-introduction.html",
+          "source": "tej3-4/capstone/platform/linux-introduction.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-software-platform-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Reusable Python Control Platform",
+          "description": "Keep state machines testable by isolating GPIO behind one small adapter contract.",
+          "href": "../tej3-4/capstone/platform/software-platform.html",
+          "source": "tej3-4/capstone/platform/software-platform.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-teacher-preflight-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Teacher BeagleBone Preflight",
+          "description": "Inventory, inspect, and verify each board/image combination before student GPIO work.",
+          "href": "../tej3-4/capstone/platform/teacher-preflight.html",
+          "source": "tej3-4/capstone/platform/teacher-preflight.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computational-engineering-index-qmd",
+          "phase": "Computational Engineering",
+          "classroom": "Course note",
+          "title": "Computational Engineering",
+          "description": "Use browser-based or local Python notebooks to calculate, graph, test, debug, and explain engineering evidence.",
+          "href": "../tej3-4/computational-engineering/index.html",
+          "source": "tej3-4/computational-engineering/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-linux-operating-systems",
+      "course_id": "tej",
+      "region_id": "linux-operating-systems",
+      "course": "Computer Engineering",
+      "title": "Linux Ridge",
+      "landmark": "Command Station",
+      "summary": "Choose, install, explore, administer, program, and measure a Linux computer in a linear sequence.",
+      "achievement": "Linux Ridge route complete",
+      "completion_line": "Linux Ridge is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 49,
+        "y": 62
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-choosing-a-distribution-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Choosing a Linux Distribution",
+          "description": "Compare distribution families, desktop environments, hardware needs, software, and support.",
+          "href": "../tej3-4/linux-operating-systems/choosing-a-distribution.html",
+          "source": "tej3-4/linux-operating-systems/choosing-a-distribution.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-install-linux-mint-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Install Linux Mint",
+          "description": "Prepare installation media, protect data, install Mint, and verify the result.",
+          "href": "../tej3-4/linux-operating-systems/install-linux-mint.html",
+          "source": "tej3-4/linux-operating-systems/install-linux-mint.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-explore-linux-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Explore Linux",
+          "description": "Complete Computer Detective, explore Bashcrawl, and customize the Linux Mint desktop using separate submission contracts.",
+          "href": "../tej3-4/linux-operating-systems/explore-linux.html",
+          "source": "tej3-4/linux-operating-systems/explore-linux.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-know-your-computer-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Know Your Linux Computer",
+          "description": "Record hardware, operating-system, storage, and device information.",
+          "href": "../tej3-4/linux-operating-systems/know-your-computer.html",
+          "source": "tej3-4/linux-operating-systems/know-your-computer.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-files-terminal-permissions-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Files, Terminal, and Permissions",
+          "description": "Navigate paths, inspect files, and use permissions safely.",
+          "href": "../tej3-4/linux-operating-systems/files-terminal-permissions.html",
+          "source": "tej3-4/linux-operating-systems/files-terminal-permissions.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-git-version-control-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Git Version Control",
+          "description": "Record, inspect, and share changes with a safe Git workflow.",
+          "href": "../tej3-4/linux-operating-systems/git-version-control.html",
+          "source": "tej3-4/linux-operating-systems/git-version-control.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-quarto-website-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Build a Quarto Website",
+          "description": "Turn Markdown, code, and media into a small technical website.",
+          "href": "../tej3-4/linux-operating-systems/quarto-website.html",
+          "source": "tej3-4/linux-operating-systems/quarto-website.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-publish-github-pages-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Publish with GitHub Pages",
+          "description": "Publish a reviewed static site without exposing secrets or private files.",
+          "href": "../tej3-4/linux-operating-systems/publish-github-pages.html",
+          "source": "tej3-4/linux-operating-systems/publish-github-pages.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-python-data-logging-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Python Measurement Logging",
+          "description": "Write a small Python program that records measurements with units and timestamps.",
+          "href": "../tej3-4/linux-operating-systems/python-data-logging.html",
+          "source": "tej3-4/linux-operating-systems/python-data-logging.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-python-analysis-curve-fitting-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Python Analysis and Curve Fitting",
+          "description": "Inspect recorded data and fit a simple model.",
+          "href": "../tej3-4/linux-operating-systems/python-analysis-curve-fitting.html",
+          "source": "tej3-4/linux-operating-systems/python-analysis-curve-fitting.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-networking-ssh-tmux-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Networking, SSH, and tmux",
+          "description": "Diagnose a network connection and manage a remote Linux session safely.",
+          "href": "../tej3-4/linux-operating-systems/networking-ssh-tmux.html",
+          "source": "tej3-4/linux-operating-systems/networking-ssh-tmux.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-power-and-raspberry-pi-bridge-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Power and Raspberry Pi Bridge",
+          "description": "Connect computer power concepts to a future Raspberry Pi build without inventing a lab.",
+          "href": "../tej3-4/linux-operating-systems/power-and-raspberry-pi-bridge.html",
+          "source": "tej3-4/linux-operating-systems/power-and-raspberry-pi-bridge.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-09-linux-operating-systems-01-choosing-a-distribution-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Choosing a Linux Distribution",
+          "description": "Open Choosing a Linux Distribution and continue this learning route.",
+          "href": "../tej3-4/09-linux-operating-systems/01-choosing-a-distribution.html",
+          "source": "tej3-4/09-linux-operating-systems/01-choosing-a-distribution.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-09-linux-operating-systems-02-install-linux-mint-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Install Linux Mint",
+          "description": "Open Install Linux Mint and continue this learning route.",
+          "href": "../tej3-4/09-linux-operating-systems/02-install-linux-mint.html",
+          "source": "tej3-4/09-linux-operating-systems/02-install-linux-mint.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-09-linux-operating-systems-index-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Linux, Operating Systems and Basic Networking",
+          "description": "Open Linux, Operating Systems and Basic Networking and continue this learning route.",
+          "href": "../tej3-4/09-linux-operating-systems/index.html",
+          "source": "tej3-4/09-linux-operating-systems/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-index-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Linux and Operating Systems",
+          "description": "Choose, install, explore, administer, program, and measure a Linux computer in a linear sequence.",
+          "href": "../tej3-4/linux-operating-systems/index.html",
+          "source": "tej3-4/linux-operating-systems/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-linux-operating-systems-offline-kit-index-qmd",
+          "phase": "Linux and Operating Systems",
+          "classroom": "Course note",
+          "title": "Linux Offline Kit",
+          "description": "Download the assignments, Cinnamon and Xfce appearance scripts, and Bashcrawl for use without Internet access.",
+          "href": "../tej3-4/linux-operating-systems/offline-kit/index.html",
+          "source": "tej3-4/linux-operating-systems/offline-kit/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-computer-systems",
+      "course_id": "tej",
+      "region_id": "computer-systems",
+      "course": "Computer Engineering",
+      "title": "Hardware Yard",
+      "landmark": "Systems Hangar",
+      "summary": "Connect physical computer parts, storage, displays, USB, peripherals, and safe workstation setup.",
+      "achievement": "Hardware Yard route complete",
+      "completion_line": "Hardware Yard is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 64,
+        "y": 35
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-computer-systems-safe-opening-and-parts-index-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "Open a Computer Safely and Identify the Parts",
+          "description": "Use power and static precautions, identify the main internal parts, and compare HDD, SATA SSD, and M.2 storage.",
+          "href": "../tej3-4/computer-systems/safe-opening-and-parts/index.html",
+          "source": "tej3-4/computer-systems/safe-opening-and-parts/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-usb-and-cable-management-index-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "USB, Peripherals, and Cable Management",
+          "description": "Recognize USB connector shapes, check USB-C capabilities, connect common peripherals, and route cables cleanly.",
+          "href": "../tej3-4/computer-systems/usb-and-cable-management/index.html",
+          "source": "tej3-4/computer-systems/usb-and-cable-management/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-computer-power-parts-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "Computer Power and Parts Lab Shell",
+          "description": "A draft fillable Google Doc for a future lab using one actual classroom computer.",
+          "href": "../tej3-4/computer-systems/computer-power-parts.html",
+          "source": "tej3-4/computer-systems/computer-power-parts.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-computer-recovery-crew-pilot-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "Computer Recovery and OS Comparison",
+          "description": "A limited pair Side Quest using a crossover comparison of Xubuntu and Linux Mint Xfce.",
+          "href": "../tej3-4/computer-systems/computer-recovery-crew-pilot.html",
+          "source": "tej3-4/computer-systems/computer-recovery-crew-pilot.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs01-electricity-bridge-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS01 Fast Electricity-to-Computer Bridge",
+          "description": "Connect familiar circuit roles to computer parts and information flow.",
+          "href": "../tej3-4/computer-systems/cs01-electricity-bridge.html",
+          "source": "tej3-4/computer-systems/cs01-electricity-bridge.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs02-parts-baseline-esd-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS02 Parts, Baseline Testing, ESD, and Safe Opening",
+          "description": "Establish a known-good baseline before opening an assigned computer safely.",
+          "href": "../tej3-4/computer-systems/cs02-parts-baseline-esd.html",
+          "source": "tej3-4/computer-systems/cs02-parts-baseline-esd.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs03-power-connections-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS03 Computer Power and Connections",
+          "description": "Trace computer power and data paths, read the PSU label, and calculate bounded load power.",
+          "href": "../tej3-4/computer-systems/cs03-power-connections.html",
+          "source": "tej3-4/computer-systems/cs03-power-connections.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs04-ready-to-power-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS04 Ready-to-Power Inspection and First Boot",
+          "description": "Use a signed inspection gate before a supervised first boot.",
+          "href": "../tej3-4/computer-systems/cs04-ready-to-power.html",
+          "source": "tej3-4/computer-systems/cs04-ready-to-power.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs05-post-firmware-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS05 POST and BIOS/UEFI",
+          "description": "Observe POST and use firmware information to verify essential hardware and boot order.",
+          "href": "../tej3-4/computer-systems/cs05-post-firmware.html",
+          "source": "tej3-4/computer-systems/cs05-post-firmware.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs06-linux-mint-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS06 Approved Linux Installation and Commissioning",
+          "description": "Install the classroom Linux system selected by the comparison pilot and verify the workstation.",
+          "href": "../tej3-4/computer-systems/cs06-linux-mint.html",
+          "source": "tej3-4/computer-systems/cs06-linux-mint.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs07-ram-upgrade-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS07 RAM Compatibility, Installation, and Verification",
+          "description": "Research, install, and verify a teacher-approved memory upgrade.",
+          "href": "../tej3-4/computer-systems/cs07-ram-upgrade.html",
+          "source": "tej3-4/computer-systems/cs07-ram-upgrade.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-cs08-benchmark-challenge-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "CS08 Build-the-Best-Computer Benchmarking Challenge",
+          "description": "Use repeatable tests and approved compatible parts to improve a computer for a stated user.",
+          "href": "../tej3-4/computer-systems/cs08-benchmark-challenge.html",
+          "source": "tej3-4/computer-systems/cs08-benchmark-challenge.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-index-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "6. Computer Systems",
+          "description": "A visual route through computer hardware, storage, displays, USB, peripherals, and safe workstation setup.",
+          "href": "../tej3-4/computer-systems/index.html",
+          "source": "tej3-4/computer-systems/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-make-it-print-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "Make It Print",
+          "description": "A short 3D-printing Side Quest for approved early finishers.",
+          "href": "../tej3-4/computer-systems/make-it-print.html",
+          "source": "tej3-4/computer-systems/make-it-print.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq01-teardown-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ01 Controlled Teardown and Reassembly",
+          "description": "Document, remove, and reinstall approved field-replaceable parts.",
+          "href": "../tej3-4/computer-systems/sq01-teardown.html",
+          "source": "tej3-4/computer-systems/sq01-teardown.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq02-fault-stations-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ02 Teacher-Prepared POST and Hardware Fault Stations",
+          "description": "Diagnose a controlled computer fault by recording evidence and changing one variable at a time.",
+          "href": "../tej3-4/computer-systems/sq02-fault-stations.html",
+          "source": "tej3-4/computer-systems/sq02-fault-stations.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq03-storage-expansion-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ03 Storage and Expansion Upgrades",
+          "description": "Research, install, and verify a compatible SATA, NVMe, or PCIe device.",
+          "href": "../tej3-4/computer-systems/sq03-storage-expansion.html",
+          "source": "tej3-4/computer-systems/sq03-storage-expansion.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq04-linux-inventory-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ04 Linux Hardware Inventory and Introductory Administration",
+          "description": "Compare physical, firmware, and Linux evidence for one workstation.",
+          "href": "../tej3-4/computer-systems/sq04-linux-inventory.html",
+          "source": "tej3-4/computer-systems/sq04-linux-inventory.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq05-power-thermal-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ05 Power, Efficiency, Cooling, and Thermal Behaviour",
+          "description": "Measure power and temperature, then explain computer cooling as a feedback-control system.",
+          "href": "../tej3-4/computer-systems/sq05-power-thermal.html",
+          "source": "tej3-4/computer-systems/sq05-power-thermal.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-computer-systems-sq06-repair-reuse-qmd",
+          "phase": "Computer Systems",
+          "classroom": "Course note",
+          "title": "SQ06 Repair, Reuse, File Recovery, and Advanced Commissioning",
+          "description": "Use evidence and lifecycle criteria to return a computer to useful service or justify another responsible outcome.",
+          "href": "../tej3-4/computer-systems/sq06-repair-reuse.html",
+          "source": "tej3-4/computer-systems/sq06-repair-reuse.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-networking",
+      "course_id": "tej",
+      "region_id": "networking",
+      "course": "Computer Engineering",
+      "title": "Network Reach",
+      "landmark": "Signal Relay",
+      "summary": "Follow data through Wi-Fi, Ethernet, switches, routers, and the Internet, then build and test a patch cable.",
+      "achievement": "Network Reach route complete",
+      "completion_line": "Network Reach is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 79,
+        "y": 58
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-networking-how-wifi-and-ethernet-connect-index-qmd",
+          "phase": "Networking",
+          "classroom": "Course note",
+          "title": "How Wi-Fi and Ethernet Connect",
+          "description": "Trace data through an access point or cable, a switch, a router, and Internet service.",
+          "href": "../tej3-4/networking/how-wifi-and-ethernet-connect/index.html",
+          "source": "tej3-4/networking/how-wifi-and-ethernet-connect/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-networking-ethernet-cable-categories-index-qmd",
+          "phase": "Networking",
+          "classroom": "Course note",
+          "title": "Ethernet Cable Categories and Speeds",
+          "description": "Compare Cat5e, Cat6, Cat6A, and Cat8 and identify the 8P8C plug commonly called RJ45.",
+          "href": "../tej3-4/networking/ethernet-cable-categories/index.html",
+          "source": "tej3-4/networking/ethernet-cable-categories/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-networking-build-and-test-ethernet-cable-index-qmd",
+          "phase": "Networking",
+          "classroom": "Course note",
+          "title": "Build and Test an Ethernet Cable",
+          "description": "Terminate both ends in T568B order, inspect the crimp, and verify all eight conductors with a tester.",
+          "href": "../tej3-4/networking/build-and-test-ethernet-cable/index.html",
+          "source": "tej3-4/networking/build-and-test-ethernet-cable/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-networking-index-qmd",
+          "phase": "Networking",
+          "classroom": "Course note",
+          "title": "12. Networking and Systems",
+          "description": "A visual route from Wi-Fi and Ethernet to switches, routers, cable categories, and a tested T568B patch cable.",
+          "href": "../tej3-4/networking/index.html",
+          "source": "tej3-4/networking/index.qmd"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "region-tej-portfolio",
+      "course_id": "tej",
+      "region_id": "portfolio",
+      "course": "Computer Engineering",
+      "title": "Evidence Citadel",
+      "landmark": "Capstone Archive",
+      "summary": "Collect plans, tests, code, measurements, photographs, and reflections.",
+      "achievement": "Evidence Citadel route complete",
+      "completion_line": "Evidence Citadel is now part of your explored world.",
+      "characters": [
+        "mr-a",
+        "andraoid",
+        "crue",
+        "drew",
+        "vale"
+      ],
+      "map": {
+        "x": 89,
+        "y": 26
+      },
+      "art": null,
+      "steps": [
+        {
+          "id": "lesson-tej3-4-portfolio-index-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Build a Technical Portfolio",
+          "description": "Document an engineering problem, evidence, revisions, and conclusions in a private or teacher-approved format.",
+          "href": "../tej3-4/portfolio/index.html",
+          "source": "tej3-4/portfolio/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Automatic Night Light",
+          "description": "Sense darkness, switch a protected light, measure the circuit, and optionally control and log it with a BeagleBone.",
+          "href": "../tej3-4/capstone/projects/automatic-night-light.html",
+          "source": "tej3-4/capstone/projects/automatic-night-light.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Automotive Relay Trainer",
+          "description": "Trace, test, and troubleshoot a fused 12 V relay circuit before adding computer control.",
+          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
+          "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "BeagleBone Traffic Light",
+          "description": "Build one safe LED output, then program and test a pedestrian traffic-light state machine.",
+          "href": "../tej3-4/capstone/projects/beaglebone-traffic-light.html",
+          "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Capacitor and Sound: Storage or Control?",
+          "description": "Use an LED or low-current buzzer to investigate capacitor energy and timing, then analyze why a real horn needs an external supply.",
+          "href": "../tej3-4/capstone/projects/capacitor-sound-demo.html",
+          "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Linux Alarm Controller",
+          "description": "Read a protected door input, run a Python state machine, control low-current indicators, and log alarm events.",
+          "href": "../tej3-4/capstone/projects/linux-alarm.html",
+          "source": "tej3-4/capstone/projects/linux-alarm.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Student-Designed Linux and Circuits Project",
+          "description": "Propose a safe, testable alternative using approved sensors, Linux, Python, and low-voltage circuits.",
+          "href": "../tej3-4/capstone/projects/student-choice-project.html",
+          "source": "tej3-4/capstone/projects/student-choice-project.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-curriculum-index-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "TEJ Curriculum Roadmap",
+          "description": "A concise guide to the TEJ learning pathway, major topics, and practical outcomes.",
+          "href": "../tej3-4/curriculum/index.html",
+          "source": "tej3-4/curriculum/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-portfolio-portfolio-rubric-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Portfolio Rubric",
+          "description": "How technical evidence, reasoning, communication, and application are evaluated.",
+          "href": "../tej3-4/portfolio/portfolio-rubric.html",
+          "source": "tej3-4/portfolio/portfolio-rubric.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-portfolio-student-checklist-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "Course note",
+          "title": "Portfolio Checklist",
+          "description": "Check the source, evidence, accessibility, privacy, and rendered site before submitting.",
+          "href": "../tej3-4/portfolio/student-checklist.html",
+          "source": "tej3-4/portfolio/student-checklist.qmd"
+        }
+      ],
+      "featured": false
+    },
     {
       "id": "stamp-forge",
       "course": "TAS | Design and Fabrication",
@@ -18,19 +2822,6 @@
         "crue",
         "vale"
       ],
-      "map": {
-        "order": 10,
-        "flag": "TAS",
-        "x": 2.5,
-        "y": 43,
-        "width": 31,
-        "height": 45
-      },
-      "art": {
-        "src": "../assets/onshape-logo-stamp/onshape-reference-proof.jpg",
-        "alt": "Finished 3D model of the circular AA logo stamp in Onshape, showing the raised mirrored stamping face."
-      },
-      "defined_by": "design-fabrication/04-3d-printing/logo-stamp-mission.qmd",
       "steps": [
         {
           "id": "stamp-forge-design-fabrication-logo-design-index",
@@ -131,12 +2922,23 @@
           "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html",
           "source": "design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd"
         }
-      ]
+      ],
+      "featured": true,
+      "course_id": "design-fabrication",
+      "region_id": "advanced-making",
+      "art": {
+        "src": "../assets/pc-eng-world/stamp-forge-inner-world-v1.png",
+        "alt": "Low-poly Stamp Forge island with the complete project route."
+      },
+      "map": {
+        "x": 88,
+        "y": 20
+      }
     },
     {
       "id": "circuit-foundry",
       "course": "TEJ | Computer Engineering",
-      "title": "Bring the Circuit Foundry Online",
+      "title": "Commission the Circuit Foundry",
       "landmark": "Circuit Foundry",
       "summary": "Follow the work from resistor measurement and Linux through circuit analysis, RC modelling and a controlled output for a vehicle or robot.",
       "achievement": "Circuit Foundry Online",
@@ -148,16 +2950,6 @@
         "drew",
         "vale"
       ],
-      "map": {
-        "order": 20,
-        "flag": "TEJ",
-        "x": 63.5,
-        "y": 39,
-        "width": 35,
-        "height": 46
-      },
-      "art": null,
-      "defined_by": "tej3-4/capstone/projects/automotive-relay-trainer.qmd",
       "steps": [
         {
           "id": "circuit-foundry-tej3-4-circuits-hands-on-circuit-stations",
@@ -285,7 +3077,15 @@
           "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
           "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
         }
-      ]
+      ],
+      "featured": true,
+      "course_id": "tej",
+      "region_id": "circuits-electronics",
+      "art": null,
+      "map": {
+        "x": 13,
+        "y": 58
+      }
     }
   ],
   "characters": {
@@ -319,5 +3119,9 @@
       "avatar": "V",
       "line": "Leave the path clearer for the next person. May the light never be lacking."
     }
+  },
+  "stats": {
+    "unique_notes": 250,
+    "regions": 15
   }
 }

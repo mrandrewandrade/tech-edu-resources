@@ -77,10 +77,13 @@ class LearningGraphTests(unittest.TestCase):
         cls.sequence = json.loads(SEQUENCE_OUTPUT.read_text(encoding="utf-8"))
         cls.by_id = {node["id"]: node for node in cls.graph["nodes"]}
 
-    def test_graph_contains_every_sequenced_lesson(self):
+    def test_graph_contains_every_course_note(self):
         lessons = [node for node in self.graph["nodes"] if node["kind"] == "lesson"]
         tracks = [node for node in self.graph["nodes"] if node["kind"] == "track"]
-        self.assertEqual(len(lessons), len(self.sequence["lessons"]))
+        course_notes = list((ROOT / "site" / "design-fabrication").rglob("*.qmd"))
+        course_notes += list((ROOT / "site" / "tej3-4").rglob("*.qmd"))
+        self.assertEqual(len(lessons), len(course_notes))
+        self.assertGreater(len(lessons), len(self.sequence["lessons"]))
         self.assertEqual(len(tracks), 15)
         self.assertEqual(sum(node["kind"] == "course" for node in self.graph["nodes"]), 2)
         self.assertIn("commons-hub", self.by_id)

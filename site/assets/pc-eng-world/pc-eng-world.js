@@ -1,328 +1,138 @@
 (function () {
   "use strict";
-
   const root = document.querySelector("[data-pc-world]");
   if (!root) return;
-
   const $ = (selector) => root.querySelector(selector);
   const $$ = (selector) => [...root.querySelectorAll(selector)];
-  const status = $("[data-world-status]");
+  const state = {data: null, course: null, mission: null, page: 0, selected: 0, explored: {}, achievements: []};
+  const PAGE_SIZE = 8;
+  const routeSlots = [
+    [9, 78], [22, 61], [35, 73], [47, 50], [60, 60], [70, 35], [82, 46], [91, 20]
+  ];
 
-  const state = {
-    data: null,
-    completed: {},
-    achievements: [],
-    selectedMissionId: null,
-    selectedStep: 0,
-  };
+  function text(value) { const el = document.createElement("span"); el.textContent = String(value ?? ""); return el.innerHTML; }
+  function say(message) { $("[data-world-status]").textContent = message; }
+  function show(name) { $$('[data-screen]').forEach((el) => { el.hidden = el.dataset.screen !== name; }); }
+  function mission(id) { return state.data.missions.find((item) => item.id === id); }
+  function course(id) { return state.data.courses.find((item) => item.id === id); }
+  function exploredSet(id) { if (!state.explored[id]) state.explored[id] = []; return new Set(state.explored[id]); }
+  function load() {
+    try { const saved = JSON.parse(localStorage.getItem(state.data.storage_key)); state.explored = saved?.explored || {}; state.achievements = saved?.achievements || []; }
+    catch (_) { state.explored = {}; state.achievements = []; }
+  }
+  function save() { localStorage.setItem(state.data.storage_key, JSON.stringify({explored: state.explored, achievements: state.achievements})); }
+  function progress(item) { const done = exploredSet(item.id).size; return {done, total: item.steps.length, ratio: item.steps.length ? done / item.steps.length : 0}; }
+  function stage(item) { const ratio = progress(item).ratio; return ratio === 1 ? "MASTERED" : ratio > .5 ? "IN PROGRESS" : ratio > 0 ? "DISCOVERED" : "UNEXPLORED"; }
 
-  function announce(message) {
-    status.textContent = message;
+  function renderCourseTabs() {
+    $("[data-course-tabs]").innerHTML = state.data.courses.map((item) =>
+      `<button type="button" data-course="${text(item.id)}" aria-pressed="${item.id === state.course.id}"><b>${text(item.short)}</b><span>${text(item.title)}</span></button>`
+    ).join("");
+    $$('[data-course]').forEach((button) => button.addEventListener("click", () => selectCourse(button.dataset.course)));
   }
 
-  function escapeText(value) {
-    const span = document.createElement("span");
-    span.textContent = String(value ?? "");
-    return span.innerHTML;
+  function selectCourse(id) {
+    state.course = course(id);
+    root.style.setProperty("--world-accent", state.course.colour);
+    $("[data-overworld-title]").textContent = state.course.title;
+    $("[data-overworld-summary]").textContent = state.course.summary;
+    renderCourseTabs();
+    renderRegions();
+    inspectRegion(state.course.regions[0].track);
+    show("overworld");
+    say(`${state.course.title} opened. ${state.course.regions.length} regions available.`);
   }
 
-  function mission(id) {
-    return state.data.missions.find((item) => item.id === id);
+  function renderRegions() {
+    const regions = state.course.regions;
+    const points = regions.map((r) => `${r.x * 10},${r.y * 5.6}`);
+    $("[data-overworld-path]").setAttribute("d", points.length ? `M ${points.join(" L ")}` : "");
+    $("[data-region-landmarks]").innerHTML = regions.map((region, index) => {
+      const item = mission(region.mission_id); const p = progress(item);
+      return `<button class="pc-region" type="button" data-region="${text(region.track)}" style="--x:${region.x};--y:${region.y}" aria-label="${text(region.title)}, ${region.note_count} notes">
+        <span class="pc-region__marker">${index + 1}</span><strong>${text(region.title)}</strong><small>${p.done}/${p.total}</small></button>`;
+    }).join("");
+    $$('[data-region]').forEach((button) => button.addEventListener("click", () => inspectRegion(button.dataset.region)));
   }
 
-  function completedSet(id) {
-    if (!state.completed[id]) state.completed[id] = [];
-    return new Set(state.completed[id]);
-  }
-
-  function loadProgress() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(state.data.storage_key));
-      state.completed = saved?.completed && typeof saved.completed === "object" ? saved.completed : {};
-      state.achievements = Array.isArray(saved?.achievements) ? saved.achievements : [];
-    } catch (_) {
-      state.completed = {};
-      state.achievements = [];
-    }
-  }
-
-  function saveProgress() {
-    localStorage.setItem(state.data.storage_key, JSON.stringify({
-      completed: state.completed,
-      achievements: state.achievements,
-    }));
-  }
-
-  function showScreen(name) {
-    $$("[data-screen]").forEach((screen) => {
-      screen.hidden = screen.dataset.screen !== name;
-    });
-  }
-
-  function progressFor(item) {
-    const done = completedSet(item.id).size;
-    return {done, total: item.steps.length, ratio: done / item.steps.length};
-  }
-
-  function constructionStage(item) {
-    const {ratio} = progressFor(item);
-    if (ratio === 0) return {id: "surveyed", label: "Site surveyed"};
-    if (ratio < 0.35) return {id: "foundation", label: "Foundation laid"};
-    if (ratio < 0.7) return {id: "framing", label: "Structure rising"};
-    if (ratio < 1) return {id: "commissioning", label: "Commissioning"};
-    return {id: "online", label: "ONLINE"};
-  }
-
-  function renderLandmarks() {
-    const holder = $("[data-world-landmarks]");
-    const fallbackSlots = [
-      {x: 3, y: 43, width: 31, height: 45},
-      {x: 64, y: 39, width: 35, height: 46},
-      {x: 35, y: 12, width: 26, height: 30},
-      {x: 36, y: 62, width: 25, height: 30},
-    ];
-    holder.innerHTML = state.data.missions.map((item, index) => `
-      <button class="pc-landmark" type="button" data-mission-id="${escapeText(item.id)}" data-stage="surveyed">
-        <span class="pc-landmark__flag">${escapeText(item.map?.flag || item.course.split("|")[0].trim())}</span>
-        <strong>${escapeText(item.landmark)}</strong>
-        <span data-landmark-state>Site surveyed</span>
-        <span class="pc-landmark__meter"><i data-landmark-meter></i></span>
-      </button>
-    `).join("");
-    $$('[data-mission-id]').forEach((button, index) => {
-      const item = state.data.missions[index];
-      const slot = {...fallbackSlots[index % fallbackSlots.length], ...(item.map || {})};
-      button.style.left = `${Number(slot.x)}%`;
-      button.style.top = `${Number(slot.y)}%`;
-      button.style.width = `${Number(slot.width)}%`;
-      button.style.height = `${Number(slot.height)}%`;
-    });
-  }
-
-  function renderOverworld() {
-    for (const item of state.data.missions) {
-      const landmark = $(`[data-mission-id="${item.id}"]`);
-      const progress = progressFor(item);
-      const stage = constructionStage(item);
-      landmark.dataset.stage = stage.id;
-      landmark.querySelector("[data-landmark-state]").textContent = `${stage.label} · ${progress.done}/${progress.total}`;
-      landmark.querySelector("[data-landmark-meter]").style.width = `${Math.round(progress.ratio * 100)}%`;
-      landmark.setAttribute("aria-label", `${item.landmark}: ${stage.label}, ${progress.done} of ${progress.total} steps completed`);
-    }
-
-    const completedWorlds = state.data.missions.filter((item) => progressFor(item).ratio === 1).length;
-    const portal = $("[data-world-portal]");
-    portal.classList.toggle("is-revealed", completedWorlds > 0);
-    portal.querySelector("strong").textContent = completedWorlds > 0 ? "New route detected" : "Next world";
-    portal.querySelector("small").textContent = completedWorlds > 0
-      ? "A completed project has revealed another edge of PC ENG World."
-      : "Complete a project to reveal a new route.";
-
-    $("[data-achievement-count]").textContent = state.achievements.length;
-    $("[data-latest-achievement]").textContent = state.achievements.at(-1)?.title || "No accomplishments recorded yet.";
-  }
-
-  function inspectMission(id) {
-    const item = mission(id);
-    const progress = progressFor(item);
-    const stage = constructionStage(item);
-    state.selectedMissionId = id;
-    $("[data-world-heading]").textContent = item.landmark;
-    $("[data-world-summary]").textContent = `${item.summary} Current stage: ${stage.label}.`;
-    $("[data-world-actions]").innerHTML = `
-      <button type="button" data-enter-mission="${escapeText(item.id)}">Enter mission route</button>
-      <span>${progress.done} of ${progress.total} steps complete</span>
-    `;
-    $("[data-enter-mission]").addEventListener("click", () => openMission(id));
-    announce(`${item.landmark} selected. ${stage.label}.`);
-  }
-
-  function stepState(item, index) {
-    const done = completedSet(item.id);
-    if (done.has(item.steps[index].id)) return "complete";
-    if (index === 0 || done.has(item.steps[index - 1].id)) return "current";
-    return "locked";
-  }
-
-  function characterFor(item, index) {
-    const characterId = item.characters[Math.min(index, item.characters.length - 1)];
-    return state.data.characters[characterId];
+  function inspectRegion(track) {
+    const region = state.course.regions.find((item) => item.track === track);
+    const item = mission(region.mission_id); state.mission = item;
+    $$('[data-region]').forEach((button) => button.classList.toggle("is-selected", button.dataset.region === track));
+    $("[data-region-title]").textContent = region.title;
+    $("[data-region-summary]").textContent = item.summary;
+    $("[data-region-count]").textContent = item.steps.length;
+    $("[data-region-status]").textContent = stage(item);
+    const featured = state.data.missions.find((m) => m.featured && m.course_id === state.course.id && m.region_id === track);
+    $("[data-region-actions]").innerHTML = `<button type="button" data-enter-route="${text(item.id)}">Enter region</button>${featured ? `<button class="pc-secondary" type="button" data-enter-route="${text(featured.id)}">Featured project: ${text(featured.title)}</button>` : ""}`;
+    $$('[data-enter-route]').forEach((button) => button.addEventListener("click", () => openMission(button.dataset.enterRoute)));
   }
 
   function openMission(id) {
-    const item = mission(id);
-    state.selectedMissionId = id;
-    const firstIncomplete = item.steps.findIndex((_, index) => stepState(item, index) === "current");
-    state.selectedStep = firstIncomplete >= 0 ? firstIncomplete : item.steps.length - 1;
-    showScreen("mission");
-    renderMission();
-    announce(`${item.title} opened. Step ${state.selectedStep + 1} selected.`);
+    state.mission = mission(id); state.page = 0; state.selected = 0;
+    show("mission"); renderMission(); say(`${state.mission.title} route opened.`);
   }
 
   function renderMission() {
-    const item = mission(state.selectedMissionId);
-    const progress = progressFor(item);
-    const art = $("[data-mission-art]");
-    if (item.art?.src) {
-      $("[data-mission-art-image]").src = item.art.src;
-      $("[data-mission-art-image]").alt = item.art.alt || `${item.landmark} mission graphic`;
-      art.hidden = false;
-    } else {
-      art.hidden = true;
-    }
-    $("[data-mission-course]").textContent = item.course;
+    const item = state.mission; const p = progress(item); const maxPage = Math.max(0, Math.ceil(item.steps.length / PAGE_SIZE) - 1);
+    state.page = Math.min(state.page, maxPage);
+    const start = state.page * PAGE_SIZE; const visible = item.steps.slice(start, start + PAGE_SIZE);
+    $("[data-mission-course]").textContent = `${item.course} · ${item.featured ? "FEATURED PROJECT" : "REGION ROUTE"}`;
     $("[data-mission-title]").textContent = item.title;
-    $("[data-mission-summary]").textContent = item.summary;
-    $("[data-mission-fraction]").textContent = `${progress.done} / ${progress.total}`;
-
-    let previousPhase = null;
-    $("[data-step-route]").innerHTML = item.steps.map((step, index) => {
-      const currentState = stepState(item, index);
-      const phaseHeading = step.phase !== previousPhase
-        ? `<li class="pc-route-phase"><span>${escapeText(step.phase)}</span></li>`
-        : "";
-      previousPhase = step.phase;
-      return `
-        ${phaseHeading}
-        <li>
-          <button type="button" data-step-index="${index}" data-state="${currentState}" ${currentState === "locked" ? "disabled" : ""} aria-current="${index === state.selectedStep ? "step" : "false"}">
-            <span class="pc-step-number">${index + 1}</span>
-            <span class="pc-step-copy">
-              <small>${escapeText(step.classroom)}</small>
-              <strong>${escapeText(step.title)}</strong>
-              <span>${escapeText(step.description)}</span>
-            </span>
-            <span class="pc-step-state">${currentState === "complete" ? "Open again" : currentState === "current" ? "Open lesson" : "Locked"}</span>
-          </button>
-        </li>`;
+    $("[data-mission-fraction]").textContent = `${p.done} / ${p.total}`;
+    const image = $("[data-mission-art-image]"); const fallback = $("[data-inner-fallback]");
+    if (item.art?.src) { image.src = item.art.src; image.alt = item.art.alt || item.title; image.hidden = false; fallback.hidden = true; }
+    else { image.hidden = true; fallback.hidden = false; }
+    const coordinates = visible.map((_, index) => routeSlots[index]);
+    $("[data-inner-path]").setAttribute("d", coordinates.length ? `M ${coordinates.map(([x,y]) => `${x*10},${y*6.1}`).join(" L ")}` : "");
+    $("[data-route-nodes]").innerHTML = visible.map((step, index) => {
+      const absolute = start + index; const [x, y] = routeSlots[index]; const done = exploredSet(item.id).has(step.id);
+      return `<button class="pc-route-node" type="button" data-step="${absolute}" data-done="${done}" style="--x:${x};--y:${y}" aria-label="Step ${absolute + 1}: ${text(step.title)}"><span>${done ? "✓" : absolute + 1}</span><strong>${text(step.title)}</strong></button>`;
     }).join("");
-
-    $$("[data-step-index]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.selectedStep = Number(button.dataset.stepIndex);
-        window.location.assign(item.steps[state.selectedStep].href);
-      });
-    });
-    renderComms();
+    $$('[data-step]').forEach((button) => button.addEventListener("click", () => selectStep(Number(button.dataset.step))));
+    $("[data-route-previous]").disabled = state.page === 0;
+    $("[data-route-next]").disabled = state.page === maxPage;
+    $("[data-route-chapter]").textContent = `Route section ${state.page + 1} of ${maxPage + 1}`;
+    selectStep(Math.min(start, item.steps.length - 1));
   }
 
-  function renderComms() {
-    const item = mission(state.selectedMissionId);
-    const step = item.steps[state.selectedStep];
-    const currentState = stepState(item, state.selectedStep);
-    const character = characterFor(item, state.selectedStep);
-    $("[data-character-avatar]").textContent = character.avatar;
-    $("[data-character-name]").textContent = character.name;
-    $("[data-character-role]").textContent = character.role;
-    $("[data-character-line]").textContent = character.line;
-
-    const completeButton = currentState === "current"
-      ? `<button type="button" data-complete-step>Simulate accomplishment</button>`
-      : currentState === "complete"
-        ? `<span class="pc-complete-label">Accomplishment recorded</span>`
-        : `<span>Complete the previous step first.</span>`;
-
-    $("[data-step-actions]").innerHTML = `
-      <a href="${escapeText(step.href)}">Open lesson</a>
-      ${completeButton}
-    `;
-    $("[data-complete-step]")?.addEventListener("click", completeSelectedStep);
+  function selectStep(index) {
+    state.selected = index; const item = state.mission; const step = item.steps[index]; if (!step) return;
+    $$('[data-step]').forEach((button) => button.classList.toggle("is-selected", Number(button.dataset.step) === index));
+    $("[data-step-title]").textContent = `${index + 1}. ${step.title}`;
+    $("[data-step-description]").textContent = step.description;
+    $("[data-step-source]").textContent = step.phase;
+    const done = exploredSet(item.id).has(step.id);
+    $("[data-step-actions]").innerHTML = `<a href="${text(step.href)}">Open lesson</a><button type="button" data-mark-explored ${done ? "disabled" : ""}>${done ? "Explored ✓" : "Mark explored"}</button>`;
+    $("[data-mark-explored]")?.addEventListener("click", markExplored);
   }
 
-  function completeSelectedStep() {
-    const item = mission(state.selectedMissionId);
-    const step = item.steps[state.selectedStep];
-    if (stepState(item, state.selectedStep) !== "current") return;
-    const done = completedSet(item.id);
-    done.add(step.id);
-    state.completed[item.id] = [...done];
-    state.achievements.push({
-      id: `${item.id}-${step.id}`,
-      title: step.title,
-      world: item.landmark,
-      detail: step.classroom,
-    });
-    saveProgress();
-    renderOverworld();
-
-    if (done.size === item.steps.length) {
-      showCutscene(item);
-      renderMission();
-      return;
-    }
-    state.selectedStep += 1;
-    renderMission();
-    announce(`${step.title} recorded. Step ${state.selectedStep + 1} is now available.`);
+  function markExplored() {
+    const item = state.mission; const step = item.steps[state.selected]; const done = exploredSet(item.id);
+    if (done.has(step.id)) return; done.add(step.id); state.explored[item.id] = [...done];
+    state.achievements.push({title: step.title, world: item.title}); save();
+    $("[data-achievement-count]").textContent = state.achievements.length; renderMission(); say(`${step.title} added to the field record.`);
   }
 
-  function showCutscene(item) {
-    const cutscene = $("[data-cutscene]");
-    $("[data-cutscene-title]").textContent = `${item.landmark} online`;
-    $("[data-cutscene-copy]").textContent = item.completion_line;
-    $("[data-cutscene-reward]").textContent = `Achievement unlocked: ${item.achievement}`;
-    cutscene.hidden = false;
-    announce(`${item.title} completed. ${item.achievement} unlocked.`);
+  function renderLog() {
+    $("[data-achievement-grid]").innerHTML = state.achievements.length ? state.achievements.slice().reverse().map((a) => `<article><span>◆</span><div><strong>${text(a.title)}</strong><small>${text(a.world)}</small></div></article>`).join("") : "<p>No explored notes yet. Choose a world and begin a route.</p>";
   }
 
-  function renderAchievements() {
-    const grid = $("[data-achievement-grid]");
-    grid.innerHTML = state.achievements.length
-      ? state.achievements.slice().reverse().map((item) => `
-          <article>
-            <span aria-hidden="true">◆</span>
-            <div><strong>${escapeText(item.title)}</strong><small>${escapeText(item.world)} · ${escapeText(item.detail)}</small></div>
-          </article>`).join("")
-      : "<p>No accomplishments recorded. Enter a mission and complete the first available step.</p>";
-  }
-
-  function installControls() {
-    $$("[data-mission-id]").forEach((button) => button.addEventListener("click", () => inspectMission(button.dataset.missionId)));
-    $("[data-overworld-home]").addEventListener("click", () => {
-      showScreen("overworld");
-      renderOverworld();
-      inspectMission(state.selectedMissionId || state.data.missions[0].id);
-      announce("Returned to PC ENG World.");
-    });
-    $("[data-achievement-log]").addEventListener("click", () => {
-      renderAchievements();
-      showScreen("log");
-      announce(`${state.achievements.length} accomplishments recorded in this browser.`);
-    });
-    $("[data-close-cutscene]").addEventListener("click", () => {
-      $("[data-cutscene]").hidden = true;
-      showScreen("overworld");
-      renderOverworld();
-      inspectMission(state.selectedMissionId || state.data.missions[0].id);
-    });
-    $("[data-reset-pilot]").addEventListener("click", () => {
-      if (!window.confirm("Reset this browser-local pilot progress?")) return;
-      state.completed = {};
-      state.achievements = [];
-      saveProgress();
-      showScreen("overworld");
-      renderOverworld();
-      inspectMission(state.data.missions[0].id);
-      announce("Pilot progress reset.");
-    });
+  function install() {
+    $("[data-overworld-home]").addEventListener("click", () => selectCourse(state.course.id));
+    $("[data-back-to-world]").addEventListener("click", () => selectCourse(state.course.id));
+    $("[data-achievement-log]").addEventListener("click", () => { renderLog(); show("log"); });
+    $("[data-route-previous]").addEventListener("click", () => { state.page--; renderMission(); });
+    $("[data-route-next]").addEventListener("click", () => { state.page++; renderMission(); });
+    $("[data-reset-pilot]").addEventListener("click", () => { if (!confirm("Reset browser-local exploration?")) return; state.explored = {}; state.achievements = []; save(); renderLog(); $("[data-achievement-count]").textContent = "0"; });
   }
 
   async function init() {
     try {
-      const response = await fetch(root.dataset.manifest);
-      if (!response.ok) throw new Error(`Manifest returned ${response.status}`);
-      state.data = await response.json();
-      loadProgress();
-      renderLandmarks();
-      installControls();
-      renderOverworld();
-      inspectMission(state.data.missions[0].id);
-      root.classList.add("is-ready");
-    } catch (error) {
-      root.classList.add("has-error");
-      announce("PC ENG World could not load. Use the normal course links instead.");
-      console.error("PC ENG World pilot failed", error);
-    }
+      const response = await fetch(root.dataset.manifest); if (!response.ok) throw new Error(response.status);
+      state.data = await response.json(); load(); install(); $("[data-achievement-count]").textContent = state.achievements.length;
+      selectCourse(state.data.courses[0].id); root.classList.add("is-ready");
+    } catch (error) { root.classList.add("has-error"); say("The game map could not load. Use the normal course navigation."); console.error(error); }
   }
-
   init();
 })();

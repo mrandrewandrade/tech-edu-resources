@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.json"
 SCRIPT = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.js"
 WORLD_ART = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-overworld-v2.png"
+STAMP_ART = ROOT / "site" / "assets" / "pc-eng-world" / "stamp-forge-inner-world-v1.png"
+GAME_FILE = ROOT / "site" / "assets" / "pc-eng-world" / "game-worlds.yml"
 GENERATOR = ROOT / "scripts" / "build_pc_eng_world.py"
 
 
@@ -15,18 +17,21 @@ class PcEngWorldPilotTests(unittest.TestCase):
     def setUpClass(cls):
         cls.payload = json.loads(DATA.read_text(encoding="utf-8"))
 
-    def test_two_classroom_grounded_missions_exist(self):
-        self.assertEqual(2, self.payload["version"])
-        self.assertIn("site/**/*.qmd", self.payload["generated_from"])
+    def test_complete_generated_world_exists(self):
+        self.assertEqual(3, self.payload["version"])
+        self.assertEqual(250, self.payload["stats"]["unique_notes"])
+        self.assertEqual(15, self.payload["stats"]["regions"])
+        self.assertEqual({"design-fabrication", "tej"}, {course["id"] for course in self.payload["courses"]})
         missions = {mission["id"]: mission for mission in self.payload["missions"]}
-        self.assertEqual({"stamp-forge", "circuit-foundry"}, set(missions))
+        self.assertIn("stamp-forge", missions)
+        self.assertIn("circuit-foundry", missions)
         self.assertIn("TAS", missions["stamp-forge"]["course"])
         self.assertIn("TEJ", missions["circuit-foundry"]["course"])
 
     def test_steps_are_unique_and_link_to_real_site_sources(self):
-        seen = set()
         for mission in self.payload["missions"]:
-            self.assertGreaterEqual(len(mission["steps"]), 5)
+            seen = set()
+            self.assertGreaterEqual(len(mission["steps"]), 1)
             for step in mission["steps"]:
                 self.assertNotIn(step["id"], seen)
                 seen.add(step["id"])
@@ -64,20 +69,23 @@ class PcEngWorldPilotTests(unittest.TestCase):
         for mission in missions.values():
             self.assertTrue(all(step.get("phase") for step in mission["steps"]))
 
-    def test_stamp_forge_has_real_project_art(self):
+    def test_stamp_forge_has_approved_inner_world_art(self):
         mission = next(item for item in self.payload["missions"] if item["id"] == "stamp-forge")
-        self.assertIn("onshape-reference-proof.jpg", mission["art"]["src"])
+        self.assertIn("stamp-forge-inner-world-v1.png", mission["art"]["src"])
         art = (ROOT / "site" / "learning-worlds" / mission["art"]["src"]).resolve()
         self.assertTrue(art.exists(), art)
+        self.assertEqual(STAMP_ART.resolve(), art)
 
     def test_manifest_is_built_by_a_checked_in_generator(self):
         self.assertTrue(GENERATOR.exists())
+        self.assertTrue(GAME_FILE.exists())
         script = GENERATOR.read_text(encoding="utf-8")
-        self.assertIn("learning-world", script)
+        self.assertIn("learning-graph.json", script)
+        self.assertIn("game-worlds.yml", script)
 
     def test_unlocked_route_nodes_open_their_lesson(self):
         script = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn("window.location.assign(item.steps[state.selectedStep].href)", script)
+        self.assertIn('href="${text(step.href)}"', script)
 
     def test_low_poly_overworld_art_is_packaged(self):
         self.assertTrue(WORLD_ART.exists())

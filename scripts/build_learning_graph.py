@@ -80,6 +80,95 @@ TERM_STRANDS = {
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 HTML_LINK = re.compile(r"\bhref\s*=\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
 
+COURSE_ROOTS = {
+    "design-fabrication": "design-fabrication",
+    "tej3-4": "tej",
+}
+
+
+def inferred_track(source: str, course_id: str) -> str:
+    """Place unsequenced notes in the closest existing course strand."""
+    path = source.lower()
+    if course_id == "design-fabrication":
+        if "culture-land" in path:
+            return "culture-land"
+        if "/emotions/" in path:
+            return "emotions-visual-communication"
+        if "accessible-design" in path:
+            return "accessible-design"
+        if "logo-design" in path or "02-digital-design" in path:
+            return "logo-design"
+        if "design-process" in path or "01-nice-design-process" in path:
+            return "design-process"
+        if "advanced-making" in path or "cad-parametric" in path or "04-3d-printing" in path:
+            return "advanced-making"
+        if "tools/" in path or "hand-tools" in path:
+            return "fabrication-tools"
+        return "fabrication-tools"
+    if "linux-operating-systems" in path:
+        return "linux-operating-systems"
+    if "/networking/" in path:
+        return "networking"
+    if "/computer-systems/" in path:
+        return "computer-systems"
+    if "computational-engineering" in path or "/capstone/platform/" in path:
+        return "programming-interfacing"
+    if "/portfolio/" in path or "/capstone/" in path or "/curriculum/" in path:
+        return "portfolio"
+    return "circuits-electronics"
+
+
+def all_course_notes(manifest_lessons: list[dict]) -> list[dict]:
+    """Keep authored sequences, then add every other public course note."""
+    lessons = list(manifest_lessons)
+    known = {item["source"] for item in lessons}
+    track_examples = {}
+    for item in lessons:
+        track_examples.setdefault((item["course_id"], item["track_id"]), item)
+    next_order = {}
+    for item in lessons:
+        key = (item["course_id"], item["track_id"])
+        next_order[key] = max(next_order.get(key, 0), int(item["lesson_order"]))
+
+    sequence_index = len(lessons)
+    for root, course_id in COURSE_ROOTS.items():
+        for path in sorted((SITE / root).rglob("*.qmd")):
+            source = path.relative_to(SITE).as_posix()
+            if source in known or "_site" in path.parts:
+                continue
+            metadata = read_front_matter(path)
+            if metadata.get("learning-world") is False:
+                continue
+            track_id = inferred_track(source, course_id)
+            example = track_examples[(course_id, track_id)]
+            key = (course_id, track_id)
+            next_order[key] = next_order.get(key, 0) + 1
+            sequence_index += 1
+            title = str(metadata.get("title") or path.stem.replace("-", " ").title())
+            summary = str(
+                metadata.get("description")
+                or metadata.get("subtitle")
+                or f"Open {title} and continue this learning route."
+            )
+            lessons.append(
+                {
+                    **example,
+                    "lesson_order": next_order[key],
+                    "route": "/commons/" + str(PurePosixPath(source).with_suffix(".html")),
+                    "source": source,
+                    "title": title,
+                    "summary": summary,
+                    "resources": [],
+                    "previous_route": None,
+                    "next_route": None,
+                    "next_starts_new_track": False,
+                    "sequence_index": sequence_index,
+                    "auto_discovered": True,
+                }
+            )
+            known.add(source)
+    return lessons
+
 
 def stable_id(kind: str, *parts: str) -> str:
     value = "-".join(parts).lower()
@@ -148,7 +237,7 @@ def resolve_internal_source(source: str, raw_target: str) -> str | None:
 
 def build_graph() -> dict:
     manifest = json.loads(SEQUENCE.read_text(encoding="utf-8"))
-    lessons = manifest.get("lessons", [])
+    lessons = all_course_notes(manifest.get("lessons", []))
     if not lessons:
         raise ValueError("Course sequence does not contain lessons")
 
@@ -260,6 +349,18 @@ def build_graph() -> dict:
         if next_route and next_route in route_ids:
             add_edge(current_id, route_ids[next_route], "sequence")
 
+        # Auto-discovered notes still form a readable linear route inside their
+        # region, while explicit hyperlinks add the web-like shortcuts.
+        if lesson.get("auto_discovered"):
+            same_track = [
+                item for item in lessons
+                if item["course_id"] == lesson["course_id"] and item["track_id"] == lesson["track_id"]
+            ]
+            same_track.sort(key=lambda item: (item["lesson_order"], item["source"]))
+            position = next((i for i, item in enumerate(same_track) if item["source"] == lesson["source"]), -1)
+            if position > 0:
+                add_edge(source_ids[same_track[position - 1]["source"]], current_id, "sequence")
+
         source_path = SITE / lesson["source"]
         if not source_path.exists():
             continue
@@ -274,7 +375,7 @@ def build_graph() -> dict:
             raise ValueError(f"Unknown graph edge endpoint: {edge}")
 
     return {
-        "version": 1,
+        "version": 2,
         "title": "Technology Commons Learning Web",
         "subtitle": "Expand a route, follow a quest path, or discover where ideas connect.",
         "storage_key": "technology-commons-learning-web-v1",

@@ -1,31 +1,25 @@
-# PC ENG World note metadata
+# PC ENG World authoring
 
 `pc-eng-world.json` is generated. Do not edit it by hand.
 
-To add a note at the end of an existing inner-world route, the only required line is:
+Every `.qmd` file inside `site/design-fabrication/` and `site/tej3-4/` is automatically added to the learning graph and then to a game region. Adding a normal course note is enough to make the world grow on the next Quarto render.
 
-```yaml
-learning-world: stamp-forge
-```
+Edit `game-worlds.yml` to change:
 
-The parent folder becomes the phase label and the note appears after specifically ordered notes. To control its position and labels, use the expanded form:
+- course-world and region names;
+- map positions;
+- colours and landmarks;
+- custom region artwork;
+- which authored project missions are featured.
 
-```yaml
-learning-world:
-  mission: stamp-forge
-  phase: Current fabrication missions
-  classroom: "3.4"
-  order: 120
-```
+The existing `learning-world` front matter remains useful for carefully authored project routes such as `stamp-forge` and `circuit-foundry`. Those routes may cross several regions while the automatic regional routes continue to cover every note.
 
-The generator reads the note's existing `title` and `description`, converts the `.qmd` path to its rendered `.html` link, and places the note in order. The currently defined mission IDs are `stamp-forge` and `circuit-foundry`.
-
-To make a new overworld location, add a `define` block to one note in the new mission. Use the existing definitions in `logo-stamp-mission.qmd` and `automotive-relay-trainer.qmd` as examples. The `map` values are percentages of the overworld image. Optional `art.src` and `art.alt` add a mission-route graphic.
-
-Run:
+Run the complete generation chain with:
 
 ```sh
+python scripts/course_notes.py generate
+python scripts/build_learning_graph.py
 python scripts/build_pc_eng_world.py
 ```
 
-The normal Quarto pre-render runs this automatically.
+The normal Quarto pre-render runs those steps in the correct order automatically.
