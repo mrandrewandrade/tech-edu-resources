@@ -4,7 +4,7 @@
   if (!root) return;
   const $ = (selector) => root.querySelector(selector);
   const $$ = (selector) => [...root.querySelectorAll(selector)];
-  const state = {data: null, course: null, mission: null, page: 0, selected: 0, explored: {}, achievements: []};
+  const state = {data: null, mission: null, page: 0, selected: 0, explored: {}, achievements: []};
   const PAGE_SIZE = 8;
   const routeSlots = [
     [9, 78], [22, 61], [35, 73], [47, 50], [60, 60], [70, 35], [82, 46], [91, 20]
@@ -14,7 +14,6 @@
   function say(message) { $("[data-world-status]").textContent = message; }
   function show(name) { $$('[data-screen]').forEach((el) => { el.hidden = el.dataset.screen !== name; }); }
   function mission(id) { return state.data.missions.find((item) => item.id === id); }
-  function course(id) { return state.data.courses.find((item) => item.id === id); }
   function exploredSet(id) { if (!state.explored[id]) state.explored[id] = []; return new Set(state.explored[id]); }
   function load() {
     try { const saved = JSON.parse(localStorage.getItem(state.data.storage_key)); state.explored = saved?.explored || {}; state.achievements = saved?.achievements || []; }
@@ -24,46 +23,41 @@
   function progress(item) { const done = exploredSet(item.id).size; return {done, total: item.steps.length, ratio: item.steps.length ? done / item.steps.length : 0}; }
   function stage(item) { const ratio = progress(item).ratio; return ratio === 1 ? "MASTERED" : ratio > .5 ? "IN PROGRESS" : ratio > 0 ? "DISCOVERED" : "UNEXPLORED"; }
 
-  function renderCourseTabs() {
-    $("[data-course-tabs]").innerHTML = state.data.courses.map((item) =>
-      `<button type="button" data-course="${text(item.id)}" aria-pressed="${item.id === state.course.id}"><b>${text(item.short)}</b><span>${text(item.title)}</span></button>`
-    ).join("");
-    $$('[data-course]').forEach((button) => button.addEventListener("click", () => selectCourse(button.dataset.course)));
-  }
-
-  function selectCourse(id) {
-    state.course = course(id);
-    root.style.setProperty("--world-accent", state.course.colour);
-    $("[data-overworld-title]").textContent = state.course.title;
-    $("[data-overworld-summary]").textContent = state.course.summary;
-    renderCourseTabs();
+  function openWorld() {
+    const world = state.data.world;
+    root.style.setProperty("--world-accent", world.colour);
+    $("[data-overworld-title]").textContent = world.title;
+    $("[data-overworld-summary]").textContent = world.summary;
+    const map = $("[data-overworld-map]");
+    map.style.backgroundImage = `linear-gradient(#0c172633,#0c172655), url('${world.art.src}')`;
+    map.setAttribute("aria-label", world.art.alt);
     renderRegions();
-    inspectRegion(state.course.regions[0].track);
+    inspectRegion(world.regions[0].id);
     show("overworld");
-    say(`${state.course.title} opened. ${state.course.regions.length} regions available.`);
+    say(`${world.title} opened. ${world.regions.length} regions available.`);
   }
 
   function renderRegions() {
-    const regions = state.course.regions;
+    const regions = state.data.world.regions;
     const points = regions.map((r) => `${r.x * 10},${r.y * 5.6}`);
     $("[data-overworld-path]").setAttribute("d", points.length ? `M ${points.join(" L ")}` : "");
     $("[data-region-landmarks]").innerHTML = regions.map((region, index) => {
       const item = mission(region.mission_id); const p = progress(item);
-      return `<button class="pc-region" type="button" data-region="${text(region.track)}" style="--x:${region.x};--y:${region.y}" aria-label="${text(region.title)}, ${region.note_count} notes">
-        <span class="pc-region__marker">${index + 1}</span><strong>${text(region.title)}</strong><small>${p.done}/${p.total}</small></button>`;
+      return `<button class="pc-region" type="button" data-region="${text(region.id)}" style="--x:${region.x};--y:${region.y}" aria-label="${text(region.title)}, ${region.note_count} notes">
+        <span class="pc-region__marker">${text(region.symbol || "◆")}</span><strong>${text(region.title)}</strong><small>${p.done}/${p.total}</small></button>`;
     }).join("");
     $$('[data-region]').forEach((button) => button.addEventListener("click", () => inspectRegion(button.dataset.region)));
   }
 
   function inspectRegion(track) {
-    const region = state.course.regions.find((item) => item.track === track);
+    const region = state.data.world.regions.find((item) => item.id === track);
     const item = mission(region.mission_id); state.mission = item;
     $$('[data-region]').forEach((button) => button.classList.toggle("is-selected", button.dataset.region === track));
     $("[data-region-title]").textContent = region.title;
     $("[data-region-summary]").textContent = item.summary;
     $("[data-region-count]").textContent = item.steps.length;
     $("[data-region-status]").textContent = stage(item);
-    const featured = state.data.missions.find((m) => m.featured && m.course_id === state.course.id && m.region_id === track);
+    const featured = state.data.missions.find((m) => m.featured && m.region_id === track);
     $("[data-region-actions]").innerHTML = `<button type="button" data-enter-route="${text(item.id)}">Enter region</button>${featured ? `<button class="pc-secondary" type="button" data-enter-route="${text(featured.id)}">Featured project: ${text(featured.title)}</button>` : ""}`;
     $$('[data-enter-route]').forEach((button) => button.addEventListener("click", () => openMission(button.dataset.enterRoute)));
   }
@@ -119,8 +113,8 @@
   }
 
   function install() {
-    $("[data-overworld-home]").addEventListener("click", () => selectCourse(state.course.id));
-    $("[data-back-to-world]").addEventListener("click", () => selectCourse(state.course.id));
+    $("[data-overworld-home]").addEventListener("click", openWorld);
+    $("[data-back-to-world]").addEventListener("click", openWorld);
     $("[data-achievement-log]").addEventListener("click", () => { renderLog(); show("log"); });
     $("[data-route-previous]").addEventListener("click", () => { state.page--; renderMission(); });
     $("[data-route-next]").addEventListener("click", () => { state.page++; renderMission(); });
@@ -131,7 +125,7 @@
     try {
       const response = await fetch(root.dataset.manifest); if (!response.ok) throw new Error(response.status);
       state.data = await response.json(); load(); install(); $("[data-achievement-count]").textContent = state.achievements.length;
-      selectCourse(state.data.courses[0].id); root.classList.add("is-ready");
+      openWorld(); root.classList.add("is-ready");
     } catch (error) { root.classList.add("has-error"); say("The game map could not load. Use the normal course navigation."); console.error(error); }
   }
   init();

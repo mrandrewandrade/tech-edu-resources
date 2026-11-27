@@ -18,15 +18,16 @@ class PcEngWorldPilotTests(unittest.TestCase):
         cls.payload = json.loads(DATA.read_text(encoding="utf-8"))
 
     def test_complete_generated_world_exists(self):
-        self.assertEqual(3, self.payload["version"])
+        self.assertEqual(4, self.payload["version"])
         self.assertEqual(250, self.payload["stats"]["unique_notes"])
-        self.assertEqual(15, self.payload["stats"]["regions"])
-        self.assertEqual({"design-fabrication", "tej"}, {course["id"] for course in self.payload["courses"]})
+        self.assertEqual(6, self.payload["stats"]["regions"])
+        self.assertEqual("PC ENG World", self.payload["world"]["title"])
+        self.assertNotIn("courses", self.payload)
         missions = {mission["id"]: mission for mission in self.payload["missions"]}
         self.assertIn("stamp-forge", missions)
         self.assertIn("circuit-foundry", missions)
-        self.assertIn("TAS", missions["stamp-forge"]["course"])
-        self.assertIn("TEJ", missions["circuit-foundry"]["course"])
+        self.assertEqual("PC ENG World", missions["stamp-forge"]["course"])
+        self.assertEqual("PC ENG World", missions["circuit-foundry"]["course"])
 
     def test_steps_are_unique_and_link_to_real_site_sources(self):
         for mission in self.payload["missions"]:

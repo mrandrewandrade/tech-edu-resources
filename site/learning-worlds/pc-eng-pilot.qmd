@@ -1,7 +1,7 @@
 ---
 title: "PC ENG World"
 subtitle: "Every note becomes a place. Every project becomes a route."
-description: "A generated game world for all Design and Fabrication and Computer Engineering course notes."
+description: "A generated game world where notes and projects become reusable places and routes."
 page-layout: full
 toc: false
 body-classes: "pc-eng-world-page"
@@ -12,8 +12,8 @@ format:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=5">
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=5">
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=6">
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=6">
 
 <header class="pc-world-topbar">
   <div class="pc-world-brand"><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
@@ -27,10 +27,9 @@ format:
 
 <section class="pc-screen pc-overworld" data-screen="overworld">
   <header class="pc-screen-heading">
-    <p class="pc-kicker">SELECT WORLD</p>
+    <p class="pc-kicker">PC ENG OVERWORLD</p>
     <h1 data-overworld-title>PC ENG World</h1>
-    <p data-overworld-summary>Choose a course world, then choose a region.</p>
-    <div class="pc-course-tabs" data-course-tabs></div>
+    <p data-overworld-summary>Choose a place by what you want to do.</p>
   </header>
   <div class="pc-overworld-stage">
     <div class="pc-overworld-map" data-overworld-map>
@@ -84,5 +83,5 @@ format:
 
 <noscript>JavaScript is required for the game map. All lessons remain available through the normal course navigation.</noscript>
 </main>
-<script src="../assets/pc-eng-world/pc-eng-world.js?v=5" defer></script>
+<script src="../assets/pc-eng-world/pc-eng-world.js?v=6" defer></script>
 ```

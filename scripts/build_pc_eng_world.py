@@ -91,43 +91,46 @@ def build_payload() -> dict[str, Any]:
     authored = explicit_missions(settings)
     featured_config = game.get("featured_missions", {})
 
-    courses, missions, represented_sources = [], [], set()
-    for course_id, course_config in game.get("courses", {}).items():
-        course_regions = []
-        for index, region in enumerate(course_config.get("regions", []), start=1):
-            track_id = str(region["track"])
-            lessons = [node for node in lesson_nodes if node["course"] == course_id and node["track"] == track_id]
-            lessons.sort(key=lambda node: (node.get("order", 1000), node.get("sequence_index", 1000), node["source"]))
-            steps = []
-            for lesson in lessons:
-                represented_sources.add(lesson["source"])
-                steps.append({
-                    "id": lesson["id"], "phase": track_nodes[track_id]["title"], "classroom": "Course note",
-                    "title": lesson["title"], "description": lesson["summary"], "href": lesson["href"],
-                    "source": lesson["source"],
-                })
-            mission_id = f"region-{course_id}-{track_id}"
-            mission = {
-                "id": mission_id, "course_id": course_id, "region_id": track_id,
-                "course": course_config["course"], "title": region["title"], "landmark": region["landmark"],
-                "summary": track_nodes[track_id]["summary"], "achievement": f"{region['title']} route complete",
-                "completion_line": f"{region['title']} is now part of your explored world.",
-                "characters": settings.get("default_characters", []),
-                "map": {"x": region.get("x", 10 + index * 9), "y": region.get("y", 50)},
-                "art": region.get("art"), "steps": steps, "featured": False,
-            }
-            missions.append(mission)
-            course_regions.append({**region, "mission_id": mission_id, "note_count": len(steps)})
-        courses.append({"id": course_id, **course_config, "regions": course_regions})
+    missions, represented_sources, regions = [], set(), []
+    for index, region in enumerate(game.get("regions", []), start=1):
+        lessons = []
+        for source in region.get("sources", []):
+            allowed_tracks = set(source.get("tracks", []))
+            source_lessons = [
+                node for node in lesson_nodes
+                if node["course"] == source["course"] and node["track"] in allowed_tracks
+            ]
+            source_lessons.sort(key=lambda node: (
+                node.get("sequence_index", 1000), node.get("order", 1000), node["source"]
+            ))
+            lessons.extend(source_lessons)
+        steps = []
+        for lesson in lessons:
+            represented_sources.add(lesson["source"])
+            steps.append({
+                "id": lesson["id"], "phase": track_nodes[lesson["track"]]["title"],
+                "classroom": "World note", "title": lesson["title"],
+                "description": lesson["summary"], "href": lesson["href"], "source": lesson["source"],
+            })
+        mission_id = f"region-{region['id']}"
+        missions.append({
+            "id": mission_id, "course_id": "pc-eng-world", "region_id": region["id"],
+            "course": "PC ENG World", "title": region["title"], "landmark": region["landmark"],
+            "summary": region["summary"], "achievement": f"{region['title']} route complete",
+            "completion_line": f"{region['title']} is now part of your explored world.",
+            "characters": settings.get("default_characters", []),
+            "map": {"x": region.get("x", 10 + index * 9), "y": region.get("y", 50)},
+            "art": region.get("art"), "steps": steps, "featured": False,
+        })
+        regions.append({**region, "mission_id": mission_id, "note_count": len(steps)})
 
     for mission_id, config in featured_config.items():
         if mission_id not in authored:
             raise ValueError(f"Featured mission {mission_id!r} has no learning-world notes")
         mission = authored[mission_id]
-        matching_course = next(course for course in courses if any(r["track"] == config["region"] for r in course["regions"]))
-        region = next(r for r in matching_course["regions"] if r["track"] == config["region"])
+        region = next(r for r in regions if r["id"] == config["region"])
         mission.update({
-            "course_id": matching_course["id"], "region_id": config["region"],
+            "course_id": "pc-eng-world", "region_id": config["region"], "course": "PC ENG World",
             "title": config.get("title", mission["title"]), "art": config.get("art") or region.get("art"),
             "map": {"x": region.get("x", 50), "y": region.get("y", 50)},
         })
@@ -138,10 +141,11 @@ def build_payload() -> dict[str, Any]:
     if missing:
         raise ValueError(f"Game YAML does not cover {len(missing)} graph notes; first: {missing[0]}")
     return {
-        "version": 3, "generated_from": "all course Quarto notes via learning-graph.json plus game-worlds.yml",
+        "version": 4, "generated_from": "all course Quarto notes via learning-graph.json plus generic game-worlds.yml",
         "storage_key": settings.get("storage_key", "technology-commons-pc-eng-world-v3"),
-        "courses": courses, "missions": missions, "characters": settings.get("characters", {}),
-        "stats": {"unique_notes": len(represented_sources), "regions": sum(len(c["regions"]) for c in courses)},
+        "world": {**game["world"], "regions": regions},
+        "missions": missions, "characters": settings.get("characters", {}),
+        "stats": {"unique_notes": len(represented_sources), "regions": len(regions)},
     }
 
 

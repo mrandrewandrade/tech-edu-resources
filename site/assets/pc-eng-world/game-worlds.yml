@@ -1,51 +1,81 @@
-version: 1
+version: 2
 
-courses:
-  design-fabrication:
-    title: Maker Archipelago
-    course: Design & Fabrication
-    short: TAS
-    summary: Travel from observation and design thinking to graphics, tools, and finished physical builds.
-    colour: "#f0a44b"
-    regions:
-      - {track: culture-land, title: Moonwater Coast, landmark: Observation Camp, x: 9, y: 62}
-      - {track: design-process, title: Design Trail, landmark: Briefing Lodge, x: 23, y: 38}
-      - {track: emotions-visual-communication, title: Signal Gardens, landmark: Meaning Studio, x: 38, y: 62}
-      - {track: logo-design, title: Vector Village, landmark: Identity Workshop, x: 51, y: 37}
-      - {track: logo-animation, title: Animation Tower, landmark: Motion Observatory, x: 64, y: 17}
-      - {track: accessible-design, title: Access Harbour, landmark: Inclusive Design Lab, x: 66, y: 61}
-      - {track: fabrication-tools, title: Fabrication Frontier, landmark: Tool Depot, x: 79, y: 42}
-      - {track: phone-holder-project, title: Prototype Pass, landmark: Phone Holder Works, x: 87, y: 66}
-      - track: advanced-making
-        title: Stamp Forge
-        landmark: The Stamp Forge
-        x: 88
-        y: 20
-        art:
-          src: ../assets/pc-eng-world/stamp-forge-inner-world-v1.png
-          alt: Low-poly Stamp Forge island with a winding route through Vector Village and Animation Tower.
+world:
+  title: PC ENG World
+  summary: Choose a place by what you want to do. The same route can support different courses, projects, and missions.
+  colour: "#f0a44b"
+  art:
+    src: ../assets/pc-eng-world/pc-eng-overworld-v2.png
+    alt: A low-poly floating workshop island with paths connecting an arch, workshop, foundry, and circuit station.
 
-  tej:
-    title: Systems Frontier
-    course: Computer Engineering
-    short: TEJ
-    summary: Follow electricity from components and measurements into code, computers, networks, and control systems.
-    colour: "#61c8d4"
-    regions:
-      - {track: circuits-electronics, title: Circuit Foundry, landmark: Relay & Measurement Works, x: 13, y: 58}
-      - {track: programming-interfacing, title: Python Port, landmark: Interface Terminal, x: 32, y: 34}
-      - {track: linux-operating-systems, title: Linux Ridge, landmark: Command Station, x: 49, y: 62}
-      - {track: computer-systems, title: Hardware Yard, landmark: Systems Hangar, x: 64, y: 35}
-      - {track: networking, title: Network Reach, landmark: Signal Relay, x: 79, y: 58}
-      - {track: portfolio, title: Evidence Citadel, landmark: Capstone Archive, x: 89, y: 26}
+regions:
+  - id: trailhead
+    title: Trailhead
+    symbol: ◇
+    landmark: The Stone Gate
+    summary: Observe, investigate, understand the situation, and choose a useful direction.
+    x: 21
+    y: 27
+    sources:
+      - {course: design-fabrication, tracks: [culture-land, design-process]}
+
+  - id: ideas
+    title: Idea Tower
+    symbol: ✦
+    landmark: The Lookout
+    summary: Explore meaning, identity, accessibility, visual language, and ways to communicate an idea.
+    x: 41
+    y: 31
+    sources:
+      - {course: design-fabrication, tracks: [emotions-visual-communication, logo-design, logo-animation, accessible-design]}
+
+  - id: workshop
+    title: Workshop
+    symbol: ⛏
+    landmark: The Maker Shed
+    summary: Learn tools, materials, safe processes, and practical ways to turn an idea into an object.
+    x: 18
+    y: 70
+    sources:
+      - {course: design-fabrication, tracks: [fabrication-tools, phone-holder-project]}
+
+  - id: foundry
+    title: Foundry
+    symbol: ⚙
+    landmark: The Build Hall
+    summary: Combine skills into advanced builds, prototypes, tests, and finished project missions.
+    x: 48
+    y: 57
+    sources:
+      - {course: design-fabrication, tracks: [advanced-making]}
+
+  - id: signal-station
+    title: Signal Station
+    symbol: ⌁
+    landmark: The Systems Lab
+    summary: Work with circuits, code, computers, control, Linux, and networks to make systems respond.
+    x: 78
+    y: 65
+    sources:
+      - {course: tej, tracks: [circuits-electronics, programming-interfacing, linux-operating-systems, computer-systems, networking]}
+
+  - id: field-archive
+    title: Field Archive
+    symbol: ▤
+    landmark: The Mission Record
+    summary: Plan a mission, collect evidence, document decisions, reflect, and share what was learned.
+    x: 71
+    y: 29
+    sources:
+      - {course: tej, tracks: [portfolio]}
 
 featured_missions:
   stamp-forge:
-    region: advanced-making
+    region: foundry
     title: Build the Stamp Forge
     art:
       src: ../assets/pc-eng-world/stamp-forge-inner-world-v1.png
       alt: Low-poly Stamp Forge island with the complete project route.
   circuit-foundry:
-    region: circuits-electronics
+    region: signal-station
     title: Commission the Circuit Foundry
