@@ -1,87 +1,30 @@
 ---
 title: "PC ENG World"
 subtitle: "Every note becomes a place. Every project becomes a route."
-description: "A generated game world where notes and projects become reusable places and routes."
+description: "A playable RPGJS learning world where missions open the real course notes."
 page-layout: full
 toc: false
 body-classes: "pc-eng-world-page"
 execute: {enabled: false}
 format:
   html:
-    css: ../assets/pc-eng-world/pc-eng-world.css
+    css: ../assets/pc-eng-world/pc-eng-rpg.css
 ---
 
 ```{=html}
-<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=9">
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=9">
-
-<header class="pc-world-topbar">
-  <div class="pc-world-brand"><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
-  <nav aria-label="Game controls">
-    <button type="button" data-overworld-home>World map</button>
-    <button type="button" data-achievement-log>Field record <b data-achievement-count>0</b></button>
-  </nav>
-</header>
-
-<p class="pc-world-status" data-world-status role="status" aria-live="polite">Loading the world…</p>
-
-<section class="pc-screen pc-overworld" data-screen="overworld">
-  <header class="pc-screen-heading">
-    <p class="pc-kicker">PC ENG OVERWORLD</p>
-    <h1 data-overworld-title>PC ENG World</h1>
-    <p data-overworld-summary>Choose a place by what you want to do.</p>
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-rpg.css?v=1">
+<main class="pc-rpg-shell">
+  <header class="pc-rpg-pagebar">
+    <div><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
+    <nav aria-label="World navigation">
+      <a href="index.html">Learning worlds</a>
+      <a href="../tej3-4/index.html">All TEJ notes</a>
+    </nav>
   </header>
-  <div class="pc-overworld-stage">
-    <div class="pc-overworld-map" data-overworld-map>
-      <div class="pc-phaser-stage" data-phaser-stage role="img" aria-label="Interactive PC ENG overworld"></div>
-      <div class="pc-region-menu" data-region-menu aria-label="Overworld regions"></div>
-    </div>
-    <aside class="pc-inspector" data-region-inspector>
-      <p class="pc-kicker">REGION DATA</p>
-      <h2 data-region-title>Choose a region</h2>
-      <p data-region-summary>Each region is generated from a strand of course notes.</p>
-      <dl><div><dt>Notes</dt><dd data-region-count>—</dd></div><div><dt>Status</dt><dd data-region-status>Unexplored</dd></div></dl>
-      <div data-region-actions></div>
-    </aside>
-  </div>
-</section>
-
-<section class="pc-screen pc-inner" data-screen="mission" hidden>
-  <header class="pc-mission-bar">
-    <button type="button" data-back-to-world>← World map</button>
-    <div><p class="pc-kicker" data-mission-course>MISSION ROUTE</p><h1 data-mission-title>Mission</h1></div>
-    <div class="pc-mission-progress"><strong data-mission-fraction>0 / 0</strong><span>explored</span></div>
-  </header>
-
-  <div class="pc-inner-stage" data-inner-stage>
-    <img class="pc-inner-art" data-mission-art-image alt="" hidden>
-    <div class="pc-inner-fallback" data-inner-fallback aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <svg class="pc-inner-route" viewBox="0 0 1000 610" preserveAspectRatio="none" aria-hidden="true"><path data-inner-path></path></svg>
-    <div class="pc-route-nodes" data-route-nodes></div>
-    <button class="pc-page-button pc-page-button--previous" type="button" data-route-previous aria-label="Previous route section">‹</button>
-    <button class="pc-page-button pc-page-button--next" type="button" data-route-next aria-label="Next route section">›</button>
-    <div class="pc-route-chapter" data-route-chapter></div>
-  </div>
-
-  <aside class="pc-mission-console">
-    <div>
-      <p class="pc-kicker">CURRENT OBJECTIVE</p>
-      <h2 data-step-title>Select a route marker</h2>
-      <p data-step-description>Open a lesson directly from the world.</p>
-      <small data-step-source></small>
-    </div>
-    <div class="pc-mission-actions" data-step-actions></div>
-  </aside>
-</section>
-
-<section class="pc-screen pc-log" data-screen="log" hidden>
-  <header class="pc-screen-heading"><p class="pc-kicker">CRÜE FIELD RECORD</p><h1>Accomplishments</h1><p>Browser-local exploration only. Grades and student identities are separate.</p></header>
-  <div class="pc-achievement-grid" data-achievement-grid></div>
-  <button type="button" class="pc-reset" data-reset-pilot>Reset this browser’s exploration</button>
-</section>
-
-<noscript>JavaScript is required for the game map. All lessons remain available through the normal course navigation.</noscript>
+  <section class="pc-rpg-frame" aria-label="Playable PC ENG learning world">
+    <iframe src="../assets/pc-eng-world/rpg/index.html?v=5" title="PC ENG World game" loading="eager" allow="autoplay" referrerpolicy="same-origin"></iframe>
+  </section>
+  <p class="pc-rpg-fallback">Move with WASD or the arrow keys. Use Space or Enter beside a numbered guide. On a phone, use the joystick and A button. <a href="../tej3-4/index.html">Use the regular course notes if the game does not load.</a></p>
 </main>
-<script src="../assets/pc-eng-world/vendor/phaser-3.90.0.min.js" defer></script>
-<script src="../assets/pc-eng-world/pc-eng-world.js?v=9" defer></script>
+<noscript>The game requires JavaScript. <a href="../tej3-4/index.html">Open the regular course notes.</a></noscript>
 ```

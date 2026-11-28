@@ -1,0 +1,44 @@
+name = 'PC ENG World'
+
+modules = [
+    './main',
+    '@rpgjs/mobile-gui',
+    '@rpgjs/default-gui',
+    '@rpgjs/gamepad'
+]
+
+[start]
+    map = 'simplemap'
+    graphic = 'hero'
+    hitbox = [16, 16]
+
+[vite]
+    base = './'
+
+[inputs.up]
+    name = 'up'
+    repeat = true
+    bind = ['up', 'w']
+
+[inputs.down]
+    name = 'down'
+    repeat = true
+    bind = ['down', 's']
+
+[inputs.left]
+    name = 'left'
+    repeat = true
+    bind = ['left', 'a']
+
+[inputs.right]
+    name = 'right'
+    repeat = true
+    bind = ['right', 'd']
+
+[inputs.action]
+    name = 'action'
+    bind = ['space', 'enter']
+
+[inputs.back]
+    name = 'back'
+    bind = 'escape'

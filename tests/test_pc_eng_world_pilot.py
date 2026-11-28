@@ -9,9 +9,12 @@ SCRIPT = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-world.js"
 WORLD_ART = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-overworld-v2.png"
 STAMP_ART = ROOT / "site" / "assets" / "pc-eng-world" / "stamp-forge-inner-world-v1.png"
 GAME_FILE = ROOT / "site" / "assets" / "pc-eng-world" / "game-worlds.yml"
-PHASER = ROOT / "site" / "assets" / "pc-eng-world" / "vendor" / "phaser-3.90.0.min.js"
 PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-pilot.qmd"
 GENERATOR = ROOT / "scripts" / "build_pc_eng_world.py"
+RPG_ROOT = ROOT / "game" / "pc-eng-world-rpgjs"
+RPG_PACKAGE = RPG_ROOT / "package.json"
+RPG_MAP = RPG_ROOT / "main" / "worlds" / "maps" / "simplemap.tmx"
+RPG_BUILD = ROOT / "site" / "assets" / "pc-eng-world" / "rpg"
 
 
 class PcEngWorldPilotTests(unittest.TestCase):
@@ -95,14 +98,35 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertTrue(WORLD_ART.exists())
         self.assertGreater(WORLD_ART.stat().st_size, 100_000)
 
-    def test_overworld_uses_vendored_game_engine(self):
-        self.assertTrue(PHASER.exists())
-        self.assertGreater(PHASER.stat().st_size, 500_000)
+    def test_overworld_uses_rpgjs_v4(self):
+        package = json.loads(RPG_PACKAGE.read_text(encoding="utf-8"))
+        self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/standalone"])
+        self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/client"])
         page = PAGE.read_text(encoding="utf-8")
-        script = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn("phaser-3.90.0.min.js", page)
-        self.assertIn("new Phaser.Game", script)
-        self.assertIn("Phaser.Scale.RESIZE", script)
+        self.assertIn('src="../assets/pc-eng-world/rpg/index.html?v=5"', page)
+        self.assertTrue((RPG_BUILD / "index.html").exists())
+        vendor_bundles = list((RPG_BUILD / "assets").glob("vendor-*.js"))
+        self.assertEqual(1, len(vendor_bundles))
+        self.assertGreater(vendor_bundles[0].stat().st_size, 1_000_000)
+
+    def test_rpg_world_has_six_numbered_mission_guides(self):
+        tiled_map = RPG_MAP.read_text(encoding="utf-8")
+        for event_name in {
+            "EV-TRAILHEAD",
+            "EV-MEASURE",
+            "EV-BREADBOARD",
+            "EV-CIRCUITS",
+            "EV-LINUX",
+            "EV-PROJECT",
+        }:
+            self.assertIn(f'name="{event_name}"', tiled_map)
+
+        event_source = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (RPG_ROOT / "main" / "events").glob("*.ts")
+        )
+        for label in {"1 START", "2 MEASURE", "3 BUILD", "4 KVL + KCL", "5 LINUX", "6 PROJECT"}:
+            self.assertIn(label, event_source)
 
 
 if __name__ == "__main__":
