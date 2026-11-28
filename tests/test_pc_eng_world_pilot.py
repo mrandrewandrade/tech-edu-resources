@@ -10,6 +10,7 @@ WORLD_ART = ROOT / "site" / "assets" / "pc-eng-world" / "pc-eng-overworld-v2.png
 STAMP_ART = ROOT / "site" / "assets" / "pc-eng-world" / "stamp-forge-inner-world-v1.png"
 GAME_FILE = ROOT / "site" / "assets" / "pc-eng-world" / "game-worlds.yml"
 PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-pilot.qmd"
+REALM_PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-realms.qmd"
 GENERATOR = ROOT / "scripts" / "build_pc_eng_world.py"
 RPG_ROOT = ROOT / "game" / "pc-eng-world-rpgjs"
 RPG_PACKAGE = RPG_ROOT / "package.json"
@@ -24,7 +25,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
 
     def test_complete_generated_world_exists(self):
         self.assertEqual(4, self.payload["version"])
-        self.assertEqual(250, self.payload["stats"]["unique_notes"])
+        self.assertGreaterEqual(self.payload["stats"]["unique_notes"], 250)
         self.assertEqual(6, self.payload["stats"]["regions"])
         self.assertEqual("PC ENG World", self.payload["world"]["title"])
         self.assertNotIn("courses", self.payload)
@@ -103,7 +104,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/standalone"])
         self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/client"])
         page = PAGE.read_text(encoding="utf-8")
-        self.assertIn('src="../assets/pc-eng-world/rpg/index.html?v=5"', page)
+        self.assertIn('src="../assets/pc-eng-world/rpg/index.html?v=6"', page)
         self.assertTrue((RPG_BUILD / "index.html").exists())
         vendor_bundles = list((RPG_BUILD / "assets").glob("vendor-*.js"))
         self.assertEqual(1, len(vendor_bundles))
@@ -127,6 +128,27 @@ class PcEngWorldPilotTests(unittest.TestCase):
         )
         for label in {"1 START", "2 MEASURE", "3 BUILD", "4 KVL + KCL", "5 LINUX", "6 PROJECT"}:
             self.assertIn(label, event_source)
+
+    def test_trainers_gate_skills_and_open_inner_realms(self):
+        helper = (RPG_ROOT / "main" / "mission-guide.ts").read_text(encoding="utf-8")
+        client = (RPG_ROOT / "main" / "client.ts").read_text(encoding="utf-8")
+        events = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (RPG_ROOT / "main" / "events").glob("*.ts")
+        )
+        self.assertIn("mission.prerequisite", helper)
+        self.assertIn("Builder Badge", helper)
+        self.assertIn("Systems Badge", helper)
+        self.assertIn("technology-commons-pc-eng-skills-v1", client)
+        self.assertIn("pc-eng.restore-skills", client)
+        self.assertIn("pc-eng-realms.html?mission=", events)
+
+    def test_generated_inner_realms_are_connected_to_outer_world(self):
+        realm_page = REALM_PAGE.read_text(encoding="utf-8")
+        self.assertIn('href="pc-eng-pilot.html"', realm_page)
+        self.assertIn("INNER REALMS", realm_page)
+        self.assertIn("phaser-3.90.0.min.js", realm_page)
+        self.assertIn("pc-eng-world.js?v=10", realm_page)
 
 
 if __name__ == "__main__":

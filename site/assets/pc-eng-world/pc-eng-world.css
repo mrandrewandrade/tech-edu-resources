@@ -14,7 +14,7 @@
 .pc-world-brand span { color:#a8b7c4; font-size:.72rem; font-weight:800; }
 .pc-world-brand strong { color:#fff3bd; font:900 1.45rem Georgia,serif; text-shadow:2px 2px #000; }
 .pc-world-topbar nav { display:flex; gap:8px; }
-.pc-world-topbar button,.pc-mission-bar button,.pc-reset { color:#f6edd4; background:#21364b; border:2px solid #778899; border-radius:5px; padding:.6rem .9rem; font-weight:800; box-shadow:0 3px #080e16; cursor:pointer; }
+.pc-world-topbar button,.pc-world-link,.pc-mission-bar button,.pc-reset { color:#f6edd4; background:#21364b; border:2px solid #778899; border-radius:5px; padding:.6rem .9rem; font-weight:800; box-shadow:0 3px #080e16; cursor:pointer; text-decoration:none; }
 .pc-world-topbar button:hover,.pc-mission-bar button:hover { border-color:var(--world-accent); transform:translateY(-1px); }
 .pc-world-topbar b { display:inline-grid; place-items:center; min-width:1.7em; margin-left:.35em; background:var(--world-accent); color:#111; border-radius:3px; }
 .pc-world-status { position:absolute; width:1px; height:1px; clip:rect(0 0 0 0); overflow:hidden; }

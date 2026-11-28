@@ -2,6 +2,8 @@
 
 This is the playable navigation layer for the Technology Commons notes. It uses RPGJS v4 in standalone mode, so the production build is a static web game that Quarto can publish with the rest of the site.
 
+The RPG map is the outer world. Trainers send students into the Foundry, Workshop, Signal Station and other generated inner realms at `site/learning-worlds/pc-eng-realms.qmd`. Completed challenges add persistent browser-local skills to the Skill Case; major milestones award badges. These game records are deliberately separate from grades.
+
 ## Edit the world
 
 - `main/worlds/maps/simplemap.tmx`: map and guide positions; open it in Tiled Map Editor.

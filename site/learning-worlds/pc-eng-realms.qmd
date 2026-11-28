@@ -1,0 +1,88 @@
+---
+title: "PC ENG Inner Realms"
+subtitle: "Enter a realm, follow its route, and return with a captured skill."
+description: "The themed mission realms connected to the playable PC ENG outer world."
+page-layout: full
+toc: false
+body-classes: "pc-eng-world-page"
+execute: {enabled: false}
+format:
+  html:
+    css: ../assets/pc-eng-world/pc-eng-world.css
+---
+
+```{=html}
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=10">
+<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=10">
+
+<header class="pc-world-topbar">
+  <div class="pc-world-brand"><span>PC ENG WORLD</span><strong>INNER REALMS</strong></div>
+  <nav aria-label="Realm controls">
+    <a class="pc-world-link" href="pc-eng-pilot.html">Outer world</a>
+    <button type="button" data-overworld-home>Realm map</button>
+    <button type="button" data-achievement-log>Field record <b data-achievement-count>0</b></button>
+  </nav>
+</header>
+
+<p class="pc-world-status" data-world-status role="status" aria-live="polite">Opening the realm…</p>
+
+<section class="pc-screen pc-overworld" data-screen="overworld">
+  <header class="pc-screen-heading">
+    <p class="pc-kicker">INNER REALM HUB</p>
+    <h1 data-overworld-title>PC ENG Inner Realms</h1>
+    <p data-overworld-summary>Choose a realm or return to a trainer in the outer world.</p>
+  </header>
+  <div class="pc-overworld-stage">
+    <div class="pc-overworld-map" data-overworld-map>
+      <div class="pc-phaser-stage" data-phaser-stage role="img" aria-label="Interactive PC ENG inner realm hub"></div>
+      <div class="pc-region-menu" data-region-menu aria-label="Inner realms"></div>
+    </div>
+    <aside class="pc-inspector" data-region-inspector>
+      <p class="pc-kicker">REALM DATA</p>
+      <h2 data-region-title>Choose a realm</h2>
+      <p data-region-summary>Themed realms organize related lessons and projects.</p>
+      <dl><div><dt>Notes</dt><dd data-region-count>—</dd></div><div><dt>Status</dt><dd data-region-status>Unexplored</dd></div></dl>
+      <div data-region-actions></div>
+    </aside>
+  </div>
+</section>
+
+<section class="pc-screen pc-inner" data-screen="mission" hidden>
+  <header class="pc-mission-bar">
+    <button type="button" data-back-to-world>Realm map</button>
+    <div><p class="pc-kicker" data-mission-course>INNER QUEST</p><h1 data-mission-title>Mission</h1></div>
+    <div class="pc-mission-progress"><strong data-mission-fraction>0 / 0</strong><span>explored</span></div>
+  </header>
+
+  <div class="pc-inner-stage" data-inner-stage>
+    <img class="pc-inner-art" data-mission-art-image alt="" hidden>
+    <div class="pc-inner-fallback" data-inner-fallback aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <svg class="pc-inner-route" viewBox="0 0 1000 610" preserveAspectRatio="none" aria-hidden="true"><path data-inner-path></path></svg>
+    <div class="pc-route-nodes" data-route-nodes></div>
+    <button class="pc-page-button pc-page-button--previous" type="button" data-route-previous aria-label="Previous route section">‹</button>
+    <button class="pc-page-button pc-page-button--next" type="button" data-route-next aria-label="Next route section">›</button>
+    <div class="pc-route-chapter" data-route-chapter></div>
+  </div>
+
+  <aside class="pc-mission-console">
+    <div>
+      <p class="pc-kicker">CURRENT OBJECTIVE</p>
+      <h2 data-step-title>Select a route marker</h2>
+      <p data-step-description>Open a lesson, complete the real task, and return to the trainer.</p>
+      <small data-step-source></small>
+    </div>
+    <div class="pc-mission-actions" data-step-actions></div>
+  </aside>
+</section>
+
+<section class="pc-screen pc-log" data-screen="log" hidden>
+  <header class="pc-screen-heading"><p class="pc-kicker">FIELD RECORD</p><h1>Realm accomplishments</h1><p>Exploration is stored in this browser. Grades remain separate.</p></header>
+  <div class="pc-achievement-grid" data-achievement-grid></div>
+  <button type="button" class="pc-reset" data-reset-pilot>Reset this browser’s realm exploration</button>
+</section>
+
+<noscript>JavaScript is required for the realm map. All lessons remain available through the normal course navigation.</noscript>
+</main>
+<script src="../assets/pc-eng-world/vendor/phaser-3.90.0.min.js" defer></script>
+<script src="../assets/pc-eng-world/pc-eng-world.js?v=10" defer></script>
+```

@@ -10,10 +10,16 @@ export default class LinuxGuide extends RpgEvent {
 
     async onAction(player: RpgPlayer) {
         await offerMission(this, player, {
+            id: 'terminal-pulse',
+            prerequisite: 'loop-logic',
             label: '5 LINUX',
+            trainer: 'Mr. A',
             title: 'Linux Control Room',
+            story: 'Signal Station is locked behind a dead terminal. Recover the command line and restart the control process.',
             summary: 'Use the terminal, run Python, and prepare to connect software to hardware.',
-            href: '../../../tej3-4/linux-operating-systems/index.html'
+            skillName: 'Terminal Pulse',
+            href: '../../../tej3-4/linux-operating-systems/index.html',
+            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station'
         })
     }
 

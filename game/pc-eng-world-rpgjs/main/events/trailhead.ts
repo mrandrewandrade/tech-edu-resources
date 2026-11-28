@@ -10,10 +10,15 @@ export default class TrailheadGuide extends RpgEvent {
 
     async onAction(player: RpgPlayer) {
         await offerMission(this, player, {
+            id: 'circuit-sight',
             label: '1 START',
+            trainer: 'Vale',
             title: 'Start Here',
+            story: 'A surge erased the labels from the outer grid. Restore the basic circuit map before the signal spreads.',
             summary: 'Learn the safety rules, the basic quantities, and how this world works.',
-            href: '../../../tej3-4/02-basic-electronics/index.html'
+            skillName: 'Circuit Sight',
+            href: '../../../tej3-4/02-basic-electronics/index.html',
+            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-trailhead'
         })
     }
 

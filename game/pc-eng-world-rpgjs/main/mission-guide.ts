@@ -1,28 +1,111 @@
 import { Components, RpgEvent, RpgPlayer } from '@rpgjs/server'
 
+export const SKILL_IDS = [
+    'circuit-sight',
+    'ohm-sense',
+    'breadboard-bond',
+    'loop-logic',
+    'terminal-pulse',
+    'systems-forge'
+] as const
+
 export interface MissionGuideSpec {
+    id: typeof SKILL_IDS[number]
+    prerequisite?: typeof SKILL_IDS[number]
     label: string
+    trainer: string
     title: string
+    story: string
     summary: string
+    skillName: string
     href: string
+    realmHref: string
+}
+
+function capturedSkills(player: RpgPlayer): string[] {
+    const value = player.getVariable('PC_ENG_SKILLS')
+    return Array.isArray(value) ? value.filter(id => SKILL_IDS.includes(id)) : []
+}
+
+export function emitSkillState(player: RpgPlayer) {
+    const skills = capturedSkills(player)
+    const badges = [
+        skills.includes('breadboard-bond') ? 'Builder Badge' : null,
+        skills.includes('systems-forge') ? 'Systems Badge' : null
+    ].filter(Boolean)
+    player.emit('pc-eng.skill-state', { skills, badges })
+}
+
+export function restoreSkillState(player: RpgPlayer, value: unknown) {
+    const skills = Array.isArray(value)
+        ? value.filter(id => typeof id === 'string' && SKILL_IDS.includes(id as typeof SKILL_IDS[number]))
+        : []
+    player.setVariable('PC_ENG_SKILLS', [...new Set(skills)])
+    emitSkillState(player)
 }
 
 export function setMissionLabel(event: RpgEvent, label: string) {
-    event.setComponentsTop(Components.text(label), {
-        width: 128
-    })
+    event.setComponentsTop(Components.text(label), { width: 144 })
 }
 
 export async function offerMission(event: RpgEvent, player: RpgPlayer, mission: MissionGuideSpec) {
-    const choice = await player.showChoices(`${mission.title}\n${mission.summary}`, [
-        { text: 'Open mission', value: 'open' },
+    const skills = capturedSkills(player)
+
+    if (mission.prerequisite && !skills.includes(mission.prerequisite)) {
+        await player.showText(`${mission.trainer}: This route is not safe yet. Meet the previous trainer and capture that skill first.`, {
+            talkWith: event,
+            fullWidth: true
+        })
+        return
+    }
+
+    const seenKey = `PC_ENG_SEEN_${mission.id}`
+    if (!player.getVariable(seenKey)) {
+        await player.showText(`${mission.trainer}: ${mission.story}`, {
+            talkWith: event,
+            fullWidth: true
+        })
+        player.setVariable(seenKey, true)
+    }
+
+    const alreadyCaptured = skills.includes(mission.id)
+    const choices = [
+        { text: 'Enter the inner realm', value: 'realm' },
+        { text: 'Open the real-world challenge', value: 'challenge' },
+        ...(!alreadyCaptured ? [{ text: `I finished it — capture ${mission.skillName}`, value: 'capture' }] : []),
         { text: 'Keep exploring', value: 'stay' }
-    ], {
+    ]
+
+    const status = alreadyCaptured
+        ? `${mission.skillName} is already in your Skill Case. You may revisit the realm or challenge.`
+        : `${mission.title}\n${mission.summary}`
+    const choice = await player.showChoices(status, choices, {
         talkWith: event,
         fullWidth: true
     })
 
-    if (choice?.value === 'open') {
+    if (choice?.value === 'realm') {
+        player.emit('pc-eng.open-mission', { href: mission.realmHref })
+        return
+    }
+    if (choice?.value === 'challenge') {
         player.emit('pc-eng.open-mission', { href: mission.href })
+        return
+    }
+    if (choice?.value !== 'capture' || alreadyCaptured) {
+        return
+    }
+
+    const updated = [...skills, mission.id]
+    player.setVariable('PC_ENG_SKILLS', updated)
+    emitSkillState(player)
+    player.showNotification(`${mission.skillName} captured!`)
+
+    if (mission.id === 'breadboard-bond') {
+        await player.showText('Builder Badge earned. The eastern route is now open.', { fullWidth: true })
+    } else if (mission.id === 'systems-forge') {
+        await player.showText('Systems Badge earned. The first chapter is complete.', { fullWidth: true })
+    } else {
+        await player.showText(`${mission.skillName} joined your Skill Case. Find the next numbered trainer.`, { fullWidth: true })
     }
 }

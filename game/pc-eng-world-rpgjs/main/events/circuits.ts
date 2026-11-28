@@ -10,10 +10,16 @@ export default class CircuitsGuide extends RpgEvent {
 
     async onAction(player: RpgPlayer) {
         await offerMission(this, player, {
+            id: 'loop-logic',
+            prerequisite: 'breadboard-bond',
             label: '4 KVL + KCL',
+            trainer: 'Crüe',
             title: 'Circuit Laws',
+            story: 'A relay storm is splitting current across the junctions. Balance every loop and node before the protection system trips.',
             summary: 'Use voltage loops and current junctions to predict what the physical circuit should do.',
-            href: '../../../tej3-4/circuits/kirchhoffs-laws.html'
+            skillName: 'Loop Logic',
+            href: '../../../tej3-4/circuits/kirchhoffs-laws.html',
+            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=circuit-foundry'
         })
     }
 

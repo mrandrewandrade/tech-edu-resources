@@ -9,7 +9,12 @@
 
 <body>
     <header class="game-hud" aria-label="Current game objective">
-        <div><strong>PC ENG WORLD</strong><span>Current objective: find <b>1 START</b></span></div>
+        <div class="objective-card">
+            <strong>PC ENG WORLD</strong>
+            <span>Current objective: <b data-current-objective>find 1 START</b></span>
+            <small><b data-skill-count>0/6</b> skills · <b data-badge-count>0/2 badges</b></small>
+            <em data-skill-strip><i></i><i></i><i></i><i></i><i></i><i></i></em>
+        </div>
         <details>
             <summary>Help</summary>
             <div class="help-card">
@@ -22,6 +27,7 @@
                     <a target="_top" href="../../../tej3-4/circuits/index.html">Circuits</a>
                     <a target="_top" href="../../../tej3-4/linux-operating-systems/index.html">Linux</a>
                     <a target="_top" href="../../../tej3-4/capstone/projects/student-choice-project.html">Projects</a>
+                    <a target="_top" href="../../../learning-worlds/pc-eng-realms.html">Inner realms</a>
                 </nav>
             </div>
         </details>
@@ -67,7 +73,11 @@
         .game-hud > div { padding: 8px 12px; }
         .game-hud strong { display: block; font-size: 18px; }
         .game-hud span { display: block; color: #d9e5ea; font-size: 14px; margin-top: 2px; }
-        .game-hud details { pointer-events: auto; position: absolute; top: 58px; left: 0; }
+        .objective-card small { display: block; color: #f4c66c; font-size: 12px; margin-top: 5px; }
+        .objective-card em { display: flex; gap: 4px; margin-top: 5px; }
+        .objective-card em i { width: 11px; height: 11px; border: 1px solid #91a8b7; border-radius: 50%; background: #172636; }
+        .objective-card em i.is-captured { border-color: #fff1af; background: #e7a746; box-shadow: 0 0 7px #e7a746; }
+        .game-hud details { pointer-events: auto; position: absolute; top: 92px; left: 0; }
         .game-hud summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 800; }
         .game-hud summary::-webkit-details-marker { display: none; }
         .help-card { position: absolute; top: 46px; left: 0; width: min(310px, calc(100vw - 24px)); padding: 12px; color: #f5f7f8; }
@@ -100,7 +110,7 @@
             .game-hud strong { font-size: 15px; }
             .game-hud span { font-size: 12px; }
             .game-hud summary { padding: 7px 9px; }
-            .game-hud details { top: 50px; }
+            .game-hud details { top: 78px; }
         }
     </style>
 </body>
