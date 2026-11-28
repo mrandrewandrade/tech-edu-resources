@@ -37,7 +37,7 @@ format:
     <p id="project-count" aria-live="polite">Loading projects…</p>
     <div class="project-view-switch" role="group" aria-label="Choose a project view">
       <button type="button" class="is-active" data-view="board" aria-pressed="true">Project board</button>
-      <button type="button" data-view="map" aria-pressed="false">Full map</button>
+      <button type="button" data-view="map" aria-pressed="false">Playable world</button>
     </div>
   </div>
 
@@ -46,19 +46,18 @@ format:
     <p id="project-empty" class="project-empty" hidden>No projects match those filters. Try removing one filter.</p>
   </section>
 
-  <section id="project-map-view" class="project-map-view" aria-label="Project world map" hidden>
-    <div class="project-atlas">
-      <div class="atlas-contours" aria-hidden="true"></div>
-      <span class="atlas-region atlas-region--foundry">Foundry District</span>
-      <span class="atlas-region atlas-region--systems">Systems Ridge</span>
-      <span class="atlas-region atlas-region--control">Control Quarter</span>
-      <span class="atlas-region atlas-region--circuit">Circuit Yard</span>
-      <span class="atlas-region atlas-region--sensor">Sensor Field</span>
-      <span class="atlas-region atlas-region--open">Open Works</span>
-      <div id="project-map-markers" class="project-map-markers"></div>
+  <section id="project-map-view" class="project-map-view" aria-label="Playable PC ENG project world" hidden>
+    <div class="project-game-column">
+      <div class="project-game-toolbar">
+        <p><strong>Move:</strong> WASD or arrow keys. <strong>Interact:</strong> Space or Enter.</p>
+        <a href="pc-eng-pilot.html">Open the game page</a>
+      </div>
+      <div class="project-game-frame">
+        <iframe id="project-world-frame" src="../assets/pc-eng-world/rpg/index.html?v=6" title="Playable PC ENG World" loading="lazy" allow="autoplay" referrerpolicy="same-origin"></iframe>
+      </div>
     </div>
     <aside id="project-map-summary" class="project-map-summary" aria-live="polite">
-      <p>Select a destination on the map to inspect it.</p>
+      <p>Choose a project tile, then enter the world and travel to <strong>6 PROJECT</strong>.</p>
     </aside>
   </section>
 

@@ -35,7 +35,11 @@ class ProjectBoardTests(unittest.TestCase):
         self.assertIn("project-board.js", page)
         self.assertIn("classroom-learning-paths.json", script)
         self.assertIn("See learning route", script)
-        self.assertIn("Full map", page)
+        self.assertIn("Playable world", page)
+        self.assertIn("assets/pc-eng-world/rpg/index.html", page)
+        self.assertIn("Play in world", script)
+        self.assertNotIn("project-atlas", page)
+        self.assertNotIn("project-map-marker", script)
 
     def test_board_assets_exist_and_are_not_tiny(self):
         self.assertTrue(CSS.exists())

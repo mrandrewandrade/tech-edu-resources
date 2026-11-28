@@ -263,88 +263,53 @@
   gap: 1rem;
 }
 
-.project-atlas {
-  position: relative;
-  min-height: 620px;
+.project-game-column {
+  min-width: 0;
+}
+
+.project-game-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: .7rem .85rem;
+  color: #eaf1f4;
+  background: #152936;
+  border: 1px solid #425d6b;
+}
+
+.project-game-toolbar p {
+  margin: 0;
+}
+
+.project-game-toolbar a {
+  flex: 0 0 auto;
+  padding: .45rem .6rem;
+  color: #fff !important;
+  border: 1px solid #91a6b1;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.project-game-frame {
   overflow: hidden;
-  color: #dce8ec;
-  background:
-    radial-gradient(circle at 24% 48%, rgb(184 93 50 / 26%) 0 16%, transparent 17%),
-    radial-gradient(circle at 70% 38%, rgb(39 109 139 / 27%) 0 22%, transparent 23%),
-    radial-gradient(circle at 69% 76%, rgb(74 111 84 / 25%) 0 22%, transparent 23%),
-    #132632;
-  border: 1px solid #4d6673;
+  background: #08111d;
+  border: 1px solid #425d6b;
+  border-top: 0;
 }
 
-.atlas-contours,
-.atlas-contours::before,
-.atlas-contours::after {
-  position: absolute;
-  inset: 7% 8%;
-  content: "";
-  border: 1px solid rgb(204 223 230 / 18%);
-  border-radius: 45% 55% 52% 48% / 58% 41% 59% 42%;
-  transform: rotate(-4deg);
-}
-
-.atlas-contours::before {
-  inset: 9%;
-  transform: rotate(8deg);
-}
-
-.atlas-contours::after {
-  inset: 21%;
-  transform: rotate(-13deg);
-}
-
-.atlas-region {
-  position: absolute;
-  z-index: 1;
-  color: rgb(230 240 243 / 68%);
-  font: 800 .78rem/1.2 ui-monospace, monospace;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.atlas-region--foundry { top: 42%; left: 10%; }
-.atlas-region--systems { top: 10%; left: 60%; }
-.atlas-region--control { top: 35%; left: 56%; }
-.atlas-region--circuit { top: 68%; left: 38%; }
-.atlas-region--sensor { top: 59%; right: 6%; }
-.atlas-region--open { bottom: 8%; right: 7%; }
-
-.project-map-markers {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.project-map-marker {
-  position: absolute;
-  width: 2.25rem;
-  height: 2.25rem;
-  transform: translate(-50%, -50%);
-  color: #142631;
-  background: #f0b45b;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(8 20 27 / 45%);
-  font: 900 .85rem/1 sans-serif;
-}
-
-.project-map-marker[data-course="tej"] {
-  background: #78bdd8;
-}
-
-.project-map-marker.is-selected {
-  width: 2.75rem;
-  height: 2.75rem;
-  box-shadow: 0 0 0 6px #f0b45b66;
+.project-game-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 816 / 624;
+  border: 0;
 }
 
 .project-map-summary {
   align-self: start;
   min-height: 240px;
+  max-height: min(78vh, 720px);
+  overflow: auto;
   padding: 1.15rem;
   background: #fff;
   border: 1px solid #aebbc1;
@@ -357,6 +322,43 @@
 
 .project-map-summary .project-tags {
   margin-top: .8rem;
+}
+
+.project-world-direction {
+  padding: .75rem;
+  background: #eef3f5;
+  border-left: 4px solid #d28a38;
+}
+
+.project-destination-list {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d9e0e3;
+}
+
+.project-destination-list summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.project-destination-list > div {
+  display: grid;
+  gap: .4rem;
+  margin-top: .65rem;
+}
+
+.project-destination-list .project-destination-choice {
+  min-height: 0;
+  padding: .45rem .55rem;
+  color: #29404d !important;
+  background: #fff;
+  border-color: #aebbc1;
+  text-align: left;
+}
+
+.project-destination-list .project-destination-choice.is-active {
+  color: #fff !important;
+  background: #29404d;
 }
 
 .project-route-dialog {
@@ -470,7 +472,8 @@
   }
 
   .project-board-intro,
-  .project-board-toolbar {
+  .project-board-toolbar,
+  .project-game-toolbar {
     align-items: stretch;
     flex-direction: column;
   }
@@ -479,6 +482,11 @@
   .project-grid,
   .project-map-view {
     grid-template-columns: 1fr;
+  }
+
+  .project-map-summary {
+    max-height: none;
+    overflow: visible;
   }
 
   .project-search {
@@ -493,9 +501,6 @@
     flex: 1;
   }
 
-  .project-atlas {
-    min-height: 510px;
-  }
 }
 
 @media print {

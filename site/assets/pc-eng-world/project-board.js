@@ -11,7 +11,6 @@
   const error = document.querySelector("#project-board-error");
   const boardView = document.querySelector("#project-board-view");
   const mapView = document.querySelector("#project-map-view");
-  const mapMarkers = document.querySelector("#project-map-markers");
   const mapSummary = document.querySelector("#project-map-summary");
   const dialog = document.querySelector("#project-route-dialog");
   const routeContent = document.querySelector("#project-route-content");
@@ -55,7 +54,7 @@
           <div class="project-tags">${tags}</div>
           <div class="project-card-actions">
             <button type="button" data-route="${escapeHtml(project.id)}">See learning route</button>
-            <button type="button" data-show-map="${escapeHtml(project.id)}">Show on map</button>
+            <button type="button" data-show-map="${escapeHtml(project.id)}">Play in world</button>
             <a href="${escapeHtml(project.href)}">Open project</a>
           </div>
         </div>
@@ -80,17 +79,11 @@
     renderMap();
   }
 
-  function mapMarker(project, index) {
-    const map = project.map || {x: 50, y: 50};
-    return `<button type="button" class="project-map-marker${selectedProjectId === project.id ? " is-selected" : ""}" data-map-project="${escapeHtml(project.id)}" data-course="${escapeHtml(project.pathway)}" style="left:${Number(map.x)}%;top:${Number(map.y)}%" aria-label="${escapeHtml(project.title)}">${index + 1}</button>`;
-  }
-
   function renderMap() {
     if (filtered.length && !filtered.some(project => project.id === selectedProjectId)) {
       selectedProjectId = filtered[0].id;
     }
     if (!filtered.length) selectedProjectId = null;
-    mapMarkers.innerHTML = filtered.map(mapMarker).join("");
     renderMapSummary();
   }
 
@@ -100,14 +93,18 @@
       mapSummary.innerHTML = "<p>No destinations match the current filters.</p>";
       return;
     }
+    const choices = filtered.map(item => `<button type="button" class="project-destination-choice${item.id === selectedProjectId ? " is-active" : ""}" data-map-project="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`).join("");
     mapSummary.innerHTML = `
+      <p class="project-board-kicker">ACTIVE DESTINATION</p>
       <span class="project-course">${escapeHtml(project.pathway.toUpperCase())} · ${escapeHtml(project.region)}</span>
       <h3>${escapeHtml(project.title)}</h3>
       <p>${escapeHtml(project.summary)}</p>
       <p><strong>${escapeHtml(project.duration)}</strong> · ${escapeHtml(project.difficulty)}</p>
       <div class="project-tags">${project.interests.map(item => `<span>${escapeHtml(item)}</span>`).join("")}</div>
+      <p class="project-world-direction"><strong>In the world:</strong> follow the numbered trainers, reach <strong>6 PROJECT</strong>, then enter the Foundry.</p>
       <button type="button" data-route="${escapeHtml(project.id)}">See learning route</button>
-      <a href="${escapeHtml(project.href)}">Open project</a>`;
+      <a href="${escapeHtml(project.href)}">Open project</a>
+      <details class="project-destination-list"><summary>${filtered.length} filtered destinations</summary><div>${choices}</div></details>`;
   }
 
   function collectRoute(project) {
@@ -164,9 +161,9 @@
       mapView.scrollIntoView({behavior: "smooth", block: "start"});
     }
 
-    const marker = event.target.closest("[data-map-project]");
-    if (marker) {
-      selectedProjectId = marker.dataset.mapProject;
+    const destinationChoice = event.target.closest("[data-map-project]");
+    if (destinationChoice) {
+      selectedProjectId = destinationChoice.dataset.mapProject;
       renderMap();
     }
 
