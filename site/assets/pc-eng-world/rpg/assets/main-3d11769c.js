@@ -1,4 +1,4 @@
-import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-7e146a6d.js";
+import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-b781eb8a.js";
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -95,15 +95,15 @@ const client = {
     socket.emit("pc-eng.restore-skills", savedSkills());
   }
 };
-var __defProp$8 = Object.defineProperty;
-var __getOwnPropDesc$8 = Object.getOwnPropertyDescriptor;
-var __decorateClass$8 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$8(target, key) : target;
+var __defProp$b = Object.defineProperty;
+var __getOwnPropDesc$b = Object.getOwnPropertyDescriptor;
+var __decorateClass$b = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$b(target, key) : target;
   for (var i = decorators.length - 1, decorator; i >= 0; i--)
     if (decorator = decorators[i])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
   if (kind && result)
-    __defProp$8(target, key, result);
+    __defProp$b(target, key, result);
   return result;
 };
 const {
@@ -111,18 +111,18 @@ const {
 } = Presets;
 let Characters = class {
 };
-Characters = __decorateClass$8([Spritesheet({
+Characters = __decorateClass$b([Spritesheet({
   ...RMSpritesheet(3, 4)
 })], Characters);
-var __defProp$7 = Object.defineProperty;
-var __getOwnPropDesc$7 = Object.getOwnPropertyDescriptor;
-var __decorateClass$7 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$7(target, key) : target;
+var __defProp$a = Object.defineProperty;
+var __getOwnPropDesc$a = Object.getOwnPropertyDescriptor;
+var __decorateClass$a = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$a(target, key) : target;
   for (var i = decorators.length - 1, decorator; i >= 0; i--)
     if (decorator = decorators[i])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
   if (kind && result)
-    __defProp$7(target, key, result);
+    __defProp$a(target, key, result);
   return result;
 };
 Characters.images = {
@@ -133,7 +133,7 @@ Characters.prototype.width = 96;
 Characters.prototype.height = 128;
 let RpgClientModuleEngine = class {
 };
-RpgClientModuleEngine = __decorateClass$7([
+RpgClientModuleEngine = __decorateClass$a([
   RpgModule({
     spritesheets: [Characters],
     sprite: {},
@@ -143,7 +143,7 @@ RpgClientModuleEngine = __decorateClass$7([
     sounds: []
   })
 ], RpgClientModuleEngine);
-const _main_worlds_myworldworld = { "maps": [{ "fileName": "maps/simplemap.tmx", "height": 640, "width": 800, "x": 64, "y": -160 }], "onlyShowAdjacentMaps": false, "type": "world", "basePath": "./main/worlds", "id": "./main/worlds/myworld.world" };
+const _main_worlds_myworldworld = { "maps": [{ "fileName": "maps/simplemap.tmx", "height": 640, "width": 800, "x": 64, "y": -160 }, { "fileName": "maps/foundry.tmx", "height": 960, "width": 1696, "x": 928, "y": -160 }], "onlyShowAdjacentMaps": false, "type": "world", "basePath": "./main/worlds", "id": "./main/worlds/myworld.world" };
 const SKILL_IDS = ["circuit-sight", "ohm-sense", "breadboard-bond", "loop-logic", "terminal-pulse", "systems-forge"];
 function capturedSkills(player2) {
   const value = player2.getVariable("PC_ENG_SKILLS");
@@ -185,10 +185,10 @@ async function offerMission(event, player2, mission) {
     player2.setVariable(seenKey, true);
   }
   const alreadyCaptured = skills.includes(mission.id);
-  const choices = [{
-    text: "Enter the inner realm",
-    value: "realm"
-  }, {
+  const choices = [...mission.missionHref || mission.mapId ? [{
+    text: mission.destinationLabel || "Open mission route",
+    value: "mission"
+  }] : [], {
     text: "Open the real-world challenge",
     value: "challenge"
   }, ...!alreadyCaptured ? [{
@@ -198,15 +198,19 @@ async function offerMission(event, player2, mission) {
     text: "Keep exploring",
     value: "stay"
   }];
-  const status = alreadyCaptured ? `${mission.skillName} is already in your Skill Case. You may revisit the realm or challenge.` : `${mission.title}
+  const status = alreadyCaptured ? `${mission.skillName} is already in your Skill Case. You may revisit the mission or challenge.` : `${mission.title}
 ${mission.summary}`;
   const choice = await player2.showChoices(status, choices, {
     talkWith: event,
     fullWidth: true
   });
-  if ((choice == null ? void 0 : choice.value) === "realm") {
+  if ((choice == null ? void 0 : choice.value) === "mission" && mission.mapId) {
+    await player2.changeMap(mission.mapId);
+    return;
+  }
+  if ((choice == null ? void 0 : choice.value) === "mission" && mission.missionHref) {
     player2.emit("pc-eng.open-mission", {
-      href: mission.realmHref
+      href: mission.missionHref
     });
     return;
   }
@@ -257,20 +261,20 @@ const player = {
       return;
     }
     await player2.showText("The PC ENG grid is failing. Six technical skills were scattered across the outer world.");
-    await player2.showText("Follow the numbered trainers. Enter their inner realms, complete the real challenge, capture each skill, and earn both badges.");
+    await player2.showText("Follow the numbered trainers. Open their mission routes, complete the real challenge, capture each skill, and earn both badges.");
     await player2.showText("Your first objective is 1 START. Move with WASD or the arrow keys. On a phone, use the joystick and A button.");
     player2.setVariable("AFTER_INTRO", true);
   }
 };
-var __defProp$6 = Object.defineProperty;
-var __getOwnPropDesc$6 = Object.getOwnPropertyDescriptor;
-var __decorateClass$6 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$6(target, key) : target;
+var __defProp$9 = Object.defineProperty;
+var __getOwnPropDesc$9 = Object.getOwnPropertyDescriptor;
+var __decorateClass$9 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$9(target, key) : target;
   for (var i = decorators.length - 1, decorator; i >= 0; i--)
     if (decorator = decorators[i])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
   if (kind && result)
-    __defProp$6(target, key, result);
+    __defProp$9(target, key, result);
   return result;
 };
 let BreadboardGuide = class extends RpgEvent {
@@ -289,29 +293,29 @@ let BreadboardGuide = class extends RpgEvent {
       summary: "Move from the diagram to a real circuit, test it, and repair one deliberate fault.",
       skillName: "Breadboard Bond",
       href: "../../../tej3-4/circuits/hands-on-circuit-stations.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-workshop"
+      missionHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-workshop"
     });
   }
   async onPlayerTouch(player2) {
     await this.onAction(player2);
   }
 };
-BreadboardGuide = __decorateClass$6([EventData({
+BreadboardGuide = __decorateClass$9([EventData({
   name: "EV-BREADBOARD",
   hitbox: {
     width: 32,
     height: 16
   }
 })], BreadboardGuide);
-var __defProp$5 = Object.defineProperty;
-var __getOwnPropDesc$5 = Object.getOwnPropertyDescriptor;
-var __decorateClass$5 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$5(target, key) : target;
+var __defProp$8 = Object.defineProperty;
+var __getOwnPropDesc$8 = Object.getOwnPropertyDescriptor;
+var __decorateClass$8 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$8(target, key) : target;
   for (var i = decorators.length - 1, decorator; i >= 0; i--)
     if (decorator = decorators[i])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
   if (kind && result)
-    __defProp$5(target, key, result);
+    __defProp$8(target, key, result);
   return result;
 };
 let CircuitsGuide = class extends RpgEvent {
@@ -330,20 +334,152 @@ let CircuitsGuide = class extends RpgEvent {
       summary: "Use voltage loops and current junctions to predict what the physical circuit should do.",
       skillName: "Loop Logic",
       href: "../../../tej3-4/circuits/kirchhoffs-laws.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=circuit-foundry"
+      missionHref: "../../../learning-worlds/pc-eng-realms.html?mission=circuit-foundry"
     });
   }
   async onPlayerTouch(player2) {
     await this.onAction(player2);
   }
 };
-CircuitsGuide = __decorateClass$5([EventData({
+CircuitsGuide = __decorateClass$8([EventData({
   name: "EV-CIRCUITS",
   hitbox: {
     width: 32,
     height: 16
   }
 })], CircuitsGuide);
+var __defProp$7 = Object.defineProperty;
+var __getOwnPropDesc$7 = Object.getOwnPropertyDescriptor;
+var __decorateClass$7 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$7(target, key) : target;
+  for (var i = decorators.length - 1, decorator; i >= 0; i--)
+    if (decorator = decorators[i])
+      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
+  if (kind && result)
+    __defProp$7(target, key, result);
+  return result;
+};
+let FoundryBriefing = class extends RpgEvent {
+  onInit() {
+    this.setGraphic("female");
+    this.setComponentsTop(Components.text("MISSION CONSOLE"), {
+      width: 176
+    });
+  }
+  async onAction(player2) {
+    const choice = await player2.showChoices("Foundry Keeper: The forge turns real course work into missions. Operation Lasting Impression is ready.", [{
+      text: "Watch the mission briefing",
+      value: "briefing"
+    }, {
+      text: "Open the Stamp assignment",
+      value: "assignment"
+    }, {
+      text: "View the mission route",
+      value: "route"
+    }, {
+      text: "Keep exploring the Foundry",
+      value: "stay"
+    }], {
+      talkWith: this,
+      fullWidth: true
+    });
+    const links = {
+      briefing: "../../../learning-worlds/foundry.html?mission=stamp-forge",
+      assignment: "../../../design-fabrication/04-3d-printing/logo-stamp-mission.html",
+      route: "../../../learning-worlds/pc-eng-realms.html?mission=stamp-forge"
+    };
+    const href = (choice == null ? void 0 : choice.value) ? links[String(choice.value)] : void 0;
+    if (href)
+      player2.emit("pc-eng.open-mission", {
+        href
+      });
+  }
+  async onPlayerTouch(player2) {
+    await this.onAction(player2);
+  }
+};
+FoundryBriefing = __decorateClass$7([EventData({
+  name: "EV-FOUNDRY-BRIEFING",
+  hitbox: {
+    width: 48,
+    height: 24
+  }
+})], FoundryBriefing);
+var __defProp$6 = Object.defineProperty;
+var __getOwnPropDesc$6 = Object.getOwnPropertyDescriptor;
+var __decorateClass$6 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$6(target, key) : target;
+  for (var i = decorators.length - 1, decorator; i >= 0; i--)
+    if (decorator = decorators[i])
+      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
+  if (kind && result)
+    __defProp$6(target, key, result);
+  return result;
+};
+let FoundryExit = class extends RpgEvent {
+  onInit() {
+    this.setGraphic("female");
+    this.setComponentsTop(Components.text("EXIT TO WORLD"), {
+      width: 144
+    });
+  }
+  async onAction(player2) {
+    await player2.changeMap("simplemap");
+  }
+  async onPlayerTouch(player2) {
+    await this.onAction(player2);
+  }
+};
+FoundryExit = __decorateClass$6([EventData({
+  name: "EV-FOUNDRY-EXIT",
+  hitbox: {
+    width: 48,
+    height: 24
+  }
+})], FoundryExit);
+var __defProp$5 = Object.defineProperty;
+var __getOwnPropDesc$5 = Object.getOwnPropertyDescriptor;
+var __decorateClass$5 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$5(target, key) : target;
+  for (var i = decorators.length - 1, decorator; i >= 0; i--)
+    if (decorator = decorators[i])
+      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
+  if (kind && result)
+    __defProp$5(target, key, result);
+  return result;
+};
+let FoundryGate = class extends RpgEvent {
+  onInit() {
+    this.setGraphic("female");
+    this.setComponentsTop(Components.text("FOUNDRY DOOR"), {
+      width: 152
+    });
+  }
+  async onAction(player2) {
+    const choice = await player2.showChoices("Foundry Keeper: Enter the Build Hall for mission briefings and commissioned projects?", [{
+      text: "Enter the Foundry",
+      value: "enter"
+    }, {
+      text: "Not yet",
+      value: "stay"
+    }], {
+      talkWith: this,
+      fullWidth: true
+    });
+    if ((choice == null ? void 0 : choice.value) === "enter")
+      await player2.changeMap("foundry");
+  }
+  async onPlayerTouch(player2) {
+    await this.onAction(player2);
+  }
+};
+FoundryGate = __decorateClass$5([EventData({
+  name: "EV-FOUNDRY-GATE",
+  hitbox: {
+    width: 48,
+    height: 24
+  }
+})], FoundryGate);
 var __defProp$4 = Object.defineProperty;
 var __getOwnPropDesc$4 = Object.getOwnPropertyDescriptor;
 var __decorateClass$4 = (decorators, target, key, kind) => {
@@ -371,7 +507,7 @@ let LinuxGuide = class extends RpgEvent {
       summary: "Use the terminal, run Python, and prepare to connect software to hardware.",
       skillName: "Terminal Pulse",
       href: "../../../tej3-4/linux-operating-systems/index.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station"
+      missionHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station"
     });
   }
   async onPlayerTouch(player2) {
@@ -412,7 +548,7 @@ let MeasurementGuide = class extends RpgEvent {
       summary: "Use the multimeter correctly, read resistor bands, and compare expected and measured values.",
       skillName: "Ohm Sense",
       href: "../../../tej3-4/02-basic-electronics/03-ohms-law.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station"
+      missionHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station"
     });
   }
   async onPlayerTouch(player2) {
@@ -453,7 +589,8 @@ let ProjectGuide = class extends RpgEvent {
       summary: "Combine circuits, a controller, sensors or outputs into something useful and document what you learned.",
       skillName: "Systems Forge",
       href: "../../../tej3-4/capstone/projects/student-choice-project.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-foundry"
+      destinationLabel: "Enter the Foundry",
+      mapId: "foundry"
     });
   }
   async onPlayerTouch(player2) {
@@ -493,7 +630,7 @@ let TrailheadGuide = class extends RpgEvent {
       summary: "Learn the safety rules, the basic quantities, and how this world works.",
       skillName: "Circuit Sight",
       href: "../../../tej3-4/02-basic-electronics/index.html",
-      realmHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-trailhead"
+      missionHref: "../../../learning-worlds/pc-eng-realms.html?mission=region-trailhead"
     });
   }
   async onPlayerTouch(player2) {
@@ -533,7 +670,7 @@ let RpgServerModuleEngine = class {
 RpgServerModuleEngine = __decorateClass([
   RpgModule({
     player,
-    events: [BreadboardGuide, CircuitsGuide, LinuxGuide, MeasurementGuide, ProjectGuide, TrailheadGuide].map((val) => {
+    events: [BreadboardGuide, CircuitsGuide, FoundryBriefing, FoundryExit, FoundryGate, LinuxGuide, MeasurementGuide, ProjectGuide, TrailheadGuide].map((val) => {
       if (!val) {
         throw new Error('Do you have "export default" in this file ? :  ./main/events/trailhead.ts');
       }

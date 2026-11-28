@@ -19,7 +19,8 @@ export default class ProjectGuide extends RpgEvent {
             summary: 'Combine circuits, a controller, sensors or outputs into something useful and document what you learned.',
             skillName: 'Systems Forge',
             href: '../../../tej3-4/capstone/projects/student-choice-project.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-foundry'
+            destinationLabel: 'Enter the Foundry',
+            mapId: 'foundry'
         })
     }
 

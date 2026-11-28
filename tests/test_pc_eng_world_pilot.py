@@ -11,10 +11,13 @@ STAMP_ART = ROOT / "site" / "assets" / "pc-eng-world" / "stamp-forge-inner-world
 GAME_FILE = ROOT / "site" / "assets" / "pc-eng-world" / "game-worlds.yml"
 PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-pilot.qmd"
 REALM_PAGE = ROOT / "site" / "learning-worlds" / "pc-eng-realms.qmd"
+FOUNDRY_PAGE = ROOT / "site" / "learning-worlds" / "foundry.qmd"
+FOUNDRY_VIDEO = ROOT / "site" / "assets" / "pc-eng-world" / "foundry" / "operation-lasting-impression.mp4"
 GENERATOR = ROOT / "scripts" / "build_pc_eng_world.py"
 RPG_ROOT = ROOT / "game" / "pc-eng-world-rpgjs"
 RPG_PACKAGE = RPG_ROOT / "package.json"
 RPG_MAP = RPG_ROOT / "main" / "worlds" / "maps" / "simplemap.tmx"
+RPG_FOUNDRY_MAP = RPG_ROOT / "main" / "worlds" / "maps" / "foundry.tmx"
 RPG_BUILD = ROOT / "site" / "assets" / "pc-eng-world" / "rpg"
 
 
@@ -119,6 +122,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
             "EV-CIRCUITS",
             "EV-LINUX",
             "EV-PROJECT",
+            "EV-FOUNDRY-GATE",
         }:
             self.assertIn(f'name="{event_name}"', tiled_map)
 
@@ -129,7 +133,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
         for label in {"1 START", "2 MEASURE", "3 BUILD", "4 KVL + KCL", "5 LINUX", "6 PROJECT"}:
             self.assertIn(label, event_source)
 
-    def test_trainers_gate_skills_and_open_inner_realms(self):
+    def test_trainers_gate_skills_and_open_mission_routes(self):
         helper = (RPG_ROOT / "main" / "mission-guide.ts").read_text(encoding="utf-8")
         client = (RPG_ROOT / "main" / "client.ts").read_text(encoding="utf-8")
         events = "\n".join(
@@ -142,13 +146,28 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertIn("technology-commons-pc-eng-skills-v1", client)
         self.assertIn("pc-eng.restore-skills", client)
         self.assertIn("pc-eng-realms.html?mission=", events)
+        self.assertIn("mapId: 'foundry'", events)
 
-    def test_generated_inner_realms_are_connected_to_outer_world(self):
+    def test_generated_mission_routes_are_connected_to_outer_world(self):
         realm_page = REALM_PAGE.read_text(encoding="utf-8")
         self.assertIn('href="pc-eng-pilot.html"', realm_page)
-        self.assertIn("INNER REALMS", realm_page)
+        self.assertIn("MISSION ROUTES", realm_page)
+        self.assertNotIn("INNER REALMS", realm_page)
         self.assertIn("phaser-3.90.0.min.js", realm_page)
         self.assertIn("pc-eng-world.js?v=10", realm_page)
+
+    def test_foundry_connects_game_briefing_route_and_assignment(self):
+        page = FOUNDRY_PAGE.read_text(encoding="utf-8")
+        tiled_map = RPG_FOUNDRY_MAP.read_text(encoding="utf-8")
+        briefing_event = (RPG_ROOT / "main" / "events" / "foundry-briefing.ts").read_text(encoding="utf-8")
+        self.assertIn("operation-lasting-impression.mp4", page)
+        self.assertIn("logo-stamp-mission.html", page)
+        self.assertIn("pc-eng-realms.html?mission=stamp-forge", page)
+        self.assertTrue(FOUNDRY_VIDEO.exists())
+        self.assertGreater(FOUNDRY_VIDEO.stat().st_size, 1_000_000)
+        self.assertIn('name="EV-FOUNDRY-BRIEFING"', tiled_map)
+        self.assertIn('name="EV-FOUNDRY-EXIT"', tiled_map)
+        self.assertIn("learning-worlds/foundry.html", briefing_event)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ const player: RpgPlayerHooks = {
             return
         }
         await player.showText('The PC ENG grid is failing. Six technical skills were scattered across the outer world.')
-        await player.showText('Follow the numbered trainers. Enter their inner realms, complete the real challenge, capture each skill, and earn both badges.')
+        await player.showText('Follow the numbered trainers. Open their mission routes, complete the real challenge, capture each skill, and earn both badges.')
         await player.showText('Your first objective is 1 START. Move with WASD or the arrow keys. On a phone, use the joystick and A button.')
         player.setVariable('AFTER_INTRO', true)
     }

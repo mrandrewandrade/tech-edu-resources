@@ -19,7 +19,7 @@ export default class CircuitsGuide extends RpgEvent {
             summary: 'Use voltage loops and current junctions to predict what the physical circuit should do.',
             skillName: 'Loop Logic',
             href: '../../../tej3-4/circuits/kirchhoffs-laws.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=circuit-foundry'
+            missionHref: '../../../learning-worlds/pc-eng-realms.html?mission=circuit-foundry'
         })
     }
 

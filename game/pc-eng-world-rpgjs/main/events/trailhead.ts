@@ -18,7 +18,7 @@ export default class TrailheadGuide extends RpgEvent {
             summary: 'Learn the safety rules, the basic quantities, and how this world works.',
             skillName: 'Circuit Sight',
             href: '../../../tej3-4/02-basic-electronics/index.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-trailhead'
+            missionHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-trailhead'
         })
     }
 

@@ -19,7 +19,7 @@ export default class MeasurementGuide extends RpgEvent {
             summary: 'Use the multimeter correctly, read resistor bands, and compare expected and measured values.',
             skillName: 'Ohm Sense',
             href: '../../../tej3-4/02-basic-electronics/03-ohms-law.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station'
+            missionHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station'
         })
     }
 

@@ -19,7 +19,9 @@ export interface MissionGuideSpec {
     summary: string
     skillName: string
     href: string
-    realmHref: string
+    destinationLabel?: string
+    missionHref?: string
+    mapId?: string
 }
 
 function capturedSkills(player: RpgPlayer): string[] {
@@ -70,22 +72,28 @@ export async function offerMission(event: RpgEvent, player: RpgPlayer, mission: 
 
     const alreadyCaptured = skills.includes(mission.id)
     const choices = [
-        { text: 'Enter the inner realm', value: 'realm' },
+        ...(mission.missionHref || mission.mapId
+            ? [{ text: mission.destinationLabel || 'Open mission route', value: 'mission' }]
+            : []),
         { text: 'Open the real-world challenge', value: 'challenge' },
         ...(!alreadyCaptured ? [{ text: `I finished it — capture ${mission.skillName}`, value: 'capture' }] : []),
         { text: 'Keep exploring', value: 'stay' }
     ]
 
     const status = alreadyCaptured
-        ? `${mission.skillName} is already in your Skill Case. You may revisit the realm or challenge.`
+        ? `${mission.skillName} is already in your Skill Case. You may revisit the mission or challenge.`
         : `${mission.title}\n${mission.summary}`
     const choice = await player.showChoices(status, choices, {
         talkWith: event,
         fullWidth: true
     })
 
-    if (choice?.value === 'realm') {
-        player.emit('pc-eng.open-mission', { href: mission.realmHref })
+    if (choice?.value === 'mission' && mission.mapId) {
+        await player.changeMap(mission.mapId)
+        return
+    }
+    if (choice?.value === 'mission' && mission.missionHref) {
+        player.emit('pc-eng.open-mission', { href: mission.missionHref })
         return
     }
     if (choice?.value === 'challenge') {

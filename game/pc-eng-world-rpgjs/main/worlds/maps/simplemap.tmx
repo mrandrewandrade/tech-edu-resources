@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="20">
+<map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="21">
  <tileset firstgid="1" source="[Base]BaseChip_pipo.tsx"/>
  <tileset firstgid="1001" source="[A]Water_pipo.tsx"/>
  <tileset firstgid="4073" source="[A]Dirt_pipo.tsx"/>
@@ -39,6 +39,9 @@
    <point/>
   </object>
   <object id="18" name="EV-PROJECT" x="640" y="535">
+   <point/>
+  </object>
+  <object id="20" name="EV-FOUNDRY-GATE" x="520" y="385">
    <point/>
   </object>
  </objectgroup>

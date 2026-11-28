@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="53" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="4">
+ <imagelayer id="1" name="Foundry Art">
+  <image source="foundry.png" width="1672" height="941"/>
+ </imagelayer>
+ <objectgroup id="2" name="Mission Objects">
+  <object id="1" name="start" class="start" x="836" y="786">
+   <point/>
+  </object>
+  <object id="2" name="EV-FOUNDRY-BRIEFING" x="836" y="500">
+   <point/>
+  </object>
+  <object id="3" name="EV-FOUNDRY-EXIT" x="244" y="785">
+   <point/>
+  </object>
+ </objectgroup>
+</map>

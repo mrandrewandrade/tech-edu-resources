@@ -19,7 +19,7 @@ export default class BreadboardGuide extends RpgEvent {
             summary: 'Move from the diagram to a real circuit, test it, and repair one deliberate fault.',
             skillName: 'Breadboard Bond',
             href: '../../../tej3-4/circuits/hands-on-circuit-stations.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-workshop'
+            missionHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-workshop'
         })
     }
 

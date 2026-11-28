@@ -19,7 +19,7 @@ export default class LinuxGuide extends RpgEvent {
             summary: 'Use the terminal, run Python, and prepare to connect software to hardware.',
             skillName: 'Terminal Pulse',
             href: '../../../tej3-4/linux-operating-systems/index.html',
-            realmHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station'
+            missionHref: '../../../learning-worlds/pc-eng-realms.html?mission=region-signal-station'
         })
     }
 
