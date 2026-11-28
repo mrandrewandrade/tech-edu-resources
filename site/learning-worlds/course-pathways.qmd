@@ -1,0 +1,31 @@
+---
+title: "Classroom Pathways"
+subtitle: "What students completed, where the notes live, and what each foundation unlocks"
+description: "The TAS and TEJ Google Classroom sequences paired with the website notes, practical checkpoints, and open missions."
+page-layout: full
+toc: false
+body-classes: "course-pathways-page"
+execute: {enabled: false}
+format:
+  html:
+    css: ../assets/pc-eng-world/course-pathways.css
+---
+
+```{=html}
+<main class="pathway-shell">
+  <header class="pathway-pagebar">
+    <div><span>TECHNOLOGY COMMONS</span><strong>CLASSROOM PATHWAYS</strong></div>
+    <nav aria-label="Pathway navigation">
+      <a href="pc-eng-pilot.html">Outer world</a>
+      <a href="foundry.html">Foundry</a>
+      <a href="pc-eng-realms.html">Mission routes</a>
+    </nav>
+  </header>
+  <p class="pathway-intro">This is the bridge between what students actually received in Google Classroom and the growing website. Classroom-only work stays visible, course notes provide reusable teaching material, and teacher-led practical checkouts fill the gaps that happened at the workbench.</p>
+```
+
+{{< include ../includes/generated/classroom-learning-paths.md >}}
+
+```{=html}
+</main>
+```

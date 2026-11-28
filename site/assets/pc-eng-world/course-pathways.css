@@ -1,0 +1,173 @@
+.course-pathways-page .page-columns,
+.course-pathways-page main.content {
+  max-width: none;
+}
+
+.pathway-shell {
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto 4rem;
+  color: #15212b;
+}
+
+.pathway-pagebar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  color: #f7f1dc;
+  background: #132535;
+  border-bottom: 4px solid #e09b3d;
+}
+
+.pathway-pagebar span,
+.pathway-kicker {
+  display: block;
+  font: 800 .88rem/1.2 ui-monospace, "Cascadia Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.pathway-pagebar strong { display: block; font-size: 1.35rem; }
+.pathway-pagebar nav { display: flex; flex-wrap: wrap; gap: .55rem; }
+.pathway-pagebar a,
+.pathway-links a,
+.pathway-open {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 800;
+}
+.pathway-pagebar a { padding: .6rem .75rem; border: 1px solid #91a6b5; color: #fff; }
+
+.pathway-intro {
+  max-width: 78ch;
+  margin: 0 auto 1.5rem;
+  font-size: 1.12rem;
+}
+
+.pathway-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .8rem;
+  margin: 1.5rem 0;
+}
+.pathway-summary div {
+  padding: 1rem;
+  background: #edf2f3;
+  border: 1px solid #b7c5ca;
+}
+.pathway-summary strong { display: block; font-size: 1.9rem; color: #173d55; }
+.pathway-summary span { font-size: .95rem; }
+
+.pathway-section {
+  --pathway-colour: #597381;
+  margin: 1.4rem 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: #fbfcfc;
+  border: 2px solid #c1ccd0;
+  border-top: 8px solid var(--pathway-colour);
+}
+.pathway-section--shared { --pathway-colour: #d49a3c; }
+.pathway-section--missions { --pathway-colour: #514980; }
+.pathway-section h2 { margin-top: .25rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.pathway-section h3 { margin-top: 1.5rem; }
+.pathway-kicker { color: var(--pathway-colour); }
+
+.pathway-flow {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  overflow-x: auto;
+  padding: .5rem .15rem 1rem;
+  scroll-snap-type: x proximity;
+}
+.pathway-node {
+  position: relative;
+  flex: 0 0 280px;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid #9babb2;
+  box-shadow: 5px 5px 0 #dfe6e8;
+  scroll-snap-align: start;
+}
+.pathway-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.1rem;
+  width: 1rem;
+  border-top: 3px solid var(--pathway-colour);
+}
+.pathway-node--checkpoint { border-color: #b36a26; background: #fff8e9; }
+.pathway-node--project { border-color: #665a91; }
+.pathway-node h4 { margin: .65rem 0 .45rem; font-size: 1.15rem; }
+.pathway-node p { margin: .45rem 0; }
+.pathway-node-top { display: flex; flex-direction: column; gap: .35rem; }
+.pathway-kind {
+  align-self: flex-start;
+  padding: .2rem .45rem;
+  color: #fff;
+  background: var(--pathway-colour);
+  font: 800 .78rem/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.pathway-classroom { color: #4c5c64; font-size: .88rem; font-weight: 700; }
+.pathway-requires { padding-top: .55rem; border-top: 1px solid #d8e0e2; font-size: .9rem; }
+.pathway-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.pathway-links a,
+.pathway-source { padding: .45rem .6rem; background: #e5edf0; border: 1px solid #93a5ad; font-size: .9rem; }
+.pathway-source--classroom { color: #536169; background: #f1f3f4; }
+
+.pathway-split {
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: .75rem auto;
+  max-width: 650px;
+  text-align: center;
+  font: 900 1.05rem/1.2 ui-monospace, monospace;
+}
+.pathway-split b { height: 3px; background: linear-gradient(90deg, #d76b35 0 48%, transparent 48% 52%, #3b86a7 52%); }
+
+.pathway-missions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.pathway-mission {
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid #aba8c2;
+}
+.pathway-mission h3 { margin: .65rem 0 .4rem; }
+.pathway-readiness { font-weight: 800; color: #514980; }
+.pathway-prerequisites { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+.pathway-prerequisites strong { width: 100%; }
+.pathway-prerequisites a { padding: .25rem .45rem; color: #263b48; background: #e8eef1; font-size: .88rem; }
+.pathway-open { padding: .6rem .75rem; color: #fff !important; background: #514980; }
+
+@media (max-width: 850px) {
+  .pathway-summary { grid-template-columns: 1fr 1fr; }
+  .pathway-missions { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .pathway-shell { width: min(100% - 1rem, 1220px); }
+  .pathway-pagebar { align-items: flex-start; flex-direction: column; }
+  .pathway-summary,
+  .pathway-missions { grid-template-columns: 1fr; }
+  .pathway-flow { flex-direction: column; overflow: visible; }
+  .pathway-node { flex-basis: auto; width: 100%; }
+  .pathway-node:not(:last-child)::after { top: auto; right: 50%; bottom: -1.1rem; width: 0; height: 1rem; border-top: 0; border-left: 3px solid var(--pathway-colour); }
+}
+
+@media print {
+  .pathway-pagebar { color: #111; background: #fff; border: 2px solid #111; }
+  .pathway-pagebar a { color: #111; border-color: #111; }
+  .pathway-flow { display: block; overflow: visible; }
+  .pathway-node, .pathway-mission { margin: 0 0 .7rem; break-inside: avoid; box-shadow: none; }
+  .pathway-node::after { display: none; }
+}

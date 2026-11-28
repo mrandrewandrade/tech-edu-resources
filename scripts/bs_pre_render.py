@@ -45,6 +45,13 @@ def main() -> int:
             str(REPO_ROOT / "scripts" / "build_learning_graph.py"),
         ]
     )
+    print("Pairing Google Classroom work with course notes and missions.")
+    run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_classroom_learning_paths.py"),
+        ]
+    )
     print("Generating PC ENG World from the complete learning graph.")
     run(
         [

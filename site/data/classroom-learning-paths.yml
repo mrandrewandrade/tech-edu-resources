@@ -1,0 +1,414 @@
+version: 1
+reviewed_from_classroom: 2026-11-27
+
+shared:
+  title: Shared beginning
+  summary: Both courses begin with identity, classroom culture, and a place-based visual mark.
+  nodes:
+    - id: common-name-tag
+      classroom: 0.0 - Name Tag PDF with Student Number
+      title: Make your course identity
+      kind: classroom
+      summary: Create the name tag used to begin the course and connect work to the correct student.
+      notes: []
+    - id: common-becoming
+      classroom: 0.1 Past, Present & Becoming
+      title: Past, present, and becoming
+      kind: classroom
+      summary: Introduce your experiences, interests, and the direction you want to grow.
+      notes: []
+      requires: [common-name-tag]
+    - id: common-way-we-meet
+      classroom: 0.2 The Way We Meet - Listening Notes & Reflection
+      title: Establish how the class works together
+      kind: classroom
+      summary: Practise listening, reflection, and respectful participation.
+      notes: []
+      requires: [common-becoming]
+    - id: common-land-mark
+      classroom: 2.0 Land based initials / logo / seal / mark
+      title: Create a land-based mark
+      kind: lesson
+      summary: Turn observation of place into a visual mark that can travel into later design work.
+      notes:
+        - design-fabrication/culture-land-based-learning/land-lettermark.qmd
+      requires: [common-way-we-meet]
+
+pathways:
+  tas:
+    title: Physical Design and Fabrication
+    colour: "#d76b35"
+    summary: Move from a design process and visual identity into animation, 3D modelling, and fabrication.
+    strands:
+      - id: tas-design-process
+        title: N.I.C.E. design process
+        nodes:
+          - id: tas-situation
+            classroom: 1.0 Situation and Needs Assessment
+            title: Understand the situation and user needs
+            kind: lesson
+            summary: Identify the situation, opportunity, users, and evidence before proposing a solution.
+            notes:
+              - design-fabrication/design-process/situation.qmd
+              - design-fabrication/design-process/user-needs.qmd
+            requires: [common-land-mark]
+          - id: tas-investigate
+            classroom: 1.1 Brainstorming Ideas - Investigate and Inquire
+            title: Investigate and generate ideas
+            kind: lesson
+            summary: Research precedents, gather evidence, and develop more than one possible direction.
+            notes:
+              - design-fabrication/design-process/investigate-inquire.qmd
+            requires: [tas-situation]
+          - id: tas-pitch
+            classroom: 1.2 Pitch Your Idea - Create and Communicate
+            title: Create and communicate a proposal
+            kind: lesson
+            summary: Make the idea understandable enough for another person to question and improve it.
+            notes:
+              - design-fabrication/design-process/create-communicate.qmd
+            requires: [tas-investigate]
+          - id: tas-feedback
+            classroom: 1.3 Feedback
+            title: Evaluate, improve, and repeat
+            kind: lesson
+            summary: Use feedback and criteria to improve the strongest idea.
+            notes:
+              - design-fabrication/design-process/evaluate-repeat.qmd
+            requires: [tas-pitch]
+      - id: tas-logo-animation
+        title: Logo and animation
+        nodes:
+          - id: tas-nameplate
+            classroom: 2.1 Basic Name Plate
+            title: Build the nameplate text
+            kind: lesson
+            summary: Learn document size, type, spacing, alignment, and export.
+            notes:
+              - design-fabrication/logo-design/nameplate-text-photopea.qmd
+            requires: [tas-feedback]
+          - id: tas-trace-logo
+            classroom: 2.2 Tracing Logo
+            title: Trace a simple logo
+            kind: lesson
+            summary: Turn a rough mark into clean editable vector shapes.
+            notes:
+              - design-fabrication/logo-design/rough-sketch-to-svg-photopea.qmd
+            requires: [tas-nameplate]
+          - id: tas-multilayer-logo
+            classroom: 2.3 Multilayer Trace Logo
+            title: Trace and organize a multilayer logo
+            kind: lesson
+            summary: Separate a more complex image into named, editable vector layers.
+            notes:
+              - design-fabrication/logo-design/02b-advanced-multilayer-tracing-photopea.qmd
+            requires: [tas-trace-logo]
+          - id: tas-personal-brand
+            classroom: 2.4 Personal Brand Graphic - Steps 1 and 2
+            title: Develop a personal brand graphic
+            kind: lesson
+            summary: Apply the tutorials to a more open-ended visual identity.
+            notes:
+              - design-fabrication/logo-design/personal-brand-graphic-photopea.qmd
+            requires: [tas-multilayer-logo]
+          - id: tas-original-logo
+            classroom: 2.5 Original Logo Design
+            title: Design an original logo
+            kind: lesson
+            summary: Make and defend an original visual mark instead of tracing an example.
+            notes:
+              - design-fabrication/02-digital-design/03-logos-lettermarks.qmd
+              - design-fabrication/03-laser-cutting/01-name-logo.qmd
+            requires: [tas-personal-brand]
+          - id: tas-animate-logo
+            classroom: 2.6 Animate Your Logo and 2.6A Animation Warm-Up
+            title: Animate the original logo
+            kind: lesson
+            summary: Use timing, motion, feedback, and export to create a short logo introduction.
+            notes:
+              - design-fabrication/02-digital-design/animate-your-logo.qmd
+            requires: [tas-original-logo]
+      - id: tas-fabrication
+        title: 3D modelling and fabrication
+        nodes:
+          - id: tas-guided-stamp
+            classroom: 3.2A AA Arrow Stamp - Guided V1
+            title: Complete a guided stamp build
+            kind: project
+            summary: Learn the complete artwork-to-print workflow with a controlled example.
+            notes:
+              - design-fabrication/04-3d-printing/tinkercad-logo-stamp.qmd
+            requires: [tas-original-logo]
+          - id: tas-original-stamp
+            classroom: 3.2B Original Logo Stamp - V2
+            title: Turn the original logo into a stamp
+            kind: project
+            summary: Transfer the workflow to original artwork and solve the fabrication problems it creates.
+            notes:
+              - design-fabrication/04-3d-printing/logo-stamp-mission.qmd
+            requires: [tas-guided-stamp, tas-original-logo]
+          - id: tas-faux-enamel
+            classroom: 3.3 Faux-Enamel Badge - Required Extension
+            title: Build a faux-enamel badge
+            kind: project
+            summary: Adapt the logo into a layered colour-and-depth fabrication project.
+            notes:
+              - design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd
+            requires: [tas-original-stamp]
+
+  tej:
+    title: Electrical and Computer Engineering
+    colour: "#3b86a7"
+    summary: Build circuit reasoning and Linux/Python skills, then combine them in physical-computing missions.
+    strands:
+      - id: tej-circuits
+        title: Circuits, measurement, and computation
+        nodes:
+          - id: tej-significant-figures
+            classroom: 1.0 Significant Figures and Practice Examples
+            title: Record measurements honestly
+            kind: lesson
+            summary: Use significant figures to report the precision the evidence actually supports.
+            notes:
+              - tej3-4/01-number-systems/01-significant-figures.qmd
+            requires: [common-land-mark]
+          - id: tej-engineering-notation
+            classroom: 1.1 Scientific Notation, Engineering Notation and Metric Prefixes
+            title: Read engineering quantities
+            kind: lesson
+            summary: Move between scientific notation, engineering notation, and common metric prefixes.
+            notes:
+              - tej3-4/01-number-systems/03-scientific-notation.qmd
+              - tej3-4/01-number-systems/04-engineering-notation.qmd
+              - tej3-4/01-number-systems/05-metric-prefixes.qmd
+            requires: [tej-significant-figures]
+          - id: tej-resistance-checkout
+            classroom: Teacher-led practical checkpoint
+            title: Read resistor bands and measure resistance
+            kind: checkpoint
+            summary: Predict resistor values from their bands, then verify them using the classroom multimeters.
+            notes:
+              - tej3-4/electronics-library/components/resistors.qmd
+              - tej3-4/02-basic-electronics/03-ohms-law.qmd
+              - tej3-4/circuits/hands-on-circuit-stations.qmd
+            requires: [tej-engineering-notation]
+          - id: tej-voltage-checkout
+            classroom: Teacher-led practical checkpoint
+            title: Measure DC voltage safely
+            kind: checkpoint
+            summary: Select the correct meter function and measure across two points without opening the circuit.
+            notes:
+              - tej3-4/02-basic-electronics/01-charge-voltage-current.qmd
+              - tej3-4/circuits/hands-on-circuit-stations.qmd
+            requires: [tej-resistance-checkout]
+          - id: tej-basic-calculations
+            classroom: 1.2 Basic Circuit Calculations - Handwritten Work
+            title: Calculate current, voltage, resistance, and power
+            kind: lesson
+            summary: Show units, substitutions, and a reasonable final value before comparing with a measurement.
+            notes:
+              - tej3-4/02-basic-electronics/03-ohms-law.qmd
+              - tej3-4/02-basic-electronics/04-power-energy.qmd
+            requires: [tej-voltage-checkout]
+          - id: tej-series-parallel
+            classroom: 1.3 Parallel Review and Series Circuits
+            title: Analyze series and parallel circuits
+            kind: lesson
+            summary: Recognize the current paths and voltage relationships in the two basic circuit structures.
+            notes:
+              - tej3-4/circuits/series-circuits.qmd
+              - tej3-4/circuits/parallel-circuits.qmd
+            requires: [tej-basic-calculations]
+          - id: tej-combination
+            classroom: 1.4 Series-Parallel Combination Circuits, Part A
+            title: Reduce and solve combination circuits
+            kind: lesson
+            summary: Separate a mixed network into understandable series and parallel sections.
+            notes:
+              - tej3-4/circuits/series-parallel-circuits.qmd
+            requires: [tej-series-parallel]
+          - id: tej-kvl-kcl
+            classroom: 1.5 KCL and KVL
+            title: Apply Kirchhoff's laws
+            kind: lesson
+            summary: Check voltage around loops and current at junctions.
+            notes:
+              - tej3-4/circuits/kirchhoffs-laws.qmd
+            requires: [tej-combination]
+          - id: tej-python-first
+            classroom: 1.6A Python First Steps in Jupyter
+            title: Use Python in a notebook
+            kind: lesson
+            summary: Run cells, use variables and lists, and save reproducible engineering work.
+            notes:
+              - tej3-4/computational-engineering/python-first-steps.qmd
+            requires: [tej-basic-calculations]
+          - id: tej-numpy
+            classroom: 1.6 Jupyter and NumPy Foundations
+            title: Use NumPy for engineering calculations
+            kind: lesson
+            summary: Calculate arrays of values, graph results, and debug with evidence.
+            notes:
+              - tej3-4/computational-engineering/python-numpy-foundations.qmd
+            requires: [tej-python-first]
+          - id: tej-kirchhoff-matrix
+            classroom: 1.7 Kirchhoff in Jupyter - Two Loops to a Matrix
+            title: Solve circuit equations as a matrix
+            kind: lesson
+            summary: Translate signed loop equations into a reproducible numerical solution.
+            notes:
+              - tej3-4/computational-engineering/kirchhoff-jupyter-assignment.qmd
+            requires: [tej-kvl-kcl, tej-numpy]
+          - id: tej-life-checkpoint
+            classroom: 1.8 Tutorial Verification - Life Checkpoint
+            title: Verify the same circuit three ways
+            kind: project
+            summary: Correct the handwritten work, solve it in Jupyter, and verify it in Tinkercad.
+            notes:
+              - tej3-4/computational-engineering/midterm-circuit-investigation.qmd
+            requires: [tej-kirchhoff-matrix]
+          - id: tej-capacitors
+            classroom: 1.9 Capacitors from Zero
+            title: Understand stored charge
+            kind: lesson
+            summary: Connect capacitance, charge, voltage, and safe component handling.
+            notes:
+              - tej3-4/electronics-library/components/capacitors.qmd
+            requires: [tej-basic-calculations]
+          - id: tej-rc-graph
+            classroom: 1.10 Capacitor Charge and Discharge Graph
+            title: Graph RC charge and discharge
+            kind: lesson
+            summary: Connect the time constant to measured or simulated change over time.
+            notes:
+              - tej3-4/electronics-library/components/rc-charge-discharge.qmd
+              - tej3-4/electronics-library/components/rc-time-constant-design.qmd
+            requires: [tej-capacitors, tej-python-first]
+          - id: tej-rc-jupyter
+            classroom: 1.11 RC Data, Functions, and LED Fade in Jupyter
+            title: Model RC behaviour with code
+            kind: project
+            summary: Use functions, data, and plots to connect RC behaviour to an observable output.
+            notes:
+              - tej3-4/computational-engineering/jupyter-electronics-lab.qmd
+            requires: [tej-rc-graph, tej-numpy]
+          - id: tej-tinkercad-gate
+            classroom: 1.12 Tinkercad Readiness Gate - LED, Resistor, and Pushbutton
+            title: Pass the basic input/output readiness gate
+            kind: checkpoint
+            summary: Prove a protected LED output and defined pushbutton input before using controller hardware.
+            notes:
+              - tej3-4/circuits/tinkercad-circuits.qmd
+              - tej3-4/circuits/hands-on-circuit-stations.qmd
+            requires: [tej-resistance-checkout, tej-voltage-checkout, tej-basic-calculations]
+      - id: tej-linux
+        title: Linux and computer systems
+        nodes:
+          - id: tej-linux-install
+            classroom: 3.0 Installing Linux Mint
+            title: Install and start Linux safely
+            kind: lesson
+            summary: Prepare a computer, install the approved operating system, and shut it down correctly.
+            notes:
+              - tej3-4/linux-operating-systems/install-linux-mint.qmd
+            requires: [common-land-mark]
+          - id: tej-terminal-inspector
+            classroom: 3.1 Computer Detective - Terminal Inspector
+            title: Inspect the computer from the terminal
+            kind: lesson
+            summary: Identify the operating system, hardware, storage, and current working environment.
+            notes:
+              - tej3-4/linux-operating-systems/explore-linux.qmd
+              - tej3-4/linux-operating-systems/know-your-computer.qmd
+            requires: [tej-linux-install]
+          - id: tej-bashcrawl
+            classroom: 3.2 Bashcrawl - How Far Can You Go?
+            title: Navigate with terminal commands
+            kind: lesson
+            summary: Practise paths, files, commands, and permissions through a terminal challenge.
+            notes:
+              - tej3-4/linux-operating-systems/explore-linux.qmd
+              - tej3-4/linux-operating-systems/files-terminal-permissions.qmd
+            requires: [tej-terminal-inspector]
+          - id: tej-linux-customize
+            classroom: 3.3 Sleek Out Linux Mint
+            title: Configure and document Linux
+            kind: project
+            summary: Make intentional interface changes and document the result.
+            notes:
+              - tej3-4/linux-operating-systems/explore-linux.qmd
+            requires: [tej-bashcrawl]
+          - id: tej-benchmark
+            classroom: 3.4 Linux Benchmarking Challenge
+            title: Benchmark and compare a computer
+            kind: project
+            summary: Collect repeatable performance evidence and explain what the measurements mean.
+            notes:
+              - tej3-4/computer-systems/cs08-benchmark-challenge.qmd
+            requires: [tej-terminal-inspector]
+          - id: tej-networking
+            classroom: 3.5 Linux Networking, SSH, and tmux
+            title: Operate a remote Linux session
+            kind: lesson
+            summary: Diagnose a connection and manage persistent terminal work safely.
+            notes:
+              - tej3-4/linux-operating-systems/networking-ssh-tmux.qmd
+            requires: [tej-bashcrawl]
+
+open_missions:
+  - id: tas-functional-design
+    pathway: tas
+    title: Functional 3D Printing Design Challenge
+    href: design-fabrication/04-3d-printing/04-design-challenge.qmd
+    readiness: Open after the guided workflow
+    summary: Design, prototype, test, and improve an original functional printed part.
+    requires: [tas-guided-stamp, tas-feedback]
+  - id: tas-parametric-stamp
+    pathway: tas
+    title: Parametric Logo Stamp
+    href: design-fabrication/04-3d-printing/onshape-logo-stamp.qmd
+    readiness: Extension
+    summary: Rebuild the stamp as a constrained parametric CAD model.
+    requires: [tas-original-stamp]
+  - id: tej-traffic-light
+    pathway: tej
+    title: BeagleBone Traffic Light
+    href: tej3-4/capstone/projects/beaglebone-traffic-light.qmd
+    readiness: Ready after controller checkout
+    summary: Build a visible state machine using three protected outputs and a button request.
+    requires: [tej-python-first, tej-tinkercad-gate, tej-linux-install]
+  - id: tej-capacitor-sound
+    pathway: tej
+    title: Capacitor Sound Demonstration
+    href: tej3-4/capstone/projects/capacitor-sound-demo.qmd
+    readiness: Buzzer check
+    summary: Change an audible behaviour and explain it using an RC prediction.
+    requires: [tej-rc-graph, tej-voltage-checkout]
+  - id: tej-night-light
+    pathway: tej
+    title: Automatic Night Light
+    href: tej3-4/capstone/projects/automatic-night-light.qmd
+    readiness: Driver check
+    summary: Measure a light sensor, set a threshold, and control a protected output.
+    requires: [tej-tinkercad-gate, tej-voltage-checkout, tej-python-first]
+  - id: tej-linux-alarm
+    pathway: tej
+    title: Linux Alarm Controller
+    href: tej3-4/capstone/projects/linux-alarm.qmd
+    readiness: Ready after controller checkout
+    summary: Combine Linux, Python, an input, and controlled alarm states.
+    requires: [tej-bashcrawl, tej-python-first, tej-tinkercad-gate]
+  - id: tej-relay-trainer
+    pathway: tej
+    title: Automotive Relay Trainer
+    href: tej3-4/capstone/projects/automotive-relay-trainer.qmd
+    readiness: Shared teacher station
+    summary: Use a low-current control circuit to operate and troubleshoot a separately fused 12 V load.
+    requires: [tej-resistance-checkout, tej-voltage-checkout, tej-kvl-kcl]
+  - id: tej-student-choice
+    pathway: tej
+    title: Student-Designed System
+    href: tej3-4/capstone/projects/student-choice-project.qmd
+    readiness: Proposal and teacher approval
+    summary: Propose a useful system while keeping the same safety, evidence, and documentation requirements.
+    requires: [tej-tinkercad-gate, tej-python-first]
