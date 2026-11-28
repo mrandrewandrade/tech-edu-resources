@@ -1,0 +1,73 @@
+---
+title: "Project Board"
+subtitle: "Choose a destination. See what it takes to get there."
+description: "Browse major TAS and TEJ projects as tiles or as destinations on the PC ENG world map."
+page-layout: full
+toc: false
+body-classes: "project-board-page"
+execute: {enabled: false}
+format:
+  html:
+    css: ../assets/pc-eng-world/project-board.css
+---
+
+```{=html}
+<main class="project-board-shell" data-project-board>
+  <header class="project-board-intro">
+    <div>
+      <p class="project-board-kicker">PC ENG DESTINATIONS</p>
+      <h2>Find a project worth working toward</h2>
+      <p>Explore the full collection, filter it to your interests, then open a project to see the learning route that prepares you for it.</p>
+    </div>
+    <a class="project-board-world-link" href="pc-eng-pilot.html">Enter the learning world</a>
+  </header>
+
+  <section class="project-board-controls" aria-label="Project filters">
+    <label class="project-search">
+      <span>Search projects</span>
+      <input type="search" id="project-search" placeholder="Try robotics, stamp, Linux…" autocomplete="off">
+    </label>
+    <label><span>Course</span><select id="project-course"><option value="all">All courses</option><option value="tas">TAS</option><option value="tej">TEJ</option></select></label>
+    <label><span>Interest</span><select id="project-interest"><option value="all">All interests</option></select></label>
+    <label><span>Time</span><select id="project-duration"><option value="all">Any length</option><option value="short">1–3 classes</option><option value="medium">4–6 classes</option><option value="long">7+ classes</option></select></label>
+    <label><span>Difficulty</span><select id="project-difficulty"><option value="all">Any difficulty</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+  </section>
+
+  <div class="project-board-toolbar">
+    <p id="project-count" aria-live="polite">Loading projects…</p>
+    <div class="project-view-switch" role="group" aria-label="Choose a project view">
+      <button type="button" class="is-active" data-view="board" aria-pressed="true">Project board</button>
+      <button type="button" data-view="map" aria-pressed="false">Full map</button>
+    </div>
+  </div>
+
+  <section id="project-board-view" class="project-board-view" aria-label="Project tiles">
+    <div id="project-grid" class="project-grid"></div>
+    <p id="project-empty" class="project-empty" hidden>No projects match those filters. Try removing one filter.</p>
+  </section>
+
+  <section id="project-map-view" class="project-map-view" aria-label="Project world map" hidden>
+    <div class="project-atlas">
+      <div class="atlas-contours" aria-hidden="true"></div>
+      <span class="atlas-region atlas-region--foundry">Foundry District</span>
+      <span class="atlas-region atlas-region--systems">Systems Ridge</span>
+      <span class="atlas-region atlas-region--control">Control Quarter</span>
+      <span class="atlas-region atlas-region--circuit">Circuit Yard</span>
+      <span class="atlas-region atlas-region--sensor">Sensor Field</span>
+      <span class="atlas-region atlas-region--open">Open Works</span>
+      <div id="project-map-markers" class="project-map-markers"></div>
+    </div>
+    <aside id="project-map-summary" class="project-map-summary" aria-live="polite">
+      <p>Select a destination on the map to inspect it.</p>
+    </aside>
+  </section>
+
+  <dialog id="project-route-dialog" class="project-route-dialog">
+    <form method="dialog"><button class="project-route-close" aria-label="Close route">Close</button></form>
+    <div id="project-route-content"></div>
+  </dialog>
+
+  <p id="project-board-error" class="project-board-error" hidden>The project catalogue could not be loaded. Use the regular course notes while it is being repaired.</p>
+</main>
+<script src="../assets/pc-eng-world/project-board.js" defer></script>
+```

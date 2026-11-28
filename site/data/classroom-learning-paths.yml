@@ -363,6 +363,13 @@ open_missions:
     readiness: Open after the guided workflow
     summary: Design, prototype, test, and improve an original functional printed part.
     requires: [tas-guided-stamp, tas-feedback]
+    interests: [design, 3D printing, fabrication]
+    duration: 6 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: teacher mission
+    region: Foundry District
+    map: {x: 23, y: 50}
   - id: tas-parametric-stamp
     pathway: tas
     title: Parametric Logo Stamp
@@ -370,6 +377,13 @@ open_missions:
     readiness: Extension
     summary: Rebuild the stamp as a constrained parametric CAD model.
     requires: [tas-original-stamp]
+    interests: [CAD, 3D printing, design]
+    duration: 5 classes
+    duration_band: medium
+    difficulty: Advanced
+    project_type: teacher mission
+    region: Foundry District
+    map: {x: 35, y: 37}
   - id: tej-traffic-light
     pathway: tej
     title: BeagleBone Traffic Light
@@ -377,6 +391,13 @@ open_missions:
     readiness: Ready after controller checkout
     summary: Build a visible state machine using three protected outputs and a button request.
     requires: [tej-python-first, tej-tinkercad-gate, tej-linux-install]
+    interests: [electronics, coding, robotics]
+    duration: 5 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: teacher mission
+    region: Control Quarter
+    map: {x: 64, y: 45}
   - id: tej-capacitor-sound
     pathway: tej
     title: Capacitor Sound Demonstration
@@ -384,6 +405,13 @@ open_missions:
     readiness: Buzzer check
     summary: Change an audible behaviour and explain it using an RC prediction.
     requires: [tej-rc-graph, tej-voltage-checkout]
+    interests: [electronics, sound, measurement]
+    duration: 3 classes
+    duration_band: short
+    difficulty: Beginner
+    project_type: teacher mission
+    region: Circuit Yard
+    map: {x: 52, y: 69}
   - id: tej-night-light
     pathway: tej
     title: Automatic Night Light
@@ -391,6 +419,13 @@ open_missions:
     readiness: Driver check
     summary: Measure a light sensor, set a threshold, and control a protected output.
     requires: [tej-tinkercad-gate, tej-voltage-checkout, tej-python-first]
+    interests: [sensors, electronics, coding]
+    duration: 4 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: teacher mission
+    region: Sensor Field
+    map: {x: 78, y: 58}
   - id: tej-linux-alarm
     pathway: tej
     title: Linux Alarm Controller
@@ -398,6 +433,13 @@ open_missions:
     readiness: Ready after controller checkout
     summary: Combine Linux, Python, an input, and controlled alarm states.
     requires: [tej-bashcrawl, tej-python-first, tej-tinkercad-gate]
+    interests: [Linux, coding, electronics]
+    duration: 5 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: teacher mission
+    region: Systems Ridge
+    map: {x: 71, y: 24}
   - id: tej-relay-trainer
     pathway: tej
     title: Automotive Relay Trainer
@@ -405,6 +447,13 @@ open_missions:
     readiness: Shared teacher station
     summary: Use a low-current control circuit to operate and troubleshoot a separately fused 12 V load.
     requires: [tej-resistance-checkout, tej-voltage-checkout, tej-kvl-kcl]
+    interests: [automotive, electronics, robotics]
+    duration: 4 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: teacher mission
+    region: Power Bay
+    map: {x: 43, y: 76}
   - id: tej-student-choice
     pathway: tej
     title: Student-Designed System
@@ -412,3 +461,10 @@ open_missions:
     readiness: Proposal and teacher approval
     summary: Propose a useful system while keeping the same safety, evidence, and documentation requirements.
     requires: [tej-tinkercad-gate, tej-python-first]
+    interests: [design, coding, robotics]
+    duration: 8+ classes
+    duration_band: long
+    difficulty: Advanced
+    project_type: student-designed
+    region: Open Works
+    map: {x: 87, y: 78}
