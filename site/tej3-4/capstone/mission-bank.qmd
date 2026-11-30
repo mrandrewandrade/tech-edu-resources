@@ -99,13 +99,9 @@ Identify the exact system, make the minimum version work safely, measure or test
 
 ## Hardware already available
 
-| Equipment group | Known classroom hardware | How it is used |
-|:--|:--|:--|
-| Computers | approximately 23 Raspberry Pi 4 computers, several BeagleBones, microSD cards, monitors, keyboards, and mice | Linux, Python, GPIO, logging, state machines, Git, and documentation |
-| Core circuits | breadboards, prototyping shields, jumper wires, resistors, LEDs, pushbuttons, capacitors, buzzers, and multimeters | foundation and low-current missions |
-| Power | 5 V and 12 V computer supplies plus low-voltage bench supplies | controller power and separately protected load power |
-| Motion and water | low-voltage DC motors, small pumps, water sensors, and salvaged mechanisms | motor, pump, warning, and reverse-engineering missions |
-| Lighting and automotive | LEDs, LED strip, trailer lamps, relays, fuses, and an automotive horn | indicator, driver, relay, KCL, KVL, and troubleshooting missions |
+The class has approximately 23 Raspberry Pi 4 computers, several BeagleBones, breadboards, meters, circuit components, sensors, low-voltage loads, and shared automotive equipment. Exact counts and working condition are still being confirmed.
+
+[Open the student equipment catalogue for current quantities, status labels, safety checks, and matching projects.](equipment-catalogue.qmd)
 
 ::: {.callout-note title="Check an unknown part before power"}
 Record the label and verify voltage, current, polarity, connector pinout, and required driver before powering a motor, pump, buzzer, LED strip, relay, or salvaged assembly.
