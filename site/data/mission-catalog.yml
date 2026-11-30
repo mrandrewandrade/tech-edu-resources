@@ -123,6 +123,21 @@ missions:
     learns: [T568B, termination, inspection, continuity testing]
     pilot: true
 
+  - id: beaglebone-offline-usb
+    order: 6
+    title: BeagleBone Offline USB Start
+    href: tej3-4/capstone/platform/offline-usb-kit.qmd
+    region: signal-station
+    group: Linux and code
+    readiness: teacher_check
+    effort: 1
+    stats: {circuits: 0, coding: 2, measurement: 0, building: 1, troubleshooting: 3}
+    summary: Copy and verify the approved USB kit, run the simulator without Internet, save evidence, and shut down safely.
+    equipment: [BeagleBone, approved image, numbered USB key, monitor, keyboard, mouse]
+    prerequisites: []
+    learns: [offline workflow, USB file transfer, checksums, Python tests, safe shutdown]
+    pilot: true
+
   - id: beginner-breadboard-pi-led
     order: 9
     title: Breadboard and Raspberry Pi LED

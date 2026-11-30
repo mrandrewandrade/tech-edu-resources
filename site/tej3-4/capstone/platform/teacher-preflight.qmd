@@ -12,6 +12,28 @@ This page summarizes the release gate. The editable inventory, header worksheet,
 and compatibility notes are kept in the teacher resources rather than student
 project pages.
 
+## Offline network gate
+
+The classroom BeagleBones do not receive Wi-Fi or Internet access. Run the
+teacher offline lock from a physical console or the local USB connection. The
+lock must preserve the standard BeagleBone USB gadget subnets while rejecting
+all other outbound IPv4 and IPv6 traffic.
+
+Before cloning a reference image:
+
+1. create and test a separate teacher administrator account;
+2. create a normal student account with no `sudo`, `wheel`, `adm`, or `netdev`
+   membership;
+3. apply the offline lock and reboot;
+4. confirm that the boot service and firewall are active;
+5. confirm that no wireless interface is up;
+6. test the local USB console or local USB browser connection;
+7. run the student kit with Wi-Fi and Ethernet disconnected.
+
+Keep the rollback script on the teacher USB only. Do not give students a shared
+administrator password. The full process and student kit are on the
+[BeagleBone Offline USB Kit page](offline-usb-kit.qmd).
+
 ## Evidence script
 
 [Download the read-only collection script](../../../assets/tej-capstone/scripts/collect-beaglebone-evidence.sh).
@@ -40,14 +62,15 @@ private.
 
 ## Release gate
 
-1. Reconcile script output with physical inventory.
-2. Complete one verified pin worksheet per board/image combination.
-3. Run the platform tests without GPIO.
-4. Test an onboard LED device.
-5. Test one external LED and one button.
-6. Confirm clean output shutdown.
-7. Test the driver without its load.
-8. Only then test the protected load.
+1. Pass the offline network gate.
+2. Reconcile script output with physical inventory.
+3. Complete one verified pin worksheet per board/image combination.
+4. Run the platform tests without GPIO.
+5. Test an onboard LED device.
+6. Test one external LED and one button.
+7. Confirm clean output shutdown.
+8. Test the driver without its load.
+9. Only then test the protected load.
 
 ## Older images
 

@@ -12,6 +12,13 @@ execute: {enabled: false}
 
 Make one red LED light from a Raspberry Pi's **fixed 3.3 V power pin**. Before power is connected, prove how the breadboard is connected and calculate the LED current. Then measure the working circuit.
 
+::: {.callout-warning title="Raspberry Pi only"}
+Do not use this page's physical pin numbers, `GPIO17`, `GPIO27`, or `gpiozero`
+code on a BeagleBone. BeagleBone groups use the
+[offline USB and platform route](../platform/offline-usb-kit.qmd), followed by
+the teacher-verified [GPIO progression](../platform/gpio-progression.qmd).
+:::
+
 This is a hardware lesson. You do not need to write Python to complete the mission.
 
 ::: {.callout-important title="Minimum success"}

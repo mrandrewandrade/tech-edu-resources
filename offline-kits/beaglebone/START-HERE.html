@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEJ BeagleBone Offline Kit</title>
+  <style>
+    body { font: 18px/1.5 system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; color: #172033; }
+    h1, h2 { line-height: 1.15; }
+    .stop { border: 3px solid #a21d24; background: #fff2f2; padding: 1rem; }
+    code { background: #eef2f7; padding: .15rem .35rem; }
+    li { margin: .55rem 0; }
+  </style>
+</head>
+<body>
+  <h1>BeagleBone Offline Start</h1>
+  <div class="stop">
+    <strong>No Internet:</strong> Do not join Wi-Fi, plug in Ethernet, use a
+    phone hotspot, or enter a network password. Use the files in this folder.
+  </div>
+
+  <h2>1. Copy the kit</h2>
+  <ol>
+    <li>Copy this complete folder from the class USB key to your Home folder.</li>
+    <li>Remove the USB key and return it to the teacher.</li>
+    <li>Open Terminal inside your copied folder.</li>
+  </ol>
+
+  <h2>2. Check the kit</h2>
+  <p>Run:</p>
+  <pre><code>python3 verify_offline_kit.py</code></pre>
+  <p>Show the teacher if any check says <strong>FAIL</strong>.</p>
+
+  <h2>3. Run the software test</h2>
+  <pre><code>cd python
+python3 -m unittest discover -s tests -v</code></pre>
+  <p>The software test does not operate a physical pin.</p>
+
+  <h2>4. Run the simulator</h2>
+  <pre><code>python3 simulate.py traffic --log traffic-events.csv</code></pre>
+  <p>Use <code>quit</code> or <code>Ctrl+C</code> to stop. Save the CSV file as evidence.</p>
+
+  <h2>5. Finish safely</h2>
+  <ol>
+    <li>Save your work in your Home folder.</li>
+    <li>Stop every running program.</li>
+    <li>Use the normal shutdown command or menu.</li>
+    <li>Return the complete numbered equipment container.</li>
+  </ol>
+</body>
+</html>

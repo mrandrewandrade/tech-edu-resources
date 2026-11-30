@@ -1,0 +1,101 @@
+---
+title: "BeagleBone Offline USB Kit"
+description: "Run the classroom BeagleBones without Wi-Fi or Internet and receive every required file from a checked USB kit."
+categories: [TEJ, BeagleBone, offline, USB, Linux, safety]
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson"
+toc: true
+execute: {enabled: false}
+---
+
+The classroom BeagleBones are **offline-only**. Students receive the course
+files on a numbered USB key, copy them to the BeagleBone, and work locally.
+
+::: {.callout-danger title="No Internet on a BeagleBone"}
+Do not join Wi-Fi, plug in Ethernet, use a phone hotspot, enter a network
+password, or share a computer's Internet connection. Do not use `apt`, `pip`,
+`curl`, `wget`, or `git clone`. The approved files are in the USB kit.
+:::
+
+## Student start
+
+[Download the BeagleBone Offline Student Kit](../../../assets/tej-capstone/TEJ-BeagleBone-Offline-Student-Kit.zip){.btn .btn-primary download="TEJ-BeagleBone-Offline-Student-Kit.zip"}
+
+In class, use the numbered USB copy supplied by the teacher:
+
+1. Copy the complete `TEJ-BeagleBone-Offline-Student-Kit` folder to your Home
+   folder.
+2. Remove the USB key and return it to the teacher.
+3. Open `START-HERE.html` from the copied folder.
+4. Open Terminal in that folder and run:
+
+   ```sh
+   python3 verify_offline_kit.py
+   ```
+
+5. Stop and show the teacher if any line says `FAIL`.
+6. Work from the Home-folder copy. Do not edit files on the class USB.
+
+The normal BeagleBone USB connection to the approved workstation is local. It
+may be used for the board's USB console or local web interface. It must not be
+used to forward Internet access.
+
+## What the USB contains
+
+1. a local `START-HERE.html` page;
+2. the complete Python simulator and tests;
+3. a version label;
+4. SHA-256 checksums;
+5. a verification program that detects missing or changed kit files.
+
+The kit does not contain random packages from the Internet. A reference board
+image must already contain the approved Python and GPIO tools before students
+receive it.
+
+## Teacher release gate
+
+1. Select one reference image for each exact BeagleBone model.
+2. Create and test a separate teacher administrator account.
+3. Give students a normal account with no `sudo`, `wheel`, `adm`, or `netdev`
+   membership.
+4. Run the teacher lock from the physical console or local USB connection.
+5. Reboot and run the audit. Every check must pass.
+6. Test the student USB kit with Wi-Fi and Ethernet disconnected.
+7. Clone the checked reference image and USB kit. Do not repair boards by
+   downloading packages during class.
+
+The teacher lock keeps loopback and the standard BeagleBone USB gadget subnets
+available. It rejects every other outbound IPv4 and IPv6 connection, blocks the
+Wi-Fi radio, disables Wi-Fi supplicants, and reapplies the controls at boot.
+The rollback file stays on the teacher USB only.
+
+## Student evidence and return
+
+Save code, CSV files, and photos in the assigned Home-folder project. When the
+teacher provides a submissions USB, copy only the requested evidence to the
+named submission folder. Shut down normally and return the complete numbered
+equipment container.
+
+## If something is missing
+
+Do not search the Internet or install a package. Record:
+
+1. the command you ran;
+2. the complete error;
+3. the kit version from `VERSION.txt`;
+4. the output of `python3 verify_offline_kit.py`.
+
+Give that evidence to the teacher. The reference image or master USB is fixed
+once, then redistributed.
+
+## Why the USB connection can remain
+
+BeagleBoard documents the USB gadget as a direct local network, normally using
+`192.168.7.2` or `192.168.6.2` on the board. Internet sharing over that link is
+a separate host configuration. The classroom lock allows the local USB
+subnets but rejects public destinations, even if a host is accidentally set to
+share its connection.
+
+- [Official BeagleBoard USB networking guide](https://docs.beagleboard.org/projects/librobotcontrol/page_networking_usb.html)
+- [Official BeagleBoard getting-started guide](https://docs.beagleboard.org/intro/support/getting-started.html)
+- [Official explanation of USB Internet sharing](https://docs.beagleboard.org/books/beaglebone-cookbook/05tips/tips.html#sharing-the-host-s-internet-connection-over-usb)

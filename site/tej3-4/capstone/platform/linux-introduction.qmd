@@ -22,6 +22,10 @@ execute: {enabled: false}
 Use only the teacher-provided account. Do not change another account, system
 password, network configuration, or installed packages.
 
+The BeagleBone remains offline. Do not join Wi-Fi, connect Ethernet, enter a
+network password, or use a phone hotspot. Copy the
+[approved USB kit](offline-usb-kit.qmd) to the Home folder before beginning.
+
 ```sh
 whoami
 pwd
@@ -106,7 +110,7 @@ the command line where history can record it.
 
 ## First software-only run
 
-From the downloaded Python platform folder:
+From the `python` folder inside the copied offline USB kit:
 
 ```sh
 python3 -m unittest discover -s tests -v

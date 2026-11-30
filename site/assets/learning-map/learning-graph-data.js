@@ -1729,6 +1729,21 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "sequence_index": 92
     },
     {
+      "id": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
+      "kind": "lesson",
+      "title": "BeagleBone Offline USB Start",
+      "summary": "Copy and verify the approved USB kit, run the platform without Internet, and preserve local evidence.",
+      "href": "../tej3-4/capstone/platform/offline-usb-kit.html",
+      "source": "tej3-4/capstone/platform/offline-usb-kit.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 6,
+      "sequence_index": 93
+    },
+    {
       "id": "lesson-tej3-4-capstone-platform-index-qmd",
       "kind": "lesson",
       "title": "Raspberry Pi and BeagleBone Platform Setup",
@@ -1740,8 +1755,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 6,
-      "sequence_index": 93
+      "order": 7,
+      "sequence_index": 94
     },
     {
       "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
@@ -1755,8 +1770,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 7,
-      "sequence_index": 94
+      "order": 8,
+      "sequence_index": 95
     },
     {
       "id": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
@@ -1771,8 +1786,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits",
         "programming"
       ],
-      "order": 8,
-      "sequence_index": 95
+      "order": 9,
+      "sequence_index": 96
     },
     {
       "id": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
@@ -1786,8 +1801,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 9,
-      "sequence_index": 96
+      "order": 10,
+      "sequence_index": 97
     },
     {
       "id": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
@@ -1801,8 +1816,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 10,
-      "sequence_index": 97
+      "order": 11,
+      "sequence_index": 98
     },
     {
       "id": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
@@ -1816,8 +1831,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 11,
-      "sequence_index": 98
+      "order": 12,
+      "sequence_index": 99
     },
     {
       "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
@@ -1831,8 +1846,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 12,
-      "sequence_index": 99
+      "order": 13,
+      "sequence_index": 100
     },
     {
       "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
@@ -1846,8 +1861,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 13,
-      "sequence_index": 100
+      "order": 14,
+      "sequence_index": 101
     },
     {
       "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
@@ -1861,8 +1876,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 14,
-      "sequence_index": 101
+      "order": 15,
+      "sequence_index": 102
     },
     {
       "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
@@ -1876,8 +1891,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 15,
-      "sequence_index": 102
+      "order": 16,
+      "sequence_index": 103
     },
     {
       "id": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
@@ -1892,8 +1907,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits",
         "programming"
       ],
-      "order": 16,
-      "sequence_index": 103
+      "order": 17,
+      "sequence_index": 104
     },
     {
       "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
@@ -1907,8 +1922,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 17,
-      "sequence_index": 104
+      "order": 18,
+      "sequence_index": 105
     },
     {
       "id": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
@@ -1922,8 +1937,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 18,
-      "sequence_index": 105
+      "order": 19,
+      "sequence_index": 106
     },
     {
       "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
@@ -1937,8 +1952,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "circuits"
       ],
-      "order": 19,
-      "sequence_index": 106
+      "order": 20,
+      "sequence_index": 107
     }
   ],
   "edges": [
@@ -2495,6 +2510,11 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "track-tej-missions-physical-computing",
       "to": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
       "type": "contains"
     },
     {
@@ -3554,8 +3574,18 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     },
     {
       "from": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
-      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
       "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
+      "to": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "related"
     },
     {
       "from": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
@@ -3563,14 +3593,19 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "type": "related"
     },
     {
-      "from": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
-      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "type": "related"
+      "from": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
+      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "type": "sequence"
     },
     {
       "from": "lesson-tej3-4-capstone-platform-index-qmd",
       "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
       "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
+      "type": "related"
     },
     {
       "from": "lesson-tej3-4-capstone-platform-index-qmd",

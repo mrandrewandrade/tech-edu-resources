@@ -20,13 +20,20 @@ informed by the official BeagleBoard Cookbook lessons on
 
 ## Required order
 
-1. [Use Linux and run Python](linux-introduction.qmd).
-2. Run the alarm and traffic-light software without hardware.
-3. [Progress from an onboard LED to approved external GPIO](gpio-progression.qmd).
-4. [Use the shared software contract](software-platform.qmd).
-5. [Log and graph events](data-extension.qmd).
-6. Connect a project only after its schematic, pin worksheet, and power-off
+1. [Copy and verify the offline USB kit](offline-usb-kit.qmd).
+2. [Use Linux and run Python](linux-introduction.qmd).
+3. Run the alarm and traffic-light software without hardware.
+4. [Progress from an onboard LED to approved external GPIO](gpio-progression.qmd).
+5. [Use the shared software contract](software-platform.qmd).
+6. [Log and graph events](data-extension.qmd).
+7. Connect a project only after its schematic, pin worksheet, and power-off
    inspection are approved.
+
+::: {.callout-danger title="BeagleBones stay offline"}
+Students do not connect a BeagleBone to Wi-Fi, Ethernet, a phone hotspot, or a
+shared Internet connection. Course files arrive through the checked USB kit.
+The standard local USB gadget connection may remain available.
+:::
 
 ::: {.callout-warning title="No remembered pin numbers"}
 Do not copy a header pin from another board, an old image, or an Internet
@@ -50,6 +57,7 @@ and [connector warnings](https://docs.beagleboard.org/boards/beaglebone/black/ch
 
 ## Downloads
 
+- [BeagleBone Offline Student Kit](../../../assets/tej-capstone/TEJ-BeagleBone-Offline-Student-Kit.zip)
 - [Python platform README](../../../assets/tej-capstone/python/README.md)
 - [Terminal simulator](../../../assets/tej-capstone/python/simulate.py)
 - [Example GPIO configuration](../../../assets/tej-capstone/python/gpio-config.example.json)
