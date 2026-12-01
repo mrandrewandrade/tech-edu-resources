@@ -5,8 +5,18 @@
 | Equipment | Supply | Status | What students can do | Projects | Check before use |
 |:--|:--|:--|:--|:--|:--|
 | **Raspberry Pi 4** | About 23 reported | <span class="equipment-status available">Available</span> | Linux, Python, Git, GPIO, measurements, and project websites | [Offline Linux Workstation](../../tej3-4/capstone/platform/index.qmd); [Breadboard and Raspberry Pi LED](../../tej3-4/capstone/projects/beginner-breadboard-pi-led.qmd); [GPIO Blink and Button](../../tej3-4/capstone/platform/gpio-progression.qmd); [Reaction Timer](../../tej3-4/capstone/projects/reaction-timer.qmd) | Use only 3.3 V logic. Never power a motor, pump, relay, horn, lamp, large buzzer, or LED strip from a GPIO pin. |
-| **BeagleBone** | Several; count underway | <span class="equipment-status teacher-check">Teacher check</span> | Offline Linux, Python, GPIO, state machines, and data logging | [BeagleBone Offline USB Start](../../tej3-4/capstone/platform/offline-usb-kit.qmd); [GPIO Blink and Button](../../tej3-4/capstone/platform/gpio-progression.qmd); [Traffic Light](../../tej3-4/capstone/projects/beaglebone-traffic-light.qmd); [Linux Alarm](../../tej3-4/capstone/projects/linux-alarm.qmd) | Use the approved offline USB route. Raspberry Pi pin numbers and gpiozero code do not apply. |
+| **BeagleBone Black** | 2 | <span class="equipment-status available">Available</span> | Level 1 side quest using offline Linux, Python, and an onboard LED | [BeagleBone Black Level 1: Linux and Onboard LED](../../tej3-4/capstone/projects/beaglebone-black-level-1.qmd) | No serial number or external wiring is required for Level 1. Keep each board with its numbered container and assigned microSD card. |
+| **Digilent Basys 3** | 1 shared board | <span class="equipment-status shared-station">Shared station</span> | Level 1 FPGA side quest using one onboard switch and one onboard LED | [Digilent Basys 3 Level 1: One Switch, One LED](../../tej3-4/capstone/projects/basys3-level-1.qmd) | Use the supplied Verilog and constraints files. Do not connect external circuits for Level 1. |
 | **Arduino boards and breadboard shields** | Multiple visible; count and test underway | <span class="equipment-status count-test">Count or test underway</span> | Future controller and prototyping missions | Future release | Do not sign these out until the exact board, cable, and working condition have been recorded. |
+:::
+
+## Wireless and serial
+
+::: {.equipment-table}
+| Equipment | Supply | Status | What students can do | Projects | Check before use |
+|:--|:--|:--|:--|:--|:--|
+| **Digi XBee Series 2 XB24-Z7PIT-004** | 1 module reported | <span class="equipment-status shared-station">Shared station</span> | Level 1 device-identification and USB serial side quest | [XBee Series 2 Level 1: Find the Serial Port](../../tej3-4/capstone/projects/xbee-series2-level-1.qmd) | Insert or remove the module only while the Explorer is unplugged. Do not update firmware or create a radio network in Level 1. |
+| **SparkFun XBee Explorer Dongle** | 1 matched dongle reported | <span class="equipment-status shared-station">Shared station</span> | USB-to-serial interface for the XBee Series 2 | [XBee Series 2 Level 1: Find the Serial Port](../../tej3-4/capstone/projects/xbee-series2-level-1.qmd) | Confirm module orientation before connecting USB. Return the module and dongle together. |
 :::
 
 ## Computer station parts
@@ -14,8 +24,8 @@
 ::: {.equipment-table}
 | Equipment | Supply | Status | What students can do | Projects | Check before use |
 |:--|:--|:--|:--|:--|:--|
-| **microSD cards** | Class supply; count underway | <span class="equipment-status teacher-check">Teacher check</span> | Approved operating-system images for Raspberry Pi and BeagleBone | [Offline Linux Workstation](../../tej3-4/capstone/platform/index.qmd); [BeagleBone Offline USB Start](../../tej3-4/capstone/platform/offline-usb-kit.qmd) | Keep the assigned card with its numbered computer and container. |
-| **Monitors; keyboards; mice** | Class sets and shared spares | <span class="equipment-status available">Available</span> | Local computer stations without Wi-Fi | [Offline Linux Workstation](../../tej3-4/capstone/platform/index.qmd); [BeagleBone Offline USB Start](../../tej3-4/capstone/platform/offline-usb-kit.qmd) | Return every cable and peripheral to the same numbered container. |
+| **microSD cards** | Class supply; count underway | <span class="equipment-status teacher-check">Teacher check</span> | Approved operating-system images for Raspberry Pi and BeagleBone | [Offline Linux Workstation](../../tej3-4/capstone/platform/index.qmd); [BeagleBone Black Level 1: Linux and Onboard LED](../../tej3-4/capstone/projects/beaglebone-black-level-1.qmd) | Keep the assigned card with its numbered computer and container. |
+| **Monitors; keyboards; mice** | Class sets and shared spares | <span class="equipment-status available">Available</span> | Local computer stations without Wi-Fi | [Offline Linux Workstation](../../tej3-4/capstone/platform/index.qmd); [BeagleBone Black Level 1: Linux and Onboard LED](../../tej3-4/capstone/projects/beaglebone-black-level-1.qmd) | Return every cable and peripheral to the same numbered container. |
 | **Numbered project containers** | One per issued computer or project | <span class="equipment-status available">Available</span> | Keep a project kit together between periods | Future release | Record borrowed parts and return the complete container. |
 :::
 

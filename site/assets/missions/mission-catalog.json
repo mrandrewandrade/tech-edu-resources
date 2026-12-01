@@ -24,6 +24,11 @@
       "css_class": "ready",
       "teacher_gate": false
     },
+    "theory_first": {
+      "label": "Theory first",
+      "css_class": "check",
+      "teacher_gate": true
+    },
     "teacher_check": {
       "label": "Teacher check",
       "css_class": "check",
@@ -326,39 +331,118 @@
     {
       "id": "beaglebone-offline-usb",
       "order": 6,
-      "title": "BeagleBone Offline USB Start",
-      "href": "../tej3-4/capstone/platform/offline-usb-kit.html",
+      "title": "BeagleBone Black Level 1: Linux and Onboard LED",
+      "href": "../tej3-4/capstone/projects/beaglebone-black-level-1.html",
       "region": "signal-station",
-      "group": "Linux and code",
-      "readiness": "teacher_check",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
       "effort": 1,
       "stats": {
         "circuits": 0,
-        "coding": 2,
+        "coding": 3,
         "measurement": 0,
         "building": 1,
         "troubleshooting": 3
       },
-      "summary": "Copy and verify the approved USB kit, run the simulator without Internet, save evidence, and shut down safely.",
+      "summary": "Use Linux commands, run one supplied Python program, change its timing, and control an onboard LED without external wiring.",
       "equipment": [
-        "BeagleBone",
+        "BeagleBone Black",
         "approved image",
         "numbered USB key",
         "monitor",
         "keyboard",
         "mouse"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "offline-linux-workstation"
+      ],
       "learns": [
+        "Linux terminal",
+        "Python command options",
+        "onboard LED",
         "offline workflow",
-        "USB file transfer",
-        "checksums",
-        "Python tests",
         "safe shutdown"
       ],
       "pilot": true,
-      "source": "tej3-4/capstone/platform/offline-usb-kit.qmd",
-      "readiness_label": "Teacher check",
+      "source": "tej3-4/capstone/projects/beaglebone-black-level-1.qmd",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
+      "id": "basys3-switch-led",
+      "order": 7,
+      "title": "Digilent Basys 3 Level 1: One Switch, One LED",
+      "href": "../tej3-4/capstone/projects/basys3-level-1.html",
+      "region": "signal-station",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 1,
+      "stats": {
+        "circuits": 2,
+        "coding": 2,
+        "measurement": 1,
+        "building": 1,
+        "troubleshooting": 3
+      },
+      "summary": "Use a tiny Verilog design and two supplied constraints to make SW0 control LED0 on the Basys 3 FPGA board.",
+      "equipment": [
+        "Digilent Basys 3",
+        "Micro-USB data cable",
+        "computer with AMD Vivado",
+        "supplied starter ZIP"
+      ],
+      "prerequisites": [],
+      "learns": [
+        "FPGA",
+        "Verilog",
+        "constraints",
+        "bitstream",
+        "hardware test table"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/basys3-level-1.qmd",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
+      "id": "xbee-series2-serial",
+      "order": 8,
+      "title": "XBee Series 2 Level 1: Find the Serial Port",
+      "href": "../tej3-4/capstone/projects/xbee-series2-level-1.html",
+      "region": "signal-station",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 1,
+      "stats": {
+        "circuits": 1,
+        "coding": 1,
+        "measurement": 1,
+        "building": 2,
+        "troubleshooting": 3
+      },
+      "summary": "Identify the XBee and Explorer, assemble them correctly, and prove that the USB serial interface appears on the computer.",
+      "equipment": [
+        "Digi XBee Series 2 XB24-Z7PIT-004",
+        "SparkFun XBee Explorer Dongle",
+        "computer with USB"
+      ],
+      "prerequisites": [],
+      "learns": [
+        "USB serial",
+        "Zigbee",
+        "part identification",
+        "device detection",
+        "safe orientation"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/xbee-series2-level-1.qmd",
+      "readiness_label": "Theory first",
       "teacher_gate": true
     },
     {
@@ -368,7 +452,8 @@
       "href": "../tej3-4/capstone/projects/beginner-breadboard-pi-led.html",
       "region": "signal-station",
       "group": "Circuit foundations",
-      "readiness": "teacher_check",
+      "level": 1,
+      "readiness": "theory_first",
       "effort": 2,
       "stats": {
         "circuits": 4,
@@ -397,7 +482,7 @@
       ],
       "pilot": true,
       "source": "tej3-4/capstone/projects/beginner-breadboard-pi-led.qmd",
-      "readiness_label": "Teacher check",
+      "readiness_label": "Theory first",
       "teacher_gate": true
     },
     {

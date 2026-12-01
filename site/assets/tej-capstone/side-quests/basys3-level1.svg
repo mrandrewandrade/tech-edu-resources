@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Basys 3 Level 1 signal path</title>
+  <desc id="desc">Onboard switch SW0 drives onboard LED0 through one Verilog assignment inside the FPGA.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17324d"/></marker>
+    <style>.box{fill:#fff;stroke:#17324d;stroke-width:4}.fpga{fill:#e7f5ff;stroke:#174a7e;stroke-width:5}.head{font:700 28px Arial,sans-serif;fill:#102a43}.code{font:700 27px Consolas,monospace;fill:#102a43}.body{font:21px Arial,sans-serif;fill:#243b53}.line{stroke:#17324d;stroke-width:6;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="300" fill="#f5f9fc"/>
+  <g transform="translate(55 65)"><rect class="box" width="260" height="160" rx="18"/><text x="130" y="65" text-anchor="middle" class="head">SW0</text><text x="130" y="105" text-anchor="middle" class="body">Onboard slide switch</text><text x="130" y="137" text-anchor="middle" class="body">V17</text></g>
+  <line x1="325" y1="145" x2="420" y2="145" class="line"/>
+  <g transform="translate(435 45)"><rect class="fpga" width="330" height="200" rx="18"/><text x="165" y="50" text-anchor="middle" class="head">Artix-7 FPGA</text><text x="165" y="105" text-anchor="middle" class="code">assign led0 = sw0;</text><text x="165" y="155" text-anchor="middle" class="body">One combinational path</text></g>
+  <line x1="775" y1="145" x2="870" y2="145" class="line"/>
+  <g transform="translate(885 65)"><rect class="box" width="260" height="160" rx="18"/><text x="130" y="65" text-anchor="middle" class="head">LED0</text><text x="130" y="105" text-anchor="middle" class="body">Onboard indicator</text><text x="130" y="137" text-anchor="middle" class="body">U16</text></g>
+</svg>

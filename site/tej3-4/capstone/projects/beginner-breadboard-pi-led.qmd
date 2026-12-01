@@ -2,6 +2,7 @@
 title: "Beginner Mission: Breadboard and Raspberry Pi LED"
 description: "Map a breadboard, calculate one safe LED circuit, power it from the Raspberry Pi 3.3 V rail, and verify it with a multimeter."
 categories: [TEJ, Raspberry Pi, breadboard, LED, multimeter, beginner]
+level: 1
 sidebar: tej
 body-classes: "bs-learn-article ter-notes-lesson"
 toc: true
@@ -19,7 +20,40 @@ code on a BeagleBone. BeagleBone groups use the
 the teacher-verified [GPIO progression](../platform/gpio-progression.qmd).
 :::
 
-This is a hardware lesson. You do not need to write Python to complete the mission.
+This is a hardware lesson. You do not need to write Python to complete Level 1.
+
+## Theory gate: submit before hardware sign-out
+
+::: {.callout-important title="Hardware release steps"}
+1. Complete the theory gate.
+2. Submit it in Google Classroom.
+3. Read the feedback and correct anything marked incomplete.
+4. Receive the numbered hardware container after the gate passes.
+:::
+
+The schematic on the left uses an ideal 3.3 V source. That is the simple model
+to use on paper or in a simulator when a Raspberry Pi 4 is not available. The
+pin card on the right shows where the same two supply nodes come from on the
+real Raspberry Pi 4.
+
+![A worked LED example first shows a 3.3 volt ideal source, 330 ohm resistor, and red LED in series. It then maps the source to Raspberry Pi 4 physical pin 1 and ground to physical pin 6.](diagrams/pi-led-theory-example.svg){fig-alt="A clean schematic shows a 3.3 volt source, 330 ohm resistor, and red LED in series. Beside it, a simplified Raspberry Pi 4 header card highlights physical pin 1 as 3V3 and physical pin 6 as ground." width="100%"}
+
+Complete these questions and submit them to the assigned Google Classroom
+post:
+
+1. On a copy of the schematic, label the **3.3 V node**, **0 V node**, resistor,
+   LED anode, LED cathode, and conventional-current direction.
+2. Use the worked values to calculate the expected current. Show the formula,
+   substitution, answer, and unit.
+3. State which Raspberry Pi 4 physical pin replaces the positive side of the
+   ideal 3.3 V source and which physical pin replaces its 0 V side.
+4. Explain why the 330 Ω resistor must be in series with the LED.
+5. Predict what happens if the LED is reversed.
+6. List the two checks you will make before the Raspberry Pi is powered.
+
+The teacher returns feedback in Google Classroom. Correct the submission if
+needed. A numbered Raspberry Pi kit and circuit parts are issued after the
+theory gate passes.
 
 ::: {.callout-important title="Minimum success"}
 Your pair is finished when you can show:
@@ -31,7 +65,7 @@ Your pair is finished when you can show:
 5. a correct Raspberry Pi shutdown and a complete equipment return.
 :::
 
-## Equipment for each pair
+## Equipment after passing
 
 | Equipment | Quantity |
 |:--|--:|

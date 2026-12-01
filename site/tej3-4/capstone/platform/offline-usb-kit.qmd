@@ -8,8 +8,13 @@ toc: true
 execute: {enabled: false}
 ---
 
-The classroom BeagleBones are **offline-only**. Students receive the course
-files on a numbered USB key, copy them to the BeagleBone, and work locally.
+The class has **two BeagleBone Black boards**. They are offline-only. Students
+receive the course files on a numbered USB key, copy them to the board, and
+work locally.
+
+You do not need to find or record a serial number. Use the number on the
+equipment container so the same board, microSD card, power supply, and cables
+stay together.
 
 ::: {.callout-danger title="No Internet on a BeagleBone"}
 Do not join Wi-Fi, plug in Ethernet, use a phone hotspot, enter a network
@@ -52,23 +57,6 @@ The kit does not contain random packages from the Internet. A reference board
 image must already contain the approved Python and GPIO tools before students
 receive it.
 
-## Teacher release gate
-
-1. Select one reference image for each exact BeagleBone model.
-2. Create and test a separate teacher administrator account.
-3. Give students a normal account with no `sudo`, `wheel`, `adm`, or `netdev`
-   membership.
-4. Run the teacher lock from the physical console or local USB connection.
-5. Reboot and run the audit. Every check must pass.
-6. Test the student USB kit with Wi-Fi and Ethernet disconnected.
-7. Clone the checked reference image and USB kit. Do not repair boards by
-   downloading packages during class.
-
-The teacher lock keeps loopback and the standard BeagleBone USB gadget subnets
-available. It rejects every other outbound IPv4 and IPv6 connection, blocks the
-Wi-Fi radio, disables Wi-Fi supplicants, and reapplies the controls at boot.
-The rollback file stays on the teacher USB only.
-
 ## Student evidence and return
 
 Save code, CSV files, and photos in the assigned Home-folder project. When the
@@ -90,11 +78,11 @@ once, then redistributed.
 
 ## Why the USB connection can remain
 
-BeagleBoard documents the USB gadget as a direct local network, normally using
-`192.168.7.2` or `192.168.6.2` on the board. Internet sharing over that link is
-a separate host configuration. The classroom lock allows the local USB
-subnets but rejects public destinations, even if a host is accidentally set to
-share its connection.
+BeagleBoard documents the **BeagleBone USB gadget subnets** as direct local
+networks, normally using `192.168.7.2` or `192.168.6.2` on the board. Internet
+sharing over that link is a separate host configuration. The classroom lock
+allows the local USB subnets but rejects public destinations, even if a host
+is accidentally set to share its connection.
 
 - [Official BeagleBoard USB networking guide](https://docs.beagleboard.org/projects/librobotcontrol/page_networking_usb.html)
 - [Official BeagleBoard getting-started guide](https://docs.beagleboard.org/intro/support/getting-started.html)

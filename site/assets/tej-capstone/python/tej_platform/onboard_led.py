@@ -1,4 +1,4 @@
-"""Inspect and momentarily blink a teacher-approved Linux LED device."""
+"""Inspect and momentarily blink a Linux LED device listed by this board."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def blink_led(name: str, *, count: int, interval_s: float, root: Path = LED_ROOT
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="list LED device names")
-    parser.add_argument("--name", help="exact teacher-approved LED device name")
+    parser.add_argument("--name", help="exact LED device name returned by --list")
     parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--interval", type=float, default=0.25)
     args = parser.parse_args()

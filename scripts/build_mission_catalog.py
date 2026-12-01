@@ -18,6 +18,7 @@ SOURCE = SITE / "data" / "mission-catalog.yml"
 JSON_OUTPUT = SITE / "assets" / "missions" / "mission-catalog.json"
 TABLE_OUTPUT = SITE / "includes" / "generated" / "mission-stat-table.md"
 STAT_KEYS = ("circuits", "coding", "measurement", "building", "troubleshooting")
+PATHWAYS = {"side quest"}
 
 
 def site_source(href: str) -> Path:
@@ -71,6 +72,12 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
             raise ValueError(f"{mission_id}: unknown readiness {mission.get('readiness')!r}")
         if mission.get("region") not in region_ids:
             raise ValueError(f"{mission_id}: unknown game region {mission.get('region')!r}")
+        pathway = mission.get("pathway")
+        if pathway is not None and pathway not in PATHWAYS:
+            raise ValueError(f"{mission_id}: unknown pathway {pathway!r}")
+        level = mission.get("level")
+        if level is not None and (not isinstance(level, int) or not 1 <= level <= 5):
+            raise ValueError(f"{mission_id}: level must be an integer from 1 to 5")
         effort = mission.get("effort")
         if not isinstance(effort, int) or not 1 <= effort <= 5:
             raise ValueError(f"{mission_id}: effort must be an integer from 1 to 5")
@@ -107,11 +114,23 @@ def generate_table(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
         ready = readiness[mission["readiness"]]
         title = html.escape(str(mission["title"]))
         href = str(mission["href"])
+        pathway = mission.get("pathway")
+        level = mission.get("level")
+        tags = []
+        if pathway:
+            tags.append(str(pathway).title())
+        if level:
+            tags.append(f"Level {level}")
+        badge = (
+            f'<br><span class="mission-pathway">{html.escape(" · ".join(tags))}</span>'
+            if tags
+            else ""
+        )
         ready_label = html.escape(str(ready["label"]))
         ready_class = html.escape(str(ready["css_class"]))
         stats = mission["stats"]
         cells = [
-            f"[{title}](../../{href})",
+            f"[{title}](../../{href}){badge}",
             f'<span class="mission-readiness {ready_class}">{ready_label}</span>',
             score(mission["effort"]),
             *(score(stats[key]) for key in STAT_KEYS),

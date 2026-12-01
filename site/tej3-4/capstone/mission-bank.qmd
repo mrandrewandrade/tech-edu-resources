@@ -99,7 +99,7 @@ Identify the exact system, make the minimum version work safely, measure or test
 
 ## Hardware already available
 
-The class has approximately 23 Raspberry Pi 4 computers, several BeagleBones, breadboards, meters, circuit components, sensors, low-voltage loads, and shared automotive equipment. Exact counts and working condition are still being confirmed.
+The class has approximately 23 Raspberry Pi 4 computers, two BeagleBone Black boards, one shared Digilent Basys 3, breadboards, meters, circuit components, sensors, low-voltage loads, and shared automotive equipment. Exact counts and working condition for other equipment are still being confirmed.
 
 [Open the student equipment catalogue for current quantities, status labels, safety checks, and matching projects.](equipment-catalogue.qmd)
 
@@ -110,10 +110,11 @@ Record the label and verify voltage, current, polarity, connector pinout, and re
 ## Availability labels
 
 1. **Ready:** begin independently using confirmed low-voltage equipment or software.
-2. **Simulation first:** prove the program or circuit logic before physical construction.
-3. **Input, driver, or part check:** the teacher confirms the connection and exact component.
-4. **Shared station:** use a teacher-prepared setup such as the 12 V relay and trailer lamp.
-5. **Optional online:** complete only when accounts, internet access, and privacy approval are available.
+2. **Theory first:** submit the theory gate in Google Classroom, use the feedback to correct it, and receive hardware after it passes.
+3. **Simulation first:** prove the program or circuit logic before physical construction.
+4. **Input, driver, or part check:** the teacher confirms the connection and exact component.
+5. **Shared station:** use a teacher-prepared setup such as the 12 V relay and trailer lamp.
+6. **Optional online:** complete only when accounts, internet access, and privacy approval are available.
 
 ## Mission stats
 
@@ -192,6 +193,20 @@ Choose Git First Save, Breadboard Map, Resistor Detective, LED Resistor Designer
 5. [Traffic Light](projects/beaglebone-traffic-light.qmd)
 6. [Linux Alarm](projects/linux-alarm.qmd)
 7. [Build and Test an Ethernet Cable](../networking/build-and-test-ethernet-cable/index.qmd)
+
+### Level 1 hardware side quests
+
+1. [Breadboard and Raspberry Pi LED](projects/beginner-breadboard-pi-led.qmd)
+2. [BeagleBone Black Level 1: Linux and an Onboard LED](projects/beaglebone-black-level-1.qmd)
+3. [Digilent Basys 3 Level 1: One Switch, One LED](projects/basys3-level-1.qmd)
+4. [XBee Series 2 Level 1: Find the Serial Port](projects/xbee-series2-level-1.qmd)
+
+Complete the theory gate in Google Classroom first. The teacher returns
+feedback, and hardware is issued after the theory gate passes. Each mission has
+a small finish line. The Raspberry Pi mission begins with an ideal 3.3 V source
+model and then maps it to physical pins 1 and 6. The BeagleBone mission has no
+external wiring, the Basys 3 mission has no breadboard or Pmod connection, and
+the XBee mission does not create a radio network.
 
 ### Circuit foundations {#foundation-missions}
 

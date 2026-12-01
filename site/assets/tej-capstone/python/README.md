@@ -19,16 +19,21 @@ adapter reports that all outputs are inactive when it closes.
 
 ## Inspect an onboard LED first
 
-Do not guess an LED device name:
+For the Level 1 side quest, run the program that finds `USR0` automatically:
+
+```sh
+python3 level1_onboard_led.py
+python3 level1_onboard_led.py --interval 1.0
+```
+
+To inspect every LED device name, use:
 
 ```sh
 python3 -m tej_platform.onboard_led --list
-python3 -m tej_platform.onboard_led --name TEACHER_APPROVED_NAME
 ```
 
-If Linux denies permission, stop. Do not add `sudo` or change permissions unless
-the teacher has approved the exact change. The program attempts to restore the
-LED's previous brightness and kernel trigger.
+If Linux denies permission, stop. Do not add `sudo` or change permissions. The
+program attempts to restore the LED's previous brightness and kernel trigger.
 
 ## Add physical GPIO only after verification
 

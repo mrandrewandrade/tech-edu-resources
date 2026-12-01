@@ -15,6 +15,7 @@ readiness_levels:
   ready: {label: Ready, css_class: ready, teacher_gate: false}
   simulation_first: {label: Simulation first, css_class: ready, teacher_gate: false}
   power_off: {label: Power-off ready, css_class: ready, teacher_gate: false}
+  theory_first: {label: Theory first, css_class: check, teacher_gate: true}
   teacher_check: {label: Teacher check, css_class: check, teacher_gate: true}
   input_check: {label: Input check, css_class: check, teacher_gate: true}
   driver_check: {label: Driver check, css_class: check, teacher_gate: true}
@@ -125,17 +126,53 @@ missions:
 
   - id: beaglebone-offline-usb
     order: 6
-    title: BeagleBone Offline USB Start
-    href: tej3-4/capstone/platform/offline-usb-kit.qmd
+    title: "BeagleBone Black Level 1: Linux and Onboard LED"
+    href: tej3-4/capstone/projects/beaglebone-black-level-1.qmd
     region: signal-station
-    group: Linux and code
-    readiness: teacher_check
+    group: Hardware side quests
+    pathway: side quest
+    level: 1
+    readiness: theory_first
     effort: 1
-    stats: {circuits: 0, coding: 2, measurement: 0, building: 1, troubleshooting: 3}
-    summary: Copy and verify the approved USB kit, run the simulator without Internet, save evidence, and shut down safely.
-    equipment: [BeagleBone, approved image, numbered USB key, monitor, keyboard, mouse]
+    stats: {circuits: 0, coding: 3, measurement: 0, building: 1, troubleshooting: 3}
+    summary: Use Linux commands, run one supplied Python program, change its timing, and control an onboard LED without external wiring.
+    equipment: [BeagleBone Black, approved image, numbered USB key, monitor, keyboard, mouse]
+    prerequisites: [offline-linux-workstation]
+    learns: [Linux terminal, Python command options, onboard LED, offline workflow, safe shutdown]
+    pilot: true
+
+  - id: basys3-switch-led
+    order: 7
+    title: "Digilent Basys 3 Level 1: One Switch, One LED"
+    href: tej3-4/capstone/projects/basys3-level-1.qmd
+    region: signal-station
+    group: Hardware side quests
+    pathway: side quest
+    level: 1
+    readiness: theory_first
+    effort: 1
+    stats: {circuits: 2, coding: 2, measurement: 1, building: 1, troubleshooting: 3}
+    summary: Use a tiny Verilog design and two supplied constraints to make SW0 control LED0 on the Basys 3 FPGA board.
+    equipment: [Digilent Basys 3, Micro-USB data cable, computer with AMD Vivado, supplied starter ZIP]
     prerequisites: []
-    learns: [offline workflow, USB file transfer, checksums, Python tests, safe shutdown]
+    learns: [FPGA, Verilog, constraints, bitstream, hardware test table]
+    pilot: true
+
+  - id: xbee-series2-serial
+    order: 8
+    title: "XBee Series 2 Level 1: Find the Serial Port"
+    href: tej3-4/capstone/projects/xbee-series2-level-1.qmd
+    region: signal-station
+    group: Hardware side quests
+    pathway: side quest
+    level: 1
+    readiness: theory_first
+    effort: 1
+    stats: {circuits: 1, coding: 1, measurement: 1, building: 2, troubleshooting: 3}
+    summary: Identify the XBee and Explorer, assemble them correctly, and prove that the USB serial interface appears on the computer.
+    equipment: [Digi XBee Series 2 XB24-Z7PIT-004, SparkFun XBee Explorer Dongle, computer with USB]
+    prerequisites: []
+    learns: [USB serial, Zigbee, part identification, device detection, safe orientation]
     pilot: true
 
   - id: beginner-breadboard-pi-led
@@ -144,7 +181,8 @@ missions:
     href: tej3-4/capstone/projects/beginner-breadboard-pi-led.qmd
     region: signal-station
     group: Circuit foundations
-    readiness: teacher_check
+    level: 1
+    readiness: theory_first
     effort: 2
     stats: {circuits: 4, coding: 1, measurement: 4, building: 3, troubleshooting: 3}
     summary: Map a breadboard, calculate a safe LED current, power it from the Pi's fixed 3.3 V rail, and verify it with a meter.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">BeagleBone Black Level 1 path</title>
+  <desc id="desc">A numbered kit leads to Linux commands, a supplied Python program, and the onboard USR0 LED.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17324d"/></marker>
+    <style>.box{fill:#fff;stroke:#17324d;stroke-width:4}.head{font:700 25px Arial,sans-serif;fill:#102a43}.body{font:20px Arial,sans-serif;fill:#243b53}.num{fill:#0b7285}.line{stroke:#17324d;stroke-width:5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="300" fill="#f5f9fc"/>
+  <g transform="translate(35 65)"><rect class="box" width="240" height="150" rx="18"/><circle class="num" cx="40" cy="40" r="25"/><text x="40" y="48" text-anchor="middle" fill="#fff" class="head">1</text><text x="120" y="86" text-anchor="middle" class="head">Numbered kit</text><text x="120" y="120" text-anchor="middle" class="body">Two boards available</text></g>
+  <line x1="285" y1="140" x2="325" y2="140" class="line"/>
+  <g transform="translate(335 65)"><rect class="box" width="240" height="150" rx="18"/><circle class="num" cx="40" cy="40" r="25"/><text x="40" y="48" text-anchor="middle" fill="#fff" class="head">2</text><text x="120" y="86" text-anchor="middle" class="head">Linux terminal</text><text x="120" y="120" text-anchor="middle" class="body">pwd · ls · python3</text></g>
+  <line x1="585" y1="140" x2="625" y2="140" class="line"/>
+  <g transform="translate(635 65)"><rect class="box" width="240" height="150" rx="18"/><circle class="num" cx="40" cy="40" r="25"/><text x="40" y="48" text-anchor="middle" fill="#fff" class="head">3</text><text x="120" y="86" text-anchor="middle" class="head">Python program</text><text x="120" y="120" text-anchor="middle" class="body">Change the interval</text></g>
+  <line x1="885" y1="140" x2="925" y2="140" class="line"/>
+  <g transform="translate(935 65)"><rect class="box" width="230" height="150" rx="18"/><circle class="num" cx="40" cy="40" r="25"/><text x="40" y="48" text-anchor="middle" fill="#fff" class="head">4</text><text x="115" y="86" text-anchor="middle" class="head">Onboard USR0</text><text x="115" y="120" text-anchor="middle" class="body">Blink, then restore</text></g>
+</svg>
