@@ -77,6 +77,7 @@ def explicit_missions(settings: dict[str, Any]) -> dict[str, dict[str, Any]]:
             "summary": str(definition["summary"]), "achievement": str(definition["achievement"]),
             "completion_line": str(definition["completion-line"]),
             "characters": definition.get("characters", settings.get("default_characters", [])),
+            "brief": definition.get("brief", {}),
             "steps": steps, "featured": True,
         }
     return result
@@ -120,7 +121,8 @@ def build_payload() -> dict[str, Any]:
             "completion_line": f"{region['title']} is now part of your explored world.",
             "characters": settings.get("default_characters", []),
             "map": {"x": region.get("x", 10 + index * 9), "y": region.get("y", 50)},
-            "art": region.get("art"), "steps": steps, "featured": False,
+            "art": region.get("art"), "brief": region.get("brief", {}),
+            "steps": steps, "featured": False,
         })
         regions.append({**region, "mission_id": mission_id, "note_count": len(steps)})
 

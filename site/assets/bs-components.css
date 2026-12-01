@@ -5,7 +5,8 @@
   padding: clamp(2.5rem, 6vw, 5rem) 0;
 }
 
-.bs-hero h1 {
+.bs-hero h1,
+.bs-hero .bs-hero-display {
   font-size: clamp(2.25rem, 5vw, 4.4rem);
   line-height: 1.05;
   margin-bottom: 1rem;
@@ -732,6 +733,7 @@ body.bs-landing-page .page-columns {
 }
 
 .bs-hero--editorial h1,
+.bs-hero--editorial .bs-hero-display,
 .bs-hero-copy {
   box-sizing: border-box;
   width: 100%;
@@ -742,7 +744,8 @@ body.bs-landing-page .page-columns {
   max-width: none;
 }
 
-.bs-hero--editorial h1 {
+.bs-hero--editorial h1,
+.bs-hero--editorial .bs-hero-display {
   max-width: none;
   margin: 0.8rem 0 1.15rem;
   color: var(--bs-navy-dark);
@@ -1109,6 +1112,7 @@ body.bs-landing-page .bs-home-explore-chevron {
 /* Dark mode */
 
 [data-bs-theme="dark"] .bs-hero--editorial h1,
+[data-bs-theme="dark"] .bs-hero--editorial .bs-hero-display,
 [data-bs-theme="dark"] .bs-section > h2,
 [data-bs-theme="dark"] .bs-card-stack h3,
 [data-bs-theme="dark"] .bs-mantra,
@@ -1192,7 +1196,8 @@ body.bs-landing-page .bs-home-explore-chevron {
     padding: 2.75rem 0 var(--bs-landing-section-gap);
   }
 
-  .bs-hero--editorial h1 {
+  .bs-hero--editorial h1,
+  .bs-hero--editorial .bs-hero-display {
     font-size: clamp(2.45rem, 11vw, 3.25rem);
     letter-spacing: -0.038em;
     line-height: 1.04;

@@ -1,6 +1,32 @@
 version: 1
 reviewed_from_classroom: 2026-11-27
 
+mission_roles:
+  core:
+    label: Main mission
+    description: Required work on the shared course route.
+  gateway:
+    label: Gateway
+    description: A checkpoint that opens a new family of optional projects.
+  side_quest:
+    label: Side quest
+    description: Optional practice or exploration that returns to the main route.
+  terminal_project:
+    label: Portfolio project
+    description: A substantial branch ending that can become a featured portfolio entry.
+
+portfolio_destination:
+  title: Present Your Learning Portfolio
+  href: tej3-4/portfolio/index.qmd
+  summary: Select the strongest evidence from the route you travelled and explain how your work changed.
+  evidence:
+    - final photo or exported visual
+    - process or build photo
+    - diagram, schematic, storyboard, or design drawing
+    - test, measurement, or feedback evidence
+    - one useful problem and the response to it
+    - short reflection and next step
+
 shared:
   title: Shared beginning
   summary: Both courses begin with identity, classroom culture, and a place-based visual mark.
@@ -115,6 +141,7 @@ pathways:
             classroom: 2.5 Original Logo Design
             title: Design an original logo
             kind: lesson
+            mission_role: gateway
             summary: Make and defend an original visual mark instead of tracing an example.
             notes:
               - design-fabrication/02-digital-design/03-logos-lettermarks.qmd
@@ -124,6 +151,7 @@ pathways:
             classroom: 2.6 Animate Your Logo and 2.6A Animation Warm-Up
             title: Animate the original logo
             kind: lesson
+            mission_role: gateway
             summary: Use timing, motion, feedback, and export to create a short logo introduction.
             notes:
               - design-fabrication/02-digital-design/animate-your-logo.qmd
@@ -151,6 +179,7 @@ pathways:
             classroom: 3.3 Faux-Enamel Badge - Required Extension
             title: Build a faux-enamel badge
             kind: project
+            mission_role: terminal_project
             summary: Adapt the logo into a layered colour-and-depth fabrication project.
             notes:
               - design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd
@@ -231,6 +260,7 @@ pathways:
             classroom: 1.5 KCL and KVL
             title: Apply Kirchhoff's laws
             kind: lesson
+            mission_role: gateway
             summary: Check voltage around loops and current at junctions.
             notes:
               - tej3-4/circuits/kirchhoffs-laws.qmd
@@ -296,6 +326,7 @@ pathways:
             classroom: 1.12 Tinkercad Readiness Gate - LED, Resistor, and Pushbutton
             title: Pass the basic input/output readiness gate
             kind: checkpoint
+            mission_role: gateway
             summary: Prove a protected LED output and defined pushbutton input before using controller hardware.
             notes:
               - tej3-4/circuits/tinkercad-circuits.qmd
@@ -308,6 +339,7 @@ pathways:
             classroom: 3.0 Installing Linux Mint
             title: Install and start Linux safely
             kind: lesson
+            mission_role: gateway
             summary: Prepare a computer, install the approved operating system, and shut it down correctly.
             notes:
               - tej3-4/linux-operating-systems/install-linux-mint.qmd
@@ -356,6 +388,42 @@ pathways:
             requires: [tej-bashcrawl]
 
 open_missions:
+  - id: tas-pencil-loop
+    pathway: tas
+    title: Pencil2D Motion Loop
+    href: design-fabrication/02-digital-design/05-animation-ui-ux.qmd
+    readiness: Open after Animate Your Logo
+    summary: Use frames, timing, onion skinning, and feedback to create a short hand-drawn loop.
+    requires: [tas-animate-logo]
+    interests: [animation, drawing, storytelling]
+    duration: 3 classes
+    duration_band: short
+    difficulty: Beginner
+    project_type: student mission
+    mission_role: side_quest
+    region: Motion Studio
+    map: {x: 18, y: 27}
+    image: assets/animate-your-logo/aa-logo-motion-before-after.png
+    image_alt: Before-and-after view of a logo prepared and presented as an animation.
+    portfolio_evidence: [exported loop, timeline screenshot, feedback and visible revision]
+  - id: tas-animation-showcase
+    pathway: tas
+    title: Animated Project Introduction
+    href: design-fabrication/02-digital-design/animation-showcase-project.qmd
+    readiness: Open after Animate Your Logo
+    summary: Create a short animated introduction that presents one project, process, or mission clearly.
+    requires: [tas-animate-logo]
+    interests: [animation, video, storytelling]
+    duration: 5 classes
+    duration_band: medium
+    difficulty: Intermediate
+    project_type: student mission
+    mission_role: terminal_project
+    region: Motion Studio
+    map: {x: 30, y: 22}
+    image: assets/animate-your-logo/aa-logo-motion-still.png
+    image_alt: Clear final frame of the animated mountain, sun, and river logo.
+    portfolio_evidence: [final animation, storyboard, editable timeline, test feedback, reflection]
   - id: tas-functional-design
     pathway: tas
     title: Functional 3D Printing Design Challenge
@@ -368,7 +436,11 @@ open_missions:
     duration_band: medium
     difficulty: Intermediate
     project_type: teacher mission
+    mission_role: terminal_project
     region: Foundry District
+    image: assets/tinkercad-logo-jewellery/pcss-workflow/08-final-one-white-model.png
+    image_alt: Finished one-colour fabricated badge model shown in Tinkercad.
+    portfolio_evidence: [final part photo, design drawing, test result, revision]
     map: {x: 23, y: 50}
   - id: tas-parametric-stamp
     pathway: tas
@@ -382,7 +454,11 @@ open_missions:
     duration_band: medium
     difficulty: Advanced
     project_type: teacher mission
+    mission_role: terminal_project
     region: Foundry District
+    image: assets/onshape-logo-stamp/onshape-workflow/06-final-isometric-feature-tree.jpg
+    image_alt: Completed parametric logo stamp model and named feature tree in Onshape.
+    portfolio_evidence: [finished model, feature tree, dimensioned view, revision]
     map: {x: 35, y: 37}
   - id: tej-traffic-light
     pathway: tej
@@ -396,7 +472,9 @@ open_missions:
     duration_band: medium
     difficulty: Intermediate
     project_type: teacher mission
+    mission_role: terminal_project
     region: Control Quarter
+    portfolio_evidence: [build photo, state diagram, voltage evidence, test result, reflection]
     map: {x: 64, y: 45}
   - id: tej-capacitor-sound
     pathway: tej
@@ -410,7 +488,11 @@ open_missions:
     duration_band: short
     difficulty: Beginner
     project_type: teacher mission
+    mission_role: side_quest
     region: Circuit Yard
+    image: assets/electronics/schematics/automotive-capacitor-sound-control.svg
+    image_alt: Capacitor timing and protected sound-control circuit schematic.
+    portfolio_evidence: [build photo, RC prediction, voltage-time evidence, explanation]
     map: {x: 52, y: 69}
   - id: tej-night-light
     pathway: tej
@@ -424,7 +506,11 @@ open_missions:
     duration_band: medium
     difficulty: Intermediate
     project_type: teacher mission
+    mission_role: terminal_project
     region: Sensor Field
+    image: assets/tej-capstone/projects/sensor-alarm/diagrams/night-light-standalone.svg
+    image_alt: Automatic night-light schematic with sensor divider, test point, transistor, and LED.
+    portfolio_evidence: [build photo, schematic, threshold measurements, fault and correction]
     map: {x: 78, y: 58}
   - id: tej-linux-alarm
     pathway: tej
@@ -438,7 +524,11 @@ open_missions:
     duration_band: medium
     difficulty: Intermediate
     project_type: teacher mission
+    mission_role: terminal_project
     region: Systems Ridge
+    image: assets/tej-capstone/projects/sensor-alarm/diagrams/alarm-state-machine.svg
+    image_alt: Alarm state-machine diagram showing arming, alarm, silence, reset, and safe states.
+    portfolio_evidence: [build photo, state model, code test, event log, reflection]
     map: {x: 71, y: 24}
   - id: tej-relay-trainer
     pathway: tej
@@ -452,7 +542,11 @@ open_missions:
     duration_band: medium
     difficulty: Intermediate
     project_type: teacher mission
+    mission_role: terminal_project
     region: Power Bay
+    image: assets/electronics/schematics/automotive-relay-kvl-kcl.svg
+    image_alt: Fused automotive relay trainer schematic labelled for KVL and KCL measurements.
+    portfolio_evidence: [trainer photo, schematic, measured voltage table, diagnosed fault]
     map: {x: 43, y: 76}
   - id: tej-student-choice
     pathway: tej
@@ -466,5 +560,7 @@ open_missions:
     duration_band: long
     difficulty: Advanced
     project_type: student-designed
+    mission_role: terminal_project
     region: Open Works
+    portfolio_evidence: [proposal, final photo, system diagram, test evidence, revision, reflection]
     map: {x: 87, y: 78}

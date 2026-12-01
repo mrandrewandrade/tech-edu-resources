@@ -1,4 +1,5 @@
 import { Components, EventData, RpgEvent, RpgPlayer } from '@rpgjs/server'
+import { activeMissionSelection } from '../mission-guide'
 
 @EventData({ name: 'EV-FOUNDRY-BRIEFING', hitbox: { width: 48, height: 24 } })
 export default class FoundryBriefing extends RpgEvent {
@@ -8,20 +9,19 @@ export default class FoundryBriefing extends RpgEvent {
     }
 
     async onAction(player: RpgPlayer) {
+        const focus = activeMissionSelection(player)
         const choice = await player.showChoices(
-            'Foundry Keeper: The forge turns real course work into missions. Operation Lasting Impression is ready.',
+            focus
+                ? `Foundry Keeper: ${focus.title} is active. Start with the basic skills, then build and test the final stamp.`
+                : 'Foundry Keeper: Your main build is a working logo stamp. First make the logo, then prepare it, model the stamp, print it, and test the impression.',
             [
-                { text: 'Watch the mission briefing', value: 'briefing' },
-                { text: 'Open the Stamp assignment', value: 'assignment' },
-                { text: 'View the mission route', value: 'route' },
-                { text: 'Keep exploring the Foundry', value: 'stay' }
+                { text: 'Start the Stamp Forge path', value: 'route' },
+                { text: 'Not yet', value: 'stay' }
             ],
             { talkWith: this, fullWidth: true }
         )
 
         const links: Record<string, string> = {
-            briefing: '../../../learning-worlds/foundry.html?mission=stamp-forge',
-            assignment: '../../../design-fabrication/04-3d-printing/logo-stamp-mission.html',
             route: '../../../learning-worlds/pc-eng-realms.html?mission=stamp-forge'
         }
         const href = choice?.value ? links[String(choice.value)] : undefined

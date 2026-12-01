@@ -1782,7 +1782,7 @@ def related_sections_html(
         lines.extend(
             [
                 '<section class="bs-glossary-related bs-glossary-related--lessons">',
-                f"<h4>Learn more ({len(lessons)})</h4>",
+                f"<h2>Learn more ({len(lessons)})</h2>",
                 "<ul>",
                 lesson_links_html(lessons, compact=True),
                 "</ul>",
@@ -1793,7 +1793,7 @@ def related_sections_html(
         lines.extend(
             [
                 '<section class="bs-glossary-related bs-glossary-related--research">',
-                f"<h4>Research ({len(research_articles)})</h4>",
+                f"<h2>Research ({len(research_articles)})</h2>",
                 "<ul>",
                 research_links_html(research_articles),
                 "</ul>",
@@ -1844,7 +1844,7 @@ def public_references_html(entry: dict[str, object]) -> str:
         return ""
     lines = [
         '<section class="bs-glossary-references">',
-        "<h4>References</h4>",
+        "<h2>References</h2>",
         "<ul>",
     ]
     for reference in references:
@@ -2052,7 +2052,7 @@ def related_terms_html(entry: dict[str, object]) -> str:
         return ""
     lines = [
         '<section class="bs-glossary-related-terms">',
-        "<h4>See also</h4>",
+        "<h2>See also</h2>",
         "<ul>",
     ]
     for related in raw_terms:

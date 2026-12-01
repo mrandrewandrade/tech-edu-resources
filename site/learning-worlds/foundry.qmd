@@ -12,9 +12,9 @@ execute: {enabled: false}
 .foundry-shell{max-width:1120px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem);color:#eef4f5;background:#111923;border:3px solid #d69236;box-shadow:10px 10px 0 #070b10;font-size:1.05rem}
 .foundry-shell h1,.foundry-shell h2{color:#fff3c4}.foundry-kicker{font:800 .9rem/1.2 ui-monospace,monospace;letter-spacing:.14em;color:#f0ad4e}.foundry-lead{max-width:70ch;font-size:1.2rem}.foundry-video{display:block;width:100%;margin:1.25rem 0;background:#05080c;border:2px solid #8ba1ad}.foundry-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0 1.5rem}.foundry-actions a{display:inline-block;padding:.8rem 1rem;border:2px solid #f0ad4e;background:#243344;color:#fff!important;text-decoration:none;font-weight:800}.foundry-actions a:first-child{background:#c76d29}.foundry-loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;counter-reset:brief}.foundry-loop div{padding:1rem;background:#1b2835;border:1px solid #627784}.foundry-loop div:before{counter-increment:brief;content:counter(brief);display:block;width:2rem;height:2rem;margin-bottom:.55rem;border-radius:50%;background:#f0ad4e;color:#101820;text-align:center;font-weight:900;line-height:2rem}@media(max-width:760px){.foundry-loop{grid-template-columns:1fr 1fr}.foundry-shell{border-width:2px;box-shadow:none}}@media print{.foundry-shell{color:#111;background:#fff;border:2px solid #111;box-shadow:none}.foundry-shell h1,.foundry-shell h2,.foundry-kicker{color:#111}.foundry-video{display:none}.foundry-loop div{background:#fff}.foundry-actions a{color:#111!important;background:#fff}}
 </style>
-<main class="foundry-shell">
+<div class="foundry-shell">
   <p class="foundry-kicker">TECHNOLOGY COMMONS TACTICAL NETWORK // ACTIVE BRIEFING</p>
-  <h1>Operation Lasting Impression</h1>
+  <h2>Operation Lasting Impression</h2>
   <p class="foundry-lead">The Foundry is where a mission becomes real work. Watch the briefing, check the assignment, build and test, then return with evidence of what you learned.</p>
 
   <video class="foundry-video" controls preload="metadata" poster="../assets/pc-eng-world/foundry/foundry.png">
@@ -37,5 +37,5 @@ execute: {enabled: false}
     <div><strong>Build</strong><br>Make, test, debug, and improve.</div>
     <div><strong>Archive</strong><br>Submit evidence and record what changed.</div>
   </section>
-</main>
+</div>
 ```

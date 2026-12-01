@@ -300,6 +300,19 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "order": 9
     },
     {
+      "id": "track-tej-missions-physical-computing",
+      "kind": "track",
+      "title": "Missions and Physical Computing",
+      "summary": "Choose a mission, sign out a complete equipment bin, simulate or verify each stage, then build and document a safe working system.",
+      "href": "../tej3-4/capstone/index.html",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 10
+    },
+    {
       "id": "lesson-design-fabrication-culture-land-based-learning-grandmother-moon-seasons-qmd",
       "kind": "lesson",
       "title": "Grandmother Moon, Seasons, and Turtle's Back",
@@ -1606,6 +1619,282 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "sequence_index": 85
     },
     {
+      "id": "lesson-tej3-4-capstone-index-qmd",
+      "kind": "lesson",
+      "title": "Mission Control",
+      "summary": "Choose a route, review prerequisites, and use one common evidence and equipment-return contract.",
+      "href": "../tej3-4/capstone/index.html",
+      "source": "tej3-4/capstone/index.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 1,
+      "sequence_index": 86
+    },
+    {
+      "id": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "kind": "lesson",
+      "title": "Inventory-Based Mission Bank",
+      "summary": "Match available classroom equipment to foundation, Linux, sensor, motion, lighting, sound, and automotive missions.",
+      "href": "../tej3-4/capstone/mission-bank.html",
+      "source": "tej3-4/capstone/mission-bank.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 2,
+      "sequence_index": 87
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "kind": "lesson",
+      "title": "Git First Save",
+      "summary": "Create a local repository, make one useful commit, and show the recoverable checkpoint in Git history.",
+      "href": "../tej3-4/capstone/projects/git-first-save.html",
+      "source": "tej3-4/capstone/projects/git-first-save.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits",
+        "linux",
+        "portfolio"
+      ],
+      "order": 3,
+      "sequence_index": 88
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "kind": "lesson",
+      "title": "Build Your Course Website",
+      "summary": "Open the prepared Quarto starter, choose the core profile, edit the home page, and render a working local site.",
+      "href": "../tej3-4/capstone/projects/quarto-course-site.html",
+      "source": "tej3-4/capstone/projects/quarto-course-site.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits",
+        "linux",
+        "portfolio"
+      ],
+      "order": 4,
+      "sequence_index": 89
+    },
+    {
+      "id": "lesson-tej3-4-capstone-platform-index-qmd",
+      "kind": "lesson",
+      "title": "Raspberry Pi and BeagleBone Platform Setup",
+      "summary": "Prepare an offline Linux controller station and complete the software-first platform sequence.",
+      "href": "../tej3-4/capstone/platform/index.html",
+      "source": "tej3-4/capstone/platform/index.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 5,
+      "sequence_index": 90
+    },
+    {
+      "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "kind": "lesson",
+      "title": "GPIO Progression",
+      "summary": "Move from a simulated signal to an LED, button, state machine, and safely isolated external load.",
+      "href": "../tej3-4/capstone/platform/gpio-progression.html",
+      "source": "tej3-4/capstone/platform/gpio-progression.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 6,
+      "sequence_index": 91
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "kind": "lesson",
+      "title": "Reaction Timer",
+      "summary": "Build a playable Python and GPIO reaction game and analyze five measured results.",
+      "href": "../tej3-4/capstone/projects/reaction-timer.html",
+      "source": "tej3-4/capstone/projects/reaction-timer.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits",
+        "programming"
+      ],
+      "order": 7,
+      "sequence_index": 92
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "kind": "lesson",
+      "title": "Water Sensor Warning",
+      "summary": "Identify a water sensor, verify its output with a multimeter, and create a safe warning output.",
+      "href": "../tej3-4/capstone/projects/water-sensor-warning.html",
+      "source": "tej3-4/capstone/projects/water-sensor-warning.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 8,
+      "sequence_index": 93
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "kind": "lesson",
+      "title": "Water Pump Controller",
+      "summary": "Control a low-voltage pump from a separate fused supply through an approved driver and flyback diode.",
+      "href": "../tej3-4/capstone/projects/water-pump-controller.html",
+      "source": "tej3-4/capstone/projects/water-pump-controller.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 9,
+      "sequence_index": 94
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "kind": "lesson",
+      "title": "Low-Voltage DC Motor Controller",
+      "summary": "Characterize a classroom low-voltage motor, build one-direction driver control, add PWM, and optionally add safe direction control.",
+      "href": "../tej3-4/capstone/projects/dc-motor-controller.html",
+      "source": "tej3-4/capstone/projects/dc-motor-controller.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 10,
+      "sequence_index": 95
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "kind": "lesson",
+      "title": "Automatic Night Light",
+      "summary": "Use a light sensor and state logic to control an indicator or approved lamp driver.",
+      "href": "../tej3-4/capstone/projects/automatic-night-light.html",
+      "source": "tej3-4/capstone/projects/automatic-night-light.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 11,
+      "sequence_index": 96
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "kind": "lesson",
+      "title": "BeagleBone Traffic Light",
+      "summary": "Build and program a timed traffic-light state machine.",
+      "href": "../tej3-4/capstone/projects/beaglebone-traffic-light.html",
+      "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 12,
+      "sequence_index": 97
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "kind": "lesson",
+      "title": "Linux Alarm",
+      "summary": "Use Linux and Python to monitor an input and produce a controlled alarm response.",
+      "href": "../tej3-4/capstone/projects/linux-alarm.html",
+      "source": "tej3-4/capstone/projects/linux-alarm.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 13,
+      "sequence_index": 98
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "kind": "lesson",
+      "title": "Capacitor Sound Demonstration",
+      "summary": "Connect stored charge and RC timing to a buzzer or sound demonstration.",
+      "href": "../tej3-4/capstone/projects/capacitor-sound-demo.html",
+      "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 14,
+      "sequence_index": 99
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "kind": "lesson",
+      "title": "LED Strip Controller",
+      "summary": "Verify a classroom LED strip, control one channel through a protected driver, and add PWM colour control.",
+      "href": "../tej3-4/capstone/projects/led-strip-controller.html",
+      "source": "tej3-4/capstone/projects/led-strip-controller.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits",
+        "programming"
+      ],
+      "order": 15,
+      "sequence_index": 100
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "kind": "lesson",
+      "title": "Automotive Relay Trainer",
+      "summary": "Use an automotive relay to separate a low-current control circuit from a fused 12 V load circuit.",
+      "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
+      "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 16,
+      "sequence_index": 101
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "kind": "lesson",
+      "title": "Salvage Machine Detective",
+      "summary": "Trace an unknown salvaged mechanism while it is unpowered and reconstruct its connectors and functional blocks.",
+      "href": "../tej3-4/capstone/projects/salvage-machine-detective.html",
+      "source": "tej3-4/capstone/projects/salvage-machine-detective.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 17,
+      "sequence_index": 102
+    },
+    {
+      "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+      "kind": "lesson",
+      "title": "Student-Choice Mission",
+      "summary": "Propose a project using the same approval, safety, evidence, checkout, and return requirements.",
+      "href": "../tej3-4/capstone/projects/student-choice-project.html",
+      "source": "tej3-4/capstone/projects/student-choice-project.qmd",
+      "course": "tej",
+      "track": "missions-physical-computing",
+      "strands": [
+        "circuits"
+      ],
+      "order": 18,
+      "sequence_index": 103
+    },
+    {
       "id": "lesson-design-fabrication-01-nice-design-process-01-needs-necessities-qmd",
       "kind": "lesson",
       "title": "Needs & Necessities | Define a Technology Design Problem",
@@ -1618,7 +1907,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 8,
-      "sequence_index": 87
+      "sequence_index": 105
     },
     {
       "id": "lesson-design-fabrication-01-nice-design-process-02-investigate-inquire-qmd",
@@ -1634,7 +1923,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "portfolio"
       ],
       "order": 9,
-      "sequence_index": 88
+      "sequence_index": 106
     },
     {
       "id": "lesson-design-fabrication-01-nice-design-process-03-create-communicate-qmd",
@@ -1649,7 +1938,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 10,
-      "sequence_index": 89
+      "sequence_index": 107
     },
     {
       "id": "lesson-design-fabrication-01-nice-design-process-04-prototype-evaluate-iterate-qmd",
@@ -1666,7 +1955,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 11,
-      "sequence_index": 90
+      "sequence_index": 108
     },
     {
       "id": "lesson-design-fabrication-01-nice-design-process-index-qmd",
@@ -1681,7 +1970,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 12,
-      "sequence_index": 91
+      "sequence_index": 109
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-01-raster-vector-svg-qmd",
@@ -1696,7 +1985,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 6,
-      "sequence_index": 92
+      "sequence_index": 110
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-02-vector-geometry-qmd",
@@ -1711,7 +2000,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 7,
-      "sequence_index": 93
+      "sequence_index": 111
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-03-logos-lettermarks-qmd",
@@ -1726,7 +2015,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 8,
-      "sequence_index": 94
+      "sequence_index": 112
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-04-layout-typography-colour-qmd",
@@ -1741,7 +2030,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 9,
-      "sequence_index": 95
+      "sequence_index": 113
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-05-animation-ui-ux-qmd",
@@ -1756,7 +2045,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 10,
-      "sequence_index": 96
+      "sequence_index": 114
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-06-blender-artistic-3d-qmd",
@@ -1772,7 +2061,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 11,
-      "sequence_index": 97
+      "sequence_index": 115
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-07-website-ui-ux-qmd",
@@ -1788,7 +2077,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 12,
-      "sequence_index": 98
+      "sequence_index": 116
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-animate-your-logo-teacher-guide-qmd",
@@ -1803,7 +2092,22 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 13,
-      "sequence_index": 99
+      "sequence_index": 117
+    },
+    {
+      "id": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
+      "kind": "lesson",
+      "title": "Animated Project Introduction",
+      "summary": "Use the animation skills from your logo gateway mission to introduce a project, process, or challenge.",
+      "href": "../design-fabrication/02-digital-design/animation-showcase-project.html",
+      "source": "design-fabrication/02-digital-design/animation-showcase-project.qmd",
+      "course": "design-fabrication",
+      "track": "logo-design",
+      "strands": [
+        "visual-design"
+      ],
+      "order": 14,
+      "sequence_index": 118
     },
     {
       "id": "lesson-design-fabrication-02-digital-design-index-qmd",
@@ -1817,8 +2121,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "visual-design"
       ],
-      "order": 14,
-      "sequence_index": 100
+      "order": 15,
+      "sequence_index": 119
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-holiday-ornament-reindeer-qmd",
@@ -1834,7 +2138,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 8,
-      "sequence_index": 101
+      "sequence_index": 120
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-index-qmd",
@@ -1849,7 +2153,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 9,
-      "sequence_index": 102
+      "sequence_index": 121
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-active-sequence-slides-qmd",
@@ -1864,7 +2168,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 10,
-      "sequence_index": 103
+      "sequence_index": 122
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-fabrication-planning-worksheet-qmd",
@@ -1879,7 +2183,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 11,
-      "sequence_index": 104
+      "sequence_index": 123
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-index-qmd",
@@ -1894,7 +2198,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 12,
-      "sequence_index": 105
+      "sequence_index": 124
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-paper-to-inkscape-qmd",
@@ -1909,7 +2213,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 13,
-      "sequence_index": 106
+      "sequence_index": 125
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-pill-bottle-organizer-qmd",
@@ -1924,7 +2228,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 14,
-      "sequence_index": 107
+      "sequence_index": 126
     },
     {
       "id": "lesson-design-fabrication-03-laser-cutting-resources-reverse-engineer-improve-qmd",
@@ -1941,7 +2245,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 15,
-      "sequence_index": 108
+      "sequence_index": 127
     },
     {
       "id": "lesson-design-fabrication-04-3d-printing-01-additive-cad-qmd",
@@ -1956,7 +2260,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 6,
-      "sequence_index": 109
+      "sequence_index": 128
     },
     {
       "id": "lesson-design-fabrication-04-3d-printing-02-slicing-orientation-qmd",
@@ -1971,7 +2275,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 7,
-      "sequence_index": 110
+      "sequence_index": 129
     },
     {
       "id": "lesson-design-fabrication-04-3d-printing-03-tolerances-functional-parts-qmd",
@@ -1986,7 +2290,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 8,
-      "sequence_index": 111
+      "sequence_index": 130
     },
     {
       "id": "lesson-design-fabrication-04-3d-printing-04-design-challenge-qmd",
@@ -2003,7 +2307,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 9,
-      "sequence_index": 112
+      "sequence_index": 131
     },
     {
       "id": "lesson-design-fabrication-04-3d-printing-index-qmd",
@@ -2018,7 +2322,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 10,
-      "sequence_index": 113
+      "sequence_index": 132
     },
     {
       "id": "lesson-design-fabrication-05-cnc-digital-machining-index-qmd",
@@ -2033,7 +2337,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 16,
-      "sequence_index": 114
+      "sequence_index": 133
     },
     {
       "id": "lesson-design-fabrication-06-textiles-soft-goods-index-qmd",
@@ -2048,7 +2352,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 17,
-      "sequence_index": 115
+      "sequence_index": 134
     },
     {
       "id": "lesson-design-fabrication-07-other-fabrication-index-qmd",
@@ -2063,7 +2367,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 18,
-      "sequence_index": 116
+      "sequence_index": 135
     },
     {
       "id": "lesson-design-fabrication-accessible-design-index-qmd",
@@ -2078,7 +2382,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 5,
-      "sequence_index": 117
+      "sequence_index": 136
     },
     {
       "id": "lesson-design-fabrication-advanced-making-stamp-faux-enamel-jewellery-qmd",
@@ -2093,7 +2397,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 11,
-      "sequence_index": 118
+      "sequence_index": 137
     },
     {
       "id": "lesson-design-fabrication-ai-01-capabilities-limits-qmd",
@@ -2109,7 +2413,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 19,
-      "sequence_index": 119
+      "sequence_index": 138
     },
     {
       "id": "lesson-design-fabrication-ai-02-evaluate-output-qmd",
@@ -2126,7 +2430,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 20,
-      "sequence_index": 120
+      "sequence_index": 139
     },
     {
       "id": "lesson-design-fabrication-ai-03-verify-sources-qmd",
@@ -2142,7 +2446,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "portfolio"
       ],
       "order": 21,
-      "sequence_index": 121
+      "sequence_index": 140
     },
     {
       "id": "lesson-design-fabrication-ai-04-reproducible-workflow-qmd",
@@ -2158,7 +2462,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 22,
-      "sequence_index": 122
+      "sequence_index": 141
     },
     {
       "id": "lesson-design-fabrication-ai-05-iterate-purposefully-qmd",
@@ -2175,7 +2479,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 23,
-      "sequence_index": 123
+      "sequence_index": 142
     },
     {
       "id": "lesson-design-fabrication-ai-06-document-disclose-qmd",
@@ -2191,7 +2495,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "portfolio"
       ],
       "order": 24,
-      "sequence_index": 124
+      "sequence_index": 143
     },
     {
       "id": "lesson-design-fabrication-ai-07-ai-design-audit-qmd",
@@ -2207,7 +2511,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "portfolio"
       ],
       "order": 25,
-      "sequence_index": 125
+      "sequence_index": 144
     },
     {
       "id": "lesson-design-fabrication-ai-index-qmd",
@@ -2223,7 +2527,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 26,
-      "sequence_index": 126
+      "sequence_index": 145
     },
     {
       "id": "lesson-design-fabrication-applications-communications-technology-index-qmd",
@@ -2238,7 +2542,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 27,
-      "sequence_index": 127
+      "sequence_index": 146
     },
     {
       "id": "lesson-design-fabrication-applications-computer-technology-index-qmd",
@@ -2253,7 +2557,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 28,
-      "sequence_index": 128
+      "sequence_index": 147
     },
     {
       "id": "lesson-design-fabrication-applications-construction-index-qmd",
@@ -2268,7 +2572,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 29,
-      "sequence_index": 129
+      "sequence_index": 148
     },
     {
       "id": "lesson-design-fabrication-applications-exploring-technologies-index-qmd",
@@ -2283,7 +2587,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 30,
-      "sequence_index": 130
+      "sequence_index": 149
     },
     {
       "id": "lesson-design-fabrication-applications-green-industries-index-qmd",
@@ -2298,7 +2602,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 31,
-      "sequence_index": 131
+      "sequence_index": 150
     },
     {
       "id": "lesson-design-fabrication-applications-hairstyling-aesthetics-index-qmd",
@@ -2313,7 +2617,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 32,
-      "sequence_index": 132
+      "sequence_index": 151
     },
     {
       "id": "lesson-design-fabrication-applications-health-care-index-qmd",
@@ -2328,7 +2632,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 33,
-      "sequence_index": 133
+      "sequence_index": 152
     },
     {
       "id": "lesson-design-fabrication-applications-hospitality-tourism-index-qmd",
@@ -2343,7 +2647,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 34,
-      "sequence_index": 134
+      "sequence_index": 153
     },
     {
       "id": "lesson-design-fabrication-applications-index-qmd",
@@ -2358,7 +2662,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 35,
-      "sequence_index": 135
+      "sequence_index": 154
     },
     {
       "id": "lesson-design-fabrication-applications-manufacturing-index-qmd",
@@ -2373,7 +2677,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 36,
-      "sequence_index": 136
+      "sequence_index": 155
     },
     {
       "id": "lesson-design-fabrication-applications-technological-design-index-qmd",
@@ -2388,7 +2692,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 37,
-      "sequence_index": 137
+      "sequence_index": 156
     },
     {
       "id": "lesson-design-fabrication-applications-transportation-index-qmd",
@@ -2403,7 +2707,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 38,
-      "sequence_index": 138
+      "sequence_index": 157
     },
     {
       "id": "lesson-design-fabrication-cad-parametric-modeling-index-qmd",
@@ -2418,7 +2722,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 12,
-      "sequence_index": 139
+      "sequence_index": 158
     },
     {
       "id": "lesson-design-fabrication-culture-land-based-learning-index-qmd",
@@ -2433,7 +2737,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "culture"
       ],
       "order": 3,
-      "sequence_index": 140
+      "sequence_index": 159
     },
     {
       "id": "lesson-design-fabrication-design-process-index-qmd",
@@ -2448,7 +2752,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 13,
-      "sequence_index": 141
+      "sequence_index": 160
     },
     {
       "id": "lesson-design-fabrication-emotions-index-qmd",
@@ -2463,7 +2767,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 11,
-      "sequence_index": 142
+      "sequence_index": 161
     },
     {
       "id": "lesson-design-fabrication-hand-tools-index-qmd",
@@ -2478,7 +2782,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 39,
-      "sequence_index": 143
+      "sequence_index": 162
     },
     {
       "id": "lesson-design-fabrication-index-qmd",
@@ -2493,7 +2797,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 40,
-      "sequence_index": 144
+      "sequence_index": 163
     },
     {
       "id": "lesson-design-fabrication-laser-cutting-gallery-qmd",
@@ -2508,7 +2812,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 41,
-      "sequence_index": 145
+      "sequence_index": 164
     },
     {
       "id": "lesson-design-fabrication-laser-cutting-headphone-stand-qmd",
@@ -2523,7 +2827,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 42,
-      "sequence_index": 146
+      "sequence_index": 165
     },
     {
       "id": "lesson-design-fabrication-laser-cutting-index-qmd",
@@ -2538,7 +2842,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 43,
-      "sequence_index": 147
+      "sequence_index": 166
     },
     {
       "id": "lesson-design-fabrication-laser-cutting-turkey-qmd",
@@ -2553,22 +2857,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 44,
-      "sequence_index": 148
-    },
-    {
-      "id": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
-      "kind": "lesson",
-      "title": "_Rename Downloaded File",
-      "summary": "Open _Rename Downloaded File and continue this learning route.",
-      "href": "../design-fabrication/logo-design/_rename-downloaded-file.html",
-      "source": "design-fabrication/logo-design/_rename-downloaded-file.qmd",
-      "course": "design-fabrication",
-      "track": "logo-design",
-      "strands": [
-        "visual-design"
-      ],
-      "order": 15,
-      "sequence_index": 149
+      "sequence_index": 167
     },
     {
       "id": "lesson-design-fabrication-logo-design-index-qmd",
@@ -2583,7 +2872,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 16,
-      "sequence_index": 150
+      "sequence_index": 168
     },
     {
       "id": "lesson-design-fabrication-logo-design-personal-brand-graphic-photopea-qmd",
@@ -2598,7 +2887,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "visual-design"
       ],
       "order": 17,
-      "sequence_index": 151
+      "sequence_index": 169
     },
     {
       "id": "lesson-design-fabrication-resources-index-qmd",
@@ -2613,7 +2902,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 45,
-      "sequence_index": 152
+      "sequence_index": 170
     },
     {
       "id": "lesson-design-fabrication-resources-work-in-progress-index-qmd",
@@ -2628,7 +2917,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 46,
-      "sequence_index": 153
+      "sequence_index": 171
     },
     {
       "id": "lesson-design-fabrication-systems-design-fabrication-track-index-qmd",
@@ -2643,7 +2932,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 47,
-      "sequence_index": 154
+      "sequence_index": 172
     },
     {
       "id": "lesson-design-fabrication-tools-index-qmd",
@@ -2658,7 +2947,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 48,
-      "sequence_index": 155
+      "sequence_index": 173
     },
     {
       "id": "lesson-design-fabrication-tools-leg-builder-index-qmd",
@@ -2673,7 +2962,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 49,
-      "sequence_index": 156
+      "sequence_index": 174
     },
     {
       "id": "lesson-design-fabrication-tools-plate-builder-index-qmd",
@@ -2688,7 +2977,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "fabrication"
       ],
       "order": 50,
-      "sequence_index": 157
+      "sequence_index": 175
     },
     {
       "id": "lesson-design-fabrication-tools-tool-organizer-gallery-grade-9-knife-holder-qmd",
@@ -2705,7 +2994,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 51,
-      "sequence_index": 158
+      "sequence_index": 176
     },
     {
       "id": "lesson-design-fabrication-tools-tool-organizer-gallery-index-qmd",
@@ -2722,7 +3011,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "design-process"
       ],
       "order": 52,
-      "sequence_index": 159
+      "sequence_index": 177
     },
     {
       "id": "lesson-tej3-4-00-expectations-index-qmd",
@@ -2737,7 +3026,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 15,
-      "sequence_index": 160
+      "sequence_index": 178
     },
     {
       "id": "lesson-tej3-4-00-getting-to-know-you-01-identity-listening-communication-qmd",
@@ -2752,7 +3041,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 16,
-      "sequence_index": 161
+      "sequence_index": 179
     },
     {
       "id": "lesson-tej3-4-00-getting-to-know-you-index-qmd",
@@ -2767,7 +3056,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 17,
-      "sequence_index": 162
+      "sequence_index": 180
     },
     {
       "id": "lesson-tej3-4-00-getting-to-know-you-qmd",
@@ -2782,7 +3071,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 18,
-      "sequence_index": 163
+      "sequence_index": 181
     },
     {
       "id": "lesson-tej3-4-01-measurement-basic-circuits-qmd",
@@ -2797,7 +3086,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 19,
-      "sequence_index": 164
+      "sequence_index": 182
     },
     {
       "id": "lesson-tej3-4-01-number-systems-01-significant-figures-qmd",
@@ -2812,7 +3101,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 20,
-      "sequence_index": 165
+      "sequence_index": 183
     },
     {
       "id": "lesson-tej3-4-01-number-systems-02-powers-of-10-qmd",
@@ -2827,7 +3116,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 21,
-      "sequence_index": 166
+      "sequence_index": 184
     },
     {
       "id": "lesson-tej3-4-01-number-systems-03-scientific-notation-qmd",
@@ -2842,7 +3131,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 22,
-      "sequence_index": 167
+      "sequence_index": 185
     },
     {
       "id": "lesson-tej3-4-01-number-systems-04-engineering-notation-qmd",
@@ -2857,7 +3146,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 23,
-      "sequence_index": 168
+      "sequence_index": 186
     },
     {
       "id": "lesson-tej3-4-01-number-systems-05-metric-prefixes-qmd",
@@ -2872,7 +3161,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 24,
-      "sequence_index": 169
+      "sequence_index": 187
     },
     {
       "id": "lesson-tej3-4-01-number-systems-06-scientific-calculator-qmd",
@@ -2887,7 +3176,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 25,
-      "sequence_index": 170
+      "sequence_index": 188
     },
     {
       "id": "lesson-tej3-4-01-number-systems-index-qmd",
@@ -2902,7 +3191,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 26,
-      "sequence_index": 171
+      "sequence_index": 189
     },
     {
       "id": "lesson-tej3-4-02-basic-electronics-01-charge-voltage-current-qmd",
@@ -2917,7 +3206,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 27,
-      "sequence_index": 172
+      "sequence_index": 190
     },
     {
       "id": "lesson-tej3-4-02-basic-electronics-02-circuits-opens-shorts-qmd",
@@ -2932,7 +3221,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 28,
-      "sequence_index": 173
+      "sequence_index": 191
     },
     {
       "id": "lesson-tej3-4-02-basic-electronics-03-ohms-law-qmd",
@@ -2947,7 +3236,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 29,
-      "sequence_index": 174
+      "sequence_index": 192
     },
     {
       "id": "lesson-tej3-4-02-basic-electronics-04-power-energy-qmd",
@@ -2962,7 +3251,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 30,
-      "sequence_index": 175
+      "sequence_index": 193
     },
     {
       "id": "lesson-tej3-4-02-basic-electronics-index-qmd",
@@ -2977,7 +3266,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 31,
-      "sequence_index": 176
+      "sequence_index": 194
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-01-digital-levels-qmd",
@@ -2992,7 +3281,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 32,
-      "sequence_index": 177
+      "sequence_index": 195
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-02-switches-floating-inputs-qmd",
@@ -3007,7 +3296,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 33,
-      "sequence_index": 178
+      "sequence_index": 196
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-03-pull-down-inputs-qmd",
@@ -3022,7 +3311,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 34,
-      "sequence_index": 179
+      "sequence_index": 197
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-04-pull-up-active-low-qmd",
@@ -3037,7 +3326,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 35,
-      "sequence_index": 180
+      "sequence_index": 198
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-05-debounce-protection-qmd",
@@ -3052,7 +3341,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 36,
-      "sequence_index": 181
+      "sequence_index": 199
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-06-circuits-culminating-project-qmd",
@@ -3067,7 +3356,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 37,
-      "sequence_index": 182
+      "sequence_index": 200
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-06-logic-gates-truth-tables-qmd",
@@ -3082,7 +3371,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 38,
-      "sequence_index": 183
+      "sequence_index": 201
     },
     {
       "id": "lesson-tej3-4-03-digital-logic-inputs-index-qmd",
@@ -3097,7 +3386,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 39,
-      "sequence_index": 184
+      "sequence_index": 202
     },
     {
       "id": "lesson-tej3-4-04-microcontrollers-index-qmd",
@@ -3112,7 +3401,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 40,
-      "sequence_index": 185
+      "sequence_index": 203
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c01-control-system-anatomy-qmd",
@@ -3127,7 +3416,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 41,
-      "sequence_index": 186
+      "sequence_index": 204
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c02-open-loop-qmd",
@@ -3142,7 +3431,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 42,
-      "sequence_index": 187
+      "sequence_index": 205
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c03-closed-loop-qmd",
@@ -3157,7 +3446,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 43,
-      "sequence_index": 188
+      "sequence_index": 206
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c04-hysteresis-qmd",
@@ -3172,7 +3461,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 44,
-      "sequence_index": 189
+      "sequence_index": 207
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c05-proportional-qmd",
@@ -3187,7 +3476,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 45,
-      "sequence_index": 190
+      "sequence_index": 208
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c06-pid-qmd",
@@ -3202,7 +3491,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 46,
-      "sequence_index": 191
+      "sequence_index": 209
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c07-state-machines-qmd",
@@ -3217,7 +3506,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 47,
-      "sequence_index": 192
+      "sequence_index": 210
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c08-safety-interlocks-qmd",
@@ -3232,7 +3521,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 48,
-      "sequence_index": 193
+      "sequence_index": 211
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c09-motion-control-qmd",
@@ -3247,7 +3536,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 49,
-      "sequence_index": 194
+      "sequence_index": 212
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c10-cnc-qmd",
@@ -3262,7 +3551,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 50,
-      "sequence_index": 195
+      "sequence_index": 213
     },
     {
       "id": "lesson-tej3-4-05-control-systems-c11-culminating-project-qmd",
@@ -3277,7 +3566,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 51,
-      "sequence_index": 196
+      "sequence_index": 214
     },
     {
       "id": "lesson-tej3-4-05-control-systems-index-qmd",
@@ -3292,7 +3581,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 52,
-      "sequence_index": 197
+      "sequence_index": 215
     },
     {
       "id": "lesson-tej3-4-09-linux-operating-systems-01-choosing-a-distribution-qmd",
@@ -3307,7 +3596,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 13,
-      "sequence_index": 198
+      "sequence_index": 216
     },
     {
       "id": "lesson-tej3-4-09-linux-operating-systems-02-install-linux-mint-qmd",
@@ -3322,7 +3611,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 14,
-      "sequence_index": 199
+      "sequence_index": 217
     },
     {
       "id": "lesson-tej3-4-09-linux-operating-systems-index-qmd",
@@ -3337,7 +3626,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 15,
-      "sequence_index": 200
+      "sequence_index": 218
     },
     {
       "id": "lesson-tej3-4-capstone-platform-data-extension-qmd",
@@ -3352,37 +3641,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "programming"
       ],
       "order": 10,
-      "sequence_index": 201
-    },
-    {
-      "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "kind": "lesson",
-      "title": "GPIO Progression: Inspect, Verify, Then Connect",
-      "summary": "Move from a Linux-controlled onboard LED to one protected external input and output.",
-      "href": "../tej3-4/capstone/platform/gpio-progression.html",
-      "source": "tej3-4/capstone/platform/gpio-progression.qmd",
-      "course": "tej",
-      "track": "programming-interfacing",
-      "strands": [
-        "programming"
-      ],
-      "order": 11,
-      "sequence_index": 202
-    },
-    {
-      "id": "lesson-tej3-4-capstone-platform-index-qmd",
-      "kind": "lesson",
-      "title": "Linux, Python, and BeagleBone Platform",
-      "summary": "A reusable, simulation-first control platform for the night light, alarm, relay trainer, and traffic light.",
-      "href": "../tej3-4/capstone/platform/index.html",
-      "source": "tej3-4/capstone/platform/index.qmd",
-      "course": "tej",
-      "track": "programming-interfacing",
-      "strands": [
-        "programming"
-      ],
-      "order": 12,
-      "sequence_index": 203
+      "sequence_index": 219
     },
     {
       "id": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
@@ -3396,8 +3655,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "programming"
       ],
-      "order": 13,
-      "sequence_index": 204
+      "order": 11,
+      "sequence_index": 220
     },
     {
       "id": "lesson-tej3-4-capstone-platform-software-platform-qmd",
@@ -3411,8 +3670,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "programming"
       ],
-      "order": 14,
-      "sequence_index": 205
+      "order": 12,
+      "sequence_index": 221
     },
     {
       "id": "lesson-tej3-4-capstone-platform-teacher-preflight-qmd",
@@ -3426,98 +3685,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "programming"
       ],
-      "order": 15,
-      "sequence_index": 206
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
-      "kind": "lesson",
-      "title": "Automatic Night Light",
-      "summary": "Sense darkness, switch a protected light, measure the circuit, and optionally control and log it with a BeagleBone.",
-      "href": "../tej3-4/capstone/projects/automatic-night-light.html",
-      "source": "tej3-4/capstone/projects/automatic-night-light.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 2,
-      "sequence_index": 207
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
-      "kind": "lesson",
-      "title": "Automotive Relay Trainer",
-      "summary": "Trace, test, and troubleshoot a fused 12 V relay circuit before adding computer control.",
-      "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
-      "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 3,
-      "sequence_index": 208
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
-      "kind": "lesson",
-      "title": "BeagleBone Traffic Light",
-      "summary": "Build one safe LED output, then program and test a pedestrian traffic-light state machine.",
-      "href": "../tej3-4/capstone/projects/beaglebone-traffic-light.html",
-      "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 4,
-      "sequence_index": 209
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
-      "kind": "lesson",
-      "title": "Capacitor and Sound: Storage or Control?",
-      "summary": "Use an LED or low-current buzzer to investigate capacitor energy and timing, then analyze why a real horn needs an external supply.",
-      "href": "../tej3-4/capstone/projects/capacitor-sound-demo.html",
-      "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 5,
-      "sequence_index": 210
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
-      "kind": "lesson",
-      "title": "Linux Alarm Controller",
-      "summary": "Read a protected door input, run a Python state machine, control low-current indicators, and log alarm events.",
-      "href": "../tej3-4/capstone/projects/linux-alarm.html",
-      "source": "tej3-4/capstone/projects/linux-alarm.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 6,
-      "sequence_index": 211
-    },
-    {
-      "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
-      "kind": "lesson",
-      "title": "Student-Designed Linux and Circuits Project",
-      "summary": "Propose a safe, testable alternative using approved sensors, Linux, Python, and low-voltage circuits.",
-      "href": "../tej3-4/capstone/projects/student-choice-project.html",
-      "source": "tej3-4/capstone/projects/student-choice-project.qmd",
-      "course": "tej",
-      "track": "portfolio",
-      "strands": [
-        "portfolio"
-      ],
-      "order": 7,
-      "sequence_index": 212
+      "order": 13,
+      "sequence_index": 222
     },
     {
       "id": "lesson-tej3-4-circuits-hands-on-circuit-stations-qmd",
@@ -3532,7 +3701,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 53,
-      "sequence_index": 213
+      "sequence_index": 223
     },
     {
       "id": "lesson-tej3-4-circuits-index-qmd",
@@ -3547,7 +3716,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 54,
-      "sequence_index": 214
+      "sequence_index": 224
     },
     {
       "id": "lesson-tej3-4-circuits-led-capacitor-build-sequence-qmd",
@@ -3562,7 +3731,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 55,
-      "sequence_index": 215
+      "sequence_index": 225
     },
     {
       "id": "lesson-tej3-4-computational-engineering-index-qmd",
@@ -3576,8 +3745,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "programming"
       ],
-      "order": 16,
-      "sequence_index": 216
+      "order": 14,
+      "sequence_index": 226
     },
     {
       "id": "lesson-tej3-4-computer-systems-computer-power-parts-qmd",
@@ -3592,7 +3761,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 3,
-      "sequence_index": 217
+      "sequence_index": 227
     },
     {
       "id": "lesson-tej3-4-computer-systems-computer-recovery-crew-pilot-qmd",
@@ -3607,7 +3776,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 4,
-      "sequence_index": 218
+      "sequence_index": 228
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs01-electricity-bridge-qmd",
@@ -3622,7 +3791,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 5,
-      "sequence_index": 219
+      "sequence_index": 229
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs02-parts-baseline-esd-qmd",
@@ -3637,7 +3806,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 6,
-      "sequence_index": 220
+      "sequence_index": 230
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs03-power-connections-qmd",
@@ -3652,7 +3821,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 7,
-      "sequence_index": 221
+      "sequence_index": 231
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs04-ready-to-power-qmd",
@@ -3667,7 +3836,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 8,
-      "sequence_index": 222
+      "sequence_index": 232
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs05-post-firmware-qmd",
@@ -3682,7 +3851,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 9,
-      "sequence_index": 223
+      "sequence_index": 233
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs06-linux-mint-qmd",
@@ -3697,7 +3866,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 10,
-      "sequence_index": 224
+      "sequence_index": 234
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs07-ram-upgrade-qmd",
@@ -3712,7 +3881,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 11,
-      "sequence_index": 225
+      "sequence_index": 235
     },
     {
       "id": "lesson-tej3-4-computer-systems-cs08-benchmark-challenge-qmd",
@@ -3727,7 +3896,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 12,
-      "sequence_index": 226
+      "sequence_index": 236
     },
     {
       "id": "lesson-tej3-4-computer-systems-index-qmd",
@@ -3742,7 +3911,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 13,
-      "sequence_index": 227
+      "sequence_index": 237
     },
     {
       "id": "lesson-tej3-4-computer-systems-make-it-print-qmd",
@@ -3757,7 +3926,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 14,
-      "sequence_index": 228
+      "sequence_index": 238
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq01-teardown-qmd",
@@ -3772,7 +3941,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 15,
-      "sequence_index": 229
+      "sequence_index": 239
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq02-fault-stations-qmd",
@@ -3787,7 +3956,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 16,
-      "sequence_index": 230
+      "sequence_index": 240
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq03-storage-expansion-qmd",
@@ -3802,7 +3971,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 17,
-      "sequence_index": 231
+      "sequence_index": 241
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq04-linux-inventory-qmd",
@@ -3817,7 +3986,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 18,
-      "sequence_index": 232
+      "sequence_index": 242
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq05-power-thermal-qmd",
@@ -3832,7 +4001,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 19,
-      "sequence_index": 233
+      "sequence_index": 243
     },
     {
       "id": "lesson-tej3-4-computer-systems-sq06-repair-reuse-qmd",
@@ -3847,7 +4016,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 20,
-      "sequence_index": 234
+      "sequence_index": 244
     },
     {
       "id": "lesson-tej3-4-curriculum-index-qmd",
@@ -3861,8 +4030,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "portfolio"
       ],
-      "order": 8,
-      "sequence_index": 235
+      "order": 2,
+      "sequence_index": 245
     },
     {
       "id": "lesson-tej3-4-electronics-library-components-index-qmd",
@@ -3877,7 +4046,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 56,
-      "sequence_index": 236
+      "sequence_index": 246
     },
     {
       "id": "lesson-tej3-4-electronics-library-index-qmd",
@@ -3892,7 +4061,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 57,
-      "sequence_index": 237
+      "sequence_index": 247
     },
     {
       "id": "lesson-tej3-4-electronics-library-labs-index-qmd",
@@ -3907,7 +4076,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 58,
-      "sequence_index": 238
+      "sequence_index": 248
     },
     {
       "id": "lesson-tej3-4-electronics-library-modules-h01-safety-lab-practice-qmd",
@@ -3922,7 +4091,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 59,
-      "sequence_index": 239
+      "sequence_index": 249
     },
     {
       "id": "lesson-tej3-4-electronics-library-modules-h09-series-circuits-a-qmd",
@@ -3937,7 +4106,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 60,
-      "sequence_index": 240
+      "sequence_index": 250
     },
     {
       "id": "lesson-tej3-4-electronics-library-modules-h11-series-parallel-circuits-a-qmd",
@@ -3952,7 +4121,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 61,
-      "sequence_index": 241
+      "sequence_index": 251
     },
     {
       "id": "lesson-tej3-4-electronics-library-projects-index-qmd",
@@ -3967,7 +4136,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 62,
-      "sequence_index": 242
+      "sequence_index": 252
     },
     {
       "id": "lesson-tej3-4-engineering-preparation-track-index-qmd",
@@ -3982,13 +4151,13 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 63,
-      "sequence_index": 243
+      "sequence_index": 253
     },
     {
       "id": "lesson-tej3-4-index-qmd",
       "kind": "lesson",
       "title": "TEJ3/4 Computer Engineering",
-      "summary": "A concise, generated table of contents for the complete TEJ learning pathway.",
+      "summary": "A concise course map for the TEJ3/4 Computer Engineering learning pathway.",
       "href": "../tej3-4/index.html",
       "source": "tej3-4/index.qmd",
       "course": "tej",
@@ -3997,7 +4166,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 64,
-      "sequence_index": 244
+      "sequence_index": 254
     },
     {
       "id": "lesson-tej3-4-linux-operating-systems-index-qmd",
@@ -4012,7 +4181,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 16,
-      "sequence_index": 245
+      "sequence_index": 255
     },
     {
       "id": "lesson-tej3-4-linux-operating-systems-offline-kit-index-qmd",
@@ -4027,7 +4196,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "linux"
       ],
       "order": 17,
-      "sequence_index": 246
+      "sequence_index": 256
     },
     {
       "id": "lesson-tej3-4-networking-index-qmd",
@@ -4042,7 +4211,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "systems"
       ],
       "order": 4,
-      "sequence_index": 247
+      "sequence_index": 257
     },
     {
       "id": "lesson-tej3-4-portfolio-portfolio-rubric-qmd",
@@ -4056,8 +4225,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "portfolio"
       ],
-      "order": 9,
-      "sequence_index": 248
+      "order": 3,
+      "sequence_index": 258
     },
     {
       "id": "lesson-tej3-4-portfolio-student-checklist-qmd",
@@ -4071,8 +4240,8 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "strands": [
         "portfolio"
       ],
-      "order": 10,
-      "sequence_index": 249
+      "order": 4,
+      "sequence_index": 259
     },
     {
       "id": "lesson-tej3-4-waterloo-engineering-track-index-qmd",
@@ -4087,7 +4256,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
         "circuits"
       ],
       "order": 65,
-      "sequence_index": 250
+      "sequence_index": 260
     }
   ],
   "edges": [
@@ -4174,6 +4343,11 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "course-tej",
       "to": "track-tej-programming-interfacing",
+      "type": "contains"
+    },
+    {
+      "from": "course-tej",
+      "to": "track-tej-missions-physical-computing",
       "type": "contains"
     },
     {
@@ -4607,6 +4781,96 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "type": "contains"
     },
     {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-index-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-tej-missions-physical-computing",
+      "to": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+      "type": "contains"
+    },
+    {
       "from": "track-design-fabrication-design-process",
       "to": "lesson-design-fabrication-01-nice-design-process-01-needs-necessities-qmd",
       "type": "contains"
@@ -4669,6 +4933,11 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "track-design-fabrication-logo-design",
       "to": "lesson-design-fabrication-02-digital-design-animate-your-logo-teacher-guide-qmd",
+      "type": "contains"
+    },
+    {
+      "from": "track-design-fabrication-logo-design",
+      "to": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
       "type": "contains"
     },
     {
@@ -4914,11 +5183,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "track-design-fabrication-fabrication-tools",
       "to": "lesson-design-fabrication-laser-cutting-turkey-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-design-fabrication-logo-design",
-      "to": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
       "type": "contains"
     },
     {
@@ -5183,16 +5447,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     },
     {
       "from": "track-tej-programming-interfacing",
-      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-programming-interfacing",
-      "to": "lesson-tej3-4-capstone-platform-index-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-programming-interfacing",
       "to": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
       "type": "contains"
     },
@@ -5204,36 +5458,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "track-tej-programming-interfacing",
       "to": "lesson-tej3-4-capstone-platform-teacher-preflight-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
-      "type": "contains"
-    },
-    {
-      "from": "track-tej-portfolio",
-      "to": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
       "type": "contains"
     },
     {
@@ -6317,6 +6541,331 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "type": "related"
     },
     {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-circuits-hands-on-circuit-stations-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-index-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-linux-operating-systems-publish-github-pages-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-portfolio-index-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-computational-engineering-python-first-steps-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-networking-build-and-test-ethernet-cable-index-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-circuits-hands-on-circuit-stations-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-platform-data-extension-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-mission-bank-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "to": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "to": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+      "to": "lesson-tej3-4-linux-operating-systems-git-version-control-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "to": "lesson-tej3-4-capstone-platform-index-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+      "to": "lesson-tej3-4-linux-operating-systems-quarto-website-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-software-platform-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-index-qmd",
+      "to": "lesson-tej3-4-capstone-platform-data-extension-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+      "to": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "to": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+      "to": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+      "to": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+      "to": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+      "to": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+      "type": "sequence"
+    },
+    {
       "from": "lesson-design-fabrication-design-process-evaluate-repeat-qmd",
       "to": "lesson-design-fabrication-01-nice-design-process-01-needs-necessities-qmd",
       "type": "sequence"
@@ -6478,6 +7027,16 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     },
     {
       "from": "lesson-design-fabrication-02-digital-design-animate-your-logo-teacher-guide-qmd",
+      "to": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
+      "type": "sequence"
+    },
+    {
+      "from": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
+      "to": "lesson-design-fabrication-02-digital-design-animate-your-logo-qmd",
+      "type": "related"
+    },
+    {
+      "from": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
       "to": "lesson-design-fabrication-02-digital-design-index-qmd",
       "type": "sequence"
     },
@@ -7468,11 +8027,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     },
     {
       "from": "lesson-design-fabrication-02-digital-design-index-qmd",
-      "to": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
       "to": "lesson-design-fabrication-logo-design-index-qmd",
       "type": "sequence"
     },
@@ -8068,36 +8622,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     },
     {
       "from": "lesson-tej3-4-capstone-platform-data-extension-qmd",
-      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "to": "lesson-tej3-4-capstone-platform-index-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-index-qmd",
-      "to": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
-      "type": "related"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-index-qmd",
-      "to": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-      "type": "related"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-index-qmd",
-      "to": "lesson-tej3-4-capstone-platform-software-platform-qmd",
-      "type": "related"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-index-qmd",
-      "to": "lesson-tej3-4-capstone-platform-data-extension-qmd",
-      "type": "related"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-platform-index-qmd",
       "to": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
       "type": "sequence"
     },
@@ -8109,36 +8633,6 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
     {
       "from": "lesson-tej3-4-capstone-platform-software-platform-qmd",
       "to": "lesson-tej3-4-capstone-platform-teacher-preflight-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-portfolio-index-qmd",
-      "to": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
-      "to": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
-      "to": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
-      "to": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
-      "to": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
-      "type": "sequence"
-    },
-    {
-      "from": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
-      "to": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
       "type": "sequence"
     },
     {
@@ -8462,7 +8956,7 @@ window.TECHNOLOGY_COMMONS_LEARNING_GRAPH = {
       "type": "related"
     },
     {
-      "from": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+      "from": "lesson-tej3-4-portfolio-index-qmd",
       "to": "lesson-tej3-4-curriculum-index-qmd",
       "type": "sequence"
     },

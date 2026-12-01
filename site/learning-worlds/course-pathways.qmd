@@ -1,7 +1,7 @@
 ---
-title: "Classroom Pathways"
-subtitle: "What students completed, where the notes live, and what each foundation unlocks"
-description: "The TAS and TEJ Google Classroom sequences paired with the website notes, practical checkpoints, and open missions."
+title: "Course Campaign"
+subtitle: "A clear main route with gateways, optional branches, and a portfolio destination"
+description: "The TAS and TEJ core curriculum paired with reusable notes, practical gateways, side quests, and portfolio projects."
 page-layout: full
 toc: false
 body-classes: "course-pathways-page"
@@ -12,20 +12,20 @@ format:
 ---
 
 ```{=html}
-<main class="pathway-shell">
+<div class="pathway-shell">
   <header class="pathway-pagebar">
-    <div><span>TECHNOLOGY COMMONS</span><strong>CLASSROOM PATHWAYS</strong></div>
+    <div><span>TECHNOLOGY COMMONS</span><strong>COURSE CAMPAIGN</strong></div>
     <nav aria-label="Pathway navigation">
       <a href="pc-eng-pilot.html">Outer world</a>
       <a href="foundry.html">Foundry</a>
-      <a href="pc-eng-realms.html">Mission routes</a>
+      <a href="project-board.html">Mission gallery</a>
     </nav>
   </header>
-  <p class="pathway-intro">This is the bridge between what students actually received in Google Classroom and the growing website. Classroom-only work stays visible, course notes provide reusable teaching material, and teacher-led practical checkouts fill the gaps that happened at the workbench.</p>
+  <p class="pathway-intro">The main curriculum stays linear and easy to follow. Gateway missions open optional branches; side quests return to the main road; portfolio projects end a branch with substantial evidence. Every route ultimately leads to the final portfolio presentation.</p>
 ```
 
 {{< include ../includes/generated/classroom-learning-paths.md >}}
 
 ```{=html}
-</main>
+</div>
 ```

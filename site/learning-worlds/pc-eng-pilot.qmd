@@ -12,21 +12,35 @@ format:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-rpg.css?v=1">
-<main class="pc-rpg-shell">
+<link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-rpg.css?v=2">
+<div class="pc-rpg-shell">
   <header class="pc-rpg-pagebar">
-    <div><span>TECHNOLOGY COMMONS</span><strong>PC ENG WORLD</strong></div>
+    <div><strong>PC ENG WORLD</strong></div>
     <nav aria-label="World navigation">
-      <a href="project-board.html">Project Board</a>
-      <a href="course-pathways.html">Course pathways</a>
-      <a href="index.html">Learning worlds</a>
-      <a href="../tej3-4/index.html">All TEJ notes</a>
+      <a href="project-board.html">Missions</a>
+      <a href="../tej3-4/index.html">Course notes</a>
     </nav>
   </header>
   <section class="pc-rpg-frame" aria-label="Playable PC ENG learning world">
-    <iframe src="../assets/pc-eng-world/rpg/index.html?v=6" title="PC ENG World game" loading="eager" allow="autoplay" referrerpolicy="same-origin"></iframe>
+    <iframe id="pc-eng-game" data-game-src="../assets/pc-eng-world/rpg/index.html?v=14" title="PC ENG World game" loading="eager" allow="autoplay" referrerpolicy="same-origin"></iframe>
   </section>
-  <p class="pc-rpg-fallback">Move with WASD or the arrow keys. Use Space or Enter beside a numbered guide. On a phone, use the joystick and A button. <a href="../tej3-4/index.html">Use the regular course notes if the game does not load.</a></p>
-</main>
+  <p class="pc-rpg-fallback"><strong>Move:</strong> arrow keys, WASD, or IJKL. <strong>Talk:</strong> Enter, Space, or A. Click the game first; arrow keys may scroll the page if focus leaves the game. <a href="../tej3-4/index.html">Open the regular course notes</a>.</p>
+</div>
 <noscript>The game requires JavaScript. <a href="../tej3-4/index.html">Open the regular course notes.</a></noscript>
+<script>
+(() => {
+  const frame = document.querySelector('#pc-eng-game');
+  if (!frame) return;
+  const gameUrl = new URL(frame.dataset.gameSrc, window.location.href);
+  const mission = new URLSearchParams(window.location.search).get('mission');
+  if (mission) gameUrl.searchParams.set('mission', mission);
+  frame.src = gameUrl.href;
+  const gameScrollKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Spacebar']);
+  window.addEventListener('keydown', (event) => {
+    if (document.activeElement === frame && (gameScrollKeys.has(event.key) || event.code === 'Space')) {
+      event.preventDefault();
+    }
+  }, { capture: true, passive: false });
+})();
+</script>
 ```

@@ -9,31 +9,76 @@
 
 <body>
     <header class="game-hud" aria-label="Current game objective">
-        <div class="objective-card">
-            <strong>PC ENG WORLD</strong>
-            <span>Current objective: <b data-current-objective>find 1 START</b></span>
-            <small><b data-skill-count>0/6</b> skills · <b data-badge-count>0/2 badges</b></small>
-            <em data-skill-strip><i></i><i></i><i></i><i></i><i></i><i></i></em>
+        <div class="objective-stack">
+            <div class="objective-card">
+                <small class="game-mode"><b data-game-mode>EXPLORE</b><b data-mission-code hidden>NO CODE</b></small>
+                <strong class="mission-title" data-mission-title>Find a mission guide</strong>
+                <span class="next-action"><small>NEXT</small><b data-current-objective>talk to 1 START</b></span>
+            </div>
+            <button class="transport-call" data-transport-call type="button" hidden>Begin mission · shuttle to Foundry</button>
         </div>
         <details>
-            <summary>Help</summary>
+            <summary aria-label="How to play">?</summary>
             <div class="help-card">
-                <p><b>Move:</b> WASD or arrow keys</p>
-                <p><b>Interact:</b> Space or Enter</p>
-                <p>Phone: use the joystick and A button.</p>
+                <strong>HOW TO PLAY</strong>
+                <p><b>Move:</b> Arrow keys, WASD, or IJKL. On a phone, use the joystick.</p>
+                <p><b>Talk:</b> Enter, Space, or the A button. A guide gives you one ordered learning path.</p>
+                <p>Click the game first. If focus leaves the game, arrow keys may scroll the page.</p>
+                <p class="skill-progress"><b data-skill-count>0/6</b> skills · <b data-badge-count>0/2 badges</b></p>
+                <em data-skill-strip><i></i><i></i><i></i><i></i><i></i><i></i></em>
+                <form class="mission-loader" data-mission-loader>
+                    <label for="mission-code">Load a mission code</label>
+                    <div><input id="mission-code" data-mission-code-input type="text" placeholder="TEJ-40" autocomplete="off"><button type="submit">Load</button></div>
+                    <small data-code-error aria-live="polite"></small>
+                </form>
+                <section class="mission-route" data-mission-route hidden>
+                    <strong>MISSION PATH</strong>
+                    <ol data-route-steps></ol>
+                    <a data-active-mission-link target="_top" href="../../../learning-worlds/project-board.html">Open active mission</a>
+                </section>
                 <nav aria-label="Direct mission links">
-                    <a target="_top" href="../../../tej3-4/index.html">Start</a>
-                    <a target="_top" href="../../../tej3-4/02-basic-electronics/03-ohms-law.html">Measurement</a>
-                    <a target="_top" href="../../../tej3-4/circuits/index.html">Circuits</a>
-                    <a target="_top" href="../../../tej3-4/linux-operating-systems/index.html">Linux</a>
-                    <a target="_top" href="../../../tej3-4/capstone/projects/student-choice-project.html">Projects</a>
-                    <a target="_top" href="../../../learning-worlds/foundry.html">Foundry briefing</a>
-                    <a target="_top" href="../../../learning-worlds/pc-eng-realms.html">Mission routes</a>
+                    <a data-explore-mode href="./index.html">Explore freely</a>
+                    <a target="_top" href="../../../learning-worlds/project-board.html">Mission Gallery</a>
+                    <a target="_top" href="../../../tej3-4/index.html">Course notes</a>
                 </nav>
             </div>
         </details>
     </header>
-    <div id="rpg"></div>
+    <div id="rpg" tabindex="0" aria-label="PC ENG World game surface"></div>
+    <section class="transport-overlay" data-transport-overlay hidden aria-label="Mission transport">
+        <div class="transport-copy">
+            <small>MISSION DISPATCH</small>
+            <strong data-transport-status>SHUTTLE INBOUND</strong>
+            <span>Destination: <b data-transport-destination>Foundry</b></span>
+        </div>
+        <div class="shuttle-lane" aria-hidden="true">
+            <div class="mission-shuttle">
+                <div class="shuttle-roof"></div>
+                <div class="shuttle-body">
+                    <i class="shuttle-window one"></i><i class="shuttle-window two"></i>
+                    <i class="shuttle-door"></i><i class="shuttle-stripe"></i>
+                    <b>PC ENG LAB SHUTTLE</b>
+                </div>
+                <i class="shuttle-wheel front"></i><i class="shuttle-wheel rear"></i>
+            </div>
+            <div class="shuttle-road"></div>
+        </div>
+    </section>
+
+    <script>
+        (() => {
+            const gameRoot = document.querySelector('#rpg')
+            const gameScrollKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Spacebar'])
+            gameRoot?.addEventListener('pointerdown', () => gameRoot.focus({ preventScroll: true }))
+            window.addEventListener('keydown', (event) => {
+                const target = event.target
+                const isEditing = target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')
+                if (!isEditing && (gameScrollKeys.has(event.key) || event.code === 'Space')) {
+                    event.preventDefault()
+                }
+            }, { capture: true, passive: false })
+        })()
+    </script>
     
     <style>
         body,
@@ -63,7 +108,7 @@
             pointer-events: none;
         }
 
-        .game-hud > div,
+        .objective-card,
         .game-hud summary,
         .help-card {
             background: #0c1929ee;
@@ -71,20 +116,66 @@
             box-shadow: 4px 4px 0 #02060b;
         }
 
-        .game-hud > div { padding: 8px 12px; }
-        .game-hud strong { display: block; font-size: 18px; }
-        .game-hud span { display: block; color: #d9e5ea; font-size: 14px; margin-top: 2px; }
-        .objective-card small { display: block; color: #f4c66c; font-size: 12px; margin-top: 5px; }
-        .objective-card em { display: flex; gap: 4px; margin-top: 5px; }
-        .objective-card em i { width: 11px; height: 11px; border: 1px solid #91a8b7; border-radius: 50%; background: #172636; }
-        .objective-card em i.is-captured { border-color: #fff1af; background: #e7a746; box-shadow: 0 0 7px #e7a746; }
-        .game-hud details { pointer-events: auto; position: absolute; top: 92px; left: 0; }
-        .game-hud summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 800; }
+        .objective-stack { width: min(390px, calc(100vw - 70px)); pointer-events: none; }
+        .objective-card { padding: 8px 11px 9px; }
+        .objective-card .game-mode { display: block; color: #f4c66c; font-size: 10px; letter-spacing: .12em; }
+        .objective-card .mission-title { display: -webkit-box; overflow: hidden; margin-top: 3px; color: #fff; font-size: 16px; font-weight: 900; line-height: 1.2; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .next-action { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; color: #d9e5ea; font-size: 13px; }
+        .next-action small { color: #f4c66c; font-size: 9px; letter-spacing: .12em; }
+        .next-action b { color: #fff3c4; }
+        .game-hud details { pointer-events: auto; position: relative; }
+        .game-hud summary { width: 40px; height: 40px; cursor: pointer; list-style: none; padding: 7px; text-align: center; font-size: 20px; font-weight: 900; }
         .game-hud summary::-webkit-details-marker { display: none; }
-        .help-card { position: absolute; top: 46px; left: 0; width: min(310px, calc(100vw - 24px)); padding: 12px; color: #f5f7f8; }
+        .help-card { position: absolute; top: 46px; right: 0; width: min(360px, calc(100vw - 24px)); max-height: min(78vh, 650px); overflow: auto; padding: 12px; color: #f5f7f8; }
         .help-card p { margin: 0 0 7px; }
+        .help-card > strong { display: block; margin-bottom: 9px; color: #f4c66c; letter-spacing: .08em; }
+        .help-card em { display: flex; gap: 4px; margin: 4px 0 10px; }
+        .help-card em i { width: 11px; height: 11px; border: 1px solid #91a8b7; border-radius: 50%; background: #172636; }
+        .help-card em i.is-captured { border-color: #fff1af; background: #e7a746; box-shadow: 0 0 7px #e7a746; }
         .help-card nav { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
         .help-card a { color: #fff; background: #20384e; border: 1px solid #7f9caf; padding: 8px; text-decoration: none; }
+        .mission-loader { margin: 12px 0; padding: 10px; background: #13263a; border: 1px solid #607f92; }
+        .mission-loader label { display: block; margin-bottom: 6px; font-weight: 800; }
+        .mission-loader div { display: flex; gap: 6px; }
+        .mission-loader input { min-width: 0; flex: 1; padding: 8px; color: #10202d; background: #fff; border: 1px solid #9cb0bc; font: inherit; text-transform: uppercase; }
+        .mission-loader button { padding: 8px 10px; color: #201a30; background: #f0b455; border: 1px solid #d99830; font: inherit; font-weight: 900; }
+        .mission-loader small { display: block; margin-top: 6px; color: #ffd48a; }
+        .mission-route { margin: 10px 0; padding: 10px; background: #111e31; border-left: 4px solid #f0b455; }
+        .mission-route > strong { font-size: 14px; color: #f4c66c; }
+        .mission-route ol { max-height: 180px; overflow: auto; margin: 7px 0; padding-left: 0; list-style: none; }
+        .mission-route li { padding: 4px 0; color: #d9e5ea; font-size: 12px; border-bottom: 1px solid #263b4d; }
+        .mission-route li.is-destination { color: #fff1af; font-weight: 900; }
+        .mission-route a { display: block; text-align: center; }
+        .transport-call { width: 100%; margin-top: 7px; padding: 9px; color: #07131f; background: #ffd36a; border: 2px solid #fff0b3; box-shadow: 3px 3px 0 #02060b; font: inherit; font-weight: 900; cursor: pointer; pointer-events: auto; }
+        .transport-call:hover, .transport-call:focus-visible { background: #35eaff; outline: 2px solid #fff; outline-offset: 2px; }
+        .transport-call:disabled { cursor: wait; opacity: .65; }
+
+        .transport-overlay { position: fixed; z-index: 90; inset: 0; overflow: hidden; color: #fff; background: linear-gradient(#7dc8e7 0 56%, #739456 56% 62%, #303a42 62% 100%); opacity: 0; pointer-events: none; }
+        .transport-overlay.is-active { animation: transport-scene 3.6s both; }
+        .transport-copy { position: absolute; z-index: 2; top: 8%; left: 50%; min-width: min(430px, calc(100vw - 32px)); padding: 14px 18px; transform: translateX(-50%); text-align: center; color: #f8fbff; background: #0c1929e8; border: 2px solid #ffd36a; box-shadow: 5px 5px 0 #07101a; }
+        .transport-copy small, .transport-copy strong, .transport-copy span { display: block; }
+        .transport-copy small { color: #ffd36a; letter-spacing: .14em; }
+        .transport-copy strong { margin: 4px 0; font-size: clamp(21px, 4vw, 34px); }
+        .transport-copy span { color: #d9e8ee; }
+        .shuttle-lane { position: absolute; inset: 34% 0 0; }
+        .shuttle-road { position: absolute; z-index: 0; left: 0; right: 0; bottom: 14%; height: 34%; background: repeating-linear-gradient(90deg, #2b3339 0 80px, #343e45 80px 160px); border-block: 8px solid #d7dfe2; box-shadow: inset 0 14px 0 #21282d, inset 0 -14px 0 #21282d; }
+        .shuttle-road::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #ffd36a 0 46px, transparent 46px 82px); }
+        .mission-shuttle { position: absolute; z-index: 1; left: 0; bottom: 23%; width: 230px; height: 104px; transform: translateX(-260px); animation: shuttle-pickup 3.6s ease-in-out both; filter: drop-shadow(0 10px 7px #07101a88); }
+        .shuttle-body { position: absolute; left: 5px; right: 5px; bottom: 18px; height: 68px; overflow: hidden; color: #07131f; background: #f2f5f2; border: 4px solid #16232c; border-radius: 18px 28px 9px 9px; }
+        .shuttle-roof { position: absolute; left: 58px; right: 18px; top: 3px; height: 38px; background: #f2f5f2; border: 4px solid #16232c; border-radius: 22px 25px 0 0; }
+        .shuttle-window { position: absolute; top: 8px; width: 48px; height: 22px; background: #77cde7; border: 3px solid #16232c; transform: skewX(-6deg); }
+        .shuttle-window.one { left: 63px; }
+        .shuttle-window.two { left: 116px; }
+        .shuttle-door { position: absolute; right: 15px; bottom: 5px; width: 37px; height: 49px; background: #dde4e4; border: 3px solid #16232c; transform-origin: right; animation: shuttle-door 3.6s ease-in-out both; }
+        .shuttle-stripe { position: absolute; left: 0; right: 0; bottom: 17px; height: 9px; background: #ffd36a; border-block: 2px solid #16232c; }
+        .shuttle-body b { position: absolute; left: 13px; top: 37px; font-size: 9px; letter-spacing: .06em; }
+        .shuttle-wheel { position: absolute; bottom: 3px; width: 31px; height: 31px; background: #151a1e; border: 5px solid #38444c; border-radius: 50%; box-shadow: inset 0 0 0 5px #bac4c8; }
+        .shuttle-wheel.front { right: 31px; }
+        .shuttle-wheel.rear { left: 32px; }
+
+        @keyframes transport-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes shuttle-pickup { 0% { transform: translateX(-260px); } 30%, 63% { transform: translateX(calc(50vw - 115px)); } 100% { transform: translateX(calc(100vw + 40px)); } }
+        @keyframes shuttle-door { 0%, 30%, 64%, 100% { transform: perspective(70px) rotateY(0); } 38%, 56% { transform: perspective(70px) rotateY(-72deg); } }
 
         #rpg {
             position: relative;
@@ -107,11 +198,20 @@
                 bottom: 0;
             }
             .game-hud { inset: 8px 8px auto; }
-            .game-hud > div { padding: 6px 8px; }
-            .game-hud strong { font-size: 15px; }
-            .game-hud span { font-size: 12px; }
-            .game-hud summary { padding: 7px 9px; }
-            .game-hud details { top: 78px; }
+            .objective-stack { width: min(285px, calc(100vw - 58px)); }
+            .objective-card { padding: 7px 9px; }
+            .objective-card .mission-title { font-size: 14px; }
+            .next-action { font-size: 11px; }
+            .game-hud summary { width: 36px; height: 36px; padding: 5px; }
+            .game-hud .help-card { right: 0; }
+            .mission-shuttle { width: 190px; transform: translateX(-220px); }
+            .shuttle-window.one { left: 49px; }
+            .shuttle-window.two { left: 96px; }
+            .shuttle-body b { font-size: 7px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .transport-overlay.is-active, .mission-shuttle, .shuttle-door { animation-duration: .8s; }
         }
     </style>
 </body>

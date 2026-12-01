@@ -82,6 +82,25 @@ class ReleaseUiStaticCheckTests(unittest.TestCase):
         )
         self.assertTrue(any("broken internal link" in message for message in messages))
 
+    def test_missing_alt_multiple_h1_and_heading_jump_fail(self) -> None:
+        self.write(
+            "index.html",
+            page_html(
+                '<h1>Second title</h1><h3>Skipped level</h3>'
+                '<img src="/assets/example.png">'
+            ),
+        )
+        messages = [
+            finding.message
+            for finding in release_check.audit_page(
+                site_dir=self.site_dir,
+                route="/",
+            )
+        ]
+        self.assertIn("expected one <h1>; found 2", messages)
+        self.assertIn("heading level jumps from h1 to h3", messages)
+        self.assertTrue(any("images missing alt attributes" in message for message in messages))
+
     def test_intentional_redirect_skips_content_landmarks_but_checks_target(
         self,
     ) -> None:

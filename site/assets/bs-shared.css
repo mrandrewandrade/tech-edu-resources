@@ -211,6 +211,27 @@ a:hover {
   box-shadow: 0 0 0 4px var(--bs-focus-halo);
 }
 
+.navbar-toggler:focus-visible {
+  outline: 3px solid var(--bs-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--bs-focus-halo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .bs-page-shell {
   max-width: 1400px;
   margin: 0 auto;

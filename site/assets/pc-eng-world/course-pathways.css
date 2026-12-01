@@ -61,6 +61,26 @@
 .pathway-summary strong { display: block; font-size: 1.9rem; color: #173d55; }
 .pathway-summary span { font-size: .95rem; }
 
+.pathway-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0 0 1.5rem;
+}
+.pathway-legend-item {
+  padding: .85rem;
+  background: #fff;
+  border: 1px solid #b7c5ca;
+  border-left: 6px solid #657780;
+}
+.pathway-legend-item strong,
+.pathway-legend-item span { display: block; }
+.pathway-legend-item strong { margin-bottom: .25rem; }
+.pathway-legend-item span { color: #465862; font-size: .92rem; }
+.pathway-legend-item--gateway { border-left-color: #c87922; }
+.pathway-legend-item--side_quest { border-left-color: #4c7f91; }
+.pathway-legend-item--terminal_project { border-left-color: #665a91; }
+
 .pathway-section {
   --pathway-colour: #597381;
   margin: 1.4rem 0;
@@ -102,6 +122,8 @@
 }
 .pathway-node--checkpoint { border-color: #b36a26; background: #fff8e9; }
 .pathway-node--project { border-color: #665a91; }
+.pathway-node--role-gateway { border-color: #c87922; box-shadow: 5px 5px 0 #f1dcc2; }
+.pathway-node--role-terminal_project { border-color: #665a91; box-shadow: 5px 5px 0 #ded9ec; }
 .pathway-node h4 { margin: .65rem 0 .45rem; font-size: 1.15rem; }
 .pathway-node p { margin: .45rem 0; }
 .pathway-node-top { display: flex; flex-direction: column; gap: .35rem; }
@@ -113,6 +135,14 @@
   font: 800 .78rem/1.2 ui-monospace, monospace;
   text-transform: uppercase;
 }
+.pathway-role {
+  align-self: flex-start;
+  color: #42525b;
+  font: 800 .78rem/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.pathway-node--role-gateway .pathway-role { color: #9b5512; }
+.pathway-node--role-terminal_project .pathway-role { color: #554582; }
 .pathway-classroom { color: #4c5c64; font-size: .88rem; font-weight: 700; }
 .pathway-requires { padding-top: .55rem; border-top: 1px solid #d8e0e2; font-size: .9rem; }
 .pathway-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
@@ -142,15 +172,37 @@
   background: #fff;
   border: 2px solid #aba8c2;
 }
+.pathway-mission--side_quest { border-left: 7px solid #4c7f91; }
+.pathway-mission--terminal_project { border-left: 7px solid #665a91; }
 .pathway-mission h3 { margin: .65rem 0 .4rem; }
+.pathway-mission-role {
+  display: block;
+  color: #514980;
+  font: 900 .8rem/1.2 ui-monospace, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .pathway-readiness { font-weight: 800; color: #514980; }
 .pathway-prerequisites { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
 .pathway-prerequisites strong { width: 100%; }
 .pathway-prerequisites a { padding: .25rem .45rem; color: #263b48; background: #e8eef1; font-size: .88rem; }
 .pathway-open { padding: .6rem .75rem; color: #fff !important; background: #514980; }
 
+.pathway-portfolio-destination {
+  margin: 1.5rem 0;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  color: #f7f4ff;
+  background: #27213f;
+  border: 3px solid #8f7fbe;
+}
+.pathway-portfolio-destination .pathway-kicker { color: #d5c9f5; }
+.pathway-portfolio-destination h2 { margin: .25rem 0 .5rem; color: #fff; }
+.pathway-portfolio-destination ul { columns: 2; max-width: 880px; padding-left: 1.2rem; }
+.pathway-portfolio-destination .pathway-open { background: #f0b455; color: #201a30 !important; }
+
 @media (max-width: 850px) {
   .pathway-summary { grid-template-columns: 1fr 1fr; }
+  .pathway-legend { grid-template-columns: 1fr 1fr; }
   .pathway-missions { grid-template-columns: 1fr 1fr; }
 }
 
@@ -158,7 +210,9 @@
   .pathway-shell { width: min(100% - 1rem, 1220px); }
   .pathway-pagebar { align-items: flex-start; flex-direction: column; }
   .pathway-summary,
+  .pathway-legend,
   .pathway-missions { grid-template-columns: 1fr; }
+  .pathway-portfolio-destination ul { columns: 1; }
   .pathway-flow { flex-direction: column; overflow: visible; }
   .pathway-node { flex-basis: auto; width: 100%; }
   .pathway-node:not(:last-child)::after { top: auto; right: 50%; bottom: -1.1rem; width: 0; height: 1rem; border-top: 0; border-left: 3px solid var(--pathway-colour); }

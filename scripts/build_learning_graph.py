@@ -44,6 +44,7 @@ TRACK_STRANDS = {
     "linux-operating-systems": "linux",
     "computer-systems": "systems",
     "networking": "systems",
+    "missions-physical-computing": "circuits",
     "portfolio": "portfolio",
     "design-process": "design-process",
     "accessible-design": "visual-design",
@@ -134,7 +135,8 @@ def all_course_notes(manifest_lessons: list[dict]) -> list[dict]:
     for root, course_id in COURSE_ROOTS.items():
         for path in sorted((SITE / root).rglob("*.qmd")):
             source = path.relative_to(SITE).as_posix()
-            if source in known or "_site" in path.parts:
+            relative_parts = path.relative_to(SITE / root).parts
+            if source in known or "_site" in path.parts or any(part.startswith("_") for part in relative_parts):
                 continue
             metadata = read_front_matter(path)
             if metadata.get("learning-world") is False:

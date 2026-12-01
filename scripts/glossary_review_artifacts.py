@@ -596,7 +596,7 @@ def generate_artifacts(
     entries_html = learn_glossary.build_entries_html(entries, {}, {})
     if entries_html.count('data-bs-glossary-entry') != 3:
         raise ValidationError("HTML builder did not emit the three review entries")
-    if entries_html.count("<h4>See also</h4>") != 3:
+    if entries_html.count("<h2>See also</h2>") != 3:
         raise ValidationError("HTML builder did not emit separate See also sections")
 
     preview_html = build_preview_html(entries, entries_html, lookup)

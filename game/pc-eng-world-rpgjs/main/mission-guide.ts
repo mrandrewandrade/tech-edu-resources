@@ -24,6 +24,29 @@ export interface MissionGuideSpec {
     mapId?: string
 }
 
+export interface ActiveMissionSelection {
+    id: string
+    gameCode: string
+    title: string
+    summary: string
+    href: string
+    routeTitles: string[]
+}
+
+export function activeMissionSelection(player: RpgPlayer): ActiveMissionSelection | null {
+    const value = player.getVariable('PC_ENG_ACTIVE_MISSION') as Partial<ActiveMissionSelection> | null
+    if (!value || typeof value !== 'object') return null
+    if (!value.id || !value.title || !value.href || !value.gameCode) return null
+    return {
+        id: String(value.id),
+        gameCode: String(value.gameCode),
+        title: String(value.title),
+        summary: String(value.summary || ''),
+        href: String(value.href),
+        routeTitles: Array.isArray(value.routeTitles) ? value.routeTitles.map(String) : []
+    }
+}
+
 function capturedSkills(player: RpgPlayer): string[] {
     const value = player.getVariable('PC_ENG_SKILLS')
     return Array.isArray(value) ? value.filter(id => SKILL_IDS.includes(id)) : []
@@ -52,6 +75,7 @@ export function setMissionLabel(event: RpgEvent, label: string) {
 
 export async function offerMission(event: RpgEvent, player: RpgPlayer, mission: MissionGuideSpec) {
     const skills = capturedSkills(player)
+    const focus = activeMissionSelection(player)
 
     if (mission.prerequisite && !skills.includes(mission.prerequisite)) {
         await player.showText(`${mission.trainer}: This route is not safe yet. Meet the previous trainer and capture that skill first.`, {
@@ -73,17 +97,20 @@ export async function offerMission(event: RpgEvent, player: RpgPlayer, mission: 
     const alreadyCaptured = skills.includes(mission.id)
     const choices = [
         ...(mission.missionHref || mission.mapId
-            ? [{ text: mission.destinationLabel || 'Open mission route', value: 'mission' }]
+            ? [{ text: mission.destinationLabel || 'Start mission path', value: 'mission' }]
             : []),
-        { text: 'Open the real-world challenge', value: 'challenge' },
+        { text: 'Open final assignment', value: 'challenge' },
         ...(!alreadyCaptured ? [{ text: `I finished it — capture ${mission.skillName}`, value: 'capture' }] : []),
-        { text: 'Keep exploring', value: 'stay' }
+        { text: 'Not yet', value: 'stay' }
     ]
 
     const status = alreadyCaptured
         ? `${mission.skillName} is already in your Skill Case. You may revisit the mission or challenge.`
         : `${mission.title}\n${mission.summary}`
-    const choice = await player.showChoices(status, choices, {
+    const focusedStatus = focus
+        ? `ACTIVE ROUTE ${focus.gameCode}: ${focus.title}\n${status}`
+        : status
+    const choice = await player.showChoices(focusedStatus, choices, {
         talkWith: event,
         fullWidth: true
     })

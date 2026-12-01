@@ -18,22 +18,22 @@ modules = [
 [inputs.up]
     name = 'up'
     repeat = true
-    bind = ['up', 'w']
+    bind = ['up', 'w', 'i']
 
 [inputs.down]
     name = 'down'
     repeat = true
-    bind = ['down', 's']
+    bind = ['down', 's', 'k']
 
 [inputs.left]
     name = 'left'
     repeat = true
-    bind = ['left', 'a']
+    bind = ['left', 'a', 'j']
 
 [inputs.right]
     name = 'right'
     repeat = true
-    bind = ['right', 'd']
+    bind = ['right', 'd', 'l']
 
 [inputs.action]
     name = 'action'

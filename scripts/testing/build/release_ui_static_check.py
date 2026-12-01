@@ -29,6 +29,8 @@ class PageDocument:
     assets: list[str] = field(default_factory=list)
     main_count: int = 0
     h1_count: int = 0
+    heading_levels: list[int] = field(default_factory=list)
+    images_without_alt: list[str] = field(default_factory=list)
     viewport_meta: bool = False
     redirect_target: str = ""
 
@@ -57,6 +59,10 @@ class RenderedPageParser(HTMLParser):
             self.document.links.append(str(attributes["href"]))
         if tag in {"img", "script", "source"} and attributes.get("src"):
             self.document.assets.append(str(attributes["src"]))
+        if tag == "img" and "alt" not in attributes:
+            self.document.images_without_alt.append(
+                str(attributes.get("src") or "[inline image]")
+            )
         if tag == "link" and attributes.get("href"):
             relation = str(attributes.get("rel") or "").casefold()
             if any(
@@ -68,6 +74,8 @@ class RenderedPageParser(HTMLParser):
             self.document.main_count += 1
         if tag == "h1":
             self.document.h1_count += 1
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.document.heading_levels.append(int(tag[1]))
         if (
             tag == "meta"
             and str(attributes.get("name") or "").casefold() == "viewport"
@@ -166,10 +174,34 @@ def audit_page(
             findings.append(
                 Finding(route, f"expected one <main>; found {document.main_count}")
             )
-        if document.h1_count < 1:
-            findings.append(Finding(route, "page has no <h1>"))
+        if document.h1_count != 1:
+            findings.append(
+                Finding(route, f"expected one <h1>; found {document.h1_count}")
+            )
         if not document.viewport_meta:
             findings.append(Finding(route, "viewport meta tag is missing"))
+
+        for previous, current in zip(
+            document.heading_levels,
+            document.heading_levels[1:],
+        ):
+            if current > previous + 1:
+                findings.append(
+                    Finding(
+                        route,
+                        f"heading level jumps from h{previous} to h{current}",
+                    )
+                )
+                break
+
+    if document.images_without_alt:
+        findings.append(
+            Finding(
+                route,
+                "images missing alt attributes: "
+                + ", ".join(document.images_without_alt),
+            )
+        )
 
     duplicate_ids = sorted(
         item for item, count in Counter(document.ids).items() if count > 1

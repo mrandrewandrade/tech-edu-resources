@@ -17,6 +17,28 @@
         "symbol": "◇",
         "landmark": "The Stone Gate",
         "summary": "Observe, investigate, understand the situation, and choose a useful direction.",
+        "brief": {
+          "problem": "A real design problem is easy to misunderstand when assumptions replace observation. Start from a situation you can inspect, then separate evidence, user needs, constraints, and preferences before proposing a solution.",
+          "deliverable": "A documented design brief with the situation, user needs, necessities, ranked priorities, research evidence, a clear proposal, feedback, and a next iteration.",
+          "prerequisites": [
+            {
+              "label": "No prior mission badge is required."
+            },
+            {
+              "label": "Bring a real place, person, or situation you can observe respectfully."
+            }
+          ],
+          "notes": {
+            "label": "Open route notes",
+            "detail": "S.O. N.I.C.E. Design Process reference",
+            "href": "../design-fabrication/design-process/index.html"
+          },
+          "assignment": {
+            "label": "Open the real assignment",
+            "detail": "Define a Technology Design Problem",
+            "href": "../design-fabrication/01-nice-design-process/01-needs-necessities.html"
+          }
+        },
         "x": 21,
         "y": 27,
         "sources": [
@@ -108,12 +130,13 @@
               "programming-interfacing",
               "linux-operating-systems",
               "computer-systems",
-              "networking"
+              "networking",
+              "missions-physical-computing"
             ]
           }
         ],
         "mission_id": "region-signal-station",
-        "note_count": 122
+        "note_count": 138
       },
       {
         "id": "field-archive",
@@ -132,7 +155,7 @@
           }
         ],
         "mission_id": "region-field-archive",
-        "note_count": 10
+        "note_count": 4
       }
     ]
   },
@@ -159,6 +182,28 @@
         "y": 27
       },
       "art": null,
+      "brief": {
+        "problem": "A real design problem is easy to misunderstand when assumptions replace observation. Start from a situation you can inspect, then separate evidence, user needs, constraints, and preferences before proposing a solution.",
+        "deliverable": "A documented design brief with the situation, user needs, necessities, ranked priorities, research evidence, a clear proposal, feedback, and a next iteration.",
+        "prerequisites": [
+          {
+            "label": "No prior mission badge is required."
+          },
+          {
+            "label": "Bring a real place, person, or situation you can observe respectfully."
+          }
+        ],
+        "notes": {
+          "label": "Open route notes",
+          "detail": "S.O. N.I.C.E. Design Process reference",
+          "href": "../design-fabrication/design-process/index.html"
+        },
+        "assignment": {
+          "label": "Open the real assignment",
+          "detail": "Define a Technology Design Problem",
+          "href": "../design-fabrication/01-nice-design-process/01-needs-necessities.html"
+        }
+      },
       "steps": [
         {
           "id": "lesson-design-fabrication-culture-land-based-learning-grandmother-moon-seasons-qmd",
@@ -329,6 +374,7 @@
         "y": 31
       },
       "art": null,
+      "brief": {},
       "steps": [
         {
           "id": "lesson-design-fabrication-emotions-fear-anxiety-qmd",
@@ -583,6 +629,15 @@
           "source": "design-fabrication/02-digital-design/animate-your-logo-teacher-guide.qmd"
         },
         {
+          "id": "lesson-design-fabrication-02-digital-design-animation-showcase-project-qmd",
+          "phase": "Logo Design in Photopea",
+          "classroom": "World note",
+          "title": "Animated Project Introduction",
+          "description": "Use the animation skills from your logo gateway mission to introduce a project, process, or challenge.",
+          "href": "../design-fabrication/02-digital-design/animation-showcase-project.html",
+          "source": "design-fabrication/02-digital-design/animation-showcase-project.qmd"
+        },
+        {
           "id": "lesson-design-fabrication-02-digital-design-index-qmd",
           "phase": "Logo Design in Photopea",
           "classroom": "World note",
@@ -608,15 +663,6 @@
           "description": "A short lesson on how emotions motivate us, communicate with us, and communicate with other people.",
           "href": "../design-fabrication/emotions/index.html",
           "source": "design-fabrication/emotions/index.qmd"
-        },
-        {
-          "id": "lesson-design-fabrication-logo-design-rename-downloaded-file-qmd",
-          "phase": "Logo Design in Photopea",
-          "classroom": "World note",
-          "title": "_Rename Downloaded File",
-          "description": "Open _Rename Downloaded File and continue this learning route.",
-          "href": "../design-fabrication/logo-design/_rename-downloaded-file.html",
-          "source": "design-fabrication/logo-design/_rename-downloaded-file.qmd"
         },
         {
           "id": "lesson-design-fabrication-logo-design-index-qmd",
@@ -661,6 +707,7 @@
         "y": 70
       },
       "art": null,
+      "brief": {},
       "steps": [
         {
           "id": "lesson-design-fabrication-03-laser-cutting-02-make-it-stand-qmd",
@@ -1191,6 +1238,7 @@
         "y": 57
       },
       "art": null,
+      "brief": {},
       "steps": [
         {
           "id": "lesson-design-fabrication-04-3d-printing-logo-stamp-mission-qmd",
@@ -1325,6 +1373,7 @@
         "y": 65
       },
       "art": null,
+      "brief": {},
       "steps": [
         {
           "id": "lesson-tej3-4-electronics-library-components-schematic-basics-qmd",
@@ -1685,6 +1734,168 @@
           "description": "Digitize and correct the Life Checkpoint, solve it with NumPy, and verify the same circuit in Tinkercad.",
           "href": "../tej3-4/computational-engineering/midterm-circuit-investigation.html",
           "source": "tej3-4/computational-engineering/midterm-circuit-investigation.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-index-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Mission Control",
+          "description": "Choose a route, review prerequisites, and use one common evidence and equipment-return contract.",
+          "href": "../tej3-4/capstone/index.html",
+          "source": "tej3-4/capstone/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-mission-bank-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Inventory-Based Mission Bank",
+          "description": "Match available classroom equipment to foundation, Linux, sensor, motion, lighting, sound, and automotive missions.",
+          "href": "../tej3-4/capstone/mission-bank.html",
+          "source": "tej3-4/capstone/mission-bank.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Git First Save",
+          "description": "Create a local repository, make one useful commit, and show the recoverable checkpoint in Git history.",
+          "href": "../tej3-4/capstone/projects/git-first-save.html",
+          "source": "tej3-4/capstone/projects/git-first-save.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-quarto-course-site-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Build Your Course Website",
+          "description": "Open the prepared Quarto starter, choose the core profile, edit the home page, and render a working local site.",
+          "href": "../tej3-4/capstone/projects/quarto-course-site.html",
+          "source": "tej3-4/capstone/projects/quarto-course-site.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-index-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Raspberry Pi and BeagleBone Platform Setup",
+          "description": "Prepare an offline Linux controller station and complete the software-first platform sequence.",
+          "href": "../tej3-4/capstone/platform/index.html",
+          "source": "tej3-4/capstone/platform/index.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "GPIO Progression",
+          "description": "Move from a simulated signal to an LED, button, state machine, and safely isolated external load.",
+          "href": "../tej3-4/capstone/platform/gpio-progression.html",
+          "source": "tej3-4/capstone/platform/gpio-progression.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-reaction-timer-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Reaction Timer",
+          "description": "Build a playable Python and GPIO reaction game and analyze five measured results.",
+          "href": "../tej3-4/capstone/projects/reaction-timer.html",
+          "source": "tej3-4/capstone/projects/reaction-timer.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-water-sensor-warning-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Water Sensor Warning",
+          "description": "Identify a water sensor, verify its output with a multimeter, and create a safe warning output.",
+          "href": "../tej3-4/capstone/projects/water-sensor-warning.html",
+          "source": "tej3-4/capstone/projects/water-sensor-warning.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-water-pump-controller-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Water Pump Controller",
+          "description": "Control a low-voltage pump from a separate fused supply through an approved driver and flyback diode.",
+          "href": "../tej3-4/capstone/projects/water-pump-controller.html",
+          "source": "tej3-4/capstone/projects/water-pump-controller.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-dc-motor-controller-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Low-Voltage DC Motor Controller",
+          "description": "Characterize a classroom low-voltage motor, build one-direction driver control, add PWM, and optionally add safe direction control.",
+          "href": "../tej3-4/capstone/projects/dc-motor-controller.html",
+          "source": "tej3-4/capstone/projects/dc-motor-controller.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Automatic Night Light",
+          "description": "Use a light sensor and state logic to control an indicator or approved lamp driver.",
+          "href": "../tej3-4/capstone/projects/automatic-night-light.html",
+          "source": "tej3-4/capstone/projects/automatic-night-light.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "BeagleBone Traffic Light",
+          "description": "Build and program a timed traffic-light state machine.",
+          "href": "../tej3-4/capstone/projects/beaglebone-traffic-light.html",
+          "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Linux Alarm",
+          "description": "Use Linux and Python to monitor an input and produce a controlled alarm response.",
+          "href": "../tej3-4/capstone/projects/linux-alarm.html",
+          "source": "tej3-4/capstone/projects/linux-alarm.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Capacitor Sound Demonstration",
+          "description": "Connect stored charge and RC timing to a buzzer or sound demonstration.",
+          "href": "../tej3-4/capstone/projects/capacitor-sound-demo.html",
+          "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-led-strip-controller-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "LED Strip Controller",
+          "description": "Verify a classroom LED strip, control one channel through a protected driver, and add PWM colour control.",
+          "href": "../tej3-4/capstone/projects/led-strip-controller.html",
+          "source": "tej3-4/capstone/projects/led-strip-controller.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Automotive Relay Trainer",
+          "description": "Use an automotive relay to separate a low-current control circuit from a fused 12 V load circuit.",
+          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
+          "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-salvage-machine-detective-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Salvage Machine Detective",
+          "description": "Trace an unknown salvaged mechanism while it is unpowered and reconstruct its connectors and functional blocks.",
+          "href": "../tej3-4/capstone/projects/salvage-machine-detective.html",
+          "source": "tej3-4/capstone/projects/salvage-machine-detective.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Student-Choice Mission",
+          "description": "Propose a project using the same approval, safety, evidence, checkout, and return requirements.",
+          "href": "../tej3-4/capstone/projects/student-choice-project.html",
+          "source": "tej3-4/capstone/projects/student-choice-project.qmd"
         },
         {
           "id": "lesson-tej3-4-00-expectations-index-qmd",
@@ -2065,24 +2276,6 @@
           "source": "tej3-4/capstone/platform/data-extension.qmd"
         },
         {
-          "id": "lesson-tej3-4-capstone-platform-gpio-progression-qmd",
-          "phase": "Computational Engineering",
-          "classroom": "World note",
-          "title": "GPIO Progression: Inspect, Verify, Then Connect",
-          "description": "Move from a Linux-controlled onboard LED to one protected external input and output.",
-          "href": "../tej3-4/capstone/platform/gpio-progression.html",
-          "source": "tej3-4/capstone/platform/gpio-progression.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-platform-index-qmd",
-          "phase": "Computational Engineering",
-          "classroom": "World note",
-          "title": "Linux, Python, and BeagleBone Platform",
-          "description": "A reusable, simulation-first control platform for the night light, alarm, relay trainer, and traffic light.",
-          "href": "../tej3-4/capstone/platform/index.html",
-          "source": "tej3-4/capstone/platform/index.qmd"
-        },
-        {
           "id": "lesson-tej3-4-capstone-platform-linux-introduction-qmd",
           "phase": "Computational Engineering",
           "classroom": "World note",
@@ -2384,7 +2577,7 @@
           "phase": "Circuits and Electronics",
           "classroom": "World note",
           "title": "TEJ3/4 Computer Engineering",
-          "description": "A concise, generated table of contents for the complete TEJ learning pathway.",
+          "description": "A concise course map for the TEJ3/4 Computer Engineering learning pathway.",
           "href": "../tej3-4/index.html",
           "source": "tej3-4/index.qmd"
         },
@@ -2449,6 +2642,7 @@
         "y": 29
       },
       "art": null,
+      "brief": {},
       "steps": [
         {
           "id": "lesson-tej3-4-portfolio-index-qmd",
@@ -2458,60 +2652,6 @@
           "description": "Document an engineering problem, evidence, revisions, and conclusions in a private or teacher-approved format.",
           "href": "../tej3-4/portfolio/index.html",
           "source": "tej3-4/portfolio/index.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-automatic-night-light-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "Automatic Night Light",
-          "description": "Sense darkness, switch a protected light, measure the circuit, and optionally control and log it with a BeagleBone.",
-          "href": "../tej3-4/capstone/projects/automatic-night-light.html",
-          "source": "tej3-4/capstone/projects/automatic-night-light.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-automotive-relay-trainer-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "Automotive Relay Trainer",
-          "description": "Trace, test, and troubleshoot a fused 12 V relay circuit before adding computer control.",
-          "href": "../tej3-4/capstone/projects/automotive-relay-trainer.html",
-          "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-beaglebone-traffic-light-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "BeagleBone Traffic Light",
-          "description": "Build one safe LED output, then program and test a pedestrian traffic-light state machine.",
-          "href": "../tej3-4/capstone/projects/beaglebone-traffic-light.html",
-          "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-capacitor-sound-demo-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "Capacitor and Sound: Storage or Control?",
-          "description": "Use an LED or low-current buzzer to investigate capacitor energy and timing, then analyze why a real horn needs an external supply.",
-          "href": "../tej3-4/capstone/projects/capacitor-sound-demo.html",
-          "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-linux-alarm-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "Linux Alarm Controller",
-          "description": "Read a protected door input, run a Python state machine, control low-current indicators, and log alarm events.",
-          "href": "../tej3-4/capstone/projects/linux-alarm.html",
-          "source": "tej3-4/capstone/projects/linux-alarm.qmd"
-        },
-        {
-          "id": "lesson-tej3-4-capstone-projects-student-choice-project-qmd",
-          "phase": "Project Portfolio",
-          "classroom": "World note",
-          "title": "Student-Designed Linux and Circuits Project",
-          "description": "Propose a safe, testable alternative using approved sensors, Linux, Python, and low-voltage circuits.",
-          "href": "../tej3-4/capstone/projects/student-choice-project.html",
-          "source": "tej3-4/capstone/projects/student-choice-project.qmd"
         },
         {
           "id": "lesson-tej3-4-curriculum-index-qmd",
@@ -2558,6 +2698,24 @@
         "crue",
         "vale"
       ],
+      "brief": {
+        "problem": "A usable stamp cannot begin as a random 3D model. The mark must be readable, original, converted into clean geometry, mirrored correctly, and tested as a physical impression.",
+        "deliverable": "An original logo stamp with the source artwork, prepared vector geometry, printable model, test impression, and one documented revision.",
+        "prerequisites": [
+          "Build or choose an original logo that is still readable at stamp size.",
+          "Be ready to revise the artwork after a real impression test."
+        ],
+        "notes": {
+          "label": "Open logo-building notes",
+          "title": "Photopea, vector layers, and original logo preparation",
+          "href": "../design-fabrication/logo-design/index.html"
+        },
+        "assignment": {
+          "label": "Open the Stamp assignment",
+          "title": "Turn Your Logo into a Stamp",
+          "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html"
+        }
+      },
       "steps": [
         {
           "id": "stamp-forge-design-fabrication-logo-design-index",
@@ -2686,6 +2844,7 @@
         "drew",
         "vale"
       ],
+      "brief": {},
       "steps": [
         {
           "id": "circuit-foundry-tej3-4-circuits-hands-on-circuit-stations",
@@ -2857,7 +3016,7 @@
     }
   },
   "stats": {
-    "unique_notes": 250,
+    "unique_notes": 260,
     "regions": 6
   }
 }

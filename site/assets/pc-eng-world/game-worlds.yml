@@ -14,6 +14,20 @@ regions:
     symbol: ◇
     landmark: The Stone Gate
     summary: Observe, investigate, understand the situation, and choose a useful direction.
+    brief:
+      problem: A real design problem is easy to misunderstand when assumptions replace observation. Start from a situation you can inspect, then separate evidence, user needs, constraints, and preferences before proposing a solution.
+      deliverable: A documented design brief with the situation, user needs, necessities, ranked priorities, research evidence, a clear proposal, feedback, and a next iteration.
+      prerequisites:
+        - {label: No prior mission badge is required.}
+        - {label: "Bring a real place, person, or situation you can observe respectfully."}
+      notes:
+        label: Open route notes
+        detail: S.O. N.I.C.E. Design Process reference
+        href: ../design-fabrication/design-process/index.html
+      assignment:
+        label: Open the real assignment
+        detail: Define a Technology Design Problem
+        href: ../design-fabrication/01-nice-design-process/01-needs-necessities.html
     x: 21
     y: 27
     sources:
@@ -57,7 +71,7 @@ regions:
     x: 78
     y: 65
     sources:
-      - {course: tej, tracks: [circuits-electronics, programming-interfacing, linux-operating-systems, computer-systems, networking]}
+      - {course: tej, tracks: [circuits-electronics, programming-interfacing, linux-operating-systems, computer-systems, networking, missions-physical-computing]}
 
   - id: field-archive
     title: Field Archive

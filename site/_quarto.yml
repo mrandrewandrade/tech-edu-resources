@@ -4,9 +4,12 @@ project:
   render:
     - "404.qmd"
     - "about.qmd"
+    - "brand-assets.qmd"
     - "index.qmd"
     - "licensing.qmd"
+    - "privacy.qmd"
     - "references.qmd"
+    - "student-builds/index.qmd"
     - "glossary/**/*.qmd"
     - "lore/**/*.qmd"
     - "slides/**/*.qmd"
@@ -15,46 +18,19 @@ project:
     - "teaching-materials/emotions/**/*.qmd"
     - "teaching-materials/laser-cutting/**/*.qmd"
     - "teaching-materials/nice-design-process/**/*.qmd"
-    - "design-fabrication/index.qmd"
-    - "design-fabrication/culture-land-based-learning/**/*.qmd"
-    - "design-fabrication/design-process/**/*.qmd"
-    - "design-fabrication/emotions/**/*.qmd"
-    - "design-fabrication/laser-cutting/**/*.qmd"
-    - "design-fabrication/logo-design/index.qmd"
-    - "design-fabrication/logo-design/**/*.qmd"
-    - "design-fabrication/01-nice-design-process/index.qmd"
-    - "design-fabrication/02-digital-design/01-raster-vector-svg.qmd"
-    - "design-fabrication/02-digital-design/03-logos-lettermarks.qmd"
-    - "design-fabrication/02-digital-design/05-animation-ui-ux.qmd"
-    - "design-fabrication/02-digital-design/animate-your-logo.qmd"
-    - "design-fabrication/02-digital-design/animate-your-logo-teacher-guide.qmd"
-    - "design-fabrication/03-laser-cutting/**/*.qmd"
-    - "design-fabrication/04-3d-printing/**/*.qmd"
-    - "design-fabrication/cad-parametric-modeling/**/*.qmd"
-    - "design-fabrication/hand-tools/**/*.qmd"
-    - "design-fabrication/advanced-making/**/*.qmd"
-    - "design-fabrication/tools/**/*.qmd"
-    - "design-fabrication/accessible-design/**/*.qmd"
-    - "design-fabrication/resources/**/*.qmd"
-    - "tej3-4/index.qmd"
-    - "tej3-4/curriculum/**/*.qmd"
-    - "tej3-4/circuits/**/*.qmd"
-    - "tej3-4/computational-engineering/**/*.qmd"
-    - "tej3-4/portfolio/**/*.qmd"
-    - "tej3-4/engineering-preparation-track/**/*.qmd"
-    - "tej3-4/electronics-library/**/*.qmd"
-    - "tej3-4/capstone/**/*.qmd"
-    - "tej3-4/computer-systems/index.qmd"
-    - "tej3-4/computer-systems/safe-opening-and-parts/index.qmd"
-    - "tej3-4/computer-systems/usb-and-cable-management/index.qmd"
-    - "tej3-4/computer-systems/cs08-benchmark-challenge.qmd"
-    - "tej3-4/networking/**/*.qmd"
-    - "tej3-4/linux-operating-systems/**/*.qmd"
-    - "tej3-4/09-linux-operating-systems/**/*.qmd"
+    # The PC ENG world is generated from every public note in these two
+    # course trees, so every generated route must also be published.
+    - "design-fabrication/**/*.qmd"
+    - "tej3-4/**/*.qmd"
     - "learning-worlds/**/*.qmd"
   pre-render:
     - python ../scripts/bs_pre_render.py
   resources:
+    # Local preview artefacts are generated beside the source during visual QA.
+    # They must never be copied recursively into a publication build.
+    - "!_site/**"
+    - "!_preview-*/**"
+    - "!_pilot-page-*/**"
     - "assets/icons/**"
     - "assets/branding/**"
     - assets/nice-design-tool.js
@@ -94,12 +70,14 @@ project:
     - "assets/lore/**"
     - "assets/learning-map/**"
     - "assets/pc-eng-world/**"
+    - "assets/missions/**"
 
 metadata-files:
   - _course-navigation.yml
 
 filters:
   - bs-link-policy
+  - bs-image-alt
 
 website:
   title: "Technological Education Resources"
@@ -146,16 +124,16 @@ website:
         text: About
   page-footer:
     left: |
-      Website code: [AGPL 3.0](https://andrewandrade.ca/tech-edu-resources/licensing.html). Educational content: [CC BY-SA 4.0](https://andrewandrade.ca/tech-edu-resources/licensing.html).
-
-      Educational content may be shared, copied, modified, and redistributed. Keep the CC BY-SA 4.0 licence and credit Andrew Andrade, [andrewandrade.ca](https://andrewandrade.ca/), and [github.com/mrandrewandrade](https://github.com/mrandrewandrade). Add your own name and links when adapting it. **Sharing is caring.**
-
-      The website code uses the AGPL 3.0, a copyleft licence: if you share modified code or run a modified version as a network service, you must make the corresponding source code available under the same licence.
+      Educational content: [CC BY-SA 4.0](https://andrewandrade.ca/tech-edu-resources/licensing.html) · Website code: [AGPL 3.0](https://andrewandrade.ca/tech-edu-resources/licensing.html) · [Licensing and attribution](https://andrewandrade.ca/tech-edu-resources/licensing.html)
     right:
       - text: References
         href: references.qmd
+      - text: Brand
+        href: brand-assets.html
       - text: Licensing
         href: licensing.qmd
+      - text: Privacy
+        href: privacy.qmd
 
 format:
   html:

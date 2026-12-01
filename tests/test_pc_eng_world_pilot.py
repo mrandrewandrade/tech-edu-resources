@@ -52,6 +52,10 @@ class PcEngWorldPilotTests(unittest.TestCase):
                     (ROOT / "site" / step["source"]).resolve(),
                     source.with_suffix(".qmd"),
                 )
+                self.assertFalse(
+                    any(part.startswith("_") for part in Path(step["source"]).parts),
+                    step["source"],
+                )
 
     def test_character_sequence_uses_bible_cast(self):
         characters = self.payload["characters"]
@@ -82,6 +86,7 @@ class PcEngWorldPilotTests(unittest.TestCase):
     def test_stamp_forge_has_approved_inner_world_art(self):
         mission = next(item for item in self.payload["missions"] if item["id"] == "stamp-forge")
         self.assertIn("stamp-forge-inner-world-v1.png", mission["art"]["src"])
+        self.assertIn("logo-stamp-mission.html", mission["brief"]["assignment"]["href"])
         art = (ROOT / "site" / "learning-worlds" / mission["art"]["src"]).resolve()
         self.assertTrue(art.exists(), art)
         self.assertEqual(STAMP_ART.resolve(), art)
@@ -107,7 +112,8 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/standalone"])
         self.assertEqual("4.3.0", package["dependencies"]["@rpgjs/client"])
         page = PAGE.read_text(encoding="utf-8")
-        self.assertIn('src="../assets/pc-eng-world/rpg/index.html?v=6"', page)
+        self.assertIn('data-game-src="../assets/pc-eng-world/rpg/index.html?v=14"', page)
+        self.assertIn("searchParams.set('mission', mission)", page)
         self.assertTrue((RPG_BUILD / "index.html").exists())
         vendor_bundles = list((RPG_BUILD / "assets").glob("vendor-*.js"))
         self.assertEqual(1, len(vendor_bundles))
@@ -133,6 +139,25 @@ class PcEngWorldPilotTests(unittest.TestCase):
         for label in {"1 START", "2 MEASURE", "3 BUILD", "4 KVL + KCL", "5 LINUX", "6 PROJECT"}:
             self.assertIn(label, event_source)
 
+    def test_mission_acceptance_calls_a_shuttle_to_the_foundry(self):
+        tiled_map = RPG_MAP.read_text(encoding="utf-8")
+        game_page = (RPG_ROOT / "index.html").read_text(encoding="utf-8")
+        client = (RPG_ROOT / "main" / "client.ts").read_text(encoding="utf-8")
+        player = (RPG_ROOT / "main" / "player.ts").read_text(encoding="utf-8")
+        self.assertIn('source="[A]Dirt_pipo.tsx"', tiled_map)
+        self.assertIn("Begin mission · shuttle to Foundry", game_page)
+        self.assertIn("PC ENG LAB SHUTTLE", game_page)
+        self.assertIn("data-transport-overlay", game_page)
+        self.assertIn("beginMissionTransport", client)
+        self.assertIn("pc-eng.transport-mission", client)
+        self.assertIn("transportDestination", client)
+        self.assertIn("engine.renderer.transitionMode = 0", client)
+        self.assertIn("pc-eng.transport-mission", player)
+        self.assertIn("player.removeGui('rpg-dialog')", player)
+        self.assertIn("changeMap('foundry')", player)
+        foundry = (RPG_MAP.parent / "foundry.tmx").read_text(encoding="utf-8")
+        self.assertIn('source="[Base]BaseChip_pipo.tsx"', foundry)
+
     def test_trainers_gate_skills_and_open_mission_routes(self):
         helper = (RPG_ROOT / "main" / "mission-guide.ts").read_text(encoding="utf-8")
         client = (RPG_ROOT / "main" / "client.ts").read_text(encoding="utf-8")
@@ -145,8 +170,41 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertIn("Systems Badge", helper)
         self.assertIn("technology-commons-pc-eng-skills-v1", client)
         self.assertIn("pc-eng.restore-skills", client)
+        self.assertIn("pc-eng.set-active-mission", client)
+        self.assertIn("URLSearchParams(window.location.search)", client)
+        self.assertIn("mission-catalog.json", client)
+        self.assertIn("classroom-learning-paths.json", client)
         self.assertIn("pc-eng-realms.html?mission=", events)
         self.assertIn("mapId: 'foundry'", events)
+
+    def test_directed_mode_uses_codes_and_keeps_explore_mode(self):
+        client = (RPG_ROOT / "main" / "client.ts").read_text(encoding="utf-8")
+        game_page = (RPG_ROOT / "index.html").read_text(encoding="utf-8")
+        project_event = (RPG_ROOT / "main" / "events" / "project.ts").read_text(encoding="utf-8")
+        self.assertIn("Load a mission code", game_page)
+        self.assertIn("data-game-mode>EXPLORE", game_page)
+        self.assertIn("DIRECTED MISSION", client)
+        self.assertIn("setMissionUrl(null)", client)
+        self.assertIn("activeMissionSelection(player)", project_event)
+
+    def test_game_controls_do_not_scroll_the_browser(self):
+        config = (RPG_ROOT / "rpg.toml").read_text(encoding="utf-8")
+        game_page = (RPG_ROOT / "index.html").read_text(encoding="utf-8")
+        wrapper = PAGE.read_text(encoding="utf-8")
+        player = (RPG_ROOT / "main" / "player.ts").read_text(encoding="utf-8")
+        for binding in {"'i'", "'j'", "'k'", "'l'"}:
+            self.assertIn(binding, config)
+        for arrow_binding in {"['up'", "['down'", "['left'", "['right'"}:
+            self.assertIn(arrow_binding, config)
+        self.assertIn("Arrow keys, WASD, or IJKL", game_page)
+        self.assertIn("arrow keys may scroll the page", game_page)
+        self.assertIn("Enter, Space, or the A button", game_page)
+        self.assertIn('id="rpg" tabindex="0"', game_page)
+        self.assertIn("event.preventDefault()", game_page)
+        self.assertIn("ArrowDown", game_page)
+        self.assertIn("arrow keys, WASD, or IJKL", wrapper)
+        self.assertIn("document.activeElement === frame", wrapper)
+        self.assertIn("Enter, Space, or the A button", player)
 
     def test_generated_mission_routes_are_connected_to_outer_world(self):
         realm_page = REALM_PAGE.read_text(encoding="utf-8")
@@ -167,7 +225,8 @@ class PcEngWorldPilotTests(unittest.TestCase):
         self.assertGreater(FOUNDRY_VIDEO.stat().st_size, 1_000_000)
         self.assertIn('name="EV-FOUNDRY-BRIEFING"', tiled_map)
         self.assertIn('name="EV-FOUNDRY-EXIT"', tiled_map)
-        self.assertIn("learning-worlds/foundry.html", briefing_event)
+        self.assertIn("Start the Stamp Forge path", briefing_event)
+        self.assertNotIn("Open the Stamp assignment", briefing_event)
 
 
 if __name__ == "__main__":

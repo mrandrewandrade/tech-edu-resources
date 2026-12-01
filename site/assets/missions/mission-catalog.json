@@ -162,7 +162,10 @@
         "history"
       ],
       "pilot": true,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/projects/git-first-save.qmd",
+      "game_code": "TEJ-01",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -199,7 +202,10 @@
         "Git checkpoint"
       ],
       "pilot": true,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/projects/quarto-course-site.qmd",
+      "game_code": "TEJ-02",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -234,7 +240,11 @@
         "notebook cells"
       ],
       "pilot": true,
+      "mission_role": "gateway",
+      "image": "../assets/tej-computational/screenshots/jupyterlite-run-task.jpg",
+      "image_alt": "JupyterLite notebook interface running a Python task.",
       "source": "tej3-4/computational-engineering/python-first-steps.qmd",
+      "game_code": "TEJ-03",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -271,7 +281,11 @@
         "safe shutdown"
       ],
       "pilot": true,
+      "mission_role": "gateway",
+      "image": "../assets/linux-desktop-example.svg",
+      "image_alt": "Linux desktop with file manager, terminal, and system panel visible.",
       "source": "tej3-4/capstone/platform/index.qmd",
+      "game_code": "TEJ-04",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -307,6 +321,9 @@
       ],
       "pilot": true,
       "source": "tej3-4/networking/build-and-test-ethernet-cable/index.qmd",
+      "game_code": "TEJ-05",
+      "mission_role": "terminal_project",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -314,7 +331,7 @@
       "id": "breadboard-map",
       "order": 10,
       "title": "Breadboard Map",
-      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -339,7 +356,10 @@
         "meter setup"
       ],
       "pilot": true,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-10",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -347,7 +367,7 @@
       "id": "resistor-detective",
       "order": 11,
       "title": "Resistor Detective",
-      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -372,7 +392,11 @@
         "measurement"
       ],
       "pilot": false,
+      "mission_role": "side_quest",
+      "image": "../assets/tej-computational/tinkercad/tinkercad-resistor-selected-real.jpg",
+      "image_alt": "Resistor selected in the Tinkercad circuit workspace.",
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-11",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -380,7 +404,7 @@
       "id": "led-resistor-designer",
       "order": 12,
       "title": "LED Resistor Designer",
-      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -411,7 +435,10 @@
         "voltage measurement"
       ],
       "pilot": true,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-12",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -419,7 +446,7 @@
       "id": "capacitor-timer",
       "order": 13,
       "title": "Capacitor Timer",
-      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -449,7 +476,11 @@
         "graphing"
       ],
       "pilot": false,
+      "mission_role": "gateway",
+      "image": "../assets/electronics/equations/capacitor-rc-slides/rc-charge-model.png",
+      "image_alt": "RC charge model showing capacitor voltage changing over time.",
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-13",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -457,7 +488,7 @@
       "id": "meter-troubleshooter",
       "order": 14,
       "title": "Meter Troubleshooter",
-      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -485,7 +516,10 @@
         "fault isolation"
       ],
       "pilot": false,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-14",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -525,7 +559,10 @@
         "safe shutdown"
       ],
       "pilot": true,
+      "mission_role": "gateway",
       "source": "tej3-4/capstone/platform/gpio-progression.qmd",
+      "game_code": "TEJ-20",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -565,6 +602,9 @@
       ],
       "pilot": true,
       "source": "tej3-4/capstone/projects/reaction-timer.qmd",
+      "game_code": "TEJ-21",
+      "mission_role": "terminal_project",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -604,6 +644,9 @@
       ],
       "pilot": false,
       "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd",
+      "game_code": "TEJ-22",
+      "mission_role": "terminal_project",
+      "image": "",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -642,7 +685,11 @@
         "alarm states"
       ],
       "pilot": false,
+      "image": "../assets/tej-capstone/projects/sensor-alarm/diagrams/alarm-state-machine.svg",
+      "image_alt": "Alarm state-machine diagram showing arming, alarm, silence, and reset paths.",
       "source": "tej3-4/capstone/projects/linux-alarm.qmd",
+      "game_code": "TEJ-23",
+      "mission_role": "terminal_project",
       "readiness_label": "Ready",
       "teacher_gate": false
     },
@@ -679,7 +726,11 @@
         "input safety"
       ],
       "pilot": true,
+      "image": "../tej3-4/capstone/projects/diagrams/water-sensor-verification.svg",
+      "image_alt": "Water sensor verification circuit measured before a controller is connected.",
       "source": "tej3-4/capstone/projects/water-sensor-warning.qmd",
+      "game_code": "TEJ-30",
+      "mission_role": "terminal_project",
       "readiness_label": "Input check",
       "teacher_gate": true
     },
@@ -716,7 +767,11 @@
         "testing"
       ],
       "pilot": false,
+      "image": "../assets/tej-capstone/projects/sensor-alarm/diagrams/night-light-standalone.svg",
+      "image_alt": "Automatic night-light schematic with a sensor divider, transistor, and LED.",
       "source": "tej3-4/capstone/projects/automatic-night-light.qmd",
+      "game_code": "TEJ-31",
+      "mission_role": "terminal_project",
       "readiness_label": "Driver check",
       "teacher_gate": true
     },
@@ -756,7 +811,11 @@
         "water safety"
       ],
       "pilot": true,
+      "image": "../tej3-4/capstone/projects/diagrams/water-pump-mosfet-driver.svg",
+      "image_alt": "Protected MOSFET driver controlling a separately powered water pump.",
       "source": "tej3-4/capstone/projects/water-pump-controller.qmd",
+      "game_code": "TEJ-32",
+      "mission_role": "terminal_project",
       "readiness_label": "Driver check",
       "teacher_gate": true
     },
@@ -793,7 +852,10 @@
         "interpretation"
       ],
       "pilot": false,
+      "mission_role": "side_quest",
       "source": "tej3-4/capstone/platform/data-extension.qmd",
+      "game_code": "TEJ-33",
+      "image": "",
       "readiness_label": "Input check",
       "teacher_gate": true
     },
@@ -833,7 +895,11 @@
         "PWM"
       ],
       "pilot": true,
+      "image": "../tej3-4/capstone/projects/diagrams/dc-motor-mosfet-driver.svg",
+      "image_alt": "Protected MOSFET driver controlling an externally powered DC motor.",
       "source": "tej3-4/capstone/projects/dc-motor-controller.qmd",
+      "game_code": "TEJ-40",
+      "mission_role": "terminal_project",
       "readiness_label": "Driver check",
       "teacher_gate": true
     },
@@ -870,7 +936,10 @@
         "safe test plan"
       ],
       "pilot": false,
+      "mission_role": "side_quest",
       "source": "tej3-4/capstone/projects/salvage-machine-detective.qmd",
+      "game_code": "TEJ-41",
+      "image": "",
       "readiness_label": "Power-off ready",
       "teacher_gate": false
     },
@@ -878,7 +947,7 @@
       "id": "servo-stepper-positioner",
       "order": 42,
       "title": "Servo or Stepper Positioner",
-      "href": "../tej3-4/capstone/mission-bank.html#motion-missions",
+      "href": "../tej3-4/capstone/mission-bank.html#motion-and-machines",
       "region": "signal-station",
       "group": "Motion and machines",
       "readiness": "part_check",
@@ -908,6 +977,9 @@
       ],
       "pilot": false,
       "source": "tej3-4/capstone/mission-bank.qmd",
+      "game_code": "TEJ-42",
+      "mission_role": "terminal_project",
+      "image": "",
       "readiness_label": "Part check",
       "teacher_gate": true
     },
@@ -944,7 +1016,11 @@
         "graph comparison"
       ],
       "pilot": false,
+      "mission_role": "side_quest",
+      "image": "../assets/electronics/schematics/automotive-capacitor-sound-control.svg",
+      "image_alt": "Capacitor timing and protected sound-control schematic.",
       "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd",
+      "game_code": "TEJ-50",
       "readiness_label": "Buzzer check",
       "teacher_gate": true
     },
@@ -984,6 +1060,9 @@
       ],
       "pilot": false,
       "source": "tej3-4/capstone/projects/led-strip-controller.qmd",
+      "game_code": "TEJ-51",
+      "mission_role": "terminal_project",
+      "image": "",
       "readiness_label": "Driver check",
       "teacher_gate": true
     },
@@ -1022,7 +1101,11 @@
         "fault diagnosis"
       ],
       "pilot": true,
+      "image": "../assets/electronics/schematics/automotive-relay-kvl-kcl.svg",
+      "image_alt": "Fused automotive relay trainer schematic labelled for KVL and KCL measurements.",
       "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd",
+      "game_code": "TEJ-52",
+      "mission_role": "terminal_project",
       "readiness_label": "Shared station",
       "teacher_gate": true
     },
@@ -1058,7 +1141,10 @@
         "verification"
       ],
       "pilot": false,
+      "mission_role": "terminal_project",
       "source": "tej3-4/linux-operating-systems/publish-github-pages.qmd",
+      "game_code": "TEJ-60",
+      "image": "",
       "readiness_label": "Optional online",
       "teacher_gate": true
     },
@@ -1093,7 +1179,10 @@
         "documentation"
       ],
       "pilot": false,
+      "mission_role": "terminal_project",
       "source": "tej3-4/capstone/projects/student-choice-project.qmd",
+      "game_code": "TEJ-70",
+      "image": "",
       "readiness_label": "Part check",
       "teacher_gate": true
     }

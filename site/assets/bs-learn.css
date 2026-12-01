@@ -1112,7 +1112,9 @@ body:is(.bs-learn-index, .bs-learn-article)
   margin-top: 0.8rem;
 }
 
-.bs-glossary-related > h4 {
+.bs-glossary-related > h2,
+.bs-glossary-entry-body > section > h2,
+.bs-glossary-entry-body > h2 {
   margin: 0;
   color: var(--bs-text);
   font-size: 0.95rem;

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ JSON_OUTPUT = SITE / "assets" / "missions" / "mission-catalog.json"
 TABLE_OUTPUT = SITE / "includes" / "generated" / "mission-stat-table.md"
 GAME_REGIONS = SITE / "assets" / "pc-eng-world" / "game-worlds.yml"
 STAT_KEYS = ("circuits", "coding", "measurement", "building", "troubleshooting")
+MISSION_ROLES = ("gateway", "side_quest", "terminal_project")
 
 
 def site_source(href: str) -> Path:
@@ -31,6 +33,21 @@ def rendered_href(href: str) -> str:
     rendered = str(Path(source).with_suffix(".html")).replace("\\", "/")
     suffix = f"#{anchor}" if marker else ""
     return f"../{rendered}{suffix}"
+
+
+def rendered_asset(source: str) -> str:
+    return "../" + str(Path(source)).replace("\\", "/")
+
+
+def mission_code(mission: dict[str, Any]) -> str:
+    explicit = str(mission.get("game_code", "")).strip().upper()
+    if explicit:
+        return explicit
+    order = mission.get("order")
+    if isinstance(order, int):
+        return f"TEJ-{order:02d}"
+    suffix = re.sub(r"[^A-Z0-9]+", "-", str(mission["id"]).upper()).strip("-")
+    return f"TEJ-{suffix}"
 
 
 def load_catalog() -> dict[str, Any]:
@@ -61,6 +78,7 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
     game = yaml.safe_load(GAME_REGIONS.read_text(encoding="utf-8")) or {}
     region_ids = {str(region["id"]) for region in game.get("regions", [])}
     ids: set[str] = set()
+    codes: set[str] = set()
     for mission in missions:
         mission_id = str(mission.get("id", ""))
         if not mission_id or mission_id in ids:
@@ -82,6 +100,18 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
         href = str(mission.get("href", ""))
         if not href or not site_source(href).is_file():
             raise ValueError(f"{mission_id}: missing website source {href!r}")
+        mission_role = str(mission.get("mission_role", "terminal_project"))
+        if mission_role not in MISSION_ROLES:
+            raise ValueError(f"{mission_id}: unknown mission role {mission_role!r}")
+        image = str(mission.get("image", ""))
+        if image and not (SITE / image).is_file():
+            raise ValueError(f"{mission_id}: missing mission image {image!r}")
+        game_code = mission_code(mission)
+        if not re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", game_code):
+            raise ValueError(f"{mission_id}: invalid game code {game_code!r}")
+        if game_code in codes:
+            raise ValueError(f"{mission_id}: duplicate game code {game_code!r}")
+        codes.add(game_code)
 
     for mission in missions:
         for prerequisite in mission.get("prerequisites", []):
@@ -133,6 +163,9 @@ def generate_json(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
                 **mission,
                 "href": rendered_href(str(mission["href"])),
                 "source": str(mission["href"]).split("#", 1)[0],
+                "game_code": mission_code(mission),
+                "mission_role": str(mission.get("mission_role", "terminal_project")),
+                "image": rendered_asset(str(mission["image"])) if mission.get("image") else "",
                 "readiness_label": readiness[mission["readiness"]]["label"],
                 "teacher_gate": bool(readiness[mission["readiness"]]["teacher_gate"]),
             }

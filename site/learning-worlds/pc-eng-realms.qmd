@@ -13,25 +13,25 @@ format:
 
 ```{=html}
 <link rel="stylesheet" href="../assets/pc-eng-world/pc-eng-world.css?v=10">
-<main class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=10">
+<div class="pc-world-shell" data-pc-world data-manifest="../assets/pc-eng-world/pc-eng-world.json?v=10">
 
 <header class="pc-world-topbar">
-  <div class="pc-world-brand"><span>PC ENG WORLD</span><strong>MISSION ROUTES</strong></div>
+  <a class="pc-world-brand" href="pc-eng-pilot.html" aria-label="Return to the PC ENG game"><span>PC ENG WORLD</span><strong>MISSION ROUTES</strong></a>
   <nav aria-label="Mission controls">
-    <a class="pc-world-link" href="pc-eng-pilot.html">Outer world</a>
-    <a class="pc-world-link" href="foundry.html">Foundry</a>
-    <button type="button" data-overworld-home>Mission map</button>
+    <a class="pc-world-link" href="pc-eng-pilot.html">Return to game</a>
+    <a class="pc-world-link" href="project-board.html">Mission gallery</a>
+    <button type="button" data-overworld-home>World routes</button>
     <button type="button" data-achievement-log>Field record <b data-achievement-count>0</b></button>
   </nav>
 </header>
 
-<p class="pc-world-status" data-world-status role="status" aria-live="polite">Opening the mission board…</p>
+<p class="pc-world-status" data-world-status role="status" aria-live="polite">Opening the mission board...</p>
 
 <section class="pc-screen pc-overworld" data-screen="overworld">
   <header class="pc-screen-heading">
-    <p class="pc-kicker">MISSION BOARD</p>
-    <h1 data-overworld-title>PC ENG Mission Routes</h1>
-    <p data-overworld-summary>Choose a mission route or return to a trainer in the outer world.</p>
+    <p class="pc-kicker">OUTER WORLD // ROUTE DIRECTORY</p>
+    <h2 data-overworld-title>PC ENG Mission Routes</h2>
+    <p data-overworld-summary>Choose a real place and a practical problem, then enter its route.</p>
   </header>
   <div class="pc-overworld-stage">
     <div class="pc-overworld-map" data-overworld-map>
@@ -49,41 +49,98 @@ format:
 </section>
 
 <section class="pc-screen pc-inner" data-screen="mission" hidden>
-  <header class="pc-mission-bar">
-    <button type="button" data-back-to-world>Mission map</button>
-    <div><p class="pc-kicker" data-mission-course>INNER QUEST</p><h1 data-mission-title>Mission</h1></div>
-    <div class="pc-mission-progress"><strong data-mission-fraction>0 / 0</strong><span>explored</span></div>
-  </header>
+  <div class="pc-mission-terminal">
+    <header class="pc-terminal-header">
+      <div class="pc-terminal-location">
+        <p class="pc-kicker" data-mission-course>PC ENG WORLD // ACTIVE MISSION</p>
+        <p><span>OUTER WORLD</span><i aria-hidden="true"></i><strong data-mission-landmark>DESTINATION</strong></p>
+      </div>
+      <div class="pc-terminal-title">
+        <span>MISSION ACCEPTED</span>
+        <h2 data-mission-title>Mission</h2>
+        <p data-mission-summary>Open the brief, follow the route, and complete the real work.</p>
+      </div>
+      <div class="pc-mission-progress" aria-label="Mission progress">
+        <span>ROUTE PROGRESS</span>
+        <strong data-mission-fraction>0 / 0</strong>
+        <div class="pc-progress-track" aria-hidden="true"><i data-progress-bar></i></div>
+        <small data-progress-label>0 steps complete</small>
+      </div>
+    </header>
 
-  <div class="pc-inner-stage" data-inner-stage>
-    <img class="pc-inner-art" data-mission-art-image alt="" hidden>
-    <div class="pc-inner-fallback" data-inner-fallback aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <svg class="pc-inner-route" viewBox="0 0 1000 610" preserveAspectRatio="none" aria-hidden="true"><path data-inner-path></path></svg>
-    <div class="pc-route-nodes" data-route-nodes></div>
-    <button class="pc-page-button pc-page-button--previous" type="button" data-route-previous aria-label="Previous route section">‹</button>
-    <button class="pc-page-button pc-page-button--next" type="button" data-route-next aria-label="Next route section">›</button>
-    <div class="pc-route-chapter" data-route-chapter></div>
-  </div>
+    <div class="pc-terminal-grid">
+      <div class="pc-command-deck">
+        <section class="pc-objective-screen" aria-labelledby="current-objective-title">
+          <div class="pc-objective-status">
+            <p class="pc-kicker">CURRENT OBJECTIVE</p>
+            <strong>STEP <span data-current-number>01</span></strong>
+          </div>
+          <p class="pc-step-source" data-step-source>MISSION STEP</p>
+          <h2 id="current-objective-title" data-step-title>Open the mission brief</h2>
+          <p class="pc-objective-description" data-step-description>Start with the first real lesson or assignment.</p>
+          <div class="pc-mission-actions" data-step-actions></div>
+        </section>
 
-  <aside class="pc-mission-console">
-    <div>
-      <p class="pc-kicker">CURRENT OBJECTIVE</p>
-      <h2 data-step-title>Select a route marker</h2>
-      <p data-step-description>Open a lesson, complete the real task, and return to the trainer.</p>
-      <small data-step-source></small>
+        <section class="pc-course-links" aria-labelledby="course-work-title">
+          <header>
+            <p class="pc-kicker">COURSE CONNECTION</p>
+            <h2 id="course-work-title">Open the notes and assignment</h2>
+            <p>These buttons leave the game shell and open the real course pages.</p>
+          </header>
+          <div class="pc-resource-list" data-mission-resources></div>
+        </section>
+
+        <section class="pc-play-loop" aria-label="How to complete this mission step">
+          <p class="pc-kicker">MISSION LOOP</p>
+          <ol>
+            <li><b>1</b><span><strong>Read</strong>Open the current notes.</span></li>
+            <li><b>2</b><span><strong>Do</strong>Complete the linked assignment.</span></li>
+            <li><b>3</b><span><strong>Return</strong>Come back and mark the step complete.</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="pc-route-deck" aria-labelledby="route-title">
+        <header>
+          <div>
+            <p class="pc-kicker">MISSION ROUTE</p>
+            <h2 id="route-title">Trail progression</h2>
+          </div>
+          <p>Every step opens a real note.</p>
+        </header>
+        <ol class="pc-route-list" data-route-list></ol>
+      </aside>
     </div>
-    <div class="pc-mission-actions" data-step-actions></div>
-  </aside>
+
+    <footer class="pc-terminal-footer">
+      <section>
+        <p class="pc-kicker">PRACTICAL PROBLEM</p>
+        <p data-mission-problem>Read the situation before choosing a solution.</p>
+      </section>
+      <section>
+        <p class="pc-kicker">MISSION OUTPUT</p>
+        <p data-mission-deliverable>Complete the route and capture evidence of the work.</p>
+      </section>
+      <section>
+        <p class="pc-kicker">REQUIRED PRIOR SKILLS</p>
+        <ul data-prerequisite-list></ul>
+      </section>
+      <nav class="pc-return-links" aria-label="Leave this mission">
+        <a href="project-board.html">Mission gallery</a>
+        <a href="pc-eng-pilot.html">Return to game</a>
+      </nav>
+    </footer>
+  </div>
 </section>
 
 <section class="pc-screen pc-log" data-screen="log" hidden>
-  <header class="pc-screen-heading"><p class="pc-kicker">FIELD RECORD</p><h1>Mission accomplishments</h1><p>Exploration is stored in this browser. Grades remain separate.</p></header>
+  <header class="pc-screen-heading"><p class="pc-kicker">FIELD RECORD</p><h2>Mission accomplishments</h2><p>Exploration is stored in this browser. Grades remain separate.</p></header>
   <div class="pc-achievement-grid" data-achievement-grid></div>
-  <button type="button" class="pc-reset" data-reset-pilot>Reset this browser’s mission exploration</button>
+  <button type="button" class="pc-reset" data-reset-pilot>Reset this browser's mission exploration</button>
 </section>
 
 <noscript>JavaScript is required for the mission map. All lessons remain available through the normal course navigation.</noscript>
-</main>
+</div>
 <script src="../assets/pc-eng-world/vendor/phaser-3.90.0.min.js" defer></script>
 <script src="../assets/pc-eng-world/pc-eng-world.js?v=10" defer></script>
 ```

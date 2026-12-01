@@ -1,7 +1,7 @@
 ---
-title: "Project Board"
-subtitle: "Choose a destination. See what it takes to get there."
-description: "Browse major TAS and TEJ projects as tiles or as destinations on the PC ENG world map."
+title: "Mission Gallery"
+subtitle: "Follow the main route, open a branch, and collect evidence for your portfolio."
+description: "Browse gateway missions, side quests, and portfolio projects connected to the TAS and TEJ core curriculum."
 page-layout: full
 toc: false
 body-classes: "project-board-page"
@@ -12,33 +12,40 @@ format:
 ---
 
 ```{=html}
-<main class="project-board-shell" data-project-board>
+<div class="project-board-shell" data-project-board>
   <header class="project-board-intro">
     <div>
-      <p class="project-board-kicker">PC ENG DESTINATIONS</p>
-      <h2>Find a project worth working toward</h2>
-      <p>Explore the full collection, filter it to your interests, then open a project to see the learning route that prepares you for it.</p>
+      <p class="project-board-kicker">YOUR COURSE CAMPAIGN</p>
+      <h2>The main road is clear. The branches are yours.</h2>
+      <p>Complete the core curriculum in order. Gateway missions open optional side quests and larger projects. Every branch should leave useful evidence for your final portfolio presentation.</p>
     </div>
-    <a class="project-board-world-link" href="pc-eng-pilot.html">Enter the learning world</a>
+    <div class="project-board-intro-actions">
+      <a class="project-board-world-link" href="course-pathways.html">See the main route</a>
+      <a class="project-board-world-link project-board-world-link--secondary" href="pc-eng-pilot.html">Playable world (RPG)</a>
+    </div>
   </header>
+
+  <section class="campaign-model" aria-label="How the campaign works">
+    <article><strong>Main missions</strong><span>Required work completed in a clear order.</span></article>
+    <article><strong>Gateways</strong><span>Checkpoints that open a family of choices.</span></article>
+    <article><strong>Side quests</strong><span>Optional practice that returns to the main route.</span></article>
+    <article><strong>Portfolio projects</strong><span>Branch endings worth presenting.</span></article>
+  </section>
 
   <section class="project-board-controls" aria-label="Project filters">
     <label class="project-search">
-      <span>Search projects</span>
-      <input type="search" id="project-search" placeholder="Try robotics, stamp, Linux…" autocomplete="off">
+      <span>Search missions</span>
+      <input type="search" id="project-search" placeholder="Try circuits, animation, Linux…" autocomplete="off">
     </label>
     <label><span>Course</span><select id="project-course"><option value="all">All courses</option><option value="tas">TAS</option><option value="tej">TEJ</option></select></label>
+    <label><span>Mission type</span><select id="project-role"><option value="all">All mission types</option><option value="gateway">Gateways</option><option value="side_quest">Side quests</option><option value="terminal_project">Portfolio projects</option></select></label>
     <label><span>Interest</span><select id="project-interest"><option value="all">All interests</option></select></label>
-    <label><span>Time</span><select id="project-duration"><option value="all">Any length</option><option value="short">1–3 classes</option><option value="medium">4–6 classes</option><option value="long">7+ classes</option></select></label>
-    <label><span>Difficulty</span><select id="project-difficulty"><option value="all">Any difficulty</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+    <label><span>Availability</span><select id="project-availability"><option value="featured">Start with featured missions</option><option value="ready">Ready without a teacher gate</option><option value="all">Show the full catalogue</option></select></label>
   </section>
 
   <div class="project-board-toolbar">
-    <p id="project-count" aria-live="polite">Loading projects…</p>
-    <div class="project-view-switch" role="group" aria-label="Choose a project view">
-      <button type="button" class="is-active" data-view="board" aria-pressed="true">Project board</button>
-      <button type="button" data-view="map" aria-pressed="false">Playable world</button>
-    </div>
+    <p id="project-count" aria-live="polite">Loading missions…</p>
+    <a href="course-pathways.html">How the route and prerequisites work</a>
   </div>
 
   <section id="project-board-view" class="project-board-view" aria-label="Project tiles">
@@ -46,27 +53,21 @@ format:
     <p id="project-empty" class="project-empty" hidden>No projects match those filters. Try removing one filter.</p>
   </section>
 
-  <section id="project-map-view" class="project-map-view" aria-label="Playable PC ENG project world" hidden>
-    <div class="project-game-column">
-      <div class="project-game-toolbar">
-        <p><strong>Move:</strong> WASD or arrow keys. <strong>Interact:</strong> Space or Enter.</p>
-        <a href="pc-eng-pilot.html">Open the game page</a>
-      </div>
-      <div class="project-game-frame">
-        <iframe id="project-world-frame" src="../assets/pc-eng-world/rpg/index.html?v=6" title="Playable PC ENG World" loading="lazy" allow="autoplay" referrerpolicy="same-origin"></iframe>
-      </div>
-    </div>
-    <aside id="project-map-summary" class="project-map-summary" aria-live="polite">
-      <p>Choose a project tile, then enter the world and travel to <strong>6 PROJECT</strong>.</p>
-    </aside>
-  </section>
-
   <dialog id="project-route-dialog" class="project-route-dialog">
     <form method="dialog"><button class="project-route-close" aria-label="Close route">Close</button></form>
     <div id="project-route-content"></div>
   </dialog>
 
+  <section class="project-portfolio-destination">
+    <div>
+      <p class="project-board-kicker">FINAL DESTINATION</p>
+      <h2>Present your learning portfolio</h2>
+      <p>Your route does not need to look like everyone else's. Select the strongest photographs, visuals, designs, tests, revisions, and reflections that explain how your work changed.</p>
+    </div>
+    <a href="../tej3-4/portfolio/index.html">Open the portfolio guide</a>
+  </section>
+
   <p id="project-board-error" class="project-board-error" hidden>The project catalogue could not be loaded. Use the regular course notes while it is being repaired.</p>
-</main>
+</div>
 <script src="../assets/pc-eng-world/project-board.js" defer></script>
 ```

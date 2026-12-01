@@ -176,6 +176,7 @@
               "classroom": "2.5 Original Logo Design",
               "title": "Design an original logo",
               "kind": "lesson",
+              "mission_role": "gateway",
               "summary": "Make and defend an original visual mark instead of tracing an example.",
               "notes": [
                 "design-fabrication/02-digital-design/03-logos-lettermarks.qmd",
@@ -190,6 +191,7 @@
               "classroom": "2.6 Animate Your Logo and 2.6A Animation Warm-Up",
               "title": "Animate the original logo",
               "kind": "lesson",
+              "mission_role": "gateway",
               "summary": "Use timing, motion, feedback, and export to create a short logo introduction.",
               "notes": [
                 "design-fabrication/02-digital-design/animate-your-logo.qmd"
@@ -236,6 +238,7 @@
               "classroom": "3.3 Faux-Enamel Badge - Required Extension",
               "title": "Build a faux-enamel badge",
               "kind": "project",
+              "mission_role": "terminal_project",
               "summary": "Adapt the logo into a layered colour-and-depth fabrication project.",
               "notes": [
                 "design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd"
@@ -360,6 +363,7 @@
               "classroom": "1.5 KCL and KVL",
               "title": "Apply Kirchhoff's laws",
               "kind": "lesson",
+              "mission_role": "gateway",
               "summary": "Check voltage around loops and current at junctions.",
               "notes": [
                 "tej3-4/circuits/kirchhoffs-laws.qmd"
@@ -468,6 +472,7 @@
               "classroom": "1.12 Tinkercad Readiness Gate - LED, Resistor, and Pushbutton",
               "title": "Pass the basic input/output readiness gate",
               "kind": "checkpoint",
+              "mission_role": "gateway",
               "summary": "Prove a protected LED output and defined pushbutton input before using controller hardware.",
               "notes": [
                 "tej3-4/circuits/tinkercad-circuits.qmd",
@@ -490,6 +495,7 @@
               "classroom": "3.0 Installing Linux Mint",
               "title": "Install and start Linux safely",
               "kind": "lesson",
+              "mission_role": "gateway",
               "summary": "Prepare a computer, install the approved operating system, and shut it down correctly.",
               "notes": [
                 "tej3-4/linux-operating-systems/install-linux-mint.qmd"
@@ -570,6 +576,38 @@
       ]
     }
   },
+  "mission_roles": {
+    "core": {
+      "label": "Main mission",
+      "description": "Required work on the shared course route."
+    },
+    "gateway": {
+      "label": "Gateway",
+      "description": "A checkpoint that opens a new family of optional projects."
+    },
+    "side_quest": {
+      "label": "Side quest",
+      "description": "Optional practice or exploration that returns to the main route."
+    },
+    "terminal_project": {
+      "label": "Portfolio project",
+      "description": "A substantial branch ending that can become a featured portfolio entry."
+    }
+  },
+  "portfolio_destination": {
+    "title": "Present Your Learning Portfolio",
+    "href": "../tej3-4/portfolio/index.html",
+    "summary": "Select the strongest evidence from the route you travelled and explain how your work changed.",
+    "evidence": [
+      "final photo or exported visual",
+      "process or build photo",
+      "diagram, schematic, storyboard, or design drawing",
+      "test, measurement, or feedback evidence",
+      "one useful problem and the response to it",
+      "short reflection and next step"
+    ],
+    "source": "tej3-4/portfolio/index.qmd"
+  },
   "nodes": [
     {
       "id": "common-name-tag",
@@ -580,6 +618,7 @@
       "notes": [],
       "pathway": "shared",
       "strand": "shared",
+      "mission_role": "core",
       "requires": []
     },
     {
@@ -593,7 +632,8 @@
         "common-name-tag"
       ],
       "pathway": "shared",
-      "strand": "shared"
+      "strand": "shared",
+      "mission_role": "core"
     },
     {
       "id": "common-way-we-meet",
@@ -606,7 +646,8 @@
         "common-becoming"
       ],
       "pathway": "shared",
-      "strand": "shared"
+      "strand": "shared",
+      "mission_role": "core"
     },
     {
       "id": "common-land-mark",
@@ -624,7 +665,8 @@
         "common-way-we-meet"
       ],
       "pathway": "shared",
-      "strand": "shared"
+      "strand": "shared",
+      "mission_role": "core"
     },
     {
       "id": "tas-situation",
@@ -646,7 +688,8 @@
         "common-land-mark"
       ],
       "pathway": "tas",
-      "strand": "tas-design-process"
+      "strand": "tas-design-process",
+      "mission_role": "core"
     },
     {
       "id": "tas-investigate",
@@ -664,7 +707,8 @@
         "tas-situation"
       ],
       "pathway": "tas",
-      "strand": "tas-design-process"
+      "strand": "tas-design-process",
+      "mission_role": "core"
     },
     {
       "id": "tas-pitch",
@@ -682,7 +726,8 @@
         "tas-investigate"
       ],
       "pathway": "tas",
-      "strand": "tas-design-process"
+      "strand": "tas-design-process",
+      "mission_role": "core"
     },
     {
       "id": "tas-feedback",
@@ -700,7 +745,8 @@
         "tas-pitch"
       ],
       "pathway": "tas",
-      "strand": "tas-design-process"
+      "strand": "tas-design-process",
+      "mission_role": "core"
     },
     {
       "id": "tas-nameplate",
@@ -718,7 +764,8 @@
         "tas-feedback"
       ],
       "pathway": "tas",
-      "strand": "tas-logo-animation"
+      "strand": "tas-logo-animation",
+      "mission_role": "core"
     },
     {
       "id": "tas-trace-logo",
@@ -736,7 +783,8 @@
         "tas-nameplate"
       ],
       "pathway": "tas",
-      "strand": "tas-logo-animation"
+      "strand": "tas-logo-animation",
+      "mission_role": "core"
     },
     {
       "id": "tas-multilayer-logo",
@@ -754,7 +802,8 @@
         "tas-trace-logo"
       ],
       "pathway": "tas",
-      "strand": "tas-logo-animation"
+      "strand": "tas-logo-animation",
+      "mission_role": "core"
     },
     {
       "id": "tas-personal-brand",
@@ -772,13 +821,15 @@
         "tas-multilayer-logo"
       ],
       "pathway": "tas",
-      "strand": "tas-logo-animation"
+      "strand": "tas-logo-animation",
+      "mission_role": "core"
     },
     {
       "id": "tas-original-logo",
       "classroom": "2.5 Original Logo Design",
       "title": "Design an original logo",
       "kind": "lesson",
+      "mission_role": "gateway",
       "summary": "Make and defend an original visual mark instead of tracing an example.",
       "notes": [
         {
@@ -801,6 +852,7 @@
       "classroom": "2.6 Animate Your Logo and 2.6A Animation Warm-Up",
       "title": "Animate the original logo",
       "kind": "lesson",
+      "mission_role": "gateway",
       "summary": "Use timing, motion, feedback, and export to create a short logo introduction.",
       "notes": [
         {
@@ -830,7 +882,8 @@
         "tas-original-logo"
       ],
       "pathway": "tas",
-      "strand": "tas-fabrication"
+      "strand": "tas-fabrication",
+      "mission_role": "core"
     },
     {
       "id": "tas-original-stamp",
@@ -849,13 +902,15 @@
         "tas-original-logo"
       ],
       "pathway": "tas",
-      "strand": "tas-fabrication"
+      "strand": "tas-fabrication",
+      "mission_role": "core"
     },
     {
       "id": "tas-faux-enamel",
       "classroom": "3.3 Faux-Enamel Badge - Required Extension",
       "title": "Build a faux-enamel badge",
       "kind": "project",
+      "mission_role": "terminal_project",
       "summary": "Adapt the logo into a layered colour-and-depth fabrication project.",
       "notes": [
         {
@@ -885,7 +940,8 @@
         "common-land-mark"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-engineering-notation",
@@ -911,7 +967,8 @@
         "tej-significant-figures"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-resistance-checkout",
@@ -937,7 +994,8 @@
         "tej-engineering-notation"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-voltage-checkout",
@@ -959,7 +1017,8 @@
         "tej-resistance-checkout"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-basic-calculations",
@@ -981,7 +1040,8 @@
         "tej-voltage-checkout"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-series-parallel",
@@ -1003,7 +1063,8 @@
         "tej-basic-calculations"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-combination",
@@ -1021,13 +1082,15 @@
         "tej-series-parallel"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-kvl-kcl",
       "classroom": "1.5 KCL and KVL",
       "title": "Apply Kirchhoff's laws",
       "kind": "lesson",
+      "mission_role": "gateway",
       "summary": "Check voltage around loops and current at junctions.",
       "notes": [
         {
@@ -1057,7 +1120,8 @@
         "tej-basic-calculations"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-numpy",
@@ -1075,7 +1139,8 @@
         "tej-python-first"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-kirchhoff-matrix",
@@ -1094,7 +1159,8 @@
         "tej-numpy"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-life-checkpoint",
@@ -1112,7 +1178,8 @@
         "tej-kirchhoff-matrix"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-capacitors",
@@ -1130,7 +1197,8 @@
         "tej-basic-calculations"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-rc-graph",
@@ -1153,7 +1221,8 @@
         "tej-python-first"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-rc-jupyter",
@@ -1172,13 +1241,15 @@
         "tej-numpy"
       ],
       "pathway": "tej",
-      "strand": "tej-circuits"
+      "strand": "tej-circuits",
+      "mission_role": "core"
     },
     {
       "id": "tej-tinkercad-gate",
       "classroom": "1.12 Tinkercad Readiness Gate - LED, Resistor, and Pushbutton",
       "title": "Pass the basic input/output readiness gate",
       "kind": "checkpoint",
+      "mission_role": "gateway",
       "summary": "Prove a protected LED output and defined pushbutton input before using controller hardware.",
       "notes": [
         {
@@ -1203,6 +1274,7 @@
       "classroom": "3.0 Installing Linux Mint",
       "title": "Install and start Linux safely",
       "kind": "lesson",
+      "mission_role": "gateway",
       "summary": "Prepare a computer, install the approved operating system, and shut it down correctly.",
       "notes": [
         {
@@ -1236,7 +1308,8 @@
         "tej-linux-install"
       ],
       "pathway": "tej",
-      "strand": "tej-linux"
+      "strand": "tej-linux",
+      "mission_role": "core"
     },
     {
       "id": "tej-bashcrawl",
@@ -1258,7 +1331,8 @@
         "tej-terminal-inspector"
       ],
       "pathway": "tej",
-      "strand": "tej-linux"
+      "strand": "tej-linux",
+      "mission_role": "core"
     },
     {
       "id": "tej-linux-customize",
@@ -1276,7 +1350,8 @@
         "tej-bashcrawl"
       ],
       "pathway": "tej",
-      "strand": "tej-linux"
+      "strand": "tej-linux",
+      "mission_role": "core"
     },
     {
       "id": "tej-benchmark",
@@ -1294,7 +1369,8 @@
         "tej-terminal-inspector"
       ],
       "pathway": "tej",
-      "strand": "tej-linux"
+      "strand": "tej-linux",
+      "mission_role": "core"
     },
     {
       "id": "tej-networking",
@@ -1312,10 +1388,83 @@
         "tej-bashcrawl"
       ],
       "pathway": "tej",
-      "strand": "tej-linux"
+      "strand": "tej-linux",
+      "mission_role": "core"
     }
   ],
   "open_missions": [
+    {
+      "id": "tas-pencil-loop",
+      "pathway": "tas",
+      "title": "Pencil2D Motion Loop",
+      "href": "../design-fabrication/02-digital-design/05-animation-ui-ux.html",
+      "readiness": "Open after Animate Your Logo",
+      "summary": "Use frames, timing, onion skinning, and feedback to create a short hand-drawn loop.",
+      "requires": [
+        "tas-animate-logo"
+      ],
+      "interests": [
+        "animation",
+        "drawing",
+        "storytelling"
+      ],
+      "duration": "3 classes",
+      "duration_band": "short",
+      "difficulty": "Beginner",
+      "project_type": "student mission",
+      "mission_role": "side_quest",
+      "region": "Motion Studio",
+      "map": {
+        "x": 18,
+        "y": 27
+      },
+      "image": "../assets/animate-your-logo/aa-logo-motion-before-after.png",
+      "image_alt": "Before-and-after view of a logo prepared and presented as an animation.",
+      "portfolio_evidence": [
+        "exported loop",
+        "timeline screenshot",
+        "feedback and visible revision"
+      ],
+      "game_code": "TAS-PENCIL-LOOP",
+      "source": "design-fabrication/02-digital-design/05-animation-ui-ux.qmd"
+    },
+    {
+      "id": "tas-animation-showcase",
+      "pathway": "tas",
+      "title": "Animated Project Introduction",
+      "href": "../design-fabrication/02-digital-design/animation-showcase-project.html",
+      "readiness": "Open after Animate Your Logo",
+      "summary": "Create a short animated introduction that presents one project, process, or mission clearly.",
+      "requires": [
+        "tas-animate-logo"
+      ],
+      "interests": [
+        "animation",
+        "video",
+        "storytelling"
+      ],
+      "duration": "5 classes",
+      "duration_band": "medium",
+      "difficulty": "Intermediate",
+      "project_type": "student mission",
+      "mission_role": "terminal_project",
+      "region": "Motion Studio",
+      "map": {
+        "x": 30,
+        "y": 22
+      },
+      "image": "../assets/animate-your-logo/aa-logo-motion-still.png",
+      "image_alt": "Clear final frame of the animated mountain, sun, and river logo.",
+      "portfolio_evidence": [
+        "final animation",
+        "storyboard",
+        "editable timeline",
+        "test feedback",
+        "reflection"
+      ],
+      "game_code": "TAS-ANIMATION-SHOWCASE",
+      "source": "design-fabrication/02-digital-design/animation-showcase-project.qmd"
+    },
     {
       "id": "tas-functional-design",
       "pathway": "tas",
@@ -1336,11 +1485,21 @@
       "duration_band": "medium",
       "difficulty": "Intermediate",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Foundry District",
+      "image": "../assets/tinkercad-logo-jewellery/pcss-workflow/08-final-one-white-model.png",
+      "image_alt": "Finished one-colour fabricated badge model shown in Tinkercad.",
+      "portfolio_evidence": [
+        "final part photo",
+        "design drawing",
+        "test result",
+        "revision"
+      ],
       "map": {
         "x": 23,
         "y": 50
       },
+      "game_code": "TAS-FUNCTIONAL-DESIGN",
       "source": "design-fabrication/04-3d-printing/04-design-challenge.qmd"
     },
     {
@@ -1362,11 +1521,21 @@
       "duration_band": "medium",
       "difficulty": "Advanced",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Foundry District",
+      "image": "../assets/onshape-logo-stamp/onshape-workflow/06-final-isometric-feature-tree.jpg",
+      "image_alt": "Completed parametric logo stamp model and named feature tree in Onshape.",
+      "portfolio_evidence": [
+        "finished model",
+        "feature tree",
+        "dimensioned view",
+        "revision"
+      ],
       "map": {
         "x": 35,
         "y": 37
       },
+      "game_code": "TAS-PARAMETRIC-STAMP",
       "source": "design-fabrication/04-3d-printing/onshape-logo-stamp.qmd"
     },
     {
@@ -1390,12 +1559,22 @@
       "duration_band": "medium",
       "difficulty": "Intermediate",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Control Quarter",
+      "portfolio_evidence": [
+        "build photo",
+        "state diagram",
+        "voltage evidence",
+        "test result",
+        "reflection"
+      ],
       "map": {
         "x": 64,
         "y": 45
       },
-      "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd"
+      "game_code": "TEJ-TRAFFIC-LIGHT",
+      "source": "tej3-4/capstone/projects/beaglebone-traffic-light.qmd",
+      "image": ""
     },
     {
       "id": "tej-capacitor-sound",
@@ -1417,11 +1596,21 @@
       "duration_band": "short",
       "difficulty": "Beginner",
       "project_type": "teacher mission",
+      "mission_role": "side_quest",
       "region": "Circuit Yard",
+      "image": "../assets/electronics/schematics/automotive-capacitor-sound-control.svg",
+      "image_alt": "Capacitor timing and protected sound-control circuit schematic.",
+      "portfolio_evidence": [
+        "build photo",
+        "RC prediction",
+        "voltage-time evidence",
+        "explanation"
+      ],
       "map": {
         "x": 52,
         "y": 69
       },
+      "game_code": "TEJ-CAPACITOR-SOUND",
       "source": "tej3-4/capstone/projects/capacitor-sound-demo.qmd"
     },
     {
@@ -1445,11 +1634,21 @@
       "duration_band": "medium",
       "difficulty": "Intermediate",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Sensor Field",
+      "image": "../assets/tej-capstone/projects/sensor-alarm/diagrams/night-light-standalone.svg",
+      "image_alt": "Automatic night-light schematic with sensor divider, test point, transistor, and LED.",
+      "portfolio_evidence": [
+        "build photo",
+        "schematic",
+        "threshold measurements",
+        "fault and correction"
+      ],
       "map": {
         "x": 78,
         "y": 58
       },
+      "game_code": "TEJ-NIGHT-LIGHT",
       "source": "tej3-4/capstone/projects/automatic-night-light.qmd"
     },
     {
@@ -1473,11 +1672,22 @@
       "duration_band": "medium",
       "difficulty": "Intermediate",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Systems Ridge",
+      "image": "../assets/tej-capstone/projects/sensor-alarm/diagrams/alarm-state-machine.svg",
+      "image_alt": "Alarm state-machine diagram showing arming, alarm, silence, reset, and safe states.",
+      "portfolio_evidence": [
+        "build photo",
+        "state model",
+        "code test",
+        "event log",
+        "reflection"
+      ],
       "map": {
         "x": 71,
         "y": 24
       },
+      "game_code": "TEJ-LINUX-ALARM",
       "source": "tej3-4/capstone/projects/linux-alarm.qmd"
     },
     {
@@ -1501,11 +1711,21 @@
       "duration_band": "medium",
       "difficulty": "Intermediate",
       "project_type": "teacher mission",
+      "mission_role": "terminal_project",
       "region": "Power Bay",
+      "image": "../assets/electronics/schematics/automotive-relay-kvl-kcl.svg",
+      "image_alt": "Fused automotive relay trainer schematic labelled for KVL and KCL measurements.",
+      "portfolio_evidence": [
+        "trainer photo",
+        "schematic",
+        "measured voltage table",
+        "diagnosed fault"
+      ],
       "map": {
         "x": 43,
         "y": 76
       },
+      "game_code": "TEJ-RELAY-TRAINER",
       "source": "tej3-4/capstone/projects/automotive-relay-trainer.qmd"
     },
     {
@@ -1528,18 +1748,32 @@
       "duration_band": "long",
       "difficulty": "Advanced",
       "project_type": "student-designed",
+      "mission_role": "terminal_project",
       "region": "Open Works",
+      "portfolio_evidence": [
+        "proposal",
+        "final photo",
+        "system diagram",
+        "test evidence",
+        "revision",
+        "reflection"
+      ],
       "map": {
         "x": 87,
         "y": 78
       },
-      "source": "tej3-4/capstone/projects/student-choice-project.qmd"
+      "game_code": "TEJ-STUDENT-CHOICE",
+      "source": "tej3-4/capstone/projects/student-choice-project.qmd",
+      "image": ""
     }
   ],
   "stats": {
     "classroom_items": 36,
     "practical_checkpoints": 3,
     "paired_note_links": 49,
-    "open_missions": 8
+    "open_missions": 10,
+    "core_missions": 33,
+    "gateways": 5,
+    "branch_projects": 10
   }
 }

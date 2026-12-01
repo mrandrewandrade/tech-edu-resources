@@ -19,7 +19,7 @@ Original educational text, articles, lessons, diagrams, and explanatory figures 
 
 **Share, adapt, and pass it on.** You may share, copy, modify, remix, and redistribute the original educational material. If you share the original or a version you changed, you must keep the **CC BY-SA 4.0 licence**, identify that changes were made, and preserve attribution to **Andrew Andrade**, **andrewandrade.ca**, and **github.com/mrandrewandrade**.
 
-Add **your own name, website, repository, and links** when you modify or adapt the work so future versions can credit your contribution too. Each version can credit the people who improved it while preserving the original attribution and share-alike licence. Because adaptations remain under the same licence, the work remains shareable and adaptable as it changes. **Sharing is caring.**
+Keep the CC BY-SA 4.0 licence, credit the original source, and note your changes. You may also identify your own contribution with your name, website, repository, or other appropriate link. **Sharing is caring.**
 
 Suggested credit:
 
@@ -31,9 +31,23 @@ For a repository-specific link, use <https://github.com/mrandrewandrade/tech-edu
 
 Data releases use the licence stated with each release. Third-party code, fonts, screenshots, quotations, and other materials retain their original licences. See the repository's [third-party notices](https://github.com/mrandrewandrade/tech-edu-resources/blob/master/THIRD_PARTY_NOTICES.md) for details.
 
+## Publication and provenance ledger
+
+The current release records the source, transformation, licence, and publication status of the assets most likely to be reused or misunderstood.
+
+| Public asset | Source and transformation | Licence or status |
+|---|---|---|
+| About-page portrait | Andrew Andrade's personal source photograph. | Published by the subject for this project. |
+| PC-ENG character illustrations | Original illustrations developed for this site from Andrew's character descriptions and reference photographs, with human review. | Project educational content, CC BY-SA 4.0. |
+| Personal Logo and Name Tag PDFs | Generated locally by `scripts/generate_logo_name_tag_worksheets.py` from project text, fonts, diagrams, and screenshots. Equivalent HTML lessons and editable resources are linked beside fixed-layout downloads where available. | Project educational content, CC BY-SA 4.0. |
+| Laser Fabrication Library | Generated from the repository manifest and project scripts. Each asset category records dimensions, intended use, and source status in its catalogue. | Original code under AGPL 3.0; original educational descriptions and diagrams under CC BY-SA 4.0. |
+| Third-party screenshots, fonts, quotations, and references | Retain their source licence and attribution. Item-level notices are recorded in the repository's third-party notices or beside the item. | Source-specific terms apply. |
+
+The ledger records the source and publication status of reusable public assets. Drafts, routine student submissions, private classroom copies, marks, and restricted records are excluded from the public release.
+
 ## Identity and branding
 
-The software and content licences do not grant rights to represent a fork or adaptation as an official Technological Education Resources site or as the work of Andrew Andrade. Adaptations should use their own identity when necessary and should not imply endorsement.
+Adaptations should use their own name and should not suggest endorsement by Andrew Andrade, a school, or this project.
 
 ## Full terms
 
