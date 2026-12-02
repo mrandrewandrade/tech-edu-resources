@@ -17,13 +17,7 @@ class NotesRefactorTests(unittest.TestCase):
         config = self.read("_quarto.yml") + self.read("_course-navigation.yml")
         self.assertNotIn("AI Literacy", config)
         self.assertNotIn("Language Models & AI", config)
-        for path in (
-            "tej3-4/circuits/**/*.qmd",
-            "tej3-4/electronics-library/index.qmd",
-            "tej3-4/linux-operating-systems/index.qmd",
-            "design-fabrication/design-process/index.qmd",
-            "design-fabrication/logo-design/index.qmd",
-        ):
+        for path in ("tej3-4/**/*.qmd", "design-fabrication/**/*.qmd"):
             self.assertIn(path, config)
 
     def test_canonical_sidebar_links_do_not_use_numbered_slugs(self) -> None:

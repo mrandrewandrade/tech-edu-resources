@@ -100,7 +100,7 @@ export async function offerMission(event: RpgEvent, player: RpgPlayer, mission: 
             ? [{ text: mission.destinationLabel || 'Start mission path', value: 'mission' }]
             : []),
         { text: 'Open final assignment', value: 'challenge' },
-        ...(!alreadyCaptured ? [{ text: `I finished it — capture ${mission.skillName}`, value: 'capture' }] : []),
+        ...(!alreadyCaptured ? [{ text: `I finished it: capture ${mission.skillName}`, value: 'capture' }] : []),
         { text: 'Not yet', value: 'stay' }
     ]
 

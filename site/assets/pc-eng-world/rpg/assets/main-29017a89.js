@@ -1,4 +1,4 @@
-import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-65742f11.js";
+import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-f55c2b52.js";
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -498,7 +498,7 @@ async function offerMission(event, player2, mission) {
     text: "Open final assignment",
     value: "challenge"
   }, ...!alreadyCaptured ? [{
-    text: `I finished it — capture ${mission.skillName}`,
+    text: `I finished it: capture ${mission.skillName}`,
     value: "capture"
   }] : [], {
     text: "Not yet",

@@ -104,6 +104,16 @@ class GlossaryBuildFreshnessTests(unittest.TestCase):
                         str(
                             bs_pre_render.REPO_ROOT
                             / "scripts"
+                            / "build_mission_packs.py"
+                        ),
+                    ]
+                ),
+                mock.call(
+                    [
+                        bs_pre_render.sys.executable,
+                        str(
+                            bs_pre_render.REPO_ROOT
+                            / "scripts"
                             / "build_tej_curriculum.py"
                         ),
                     ]
@@ -126,6 +136,26 @@ class GlossaryBuildFreshnessTests(unittest.TestCase):
                     [
                         bs_pre_render.sys.executable,
                         str(bs_pre_render.REPO_ROOT / "scripts" / "build_learning_graph.py"),
+                    ]
+                ),
+                mock.call(
+                    [
+                        bs_pre_render.sys.executable,
+                        str(
+                            bs_pre_render.REPO_ROOT
+                            / "scripts"
+                            / "build_classroom_learning_paths.py"
+                        ),
+                    ]
+                ),
+                mock.call(
+                    [
+                        bs_pre_render.sys.executable,
+                        str(
+                            bs_pre_render.REPO_ROOT
+                            / "scripts"
+                            / "build_pc_eng_world.py"
+                        ),
                     ]
                 ),
                 mock.call(

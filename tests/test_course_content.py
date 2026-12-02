@@ -206,7 +206,10 @@ class CourseContentTests(unittest.TestCase):
         roadmap = self.read("tej3-4/curriculum/index.qmd")
         metadata = self.read("data/tej-curriculum.yml")
         config = self.read("_quarto.yml")
-        self.assertIn('"tej3-4/curriculum/**/*.qmd"', config)
+        self.assertTrue(
+            '"tej3-4/curriculum/**/*.qmd"' in config or '"tej3-4/**/*.qmd"' in config,
+            "The Quarto render list must publish the TEJ curriculum pages",
+        )
         self.assertEqual(roadmap.count("| What students learn | Why it matters |"), 17)
         self.assertEqual(roadmap.count("**Subsections:**"), 17)
         self.assertEqual(roadmap.count("**Coming out of this section, students can:**"), 17)
