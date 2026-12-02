@@ -56,6 +56,8 @@ class MissionPackTests(unittest.TestCase):
                 self.assertEqual(manifest["id"], pack["id"])
                 self.assertIn("START-HERE.html", archive.namelist())
                 self.assertIn("missions.json", archive.namelist())
+                for mission_id in manifest["mission_ids"]:
+                    self.assertIn(f"visuals/{mission_id}.svg", archive.namelist())
                 for item in manifest["files"]:
                     self.assertEqual(hashlib.sha256(archive.read(item["path"])).hexdigest(), item["sha256"])
 

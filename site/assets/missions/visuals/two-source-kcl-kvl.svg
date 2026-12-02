@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Two-Source KCL and KVL Bench schematic</title>
+<desc id="desc">Concept circuit for Two-Source KCL and KVL Bench. Check KCL and both loops</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#315d73"/></marker>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".16"/></filter>
+</defs>
+<rect width="960" height="540" fill="#f4f7f8"/>
+<rect width="960" height="96" fill="#162d3a"/>
+<text x="56" y="64" text-anchor="start" font-size="34" font-weight="800" fill="#ffffff"><tspan x="56" dy="0">Two-Source KCL and KVL Bench</tspan></text>
+<rect x="734" y="28" width="178" height="38" rx="19" fill="#f0b45c"/>
+<text x="823" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#172632">SCHEMATIC</text>
+
+<path d="M110 220 H240 L290 190 L340 250 L390 190 L440 250 L490 220 H590" stroke="#172632" stroke-width="5" fill="none"/>
+<path d="M110 220 V270 M110 360 V405 H840 V360 M840 270 V220" stroke="#172632" stroke-width="5" fill="none"/>
+<path d="M590 220 H640 L675 190 L710 250 L745 190 L780 250 L815 220 H840" stroke="#172632" stroke-width="5" fill="none"/>
+<path d="M590 220 V250 L560 275 L620 305 L560 335 L620 365 L590 390 V405" stroke="#172632" stroke-width="5" fill="none"/>
+<circle cx="110" cy="315" r="38" fill="#fff" stroke="#3d7c91" stroke-width="5"/><text x="110" y="322" text-anchor="middle" font-size="23" font-weight="800">5 V</text>
+<circle cx="840" cy="315" r="38" fill="#fff" stroke="#c47a22" stroke-width="5"/><text x="840" y="322" text-anchor="middle" font-size="21" font-weight="800">12 V</text>
+<circle cx="590" cy="220" r="9" fill="#172632"/><text x="590" y="170" text-anchor="middle" font-size="20" font-weight="800">KCL node</text>
+<text x="365" y="282" text-anchor="middle" font-size="21" font-weight="800">R1</text><text x="730" y="282" text-anchor="middle" font-size="21" font-weight="800">R2</text><text x="635" y="325" font-size="21" font-weight="800">R3</text>
+<path d="M235 150 H455" stroke="#3d7c91" stroke-width="4" marker-end="url(#arrow)"/><text x="345" y="135" text-anchor="middle" font-size="18" font-weight="800">I1</text>
+<path d="M805 150 H650" stroke="#c47a22" stroke-width="4" marker-end="url(#arrow)"/><text x="730" y="135" text-anchor="middle" font-size="18" font-weight="800">I2</text>
+<path d="M690 270 V365" stroke="#5f568b" stroke-width="4" marker-end="url(#arrow)"/><text x="710" y="325" font-size="18" font-weight="800">I3</text>
+<rect x="36" y="484" width="888" height="36" rx="4" fill="#e2e9ec"/>
+<text x="480" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#435762">Concept visual. Use the mission page for exact values, pins, and safety gates.</text>
+</svg>

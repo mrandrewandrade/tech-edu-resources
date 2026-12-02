@@ -1,4 +1,4 @@
-import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-f55c2b52.js";
+import { S as Spritesheet, P as Presets, R as RpgModule, C as Components, a as Control, b as RpgEvent, E as EventData, _ as _rpgjs_mobile_gui, c as _rpgjs_default_gui, d as _rpgjs_gamepad, e as entryPoint } from "./vendor-287540ec.js";
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -137,7 +137,10 @@ async function loadMissionData() {
     game_code: String(mission.game_code),
     pathway: "tej",
     region: String(mission.region || "signal-station"),
-    group: String(mission.group || "Computer engineering")
+    group: String(mission.group || "Computer engineering"),
+    diagram: mission.diagram ? siteHref(String(mission.diagram)) : "",
+    diagram_alt: String(mission.diagram_alt || ""),
+    diagram_caption: String(mission.diagram_caption || "")
   }));
   const missions = [...tasMissions, ...tejMissions];
   const nodes = /* @__PURE__ */ new Map();
@@ -181,6 +184,9 @@ function renderMissionMode(mission, route = []) {
   const routePanel = document.querySelector("[data-mission-route]");
   const input = document.querySelector("[data-mission-code-input]");
   const transport = document.querySelector("[data-transport-call]");
+  const visual = document.querySelector("[data-mission-visual]");
+  const visualImage = document.querySelector("[data-mission-visual-image]");
+  const visualCaption = document.querySelector("[data-mission-visual-caption]");
   if (mission) {
     if (mode)
       mode.textContent = "DIRECTED MISSION";
@@ -194,6 +200,15 @@ function renderMissionMode(mission, route = []) {
     }
     if (routePanel)
       routePanel.hidden = false;
+    if (visual && visualImage && mission.diagram) {
+      visual.hidden = false;
+      visualImage.src = mission.diagram;
+      visualImage.alt = mission.diagram_alt || `${mission.title} concept diagram`;
+      if (visualCaption)
+        visualCaption.textContent = mission.diagram_caption || "Concept diagram. Check the mission page for exact values and connections.";
+    } else if (visual) {
+      visual.hidden = true;
+    }
     if (input)
       input.value = mission.game_code;
     if (transport) {
@@ -216,6 +231,8 @@ function renderMissionMode(mission, route = []) {
   }
   if (routePanel)
     routePanel.hidden = true;
+  if (visual)
+    visual.hidden = true;
   if (transport)
     transport.hidden = true;
 }

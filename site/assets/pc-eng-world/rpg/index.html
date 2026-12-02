@@ -10,8 +10,8 @@
     <meta charset="utf-8">
     <title>PC ENG World</title>
     <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, minimum-scale=1, width=device-width, height=device-height">
-  <script type="module" crossorigin src="./assets/main-29017a89.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-f55c2b52.js">
+  <script type="module" crossorigin src="./assets/main-00616a37.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-287540ec.js">
   <link rel="stylesheet" href="./assets/vendor-513efa63.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 
@@ -41,6 +41,10 @@
                 </form>
                 <section class="mission-route" data-mission-route hidden>
                     <strong>MISSION PATH</strong>
+                    <figure class="mission-visual" data-mission-visual hidden>
+                        <img data-mission-visual-image alt="">
+                        <figcaption data-mission-visual-caption></figcaption>
+                    </figure>
                     <ol data-route-steps></ol>
                     <a data-active-mission-link target="_top" href="../../../learning-worlds/project-board.html">Open active mission</a>
                 </section>
@@ -150,6 +154,9 @@
         .mission-loader small { display: block; margin-top: 6px; color: #ffd48a; }
         .mission-route { margin: 10px 0; padding: 10px; background: #111e31; border-left: 4px solid #f0b455; }
         .mission-route > strong { font-size: 14px; color: #f4c66c; }
+        .mission-visual { margin: 8px 0; background: #f4f7f8; border: 1px solid #607f92; }
+        .mission-visual img { display: block; width: 100%; height: auto; }
+        .mission-visual figcaption { padding: 6px 8px; color: #d9e5ea; background: #13263a; font-size: 11px; line-height: 1.35; }
         .mission-route ol { max-height: 180px; overflow: auto; margin: 7px 0; padding-left: 0; list-style: none; }
         .mission-route li { padding: 4px 0; color: #d9e5ea; font-size: 12px; border-bottom: 1px solid #263b4d; }
         .mission-route li.is-destination { color: #fff1af; font-weight: 900; }

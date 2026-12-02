@@ -18,6 +18,7 @@ SITE = ROOT / "site"
 SOURCE = SITE / "data" / "mission-catalog.yml"
 JSON_OUTPUT = SITE / "assets" / "missions" / "mission-catalog.json"
 TABLE_OUTPUT = SITE / "includes" / "generated" / "mission-stat-table.md"
+VISUAL_MANIFEST = SITE / "assets" / "missions" / "visuals" / "manifest.json"
 GAME_REGIONS = SITE / "assets" / "pc-eng-world" / "game-worlds.yml"
 STAT_KEYS = ("circuits", "coding", "measurement", "building", "troubleshooting")
 MISSION_ROLES = ("gateway", "side_quest", "terminal_project")
@@ -66,7 +67,15 @@ def load_catalog() -> dict[str, Any]:
     return data
 
 
-def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
+def load_visuals() -> dict[str, dict[str, Any]]:
+    data = json.loads(VISUAL_MANIFEST.read_text(encoding="utf-8"))
+    visuals = data.get("visuals", {})
+    if not isinstance(visuals, dict):
+        raise ValueError("Mission visual manifest must contain a visuals mapping")
+    return visuals
+
+
+def validate(data: dict[str, Any], visuals: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     readiness = data.get("readiness_levels", {})
     stat_labels = data.get("stat_labels", {})
     missions = data.get("missions", [])
@@ -121,6 +130,12 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
         image = str(mission.get("image", ""))
         if image and not (SITE / image).is_file():
             raise ValueError(f"{mission_id}: missing mission image {image!r}")
+        visual = visuals.get(mission_id)
+        if not visual:
+            raise ValueError(f"{mission_id}: missing generated mission visual")
+        visual_path = str(visual.get("path", ""))
+        if not visual_path or not (SITE / visual_path).is_file():
+            raise ValueError(f"{mission_id}: missing generated visual file {visual_path!r}")
         game_code = mission_code(mission)
         if not re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", game_code):
             raise ValueError(f"{mission_id}: invalid game code {game_code!r}")
@@ -171,7 +186,7 @@ def generate_table(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-def generate_json(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
+def generate_json(data: dict[str, Any], missions: list[dict[str, Any]], visuals: dict[str, dict[str, Any]]) -> str:
     readiness = data["readiness_levels"]
     payload = {
         "version": data.get("version", 1),
@@ -188,6 +203,10 @@ def generate_json(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
                 "game_code": mission_code(mission),
                 "mission_role": mission_role(mission),
                 "image": rendered_asset(str(mission["image"])) if mission.get("image") else "",
+                "diagram": rendered_asset(str(visuals[mission["id"]]["path"])),
+                "diagram_alt": str(visuals[mission["id"]]["alt"]),
+                "diagram_type": str(visuals[mission["id"]]["type"]),
+                "diagram_caption": str(visuals[mission["id"]]["caption"]),
                 "readiness_label": readiness[mission["readiness"]]["label"],
                 "teacher_gate": bool(readiness[mission["readiness"]]["teacher_gate"]),
             }
@@ -203,8 +222,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     data = load_catalog()
-    missions = validate(data)
-    rendered_json = generate_json(data, missions)
+    visuals = load_visuals()
+    missions = validate(data, visuals)
+    rendered_json = generate_json(data, missions, visuals)
     rendered_table = generate_table(data, missions)
 
     if args.check:

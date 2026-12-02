@@ -23,6 +23,7 @@ OUTPUT = SITE / "assets" / "mission-packs"
 INDEX = OUTPUT / "index.json"
 TABLE = SITE / "includes" / "generated" / "mission-packs.md"
 MANAGER = ROOT / "student-tools" / "tej-mission-manager.py"
+VISUAL_MANIFEST = SITE / "assets" / "missions" / "visuals" / "manifest.json"
 DEFAULT_GATE = "Submit Identify, Predict, Represent, and the safety check. Get approval before collecting hardware."
 
 
@@ -47,10 +48,13 @@ def mission_page(mission: dict[str, Any]) -> bytes:
     gate = html.escape(str(mission.get("theory_gate", DEFAULT_GATE)))
     source = html.escape(str(mission["href"]))
     code = html.escape(str(mission.get("game_code", mission["id"])))
+    diagram_alt = html.escape(str(mission.get("diagram_alt", f"{title} concept diagram")))
+    diagram_type = html.escape(str(mission.get("diagram_type", "concept diagram")))
     body = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>{title}</title><style>body{{font:18px/1.5 system-ui;max-width:850px;margin:auto;padding:2rem}}h1,h2{{line-height:1.15}}.gate{{border:3px solid #8b2f2f;padding:1rem;background:#fff3f1}}code{{background:#eee;padding:.15rem .3rem}}</style></head>
+<title>{title}</title><style>body{{font:18px/1.5 system-ui;max-width:850px;margin:auto;padding:2rem}}h1,h2{{line-height:1.15}}figure{{margin:1rem 0;border:1px solid #b6c2c8;background:#f4f7f8}}figure img{{display:block;width:100%;height:auto}}figcaption{{padding:.65rem .8rem;background:#fff}}.gate{{border:3px solid #8b2f2f;padding:1rem;background:#fff3f1}}code{{background:#eee;padding:.15rem .3rem}}</style></head>
 <body><p><a href="../START-HERE.html">Back to this pack</a></p><p><strong>PC Eng mission:</strong> <code>{code}</code></p><h1>{title}</h1><p>{summary}</p>
+<figure><img src="../visuals/{html.escape(str(mission['id']))}.svg" alt="{diagram_alt}"><figcaption><strong>{diagram_type.title()}.</strong> Concept visual only. Use the mission instructions for exact values, pins, and safety gates.</figcaption></figure>
 <section class="gate"><h2>Theory gate</h2><p>{gate}</p></section>
 <h2>Equipment</h2><ul>{equipment}</ul><h2>What you will learn</h2><ul>{learns}</ul>
 <h2>Course connections</h2><p><strong>TEJ:</strong> {curriculum}</p><p><strong>Grob:</strong> {grob}</p>
@@ -93,17 +97,25 @@ def validate(catalog: dict[str, Any], config: dict[str, Any]) -> tuple[dict[str,
     return missions, packs
 
 
-def build_pack(pack: dict[str, Any], mission_map: dict[str, dict[str, Any]]) -> tuple[bytes, dict[str, Any]]:
+def build_pack(pack: dict[str, Any], mission_map: dict[str, dict[str, Any]], visual_map: dict[str, dict[str, Any]]) -> tuple[bytes, dict[str, Any]]:
     missions = []
     for mission_id in pack["missions"]:
         mission = dict(mission_map[mission_id])
         mission.setdefault("theory_gate", DEFAULT_GATE)
         mission.setdefault("curriculum", [])
         mission.setdefault("grob_connections", [])
+        visual = visual_map.get(mission_id)
+        if not visual:
+            raise ValueError(f"{pack['id']}: missing mission visual {mission_id!r}")
+        mission["diagram"] = f"visuals/{mission_id}.svg"
+        mission["diagram_alt"] = visual["alt"]
+        mission["diagram_type"] = visual["type"]
         missions.append(mission)
     files: dict[str, bytes] = {"START-HERE.html": start_page(pack, missions), "tej-mission-manager.py": MANAGER.read_bytes()}
     for mission in missions:
         files[f"missions/{mission['id']}.html"] = mission_page(mission)
+        visual_path = SITE / visual_map[str(mission["id"])]["path"]
+        files[f"visuals/{mission['id']}.svg"] = visual_path.read_bytes()
         source_name = str(mission["href"]).split("#", 1)[0]
         source_path = SITE / source_name
         if source_path.is_file():
@@ -154,7 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     mission_map, packs = validate(read_yaml(CATALOG), read_yaml(PACKS))
-    built = [(*build_pack(pack, mission_map), pack) for pack in packs]
+    visual_map = json.loads(VISUAL_MANIFEST.read_text(encoding="utf-8"))["visuals"]
+    built = [(*build_pack(pack, mission_map, visual_map), pack) for pack in packs]
     entries = [entry for _, entry, _ in built]
     index_data = json.dumps({"schema_version": 1, "packs": entries}, indent=2, ensure_ascii=False) + "\n"
     table_data = render_table(entries)

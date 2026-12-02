@@ -79,11 +79,39 @@
     };
   }
 
-  function imageMarkup(project) {
-    if (!project.image) {
-      return `<div class="project-card-image project-card-image--pending"><span>Add the real build photograph when this mission is completed.</span></div>`;
+  function imageMarkup(project, context = "card") {
+    const visuals = [];
+    if (project.diagram) {
+      visuals.push({
+        src: project.diagram,
+        alt: project.diagram_alt || `${project.title} concept diagram`,
+        label: sentenceCase(project.diagram_type || "project diagram"),
+        caption: project.diagram_caption || "Concept diagram. Check the mission page for exact values and connections."
+      });
     }
-    return `<div class="project-card-image"><img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.image_alt || "Project visual")}" loading="lazy"></div>`;
+    if (project.image && project.image !== project.diagram) {
+      visuals.push({
+        src: project.image,
+        alt: project.image_alt || `${project.title} reference visual`,
+        label: "Reference visual",
+        caption: "Reference image supplied with the mission."
+      });
+    }
+    if (!visuals.length) {
+      return `<figure class="project-${context}-visuals project-visual-fallback" aria-label="Project workflow diagram">
+        <svg viewBox="0 0 640 260" role="img" aria-label="Plan, make, and test workflow for ${escapeHtml(project.title)}">
+          <rect width="640" height="260" fill="#f3f6f7"></rect>
+          <path d="M178 130h92m100 0h92" stroke="#315d73" stroke-width="8"></path>
+          <g fill="#fff" stroke="#315d73" stroke-width="5"><rect x="36" y="75" width="142" height="110" rx="12"></rect><rect x="270" y="75" width="100" height="110" rx="12"></rect><rect x="462" y="75" width="142" height="110" rx="12"></rect></g>
+          <g fill="#172632" font-family="system-ui" font-size="25" font-weight="800" text-anchor="middle"><text x="107" y="140">PLAN</text><text x="320" y="140">MAKE</text><text x="533" y="140">TEST</text></g>
+        </svg><figcaption><strong>Project workflow</strong><span>Plan, make, test, and keep evidence.</span></figcaption></figure>`;
+    }
+    const figures = visuals.map(visual => `<figure class="project-visual">
+      <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="lazy">
+      <figcaption><strong>${escapeHtml(visual.label)}</strong><span>${escapeHtml(visual.caption)}</span></figcaption>
+    </figure>`).join("");
+    const countClass = visuals.length > 1 ? " project-visuals--paired" : "";
+    return `<div class="project-${context}-visuals${countClass}">${figures}</div>`;
   }
 
   function projectCard(project) {
@@ -173,6 +201,7 @@
       <p class="project-board-kicker">${escapeHtml(project.role_label.toUpperCase())}</p>
       <h2>${escapeHtml(project.title)}</h2>
       <p class="project-route-code">Mission code <code>${escapeHtml(project.game_code)}</code></p>
+      ${imageMarkup(project, "route")}
       <p class="project-route-intro">Follow the preparation in order, complete the mission, then keep only the clearest evidence for your final portfolio.</p>
       <ol class="project-route-list">${items}<li class="project-route-destination"><span class="project-route-role">Mission</span><strong>${escapeHtml(project.title)}</strong><span>${escapeHtml(project.summary)}</span><a href="${escapeHtml(project.href)}">Open mission</a></li></ol>
       <section class="project-evidence-list"><h3>Evidence to collect while you work</h3><ul>${evidence}</ul></section>

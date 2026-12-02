@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Raspberry Pi Local Web Server network diagram</title>
+<desc id="desc">HTML file connects through Pi web server to Client browser. Local network only</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#315d73"/></marker>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".16"/></filter>
+</defs>
+<rect width="960" height="540" fill="#f4f7f8"/>
+<rect width="960" height="96" fill="#162d3a"/>
+<text x="56" y="64" text-anchor="start" font-size="34" font-weight="800" fill="#ffffff"><tspan x="56" dy="0">Raspberry Pi Local Web Server</tspan></text>
+<rect x="734" y="28" width="178" height="38" rx="19" fill="#f0b45c"/>
+<text x="823" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#172632">NETWORK DIAGRAM</text>
+
+<path d="M210 278 H415 M545 278 H750" stroke="#315d73" stroke-width="8"/>
+<path d="M480 343 V414" stroke="#315d73" stroke-width="6" stroke-dasharray="12 9" marker-end="url(#arrow)"/>
+<g filter="url(#shadow)"><rect x="78" y="193" width="210" height="170" rx="14" fill="#fff" stroke="#3d7c91" stroke-width="4"/><rect x="110" y="222" width="146" height="88" rx="8" fill="#dbeaf0" stroke="#315d73" stroke-width="3"/><rect x="145" y="326" width="76" height="8" fill="#315d73"/></g>
+<g filter="url(#shadow)"><rect x="390" y="215" width="180" height="126" rx="14" fill="#fff" stroke="#c47a22" stroke-width="4"/><g fill="#315d73"><rect x="410" y="250" width="17" height="12" rx="2"/><rect x="437" y="250" width="17" height="12" rx="2"/><rect x="464" y="250" width="17" height="12" rx="2"/><rect x="491" y="250" width="17" height="12" rx="2"/><rect x="518" y="250" width="17" height="12" rx="2"/><rect x="545" y="250" width="17" height="12" rx="2"/></g><circle cx="425" cy="303" r="6" fill="#3e9b65"/><circle cx="447" cy="303" r="6" fill="#3e9b65"/></g>
+<g filter="url(#shadow)"><rect x="672" y="193" width="210" height="170" rx="14" fill="#fff" stroke="#5f568b" stroke-width="4"/><rect x="704" y="222" width="146" height="88" rx="8" fill="#e5e0f1" stroke="#5f568b" stroke-width="3"/><rect x="739" y="326" width="76" height="8" fill="#5f568b"/></g>
+<text x="183" y="388" text-anchor="middle" font-size="21" font-weight="700" fill="#172632"><tspan x="183" dy="0">HTML file</tspan></text>
+<text x="480" y="374" text-anchor="middle" font-size="21" font-weight="700" fill="#172632"><tspan x="480" dy="0">Pi web server</tspan></text>
+<text x="777" y="388" text-anchor="middle" font-size="21" font-weight="700" fill="#172632"><tspan x="777" dy="0">Client browser</tspan></text>
+<text x="480" y="454" text-anchor="middle" font-size="19" font-weight="800" fill="#315d73">Local network only</text>
+<rect x="36" y="484" width="888" height="36" rx="4" fill="#e2e9ec"/>
+<text x="480" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#435762">Concept visual. Use the mission page for exact values, pins, and safety gates.</text>
+</svg>

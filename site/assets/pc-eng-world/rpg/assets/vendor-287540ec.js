@@ -62160,7 +62160,7 @@ class Gui2 {
       };
     }
     if ((_a = this.clientEngine.envs) == null ? void 0 : _a["VITE_REACT"]) {
-      COMPONENT_LIBRARIES.push(await __vitePreload(() => import("./React-a748e922.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.ReactGui));
+      COMPONENT_LIBRARIES.push(await __vitePreload(() => import("./React-3a34970c.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.ReactGui));
     }
     for (let componentClass of COMPONENT_LIBRARIES) {
       const el = document.createElement("div");
@@ -69789,8 +69789,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   ], 2);
 }
 const NotificationUi = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
-const vitePluginRequire_1796220853419_78752774 = "" + new URL("error_002-76810ec3.ogg", import.meta.url).href;
-const vitePluginRequire_1796220853419_35391989 = "" + new URL("confirmation_002-33b17a9a.ogg", import.meta.url).href;
+const vitePluginRequire_1796223004390_29924528 = "" + new URL("error_002-76810ec3.ogg", import.meta.url).href;
+const vitePluginRequire_1796223004390_65166407 = "" + new URL("confirmation_002-33b17a9a.ogg", import.meta.url).href;
 var __defProp$3 = Object.defineProperty;
 var __getOwnPropDesc$3 = Object.getOwnPropertyDescriptor;
 var __decorateClass$3 = (decorators, target, key, kind) => {
@@ -69806,8 +69806,8 @@ let GuiSounds = class {
 };
 GuiSounds = __decorateClass$3([Sound$1({
   sounds: {
-    alert: vitePluginRequire_1796220853419_35391989,
-    error: vitePluginRequire_1796220853419_78752774
+    alert: vitePluginRequire_1796223004390_65166407,
+    error: vitePluginRequire_1796223004390_29924528
   }
 })], GuiSounds);
 var __defProp$2 = Object.defineProperty;
@@ -70041,8 +70041,8 @@ else {
   window.joypad = {};
   a22("Your browser does not support the Gamepad API - https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API");
 }
-const vitePluginRequire_1796220853518_28498739 = "" + new URL("error_002-76810ec3.ogg", import.meta.url).href;
-const vitePluginRequire_1796220853518_63968105 = "" + new URL("confirmation_002-33b17a9a.ogg", import.meta.url).href;
+const vitePluginRequire_1796223004902_66933838 = "" + new URL("error_002-76810ec3.ogg", import.meta.url).href;
+const vitePluginRequire_1796223004902_6798903 = "" + new URL("confirmation_002-33b17a9a.ogg", import.meta.url).href;
 var __defProp$1 = Object.defineProperty;
 var __getOwnPropDesc$1 = Object.getOwnPropertyDescriptor;
 var __decorateClass$1 = (decorators, target, key, kind) => {
@@ -70058,8 +70058,8 @@ let GamePadSounds = class {
 };
 GamePadSounds = __decorateClass$1([Sound$1({
   sounds: {
-    connect: vitePluginRequire_1796220853518_63968105,
-    disconnect: vitePluginRequire_1796220853518_28498739
+    connect: vitePluginRequire_1796223004902_6798903,
+    disconnect: vitePluginRequire_1796223004902_66933838
   }
 })], GamePadSounds);
 const icon = "" + new URL("gamepad-e5a5597c.svg", import.meta.url).href;

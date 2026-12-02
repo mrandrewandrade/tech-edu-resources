@@ -18,6 +18,9 @@ interface MissionRecord extends RouteNode {
     pathway: string
     region: string
     group: string
+    diagram?: string
+    diagram_alt?: string
+    diagram_caption?: string
 }
 
 interface TransportDestination {
@@ -141,7 +144,10 @@ async function loadMissionData(): Promise<MissionData> {
         game_code: String(mission.game_code),
         pathway: 'tej',
         region: String(mission.region || 'signal-station'),
-        group: String(mission.group || 'Computer engineering')
+        group: String(mission.group || 'Computer engineering'),
+        diagram: mission.diagram ? siteHref(String(mission.diagram)) : '',
+        diagram_alt: String(mission.diagram_alt || ''),
+        diagram_caption: String(mission.diagram_caption || '')
     }))
     const missions = [...tasMissions, ...tejMissions]
     const nodes = new Map<string, RouteNode>()
@@ -181,6 +187,9 @@ function renderMissionMode(mission: MissionRecord | null, route: RouteNode[] = [
     const routePanel = document.querySelector<HTMLElement>('[data-mission-route]')
     const input = document.querySelector<HTMLInputElement>('[data-mission-code-input]')
     const transport = document.querySelector<HTMLButtonElement>('[data-transport-call]')
+    const visual = document.querySelector<HTMLElement>('[data-mission-visual]')
+    const visualImage = document.querySelector<HTMLImageElement>('[data-mission-visual-image]')
+    const visualCaption = document.querySelector<HTMLElement>('[data-mission-visual-caption]')
     if (mission) {
         if (mode) mode.textContent = 'DIRECTED MISSION'
         if (code) code.textContent = mission.game_code
@@ -190,6 +199,14 @@ function renderMissionMode(mission: MissionRecord | null, route: RouteNode[] = [
             link.textContent = `Open ${mission.title}`
         }
         if (routePanel) routePanel.hidden = false
+        if (visual && visualImage && mission.diagram) {
+            visual.hidden = false
+            visualImage.src = mission.diagram
+            visualImage.alt = mission.diagram_alt || `${mission.title} concept diagram`
+            if (visualCaption) visualCaption.textContent = mission.diagram_caption || 'Concept diagram. Check the mission page for exact values and connections.'
+        } else if (visual) {
+            visual.hidden = true
+        }
         if (input) input.value = mission.game_code
         if (transport) {
             const destination = transportDestination(mission)
@@ -207,6 +224,7 @@ function renderMissionMode(mission: MissionRecord | null, route: RouteNode[] = [
         link.textContent = 'Browse the Mission Gallery'
     }
     if (routePanel) routePanel.hidden = true
+    if (visual) visual.hidden = true
     if (transport) transport.hidden = true
 }
 

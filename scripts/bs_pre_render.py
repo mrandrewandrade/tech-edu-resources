@@ -22,6 +22,13 @@ def main() -> int:
             str(REPO_ROOT / "scripts" / "build_equipment_catalogue.py"),
         ]
     )
+    print("Generating a concept schematic or system render for every mission.")
+    run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_mission_visuals.py"),
+        ]
+    )
     print("Generating the shared mission catalogue for the website and game.")
     run(
         [
