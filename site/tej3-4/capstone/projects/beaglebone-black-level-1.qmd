@@ -1,0 +1,145 @@
+---
+title: "BeagleBone Black Level 1: Linux and an Onboard LED"
+description: "Use Linux commands, run one supplied Python program, change its timing, and control an onboard LED without external wiring."
+pathway: "Side Quest"
+level: 1
+categories: [side quest, Level 1, BeagleBone Black, Linux, Python, onboard LED]
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson"
+toc: true
+execute: {enabled: false}
+---
+
+The class has **two BeagleBone Black boards**. This is an optional Level 1 side
+quest. It uses Linux and one onboard LED. There is no breadboard and no external
+wiring.
+
+::: {.callout-tip title="Level 1 success"}
+Run the supplied program, make the onboard `USR0` LED blink at two different
+speeds, and shut the board down correctly.
+:::
+
+![The Level 1 path moves from a numbered BeagleBone Black kit to Linux commands, a supplied Python program, and the onboard USR0 LED.](../../../assets/tej-capstone/side-quests/beaglebone-level1.svg){fig-alt="Four large boxes show the numbered kit, Linux terminal, Python program, and onboard USR0 LED." width="100%"}
+
+## What you need
+
+1. one numbered BeagleBone Black container;
+2. its assigned microSD card and power supply;
+3. a monitor, keyboard, and mouse;
+4. the class BeagleBone USB kit.
+
+You do not need a serial number. Keep the board, microSD card, power supply, and
+cables in the same numbered container.
+
+::: {.callout-danger title="Keep the BeagleBone offline"}
+Do not connect Wi-Fi, Ethernet, a phone hotspot, or Internet sharing. Do not run
+`apt`, `pip`, `curl`, `wget`, or `git clone` on the board.
+:::
+
+## Theory gate: submit before hardware sign-out
+
+::: {.callout-important title="Hardware release steps"}
+1. Complete the theory gate.
+2. Submit it in Google Classroom.
+3. Read the feedback and correct anything marked incomplete.
+4. Receive the numbered hardware container after the gate passes.
+:::
+
+Complete these questions and submit them to the assigned Google Classroom
+post:
+
+1. Write what each command does: `pwd`, `ls`, `python3 --version`, and
+   `ls /sys/class/leds`.
+2. Draw this path: **microSD card → Linux → Python program → onboard USR0
+   LED**.
+3. Predict which will blink more slowly: `--interval 1.0` or
+   `--interval 0.15`.
+4. Explain why the mission uses an onboard LED before external GPIO wiring.
+5. List two actions that are not allowed: connecting Internet, using `sudo` to
+   bypass an error, removing power without shutdown, or mixing numbered kit
+   parts.
+
+The teacher returns feedback in Google Classroom. Correct the submission if
+needed. A numbered BeagleBone Black kit is issued after the theory gate passes.
+
+## Part 1: start Linux
+
+1. Connect the assigned monitor, keyboard, mouse, microSD card, and approved
+   power supply.
+2. Start the BeagleBone Black and wait for Linux to finish loading.
+3. Open Terminal.
+4. Run each command separately:
+
+```sh
+pwd
+ls
+python3 --version
+ls /sys/class/leds
+```
+
+The last command should show the Linux device names for the onboard LEDs. The
+names may be longer than `USR0`. That is normal.
+
+## Part 2: copy and check the class kit
+
+Follow the [offline USB instructions](../platform/offline-usb-kit.qmd). Copy the
+complete kit to your Home folder and run its verification program before
+continuing.
+
+Then open the Python folder:
+
+```sh
+cd ~/TEJ-BeagleBone-Offline-Student-Kit/python
+ls
+```
+
+You should see `level1_onboard_led.py`.
+
+## Part 3: blink the onboard LED
+
+Run the supplied program:
+
+```sh
+python3 level1_onboard_led.py
+```
+
+The program finds the onboard LED whose Linux name ends in `usr0`, blinks it
+five times, and restores its previous Linux setting.
+
+Run it again with a slower interval:
+
+```sh
+python3 level1_onboard_led.py --interval 1.0
+```
+
+Now try one other positive interval, such as `0.15` or `0.40`.
+
+::: {.callout-note title="If it does not run"}
+Copy the complete error. Do not add `sudo` and do not install anything. Check
+that you are in the kit's `python` folder, then show the error to the teacher.
+:::
+
+## Part 4: show that it worked
+
+Submit:
+
+1. one terminal screenshot showing `python3 --version` and the LED device list;
+2. one photograph of the powered BeagleBone Black while `USR0` is on;
+3. the two commands that produced different blink speeds;
+4. one Git commit containing the evidence on your course website.
+
+No separate written reflection is required.
+
+## Finish
+
+1. Close any open files.
+2. Shut Linux down normally.
+3. Wait until shutdown is complete before removing power.
+4. Return every part to the numbered container.
+
+## Official references
+
+- [BeagleBone Black connection and shutdown guide](https://docs.beagleboard.org/boards/beaglebone/black/ch03.html)
+- [BeagleBoard Cookbook: onboard LEDs](https://docs.beagleboard.org/books/beaglebone-cookbook/03displays/displays.html#toggling-an-onboard-led)
+
+[Return to the Mission Bank](../mission-bank.qmd)

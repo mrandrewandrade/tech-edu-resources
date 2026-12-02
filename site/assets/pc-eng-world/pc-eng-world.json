@@ -112,7 +112,7 @@
           }
         ],
         "mission_id": "region-foundry",
-        "note_count": 12
+        "note_count": 13
       },
       {
         "id": "signal-station",
@@ -136,7 +136,7 @@
           }
         ],
         "mission_id": "region-signal-station",
-        "note_count": 138
+        "note_count": 140
       },
       {
         "id": "field-archive",
@@ -155,7 +155,7 @@
           }
         ],
         "mission_id": "region-field-archive",
-        "note_count": 4
+        "note_count": 8
       }
     ]
   },
@@ -1241,71 +1241,80 @@
       "brief": {},
       "steps": [
         {
-          "id": "lesson-design-fabrication-04-3d-printing-logo-stamp-mission-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "id": "lesson-design-fabrication-04-3d-printing-01-additive-cad-qmd",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "Mission 2: Logo Stamp",
-          "description": "Convert an original logo into a mirrored 38 mm relief stamp and test its impression.",
+          "title": "Mission 1: Basic Keychain + CAD Foundations",
+          "description": "Learn the workplane, primitives, alignment, grouping, a through-hole and export before beginning the stamp project.",
+          "href": "../design-fabrication/04-3d-printing/01-additive-cad.html",
+          "source": "design-fabrication/04-3d-printing/01-additive-cad.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-logo-stamp-mission-qmd",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
+          "classroom": "World note",
+          "title": "Mission 2: AA Stamp → Your Stamp",
+          "description": "Build and test the supplied AA arrow stamp, then repeat the workflow with an original logo.",
           "href": "../design-fabrication/04-3d-printing/logo-stamp-mission.html",
           "source": "design-fabrication/04-3d-printing/logo-stamp-mission.qmd"
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-tinkercad-logo-stamp-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "Tinkercad Logo Stamp",
-          "description": "Import, mirror, align, group, export, and test the stamp in Tinkercad.",
+          "title": "Tinkercad Stamp Pathway",
+          "description": "Build the AA arrow first, then import, mirror, align, group, export, and test an original stamp.",
           "href": "../design-fabrication/04-3d-printing/tinkercad-logo-stamp.html",
           "source": "design-fabrication/04-3d-printing/tinkercad-logo-stamp.qmd"
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-onshape-logo-stamp-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "Onshape Logo Stamp",
-          "description": "Rebuild the stamp with variables, constrained sketches, and named features.",
+          "title": "Onshape Stamp Pathway",
+          "description": "Build the same required AA-to-original sequence with variables, constrained sketches, and named features.",
           "href": "../design-fabrication/04-3d-printing/onshape-logo-stamp.html",
           "source": "design-fabrication/04-3d-printing/onshape-logo-stamp.qmd"
         },
         {
-          "id": "lesson-design-fabrication-04-3d-printing-tinkercad-faux-enamel-logo-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "id": "lesson-design-fabrication-04-3d-printing-blender-stamp-handle-qmd",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "Mission 3: Tinkercad Faux-Enamel Brooch",
-          "description": "Turn the logo into enclosed colour cavities for a printed brooch or earring.",
+          "title": "Bonus: Blender Custom Stamp Handle",
+          "description": "After both required stamps pass, preserve the tested stamp face and add an ergonomic or sculptural mesh handle.",
+          "href": "../design-fabrication/04-3d-printing/blender-stamp-handle.html",
+          "source": "design-fabrication/04-3d-printing/blender-stamp-handle.qmd"
+        },
+        {
+          "id": "lesson-design-fabrication-04-3d-printing-tinkercad-faux-enamel-logo-qmd",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
+          "classroom": "World note",
+          "title": "Bonus: Tinkercad Faux-Enamel Badge",
+          "description": "Optionally reuse the successful original stamp logo as enclosed colour cavities.",
           "href": "../design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.html",
           "source": "design-fabrication/04-3d-printing/tinkercad-faux-enamel-logo.qmd"
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-faux-enamel-pin-jewellery-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "Onshape Faux-Enamel Jewellery",
-          "description": "Develop the fillable jewellery design as an editable parametric Onshape model.",
+          "title": "Bonus: Onshape Faux-Enamel Jewellery",
+          "description": "Optionally develop the fillable jewellery design as an editable parametric Onshape model.",
           "href": "../design-fabrication/04-3d-printing/faux-enamel-pin-jewellery.html",
           "source": "design-fabrication/04-3d-printing/faux-enamel-pin-jewellery.qmd"
         },
         {
-          "id": "lesson-design-fabrication-04-3d-printing-01-additive-cad-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
-          "classroom": "World note",
-          "title": "3D Modelling Foundations | Onshape CAD vs Blender Mesh",
-          "description": "Choose parametric solid CAD for dimension-driven fabrication, understand artistic mesh modelling, and move editable source through STEP, STL/3MF, slicer and printer.",
-          "href": "../design-fabrication/04-3d-printing/01-additive-cad.html",
-          "source": "design-fabrication/04-3d-printing/01-additive-cad.qmd"
-        },
-        {
           "id": "lesson-design-fabrication-04-3d-printing-02-slicing-orientation-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "3D Printing Slicing | Layer Height, Walls, Infill, Orientation & Supports",
-          "description": "Connect slicer settings and print orientation to toolpaths, time, strength, surface quality, support material and risk.",
+          "title": "STL to 3D Print | Bambu Studio Step-by-Step Guide",
+          "description": "Turn a finished STL into a checked, teacher-approved 3D print by selecting the correct machine setup, orienting the model, slicing, inspecting every layer and exporting the correct print file.",
           "href": "../design-fabrication/04-3d-printing/02-slicing-orientation.html",
           "source": "design-fabrication/04-3d-printing/02-slicing-orientation.qmd"
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-03-tolerances-functional-parts-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
           "title": "3D Printing Tolerances | Fits, Holes, Fasteners and Functional Parts",
           "description": "Test printed clearance, holes, press fits, fasteners and assemblies before designing brackets, adapters, repair parts and tool holders.",
@@ -1314,7 +1323,7 @@
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-04-design-challenge-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
           "title": "3D Printing Design Challenge | Prototype a Functional Part",
           "description": "Identify a measured need and design, slice, print, test and revise a functional bracket, adapter, repair part, organizer or assembly component.",
@@ -1323,16 +1332,16 @@
         },
         {
           "id": "lesson-design-fabrication-04-3d-printing-index-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
-          "title": "3D Modelling + 3D Printing | Tinkercad, Onshape, Stamps & Faux-Enamel Jewellery",
-          "description": "A progressive 3D-modelling sequence from a basic keychain to a mirrored logo stamp and fillable faux-enamel jewellery, with Tinkercad and parametric Onshape pathways.",
+          "title": "3D Modelling + 3D Printing | AA Stamp → Original Stamp",
+          "description": "A progressive 3D-modelling sequence from the keychain to a guided AA arrow stamp and an original stamp, with optional PCSS and faux-enamel bonuses afterward.",
           "href": "../design-fabrication/04-3d-printing/index.html",
           "source": "design-fabrication/04-3d-printing/index.qmd"
         },
         {
           "id": "lesson-design-fabrication-advanced-making-stamp-faux-enamel-jewellery-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
           "title": "Stamp or Faux-Enamel Jewellery",
           "description": "Optional advanced 3D-printing project links.",
@@ -1341,7 +1350,7 @@
         },
         {
           "id": "lesson-design-fabrication-cad-parametric-modeling-index-qmd",
-          "phase": "Advanced Making: Stamp or Faux-Enamel Jewellery",
+          "phase": "Keychain, Stamps, Then Optional Extensions",
           "classroom": "World note",
           "title": "Making the Phone Holder",
           "description": "Choose a design, make the CAD, learn the tools, and build the phone holder.",
@@ -1770,6 +1779,24 @@
           "description": "Open the prepared Quarto starter, choose the core profile, edit the home page, and render a working local site.",
           "href": "../tej3-4/capstone/projects/quarto-course-site.html",
           "source": "tej3-4/capstone/projects/quarto-course-site.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-beginner-breadboard-pi-led-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Beginner Breadboard and Raspberry Pi LED",
+          "description": "Map a breadboard, calculate LED current, power one protected LED from the Pi's fixed 3.3 V rail, and verify the circuit with a meter.",
+          "href": "../tej3-4/capstone/projects/beginner-breadboard-pi-led.html",
+          "source": "tej3-4/capstone/projects/beginner-breadboard-pi-led.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-platform-offline-usb-kit-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "BeagleBone Offline USB Start",
+          "description": "Copy and verify the approved USB kit, run the platform without Internet, and preserve local evidence.",
+          "href": "../tej3-4/capstone/platform/offline-usb-kit.html",
+          "source": "tej3-4/capstone/platform/offline-usb-kit.qmd"
         },
         {
           "id": "lesson-tej3-4-capstone-platform-index-qmd",
@@ -2654,6 +2681,42 @@
           "source": "tej3-4/portfolio/index.qmd"
         },
         {
+          "id": "lesson-tej3-4-capstone-equipment-catalogue-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "World note",
+          "title": "Classroom Equipment Catalogue",
+          "description": "See what computer-engineering equipment is available, what still needs to be counted or tested, and which projects use each item.",
+          "href": "../tej3-4/capstone/equipment-catalogue.html",
+          "source": "tej3-4/capstone/equipment-catalogue.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-basys3-level-1-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "World note",
+          "title": "Digilent Basys 3 Level 1: One Switch, One LED",
+          "description": "Use a tiny Verilog design and two supplied constraints to make SW0 control LED0 on the Basys 3 FPGA board.",
+          "href": "../tej3-4/capstone/projects/basys3-level-1.html",
+          "source": "tej3-4/capstone/projects/basys3-level-1.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-beaglebone-black-level-1-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "World note",
+          "title": "BeagleBone Black Level 1: Linux and an Onboard LED",
+          "description": "Use Linux commands, run one supplied Python program, change its timing, and control an onboard LED without external wiring.",
+          "href": "../tej3-4/capstone/projects/beaglebone-black-level-1.html",
+          "source": "tej3-4/capstone/projects/beaglebone-black-level-1.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-projects-xbee-series2-level-1-qmd",
+          "phase": "Project Portfolio",
+          "classroom": "World note",
+          "title": "XBee Series 2 Level 1: Find the Serial Port",
+          "description": "Identify the Digi XBee Series 2 and SparkFun XBee Explorer Dongle, then prove that the computer detects the USB serial interface.",
+          "href": "../tej3-4/capstone/projects/xbee-series2-level-1.html",
+          "source": "tej3-4/capstone/projects/xbee-series2-level-1.qmd"
+        },
+        {
           "id": "lesson-tej3-4-curriculum-index-qmd",
           "phase": "Project Portfolio",
           "classroom": "World note",
@@ -3016,7 +3079,7 @@
     }
   },
   "stats": {
-    "unique_notes": 260,
+    "unique_notes": 267,
     "regions": 6
   }
 }

@@ -1,0 +1,87 @@
+---
+title: "Classroom Equipment Catalogue"
+description: "See what computer-engineering equipment is available, what still needs to be counted or tested, and which projects use each item."
+categories: [TEJ, equipment, Raspberry Pi, BeagleBone, circuits, projects]
+sidebar: tej
+body-classes: "bs-learn-article equipment-catalogue-page"
+toc: true
+execute: {enabled: false}
+format:
+  html:
+    css: ../../assets/equipment-catalogue.css
+---
+
+Use this page to see what the class has and which projects each item supports. Quantities are intentionally marked as approximate until every kit and salvaged part has been counted and tested.
+
+**Start here:** [choose a project in Mission Control](index.qmd), then use this catalogue to check whether its equipment is available.
+
+::: {.callout-important title="A listed part is not automatic permission to power it"}
+Unknown, salvaged, high-current, and 12 V parts stay unpowered until the teacher approves the exact part, rating, driver, protection, and supply.
+:::
+
+## What the status labels mean
+
+:::: {.equipment-legend}
+::: {}
+<span class="equipment-status available">Available</span>
+
+The class has this equipment. Students can request it for an approved project.
+:::
+::: {}
+<span class="equipment-status teacher-check">Teacher check</span>
+
+The exact part, circuit, or connection must be checked before power.
+:::
+::: {}
+<span class="equipment-status shared-station">Shared station</span>
+
+Use a teacher-prepared station rather than building the power system independently.
+:::
+::: {}
+<span class="equipment-status count-test">Count or test underway</span>
+
+The equipment is present, but its quantity or working condition is not confirmed yet.
+:::
+::::
+
+## Raspberry Pi 4 starter pin card
+
+:::: {.pi-pin-card}
+::: {}
+For the beginner LED and button projects, students need only these four Raspberry Pi 4 header pins:
+
+| Physical pin | Name | Beginner use |
+|:--:|:--|:--|
+| 1 | 3V3 | Fixed 3.3 V supply for the first resistor and LED circuit |
+| 6 | GND | Ground return |
+| 11 | GPIO17 | First programmable 3.3 V output |
+| 13 | GPIO27 | Button input in the GPIO extension |
+
+Run `pinout` in the Raspberry Pi terminal to see the complete header map and confirm the board orientation.
+:::
+::: {}
+![The beginner Raspberry Pi circuit uses physical pin 1 for 3.3 volts and physical pin 6 for ground.](projects/diagrams/pi-breadboard-led.svg){fig-alt="A clean wiring diagram showing Raspberry Pi physical pin 1 supplying 3.3 volts through a 330 ohm resistor and red LED to ground at physical pin 6." width="100%"}
+:::
+::::
+
+::: {.callout-warning title="Do not mix controller pinouts"}
+The pin numbers above are for the Raspberry Pi 4. They do not apply to a BeagleBone or Arduino. Open the correct project page before connecting anything.
+:::
+
+{{< include ../../includes/generated/equipment-catalogue.md >}}
+
+## How to request equipment
+
+1. Choose an approved project and its minimum version.
+2. List only the equipment needed for that version.
+3. Record the computer, microSD card, container, meter, and special parts you receive.
+4. Keep the complete kit in its numbered container between periods.
+5. Return every part, cable, and peripheral in the condition it was issued.
+
+The public catalogue does not show serial numbers, device IDs, storage locations, or student sign-out records.
+
+## Help complete the inventory
+
+Students may help count and test equipment as a mission support job. Record the item label, quantity, visible condition, and test result. Do not guess a voltage, current, polarity, or pinout. Unknown parts remain in **Count or test underway** until they have been verified.
+
+If a count or status on this page is wrong, show the teacher the exact row and the evidence that should replace it.

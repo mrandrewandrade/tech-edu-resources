@@ -1,0 +1,128 @@
+---
+title: "XBee Series 2 Level 1: Find the Serial Port"
+description: "Identify the Digi XBee Series 2 and SparkFun XBee Explorer Dongle, then prove that the computer detects the USB serial interface."
+pathway: "Side Quest"
+level: 1
+categories: [side quest, Level 1, Digi XBee Series 2, SparkFun XBee Explorer, Zigbee, serial]
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson"
+toc: true
+execute: {enabled: false}
+---
+
+This optional Level 1 side quest uses a matched pair:
+
+1. **blue module:** Digi XBee Series 2, `XB24-Z7PIT-004`;
+2. **red board:** SparkFun XBee Explorer Dongle.
+
+The Explorer connects the XBee's serial interface to a computer through USB.
+Level 1 does not create a Zigbee network and does not change radio firmware.
+
+::: {.callout-tip title="Level 1 success"}
+Identify both parts, install the XBee in the Explorer with the correct
+orientation, and show which serial port appears when the dongle is connected.
+:::
+
+![The Level 1 path connects a computer USB port to the red SparkFun XBee Explorer Dongle, then to the blue Digi XBee Series 2 module. Radio networking is saved for a later level.](../../../assets/tej-capstone/side-quests/xbee-level1.svg){fig-alt="A computer connects by USB to a red XBee Explorer Dongle, which connects by serial to a blue XBee Series 2 module. A final box says no radio network yet." width="100%"}
+
+## Theory gate: submit before hardware sign-out
+
+::: {.callout-important title="Hardware release steps"}
+1. Complete the theory gate.
+2. Submit it in Google Classroom.
+3. Read the feedback and correct anything marked incomplete.
+4. Receive the matched XBee and Explorer pair after the gate passes.
+:::
+
+Complete these questions and submit them to the assigned Google Classroom
+post:
+
+1. Record the two exact product names and the XBee part number.
+2. Draw and label this path: **computer USB → Explorer USB-to-serial converter
+   → XBee serial interface**.
+3. Explain the difference between **USB serial** and **Zigbee wireless** in one
+   or two sentences.
+4. Predict what should appear in the operating system after the Explorer is
+   connected.
+5. Explain why the XBee must be inserted while the Explorer is unplugged.
+6. State what you will not do in Level 1: create a radio network, update
+   firmware, or write new radio settings.
+
+The teacher returns feedback in Google Classroom. Correct the submission if
+needed. The hardware pair is issued after the theory gate passes.
+
+## What you need after passing
+
+1. Digi XBee Series 2 `XB24-Z7PIT-004`;
+2. SparkFun XBee Explorer Dongle;
+3. a computer with an available USB port;
+4. optional: Digi XCTU already installed.
+
+## Part 1: inspect while unplugged
+
+1. Confirm that the XBee label matches `XB24-Z7PIT-004`.
+2. Find the Explorer's USB plug, XBee socket, reset button, and indicator LEDs.
+3. Compare the XBee's angled end and pin-1 marking with the matching outline or
+   marking on the Explorer.
+4. Show the orientation to the teacher before connecting USB.
+
+Do not force the module into the socket. Remove or insert it only while the
+Explorer is unplugged.
+
+## Part 2: find the new serial port
+
+First record the serial ports with the dongle unplugged.
+
+On Windows PowerShell:
+
+```powershell
+[System.IO.Ports.SerialPort]::GetPortNames()
+```
+
+On Linux:
+
+```sh
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+```
+
+Then:
+
+1. connect the Explorer to USB;
+2. wait for the operating system to detect it;
+3. run the same command again;
+4. record the new `COM` or `/dev/tty...` name;
+5. photograph the correctly assembled pair with its power indicator on.
+
+## Optional read-only XCTU check
+
+If Digi XCTU is already installed, add the detected serial port and ask XCTU to
+discover the module. Record the product family, firmware version, and serial
+settings that XCTU reports.
+
+Do not update firmware, write configuration, create a Zigbee network, or change
+radio settings in Level 1.
+
+## Submit
+
+1. the serial-port list before connection;
+2. the serial-port list after connection, with the new port identified;
+3. one clear photograph of the XBee installed in the Explorer;
+4. the optional XCTU identification screenshot, if available;
+5. one Git commit containing the evidence on your course website.
+
+No separate written reflection is required.
+
+## Finish
+
+1. Close any program using the serial port.
+2. Eject or stop the device if the operating system requires it.
+3. Unplug the Explorer by holding the USB body.
+4. Return the XBee and Explorer together in their container.
+
+## References
+
+- [Digi XBee Series 2 product information](https://www.digikey.com/en/products/detail/digi/XB24-Z7PIT-004/3482624)
+- [SparkFun XBee Explorer Dongle](https://www.sparkfun.com/sparkfun-xbee-explorer-dongle.html)
+- [SparkFun: Exploring XBees and XCTU](https://learn.sparkfun.com/tutorials/exploring-xbees-and-xctu)
+
+[Return to the Mission Bank](../mission-bank.qmd)

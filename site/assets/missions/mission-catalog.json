@@ -53,6 +53,24 @@
       "label": "Optional online",
       "css_class": "shared",
       "teacher_gate": true
+    },
+    "theory_first": {
+      "label": "Theory first",
+      "css_class": "check",
+      "teacher_gate": true
+    },
+    "teacher_check": {
+      "label": "Teacher check",
+      "css_class": "check",
+      "teacher_gate": true
+    }
+  },
+  "regions": {
+    "field-archive": {
+      "label": "Field Archive"
+    },
+    "signal-station": {
+      "label": "Signal Station"
     }
   },
   "mission_pattern": {
@@ -328,10 +346,179 @@
       "teacher_gate": false
     },
     {
+      "id": "beaglebone-offline-usb",
+      "order": 6,
+      "title": "BeagleBone Black Level 1: Linux and Onboard LED",
+      "href": "../tej3-4/capstone/projects/beaglebone-black-level-1.html",
+      "region": "signal-station",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 1,
+      "stats": {
+        "circuits": 0,
+        "coding": 3,
+        "measurement": 0,
+        "building": 1,
+        "troubleshooting": 3
+      },
+      "summary": "Use Linux commands, run one supplied Python program, change its timing, and control an onboard LED without external wiring.",
+      "equipment": [
+        "BeagleBone Black",
+        "approved image",
+        "numbered USB key",
+        "monitor",
+        "keyboard",
+        "mouse"
+      ],
+      "prerequisites": [
+        "offline-linux-workstation"
+      ],
+      "learns": [
+        "Linux terminal",
+        "Python command options",
+        "onboard LED",
+        "offline workflow",
+        "safe shutdown"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/beaglebone-black-level-1.qmd",
+      "game_code": "TEJ-06",
+      "mission_role": "side_quest",
+      "image": "",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
+      "id": "basys3-switch-led",
+      "order": 7,
+      "title": "Digilent Basys 3 Level 1: One Switch, One LED",
+      "href": "../tej3-4/capstone/projects/basys3-level-1.html",
+      "region": "signal-station",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 1,
+      "stats": {
+        "circuits": 2,
+        "coding": 2,
+        "measurement": 1,
+        "building": 1,
+        "troubleshooting": 3
+      },
+      "summary": "Use a tiny Verilog design and two supplied constraints to make SW0 control LED0 on the Basys 3 FPGA board.",
+      "equipment": [
+        "Digilent Basys 3",
+        "Micro-USB data cable",
+        "computer with AMD Vivado",
+        "supplied starter ZIP"
+      ],
+      "prerequisites": [],
+      "learns": [
+        "FPGA",
+        "Verilog",
+        "constraints",
+        "bitstream",
+        "hardware test table"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/basys3-level-1.qmd",
+      "game_code": "TEJ-07",
+      "mission_role": "side_quest",
+      "image": "",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
+      "id": "xbee-series2-serial",
+      "order": 8,
+      "title": "XBee Series 2 Level 1: Find the Serial Port",
+      "href": "../tej3-4/capstone/projects/xbee-series2-level-1.html",
+      "region": "signal-station",
+      "group": "Hardware side quests",
+      "pathway": "side quest",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 1,
+      "stats": {
+        "circuits": 1,
+        "coding": 1,
+        "measurement": 1,
+        "building": 2,
+        "troubleshooting": 3
+      },
+      "summary": "Identify the XBee and Explorer, assemble them correctly, and prove that the USB serial interface appears on the computer.",
+      "equipment": [
+        "Digi XBee Series 2 XB24-Z7PIT-004",
+        "SparkFun XBee Explorer Dongle",
+        "computer with USB"
+      ],
+      "prerequisites": [],
+      "learns": [
+        "USB serial",
+        "Zigbee",
+        "part identification",
+        "device detection",
+        "safe orientation"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/xbee-series2-level-1.qmd",
+      "game_code": "TEJ-08",
+      "mission_role": "side_quest",
+      "image": "",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
+      "id": "beginner-breadboard-pi-led",
+      "order": 9,
+      "title": "Breadboard and Raspberry Pi LED",
+      "href": "../tej3-4/capstone/projects/beginner-breadboard-pi-led.html",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "level": 1,
+      "readiness": "theory_first",
+      "effort": 2,
+      "stats": {
+        "circuits": 4,
+        "coding": 1,
+        "measurement": 4,
+        "building": 3,
+        "troubleshooting": 3
+      },
+      "summary": "Map a breadboard, calculate a safe LED current, power it from the Pi's fixed 3.3 V rail, and verify it with a meter.",
+      "equipment": [
+        "Raspberry Pi 4",
+        "breadboard",
+        "red LED",
+        "330 ohm resistor",
+        "jumpers",
+        "multimeter"
+      ],
+      "prerequisites": [],
+      "learns": [
+        "breadboard connections",
+        "continuity",
+        "LED polarity",
+        "current limiting",
+        "voltage measurement",
+        "safe shutdown"
+      ],
+      "pilot": true,
+      "source": "tej3-4/capstone/projects/beginner-breadboard-pi-led.qmd",
+      "game_code": "TEJ-09",
+      "mission_role": "terminal_project",
+      "image": "",
+      "readiness_label": "Theory first",
+      "teacher_gate": true
+    },
+    {
       "id": "breadboard-map",
       "order": 10,
       "title": "Breadboard Map",
-      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
+      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -367,7 +554,7 @@
       "id": "resistor-detective",
       "order": 11,
       "title": "Resistor Detective",
-      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
+      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -404,7 +591,7 @@
       "id": "led-resistor-designer",
       "order": 12,
       "title": "LED Resistor Designer",
-      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
+      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -446,7 +633,7 @@
       "id": "capacitor-timer",
       "order": 13,
       "title": "Capacitor Timer",
-      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
+      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -488,7 +675,7 @@
       "id": "meter-troubleshooter",
       "order": 14,
       "title": "Meter Troubleshooter",
-      "href": "../tej3-4/capstone/mission-bank.html#circuit-foundations",
+      "href": "../tej3-4/capstone/mission-bank.html#foundation-missions",
       "region": "signal-station",
       "group": "Circuit foundations",
       "readiness": "ready",
@@ -947,7 +1134,7 @@
       "id": "servo-stepper-positioner",
       "order": 42,
       "title": "Servo or Stepper Positioner",
-      "href": "../tej3-4/capstone/mission-bank.html#motion-and-machines",
+      "href": "../tej3-4/capstone/mission-bank.html#motion-missions",
       "region": "signal-station",
       "group": "Motion and machines",
       "readiness": "part_check",

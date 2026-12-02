@@ -8,12 +8,14 @@ toc: true
 execute: {enabled: false}
 ---
 
-GPIO work is released in small gates. Passing a software test does not approve
-wiring, and a physically correct-looking header does not prove its pin mapping.
+The class uses two BeagleBone Black boards. Students do not need a serial
+number. Work through the steps in order because passing a software test does
+not approve wiring, and a physically correct-looking header does not prove its
+pin mapping.
 
-![Five GPIO gates: onboard LED, verified line, resistor-limited external LED, defined button input, and an approved driver stage.](diagrams/gpio-gates.svg){fig-alt="Five large numbered boxes joined by straight arrows, with teacher approval required at every arrow." width="100%"}
+![Five GPIO steps: onboard LED, verified line, resistor-limited external LED, defined button input, and an approved driver stage.](diagrams/gpio-gates.svg){fig-alt="Five large numbered boxes joined by straight arrows, moving from an onboard LED to an external driver." width="100%"}
 
-## Gate 1: inspect an onboard LED
+## Step 1: inspect an onboard LED
 
 Linux exposes available LED devices through `/sys/class/leds`. List what the
 current board actually reports:
@@ -32,11 +34,11 @@ The script records the original trigger and brightness, blinks briefly, and
 attempts to restore the original state. Stop if permission is denied; do not add
 `sudo` by habit.
 
-## Gate 2: verify one proposed header line
+## Step 2: verify one proposed header line
 
 With no external circuit connected, the teacher records:
 
-- exact board model and revision;
+- BeagleBone Black and the printed board revision, if it is readable;
 - current Linux image and kernel;
 - header name and physical pin number;
 - voltage domain and pinmux function;
@@ -49,7 +51,7 @@ With no external circuit connected, the teacher records:
 shows the inspection method, but its example output is not permission to reuse
 that example pin.
 
-## Gate 3: one resistor-limited LED
+## Step 3: one resistor-limited LED
 
 Use the board's documented logic supply, a teacher-approved GPIO, an LED, and a
 series resistor. For a first estimate with a 3.3 V output, 2.0 V red LED model,
@@ -72,7 +74,7 @@ in the official BeagleBoard Cookbook's
 Unlike that worked example, it deliberately omits a header-pin number. The
 teacher supplies the verified pin and resistor value for the actual board.
 
-## Gate 4: one biased button
+## Step 4: one biased button
 
 A common protected pattern uses an external pull-up from the selected GPIO input
 to the board's documented 3.3 V rail and a normally open button from the input
@@ -89,7 +91,7 @@ This original diagram adapts the passive-switch idea in the official
 while making the pull resistor and active-low behaviour explicit. It is a
 generic pattern, not a verified header mapping.
 
-## Gate 5: configure, do not hard-code
+## Step 5: configure, do not hard-code
 
 Copy `gpio-config.example.json`. Replace its placeholders only from the approved
 header worksheet. The current adapter uses the documented libgpiod 2.x

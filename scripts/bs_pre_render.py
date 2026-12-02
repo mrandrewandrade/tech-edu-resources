@@ -15,6 +15,13 @@ def run(command: list[str]) -> None:
 
 
 def main() -> int:
+    print("Generating the student equipment catalogue.")
+    run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_equipment_catalogue.py"),
+        ]
+    )
     print("Generating the shared mission catalogue for the website and game.")
     run(
         [

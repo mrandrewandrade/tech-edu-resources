@@ -80,11 +80,15 @@ class LearningGraphTests(unittest.TestCase):
     def test_graph_contains_every_course_note(self):
         lessons = [node for node in self.graph["nodes"] if node["kind"] == "lesson"]
         tracks = [node for node in self.graph["nodes"] if node["kind"] == "track"]
-        course_notes = list((ROOT / "site" / "design-fabrication").rglob("*.qmd"))
-        course_notes += list((ROOT / "site" / "tej3-4").rglob("*.qmd"))
+        course_notes = [
+            path
+            for root in ("design-fabrication", "tej3-4")
+            for path in (ROOT / "site" / root).rglob("*.qmd")
+            if not path.name.startswith("_")
+        ]
         self.assertEqual(len(lessons), len(course_notes))
         self.assertGreater(len(lessons), len(self.sequence["lessons"]))
-        self.assertEqual(len(tracks), 15)
+        self.assertEqual(len(tracks), 16)
         self.assertEqual(sum(node["kind"] == "course" for node in self.graph["nodes"]), 2)
         self.assertIn("commons-hub", self.by_id)
 

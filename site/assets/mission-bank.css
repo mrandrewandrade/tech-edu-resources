@@ -107,6 +107,19 @@
   border: 1px solid #c6a1e8;
 }
 
+.mission-pathway {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: #0b4f6c;
+  background: #dff4ff;
+  border: 1px solid #85c9e8;
+  font-size: 0.9rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
 .mission-paths {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

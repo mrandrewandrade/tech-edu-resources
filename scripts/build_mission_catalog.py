@@ -21,6 +21,7 @@ TABLE_OUTPUT = SITE / "includes" / "generated" / "mission-stat-table.md"
 GAME_REGIONS = SITE / "assets" / "pc-eng-world" / "game-worlds.yml"
 STAT_KEYS = ("circuits", "coding", "measurement", "building", "troubleshooting")
 MISSION_ROLES = ("gateway", "side_quest", "terminal_project")
+PATHWAYS = {"side quest"}
 
 
 def site_source(href: str) -> Path:
@@ -48,6 +49,14 @@ def mission_code(mission: dict[str, Any]) -> str:
         return f"TEJ-{order:02d}"
     suffix = re.sub(r"[^A-Z0-9]+", "-", str(mission["id"]).upper()).strip("-")
     return f"TEJ-{suffix}"
+
+
+def mission_role(mission: dict[str, Any]) -> str:
+    if mission.get("mission_role"):
+        return str(mission["mission_role"])
+    if mission.get("pathway") == "side quest":
+        return "side_quest"
+    return "terminal_project"
 
 
 def load_catalog() -> dict[str, Any]:
@@ -88,6 +97,12 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
             raise ValueError(f"{mission_id}: unknown readiness {mission.get('readiness')!r}")
         if mission.get("region") not in region_ids:
             raise ValueError(f"{mission_id}: unknown game region {mission.get('region')!r}")
+        pathway = mission.get("pathway")
+        if pathway is not None and pathway not in PATHWAYS:
+            raise ValueError(f"{mission_id}: unknown pathway {pathway!r}")
+        level = mission.get("level")
+        if level is not None and (not isinstance(level, int) or not 1 <= level <= 5):
+            raise ValueError(f"{mission_id}: level must be an integer from 1 to 5")
         effort = mission.get("effort")
         if not isinstance(effort, int) or not 1 <= effort <= 5:
             raise ValueError(f"{mission_id}: effort must be an integer from 1 to 5")
@@ -100,9 +115,9 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
         href = str(mission.get("href", ""))
         if not href or not site_source(href).is_file():
             raise ValueError(f"{mission_id}: missing website source {href!r}")
-        mission_role = str(mission.get("mission_role", "terminal_project"))
-        if mission_role not in MISSION_ROLES:
-            raise ValueError(f"{mission_id}: unknown mission role {mission_role!r}")
+        role = mission_role(mission)
+        if role not in MISSION_ROLES:
+            raise ValueError(f"{mission_id}: unknown mission role {role!r}")
         image = str(mission.get("image", ""))
         if image and not (SITE / image).is_file():
             raise ValueError(f"{mission_id}: missing mission image {image!r}")
@@ -136,11 +151,17 @@ def generate_table(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
         ready = readiness[mission["readiness"]]
         title = html.escape(str(mission["title"]))
         href = str(mission["href"])
+        tags = [str(value) for value in (mission.get("pathway"), f"Level {mission['level']}" if mission.get("level") else None) if value]
+        badge = (
+            f'<br><span class="mission-pathway">{html.escape(" · ".join(tags))}</span>'
+            if tags
+            else ""
+        )
         ready_label = html.escape(str(ready["label"]))
         ready_class = html.escape(str(ready["css_class"]))
         stats = mission["stats"]
         cells = [
-            f"[{title}](../../{href})",
+            f"[{title}](../../{href}){badge}",
             f'<span class="mission-readiness {ready_class}">{ready_label}</span>',
             score(mission["effort"]),
             *(score(stats[key]) for key in STAT_KEYS),
@@ -157,6 +178,7 @@ def generate_json(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
         "generated_from": "site/data/mission-catalog.yml",
         "stat_labels": data["stat_labels"],
         "readiness_levels": readiness,
+        "regions": data.get("regions", {}),
         "mission_pattern": data["mission_pattern"],
         "missions": [
             {
@@ -164,7 +186,7 @@ def generate_json(data: dict[str, Any], missions: list[dict[str, Any]]) -> str:
                 "href": rendered_href(str(mission["href"])),
                 "source": str(mission["href"]).split("#", 1)[0],
                 "game_code": mission_code(mission),
-                "mission_role": str(mission.get("mission_role", "terminal_project")),
+                "mission_role": mission_role(mission),
                 "image": rendered_asset(str(mission["image"])) if mission.get("image") else "",
                 "readiness_label": readiness[mission["readiness"]]["label"],
                 "teacher_gate": bool(readiness[mission["readiness"]]["teacher_gate"]),

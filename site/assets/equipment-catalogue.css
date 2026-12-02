@@ -1,0 +1,167 @@
+.equipment-status {
+  display: inline-block;
+  min-width: 7.4rem;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.equipment-status.available {
+  color: #14532d;
+  background: #dcfce7;
+  border-color: #86d7a3;
+}
+
+.equipment-status.teacher-check {
+  color: #6f3d00;
+  background: #fff0c7;
+  border-color: #e7b95f;
+}
+
+.equipment-status.shared-station {
+  color: #553078;
+  background: #f0e5ff;
+  border-color: #c6a1e8;
+}
+
+.equipment-status.count-test {
+  color: #374151;
+  background: #eef1f4;
+  border-color: #aeb8c2;
+}
+
+.equipment-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.equipment-legend > div {
+  border: 1px solid #c7d5dc;
+  border-top: 5px solid #197da5;
+  background: #fff;
+  padding: 0.85rem 0.95rem;
+}
+
+.equipment-legend p {
+  margin: 0.55rem 0 0;
+}
+
+.equipment-table {
+  max-width: 100%;
+  margin: 0.75rem 0 1.5rem;
+  overflow-x: auto;
+  border: 1px solid #b8cbd5;
+  border-radius: 0.55rem;
+}
+
+.equipment-table table {
+  width: 100%;
+  min-width: 1040px;
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.equipment-table thead th {
+  color: #fff;
+  background: #123b52;
+  border-color: #315b70;
+  padding: 0.72rem 0.58rem;
+  vertical-align: bottom;
+}
+
+.equipment-table tbody td {
+  padding: 0.65rem 0.58rem;
+  vertical-align: top;
+}
+
+.equipment-table tbody tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.pi-pin-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin: 1rem 0 1.5rem;
+}
+
+.pi-pin-card > div {
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .pi-pin-card {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-table {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .equipment-table table,
+  .equipment-table tbody,
+  .equipment-table tr,
+  .equipment-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .equipment-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .equipment-table tbody tr {
+    margin: 0 0 0.9rem;
+    border: 1px solid #b8cbd5;
+    border-top: 5px solid #123b52;
+    background: #fff;
+  }
+
+  .equipment-table tbody td {
+    display: grid;
+    grid-template-columns: 7.1rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.55rem 0.7rem;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-bottom: 1px solid #d9e2e7;
+    background: transparent;
+  }
+
+  .equipment-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .equipment-table tbody td::before {
+    color: #123b52;
+    font-weight: 750;
+  }
+
+  .equipment-table tbody td:nth-child(1)::before { content: "Equipment"; }
+  .equipment-table tbody td:nth-child(2)::before { content: "Supply"; }
+  .equipment-table tbody td:nth-child(3)::before { content: "Status"; }
+  .equipment-table tbody td:nth-child(4)::before { content: "Use"; }
+  .equipment-table tbody td:nth-child(5)::before { content: "Projects"; }
+  .equipment-table tbody td:nth-child(6)::before { content: "Check"; }
+
+  .equipment-status {
+    min-width: 0;
+    justify-self: start;
+  }
+}

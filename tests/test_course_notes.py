@@ -20,7 +20,7 @@ class CourseNotesManifestTests(unittest.TestCase):
         for lesson in self.lessons:
             routes_by_course.setdefault(lesson["course_id"], []).append(lesson["route"])
         design_routes = routes_by_course["design-fabrication"]
-        self.assertEqual(len(design_routes), 45)
+        self.assertEqual(len(design_routes), 47)
         self.assertEqual(
             design_routes[0],
             "/commons/design-fabrication/culture-land-based-learning/grandmother-moon-seasons.html",
@@ -79,7 +79,7 @@ class CourseNotesManifestTests(unittest.TestCase):
                 "/commons/design-fabrication/hand-tools/phone-holder.html",
             ],
         )
-        self.assertEqual(len(routes_by_course["tej"]), 41)
+        self.assertEqual(len(routes_by_course["tej"]), 61)
         self.assertEqual(routes_by_course["tej"][0], "/commons/tej3-4/portfolio/index.html")
         self.assertEqual(
             routes_by_course["tej"][1:9],
@@ -116,7 +116,7 @@ class CourseNotesManifestTests(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            routes_by_course["tej"][-9:],
+            routes_by_course["tej"][32:41],
             [
                 "/commons/tej3-4/computational-engineering/jupyterlite.html",
                 "/commons/tej3-4/computational-engineering/circuit-quest.html",
@@ -152,6 +152,8 @@ class CourseNotesManifestTests(unittest.TestCase):
                 "/commons/tej3-4/networking/how-wifi-and-ethernet-connect/index.html",
                 "/commons/tej3-4/networking/ethernet-cable-categories/index.html",
                 "/commons/tej3-4/networking/build-and-test-ethernet-cable/index.html",
+                "/commons/tej3-4/capstone/index.html",
+                "/commons/tej3-4/capstone/platform/index.html",
             },
         )
 
@@ -201,8 +203,8 @@ class CourseNotesManifestTests(unittest.TestCase):
         self.assertLess(catalogue.index("Choose Your Phone Holder"), catalogue.index("CAD You Need"))
         self.assertLess(catalogue.index("CAD You Need"), catalogue.index("Tools and Machines"))
         self.assertLess(catalogue.index("Tools and Machines"), catalogue.index("Build Steps"))
-        self.assertLess(catalogue.index("Build Steps"), catalogue.index("Advanced Making: Stamp or Faux-Enamel Jewellery"))
-        self.assertLess(catalogue.index("Advanced Making: Stamp or Faux-Enamel Jewellery"), catalogue.index("## Highlighted tools"))
+        self.assertLess(catalogue.index("Build Steps"), catalogue.index("Keychain, Stamps, Then Optional Extensions"))
+        self.assertLess(catalogue.index("Keychain, Stamps, Then Optional Extensions"), catalogue.index("## Highlighted tools"))
         self.assertIn('href="tools/index.html">CAD Tools</a>', design)
 
     def test_hubs_and_sidebar_number_sections_without_changing_titles_or_routes(self) -> None:

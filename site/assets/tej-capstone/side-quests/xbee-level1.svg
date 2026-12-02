@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 330" role="img" aria-labelledby="title desc">
+  <title id="title">XBee Series 2 Level 1 connection path</title>
+  <desc id="desc">A computer USB port connects to a red SparkFun Explorer Dongle and then to a blue Digi XBee module. Radio networking is reserved for a later level.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17324d"/></marker>
+    <style>.box{fill:#fff;stroke:#17324d;stroke-width:4}.red{fill:#ffe3e3;stroke:#c92a2a;stroke-width:5}.blue{fill:#dbeafe;stroke:#1d4ed8;stroke-width:5}.later{fill:#f1f5f9;stroke:#64748b;stroke-width:4;stroke-dasharray:10 8}.head{font:700 25px Arial,sans-serif;fill:#102a43}.body{font:19px Arial,sans-serif;fill:#243b53}.line{stroke:#17324d;stroke-width:5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1320" height="330" fill="#f8fafc"/>
+  <g transform="translate(30 75)"><rect class="box" width="245" height="160" rx="18"/><text x="122" y="65" text-anchor="middle" class="head">Computer</text><text x="122" y="105" text-anchor="middle" class="body">USB port</text><text x="122" y="135" text-anchor="middle" class="body">New COM or tty device</text></g>
+  <line x1="285" y1="155" x2="350" y2="155" class="line"/>
+  <text x="318" y="132" text-anchor="middle" class="body">USB</text>
+  <g transform="translate(365 65)"><rect class="red" width="270" height="180" rx="18"/><text x="135" y="58" text-anchor="middle" class="head">SparkFun Explorer</text><text x="135" y="98" text-anchor="middle" class="body">USB-to-serial</text><text x="135" y="128" text-anchor="middle" class="body">FT231X interface</text><text x="135" y="158" text-anchor="middle" class="body">Red board</text></g>
+  <line x1="645" y1="155" x2="710" y2="155" class="line"/>
+  <text x="678" y="132" text-anchor="middle" class="body">UART</text>
+  <g transform="translate(725 65)"><rect class="blue" width="275" height="180" rx="18"/><text x="137" y="58" text-anchor="middle" class="head">Digi XBee Series 2</text><text x="137" y="98" text-anchor="middle" class="body">XB24-Z7PIT-004</text><text x="137" y="128" text-anchor="middle" class="body">Zigbee radio module</text><text x="137" y="158" text-anchor="middle" class="body">Blue module</text></g>
+  <line x1="1010" y1="155" x2="1075" y2="155" class="line"/>
+  <g transform="translate(1090 75)"><rect class="later" width="200" height="160" rx="18"/><text x="100" y="65" text-anchor="middle" class="head">Later level</text><text x="100" y="105" text-anchor="middle" class="body">No radio network</text><text x="100" y="135" text-anchor="middle" class="body">in Level 1</text></g>
+</svg>

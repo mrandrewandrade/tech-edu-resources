@@ -99,13 +99,9 @@ Identify the exact system, make the minimum version work safely, measure or test
 
 ## Hardware already available
 
-| Equipment group | Known classroom hardware | How it is used |
-|:--|:--|:--|
-| Computers | approximately 23 Raspberry Pi 4 computers, several BeagleBones, microSD cards, monitors, keyboards, and mice | Linux, Python, GPIO, logging, state machines, Git, and documentation |
-| Core circuits | breadboards, prototyping shields, jumper wires, resistors, LEDs, pushbuttons, capacitors, buzzers, and multimeters | foundation and low-current missions |
-| Power | 5 V and 12 V computer supplies plus low-voltage bench supplies | controller power and separately protected load power |
-| Motion and water | low-voltage DC motors, small pumps, water sensors, and salvaged mechanisms | motor, pump, warning, and reverse-engineering missions |
-| Lighting and automotive | LEDs, LED strip, trailer lamps, relays, fuses, and an automotive horn | indicator, driver, relay, KCL, KVL, and troubleshooting missions |
+The class has approximately 23 Raspberry Pi 4 computers, two BeagleBone Black boards, one shared Digilent Basys 3, breadboards, meters, circuit components, sensors, low-voltage loads, and shared automotive equipment. Exact counts and working condition for other equipment are still being confirmed.
+
+[Open the student equipment catalogue for current quantities, status labels, safety checks, and matching projects.](equipment-catalogue.qmd)
 
 ::: {.callout-note title="Check an unknown part before power"}
 Record the label and verify voltage, current, polarity, connector pinout, and required driver before powering a motor, pump, buzzer, LED strip, relay, or salvaged assembly.
@@ -114,10 +110,11 @@ Record the label and verify voltage, current, polarity, connector pinout, and re
 ## Availability labels
 
 1. **Ready:** begin independently using confirmed low-voltage equipment or software.
-2. **Simulation first:** prove the program or circuit logic before physical construction.
-3. **Input, driver, or part check:** the teacher confirms the connection and exact component.
-4. **Shared station:** use a teacher-prepared setup such as the 12 V relay and trailer lamp.
-5. **Optional online:** complete only when accounts, internet access, and privacy approval are available.
+2. **Theory first:** submit the theory gate in Google Classroom, use the feedback to correct it, and receive hardware after it passes.
+3. **Simulation first:** prove the program or circuit logic before physical construction.
+4. **Input, driver, or part check:** the teacher confirms the connection and exact component.
+5. **Shared station:** use a teacher-prepared setup such as the 12 V relay and trailer lamp.
+6. **Optional online:** complete only when accounts, internet access, and privacy approval are available.
 
 ## Mission stats
 
@@ -197,17 +194,32 @@ Choose Git First Save, Breadboard Map, Resistor Detective, LED Resistor Designer
 6. [Linux Alarm](projects/linux-alarm.qmd)
 7. [Build and Test an Ethernet Cable](../networking/build-and-test-ethernet-cable/index.qmd)
 
-### Circuit foundations
+### Level 1 hardware side quests
+
+1. [Breadboard and Raspberry Pi LED](projects/beginner-breadboard-pi-led.qmd)
+2. [BeagleBone Black Level 1: Linux and an Onboard LED](projects/beaglebone-black-level-1.qmd)
+3. [Digilent Basys 3 Level 1: One Switch, One LED](projects/basys3-level-1.qmd)
+4. [XBee Series 2 Level 1: Find the Serial Port](projects/xbee-series2-level-1.qmd)
+
+Complete the theory gate in Google Classroom first. The teacher returns
+feedback, and hardware is issued after the theory gate passes. Each mission has
+a small finish line. The Raspberry Pi mission begins with an ideal 3.3 V source
+model and then maps it to physical pins 1 and 6. The BeagleBone mission has no
+external wiring, the Basys 3 mission has no breadboard or Pmod connection, and
+the XBee mission does not create a radio network.
+
+### Circuit foundations {#foundation-missions}
 
 | Mission | Minimum result |
 |:--|:--|
+| [Breadboard and Raspberry Pi LED](projects/beginner-breadboard-pi-led.qmd) | Map the breadboard, calculate LED current, pass a power-off check, light the LED, and measure voltage. |
 | Breadboard Map | Mark connected rows and rails and prove them with continuity mode. |
 | Resistor Detective | Predict, measure, and correctly sort resistor values. |
 | LED Resistor Designer | Calculate, build, and measure one protected LED circuit. |
 | Capacitor Timer | Compare two RC combinations and graph the result. |
 | Meter Troubleshooter | Find and explain one prepared circuit fault. |
 
-[Open the breadboard and meter checkout](../circuits/hands-on-circuit-stations.qmd)
+[Start with the Monday beginner mission](projects/beginner-breadboard-pi-led.qmd) or [open the later breadboard and meter stations](../circuits/hands-on-circuit-stations.qmd).
 
 ### Sensors, water, and data
 
@@ -216,7 +228,7 @@ Choose Git First Save, Breadboard Map, Resistor Detective, LED Resistor Designer
 3. [Water Pump Controller](projects/water-pump-controller.qmd)
 4. [Sensor Data Logger](platform/data-extension.qmd)
 
-### Motion and machines
+### Motion and machines {#motion-missions}
 
 1. [Low-Voltage Motor Controller](projects/dc-motor-controller.qmd)
 2. [Salvage Machine Detective](projects/salvage-machine-detective.qmd)
