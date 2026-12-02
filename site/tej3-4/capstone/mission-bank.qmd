@@ -12,6 +12,24 @@ format:
 
 Choose a mission you can complete successfully, then add the evidence to your course website. You do not need to finish the hardest hardware project to show strong computer-engineering learning.
 
+:::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+[Browse and filter every mission in the PC Eng Mission Gallery](../../learning-worlds/project-board.qmd){.btn .btn-primary}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[Open the concise theory gates and machine briefs](mission-briefs.qmd){.btn .btn-primary}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[Download offline Raspberry Pi mission packs](mission-packs.qmd){.btn .btn-primary}
+:::
+
+::::
+
+The Mission Gallery and playable PC Eng world load this same catalog. Use the mission code shown on a card to load that route in the game.
+
 ## Start here for the final part of the course
 
 :::: {.grid}
@@ -169,6 +187,11 @@ Choose Resistor Detective, Meter Troubleshooter, Ethernet Cable, Water Sensor Wa
 Choose Water Pump, Low-Voltage Motor, LED Strip, Traffic Light, Ethernet Cable, or Relay and Trailer Lamp.
 :::
 ::: {}
+### A complete machine
+
+Choose Elevator, Vending Machine, Conveyor Sorter, Parking Garage, Automatic Door, Greenhouse, Water Tank, Security System, Motorized Blinds, Intersection Controller, Parts Dispenser, or Networked Status Board.
+:::
+::: {}
 ### A short successful mission
 
 Choose Git First Save, Breadboard Map, Resistor Detective, LED Resistor Designer, or Python and Jupyter First Steps.
@@ -193,6 +216,7 @@ Choose Git First Save, Breadboard Map, Resistor Detective, LED Resistor Designer
 5. [Traffic Light](projects/beaglebone-traffic-light.qmd)
 6. [Linux Alarm](projects/linux-alarm.qmd)
 7. [Build and Test an Ethernet Cable](../networking/build-and-test-ethernet-cable/index.qmd)
+8. [Switch, peer ping, file transfer, local server, and fault-hunt missions](mission-briefs.qmd#networking-missions)
 
 ### Level 1 hardware side quests
 
@@ -227,12 +251,22 @@ the XBee mission does not create a radio network.
 2. [Automatic Night Light](projects/automatic-night-light.qmd)
 3. [Water Pump Controller](projects/water-pump-controller.qmd)
 4. [Sensor Data Logger](platform/data-extension.qmd)
+5. [Soil Moisture Calibrator and Plant Guardian](mission-briefs.qmd#plant-and-water-missions)
 
 ### Motion and machines {#motion-missions}
 
 1. [Low-Voltage Motor Controller](projects/dc-motor-controller.qmd)
 2. [Salvage Machine Detective](projects/salvage-machine-detective.qmd)
 3. Servo or Stepper Positioner after an exact motor and matching driver are approved
+4. [Fan, stepper-coil, gear-ratio, and energy investigations](mission-briefs.qmd#motion-salvage-and-energy-missions)
+
+### Machine control and Automation Hall
+
+1. [Buttons, limits, state machines, H-bridges, displays, watchdogs, and the Servo Door](mission-briefs.qmd#machine-control-foundations)
+2. [Elevator, Vending Machine, Conveyor, Parking Garage, and Automatic Door](mission-briefs.qmd#automation-hall-projects)
+3. [Greenhouse, Water Tank, Security System, Motorized Blinds, Intersection, Parts Dispenser, and Networked Status Board](mission-briefs.qmd#automation-hall-projects)
+
+These larger systems are staged projects. Students first prove the inputs and state logic with simulation and protected indicators. Motors, pumps, relays, fans, and other external loads are added only after their driver and safe-stop gate passes.
 
 ### Light, sound, and automotive
 
@@ -240,6 +274,7 @@ the XBee mission does not create a radio network.
 2. [LED Strip Controller](projects/led-strip-controller.qmd)
 3. [Relay and Trailer Lamp](projects/automotive-relay-trainer.qmd)
 4. Automotive horn as a brief teacher-controlled extension
+5. [Relay Pickup and Dropout, 555 Timer, and Op-Amp Threshold Detector](mission-briefs.qmd#light-sound-automotive-and-analogue-control)
 
 ## Common mission finish line
 

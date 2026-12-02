@@ -1,0 +1,162 @@
+schema_version: 1
+
+install_root: TEJ-Missions
+catalog_source: site/data/mission-catalog.yml
+
+packs:
+  - id: starter
+    version: 1.0.0
+    title: TEJ Starter Pack
+    description: First successful missions for Linux, Git, breadboards, meters, Python, and GPIO.
+    ship_on_device: true
+    missions:
+      - git-first-save
+      - course-site-starter
+      - python-jupyter-first-steps
+      - offline-linux-workstation
+      - ethernet-cable
+      - breadboard-map
+      - resistor-detective
+      - led-resistor-designer
+      - meter-troubleshooter
+      - gpio-blink-button
+
+  - id: isolated-network-lab
+    version: 1.0.0
+    title: Isolated Network Lab
+    description: Build a cable, connect Raspberry Pis through the classroom switch, and test a local network without Wi-Fi.
+    ship_on_device: false
+    missions:
+      - ethernet-cable
+      - switch-lan-baseline
+      - pi-peer-ping
+      - pi-file-drop
+      - pi-local-web-server
+      - network-fault-hunt
+      - networked-status-board
+
+  - id: plant-guardian
+    version: 1.0.0
+    title: Plant Guardian
+    description: Calibrate a soil sensor, log moisture, and control a low-voltage pump with time and lockout limits.
+    ship_on_device: false
+    missions:
+      - water-sensor-warning
+      - soil-moisture-calibrator
+      - sensor-data-logger
+      - water-pump-controller
+      - plant-guardian
+      - greenhouse-controller
+
+  - id: grob-electronics-lab
+    version: 1.0.0
+    title: Grob Electronics Lab
+    description: Progress from measurement and dividers to KCL, KVL, RC timing, switching, logic, relays, and op-amps.
+    ship_on_device: false
+    missions:
+      - resistor-detective
+      - led-resistor-designer
+      - voltage-divider-designer
+      - two-source-kcl-kvl
+      - capacitor-timer
+      - scope-signal-detective
+      - transistor-switch-driver
+      - timer-555-blinker
+      - logic-gate-alarm
+      - op-amp-threshold
+      - relay-pickup-dropout
+
+  - id: motion-and-salvage
+    version: 1.0.0
+    title: Motion and Salvage
+    description: Identify motors, test them safely, characterize fans, and investigate gears, belts, limits, and positioning.
+    ship_on_device: false
+    missions:
+      - salvage-machine-detective
+      - low-voltage-motor
+      - fan-characterization
+      - temperature-fan-controller
+      - stepper-coil-mapper
+      - servo-stepper-positioner
+      - pulley-ratio-investigation
+      - limit-switch-homing
+      - h-bridge-direction-control
+
+  - id: machine-control-foundations
+    version: 1.0.0
+    title: Machine Control Foundations
+    description: Learn the inputs, sequencing, motion, indicators, and fail-safe behaviours used by automated machines.
+    ship_on_device: false
+    missions:
+      - button-debounce
+      - multi-button-panel
+      - limit-switch-homing
+      - state-machine-sequencer
+      - h-bridge-direction-control
+      - status-display-panel
+      - emergency-stop-watchdog
+      - servo-door
+
+  - id: automation-hall
+    version: 1.0.0
+    title: Automation Hall
+    description: Build staged elevator, vending, conveyor, parking, door, tank, blind, and dispenser systems.
+    ship_on_device: false
+    missions:
+      - elevator-controller
+      - vending-machine
+      - conveyor-sorter
+      - parking-garage
+      - automatic-door
+      - water-tank-controller
+      - motorized-blinds
+      - parts-dispenser
+
+  - id: smart-systems
+    version: 1.0.0
+    title: Smart Systems
+    description: Combine sensors, state machines, data, local networking, and safe outputs into responsive systems.
+    ship_on_device: false
+    missions:
+      - greenhouse-controller
+      - security-system
+      - intersection-controller
+      - networked-status-board
+      - temperature-fan-controller
+      - plant-guardian
+
+  - id: light-sound-automotive
+    version: 1.0.0
+    title: Light, Sound, and Automotive
+    description: Use RC timing, protected transistor drivers, relays, lamps, buzzers, and LED strips.
+    ship_on_device: false
+    missions:
+      - capacitor-sound
+      - transistor-switch-driver
+      - timer-555-blinker
+      - led-strip-controller
+      - relay-trailer-lamp
+      - relay-pickup-dropout
+
+  - id: sustainable-systems
+    version: 1.0.0
+    title: Sustainable Systems
+    description: Audit salvaged equipment, measure power, and justify reuse, repair, harvesting, or recycling.
+    ship_on_device: false
+    missions:
+      - e-waste-parts-audit
+      - power-budget-investigation
+      - salvage-machine-detective
+
+  - id: hardware-platforms
+    version: 1.0.0
+    title: Hardware Platforms
+    description: Level 1 side quests for Raspberry Pi, BeagleBone Black, Digilent Basys 3, and XBee hardware.
+    ship_on_device: false
+    missions:
+      - offline-linux-workstation
+      - gpio-blink-button
+      - beaglebone-offline-usb
+      - logic-gate-alarm
+      - basys3-switch-led
+      - xbee-series2-serial

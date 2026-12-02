@@ -1336,6 +1336,529 @@
       "teacher_gate": true
     },
     {
+      "id": "switch-lan-baseline",
+      "order": 61,
+      "game_code": "TEJ-NET-01",
+      "title": "Switch and LAN Baseline",
+      "href": "../tej3-4/capstone/mission-briefs.html#switch-and-lan-baseline",
+      "region": "signal-station",
+      "group": "Networking",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "shared_station",
+      "effort": 2,
+      "stats": {
+        "circuits": 1,
+        "coding": 1,
+        "measurement": 3,
+        "building": 3,
+        "troubleshooting": 4
+      },
+      "summary": "Connect two Raspberry Pis to the isolated switch and record ports, link lights, MAC addresses, and IP settings.",
+      "equipment": [
+        "Two Raspberry Pi 4 computers",
+        "isolated Ethernet switch",
+        "two tested cables"
+      ],
+      "prerequisites": [
+        "ethernet-cable",
+        "offline-linux-workstation"
+      ],
+      "learns": [
+        "LAN",
+        "switch",
+        "link state",
+        "MAC address",
+        "IP address"
+      ],
+      "curriculum": [
+        "TEJ3M A4.1",
+        "TEJ3M A4.2",
+        "TEJ3M B4.1",
+        "TEJ3M B4.2"
+      ],
+      "grob_connections": [
+        "Systems measurement and troubleshooting pattern"
+      ],
+      "theory_gate": "Submit the network diagram, cable test results, and addressing table before connecting the switch.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "pi-peer-ping",
+      "order": 62,
+      "game_code": "TEJ-NET-02",
+      "title": "Raspberry Pi Peer Ping",
+      "href": "../tej3-4/capstone/mission-briefs.html#raspberry-pi-peer-ping",
+      "region": "signal-station",
+      "group": "Networking",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "shared_station",
+      "effort": 2,
+      "stats": {
+        "circuits": 0,
+        "coding": 2,
+        "measurement": 3,
+        "building": 2,
+        "troubleshooting": 5
+      },
+      "summary": "Assign approved addresses on an isolated LAN and prove that two Raspberry Pis can reach each other.",
+      "equipment": [
+        "Two Raspberry Pi 4 computers",
+        "isolated Ethernet switch",
+        "tested cables"
+      ],
+      "prerequisites": [
+        "switch-lan-baseline"
+      ],
+      "learns": [
+        "IPv4",
+        "subnet mask",
+        "ping",
+        "hostname",
+        "troubleshooting"
+      ],
+      "curriculum": [
+        "TEJ3M A4.2",
+        "TEJ3M B4.1",
+        "TEJ3M B4.4",
+        "TEJ3M B4.5"
+      ],
+      "grob_connections": [
+        "Expected-versus-measured troubleshooting pattern"
+      ],
+      "theory_gate": "Submit both approved IP addresses, the subnet mask, and predicted ping result before changing network settings.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "pi-file-drop",
+      "order": 63,
+      "game_code": "TEJ-NET-03",
+      "title": "Local File Drop",
+      "href": "../tej3-4/capstone/mission-briefs.html#local-file-drop",
+      "region": "signal-station",
+      "group": "Networking",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 0,
+        "coding": 3,
+        "measurement": 2,
+        "building": 2,
+        "troubleshooting": 4
+      },
+      "summary": "Transfer a file between Raspberry Pis on the isolated LAN and verify that the copy is identical.",
+      "equipment": [
+        "Two networked Raspberry Pi 4 computers",
+        "USB key"
+      ],
+      "prerequisites": [
+        "pi-peer-ping"
+      ],
+      "learns": [
+        "local service",
+        "file transfer",
+        "checksum",
+        "permissions"
+      ],
+      "curriculum": [
+        "TEJ3M A4.3",
+        "TEJ3M A4.4",
+        "TEJ3M B4.1",
+        "TEJ3M B4.4"
+      ],
+      "theory_gate": "Submit the source, destination, transfer method, and privacy check before enabling a local service.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "pi-local-web-server",
+      "order": 64,
+      "game_code": "TEJ-NET-04",
+      "title": "Raspberry Pi Local Web Server",
+      "href": "../tej3-4/capstone/mission-briefs.html#raspberry-pi-local-web-server",
+      "region": "signal-station",
+      "group": "Networking",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 0,
+        "coding": 4,
+        "measurement": 2,
+        "building": 3,
+        "troubleshooting": 4
+      },
+      "summary": "Serve one status page from a Raspberry Pi and open it from a second computer without Internet access.",
+      "equipment": [
+        "Two networked Raspberry Pi 4 computers",
+        "course-site files"
+      ],
+      "prerequisites": [
+        "pi-peer-ping",
+        "course-site-starter"
+      ],
+      "learns": [
+        "HTTP",
+        "server",
+        "client",
+        "port",
+        "local IP"
+      ],
+      "curriculum": [
+        "TEJ3M A4.3",
+        "TEJ3M A4.4",
+        "TEJ3M B4.1",
+        "TEJ3M B5.1"
+      ],
+      "theory_gate": "Submit a client-server diagram, approved port, and exact folder to be served.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "network-fault-hunt",
+      "order": 65,
+      "game_code": "TEJ-NET-05",
+      "title": "Network Fault Hunt",
+      "href": "../tej3-4/capstone/mission-briefs.html#network-fault-hunt",
+      "region": "signal-station",
+      "group": "Networking",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 1,
+        "coding": 2,
+        "measurement": 4,
+        "building": 1,
+        "troubleshooting": 5
+      },
+      "summary": "Diagnose one prepared cable, link, address, subnet, or service fault using evidence instead of guessing.",
+      "equipment": [
+        "Prepared isolated LAN",
+        "cable tester",
+        "fault card"
+      ],
+      "prerequisites": [
+        "pi-peer-ping"
+      ],
+      "learns": [
+        "fault isolation",
+        "link layer",
+        "IP layer",
+        "service layer",
+        "test log"
+      ],
+      "curriculum": [
+        "TEJ3M B4.4",
+        "TEJ3M B4.5",
+        "TEJ3M D1.2"
+      ],
+      "grob_connections": [
+        "Troubleshooting by stage and measurement"
+      ],
+      "theory_gate": "Submit a test order that begins with power and physical link before IP and service checks.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "voltage-divider-designer",
+      "order": 66,
+      "game_code": "TEJ-CIR-01",
+      "title": "Voltage Divider Designer",
+      "href": "../tej3-4/capstone/mission-briefs.html#voltage-divider-designer",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "simulation_first",
+      "effort": 2,
+      "stats": {
+        "circuits": 5,
+        "coding": 1,
+        "measurement": 5,
+        "building": 3,
+        "troubleshooting": 3
+      },
+      "summary": "Choose two resistors for a target output, predict the voltage, simulate it, and compare it with a meter reading.",
+      "equipment": [
+        "Resistors",
+        "breadboard",
+        "5 V supply",
+        "multimeter"
+      ],
+      "prerequisites": [
+        "led-resistor-designer"
+      ],
+      "learns": [
+        "voltage divider",
+        "ratio",
+        "loading",
+        "tolerance"
+      ],
+      "curriculum": [
+        "TEJ3M A3.1",
+        "TEJ3M A3.3",
+        "TEJ3M B3.2",
+        "TEJ3M B3.4"
+      ],
+      "grob_connections": [
+        "Experiments 5-1 and 5-2",
+        "voltage dividers"
+      ],
+      "theory_gate": "Submit the schematic, resistor values, unloaded output calculation, and simulator result.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Simulation first",
+      "teacher_gate": false
+    },
+    {
+      "id": "two-source-kcl-kvl",
+      "order": 67,
+      "game_code": "TEJ-CIR-02",
+      "title": "Two-Source KCL and KVL Bench",
+      "href": "../tej3-4/capstone/mission-briefs.html#two-source-kcl-and-kvl-bench",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "pathway": "side quest",
+      "level": 4,
+      "readiness": "shared_station",
+      "effort": 4,
+      "stats": {
+        "circuits": 5,
+        "coding": 2,
+        "measurement": 5,
+        "building": 3,
+        "troubleshooting": 5
+      },
+      "summary": "Solve a two-source resistor network and verify its node voltages and branch currents.",
+      "equipment": [
+        "Teacher-built two-source trainer",
+        "resistors",
+        "multimeter",
+        "optional Jupyter"
+      ],
+      "prerequisites": [
+        "voltage-divider-designer",
+        "meter-troubleshooter"
+      ],
+      "learns": [
+        "KCL",
+        "KVL",
+        "simultaneous equations",
+        "node voltage",
+        "branch current"
+      ],
+      "curriculum": [
+        "TEJ3M A3.3",
+        "TEJ3M B3.2",
+        "TEJ3M B3.3",
+        "TEJ3M B3.4"
+      ],
+      "grob_connections": [
+        "Experiments 7-1 and 7-3",
+        "Kirchhoff laws"
+      ],
+      "theory_gate": "Submit the labelled schematic, current directions, one KCL equation, two KVL equations, and predicted checks.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "scope-signal-detective",
+      "order": 68,
+      "game_code": "TEJ-CIR-03",
+      "title": "Oscilloscope Signal Detective",
+      "href": "../tej3-4/capstone/mission-briefs.html#oscilloscope-signal-detective",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 4,
+        "coding": 0,
+        "measurement": 5,
+        "building": 2,
+        "troubleshooting": 5
+      },
+      "summary": "Measure amplitude, period, and frequency on a safe prepared signal and explain the display scales.",
+      "equipment": [
+        "Oscilloscope",
+        "teacher-prepared low-voltage signal",
+        "probe"
+      ],
+      "prerequisites": [
+        "meter-troubleshooter"
+      ],
+      "learns": [
+        "amplitude",
+        "period",
+        "frequency",
+        "trigger",
+        "ground reference"
+      ],
+      "curriculum": [
+        "TEJ3M B3.2",
+        "TEJ3M B3.3",
+        "TEJ3M D1.2"
+      ],
+      "grob_connections": [
+        "Experiment 20-1",
+        "using the oscilloscope"
+      ],
+      "theory_gate": "Submit the probe-ground location, expected voltage and time ranges, and starting controls.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "transistor-switch-driver",
+      "order": 69,
+      "game_code": "TEJ-CIR-04",
+      "title": "Transistor Switch Driver",
+      "href": "../tej3-4/capstone/mission-briefs.html#transistor-switch-driver",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "pathway": "side quest",
+      "level": 4,
+      "readiness": "driver_check",
+      "effort": 4,
+      "stats": {
+        "circuits": 5,
+        "coding": 2,
+        "measurement": 5,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Use a small control signal to switch a separately powered lamp, buzzer, fan, relay, or motor safely.",
+      "equipment": [
+        "Verified transistor or MOSFET",
+        "load",
+        "external supply",
+        "resistors",
+        "flyback diode when required"
+      ],
+      "prerequisites": [
+        "voltage-divider-designer",
+        "meter-troubleshooter"
+      ],
+      "learns": [
+        "control signal",
+        "load current",
+        "saturation",
+        "gate or base resistor",
+        "flyback diode"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A3.5",
+        "TEJ3M B3.1",
+        "TEJ3M B3.2"
+      ],
+      "grob_connections": [
+        "Experiment 31-1",
+        "transistor as a switch"
+      ],
+      "theory_gate": "Submit the exact device pinout, load current, driver schematic, and protection plan.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Driver check",
+      "teacher_gate": true
+    },
+    {
+      "id": "logic-gate-alarm",
+      "order": 70,
+      "game_code": "TEJ-CIR-05",
+      "title": "Logic Gate Alarm",
+      "href": "../tej3-4/capstone/mission-briefs.html#logic-gate-alarm",
+      "region": "signal-station",
+      "group": "Circuit foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "part_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 4,
+        "coding": 2,
+        "measurement": 3,
+        "building": 3,
+        "troubleshooting": 4
+      },
+      "summary": "Make an indicator follow a two-input Boolean rule using logic gates, an FPGA, or equivalent code.",
+      "equipment": [
+        "Logic IC or controller",
+        "switches",
+        "LED",
+        "resistors"
+      ],
+      "prerequisites": [
+        "led-resistor-designer"
+      ],
+      "learns": [
+        "Boolean logic",
+        "truth table",
+        "AND",
+        "OR",
+        "NOT",
+        "test cases"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "grob_connections": [
+        "Supplemental Experiment 1",
+        "logic gates"
+      ],
+      "theory_gate": "Submit the truth table, Boolean expression, pinout, and expected result for every input combination.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Part check",
+      "teacher_gate": true
+    },
+    {
       "id": "student-choice",
       "order": 70,
       "title": "Student-Choice Mission",
@@ -1371,6 +1894,1682 @@
       "game_code": "TEJ-70",
       "image": "",
       "readiness_label": "Part check",
+      "teacher_gate": true
+    },
+    {
+      "id": "soil-moisture-calibrator",
+      "order": 71,
+      "game_code": "TEJ-PLANT-01",
+      "title": "Soil Moisture Calibrator",
+      "href": "../tej3-4/capstone/mission-briefs.html#soil-moisture-calibrator",
+      "region": "signal-station",
+      "group": "Sensors and water",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "input_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 3,
+        "coding": 3,
+        "measurement": 5,
+        "building": 2,
+        "troubleshooting": 4
+      },
+      "summary": "Measure dry, damp, and wet samples and choose a threshold from evidence instead of guessing.",
+      "equipment": [
+        "Soil moisture sensor",
+        "samples",
+        "multimeter",
+        "approved interface"
+      ],
+      "prerequisites": [
+        "water-sensor-warning"
+      ],
+      "learns": [
+        "calibration",
+        "threshold",
+        "repeated trials",
+        "corrosion risk",
+        "data table"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M B3.2",
+        "TEJ3M B5.2",
+        "TEJ3M C1.1"
+      ],
+      "grob_connections": [
+        "Sensor measurement and variable-resistance pattern"
+      ],
+      "theory_gate": "Submit the sensor pinout, safe voltage, dry-damp-wet table, and water-separation plan.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Input check",
+      "teacher_gate": true
+    },
+    {
+      "id": "plant-guardian",
+      "order": 72,
+      "game_code": "TEJ-PLANT-02",
+      "title": "Plant Guardian",
+      "href": "../tej3-4/capstone/mission-briefs.html#plant-guardian",
+      "region": "signal-station",
+      "group": "Sensors and water",
+      "readiness": "driver_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Use calibrated soil moisture to request a short pump cycle with maximum time, lockout, logging, and fail-safe behaviour.",
+      "equipment": [
+        "Soil sensor",
+        "low-voltage pump",
+        "tubing",
+        "tray",
+        "driver",
+        "diode",
+        "external supply",
+        "controller"
+      ],
+      "prerequisites": [
+        "soil-moisture-calibrator",
+        "water-pump-controller",
+        "sensor-data-logger"
+      ],
+      "learns": [
+        "closed-loop control",
+        "calibration",
+        "hysteresis",
+        "lockout",
+        "logging",
+        "fail-safe design"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A3.5",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3",
+        "TEJ3M C1.1"
+      ],
+      "grob_connections": [
+        "Experiments 31-1 and 42-1",
+        "switching and feedback concepts"
+      ],
+      "theory_gate": "Submit the state diagram, driver schematic, threshold evidence, maximum run time, lockout, and spill plan.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Driver check",
+      "teacher_gate": true
+    },
+    {
+      "id": "fan-characterization",
+      "order": 73,
+      "game_code": "TEJ-MOTION-01",
+      "title": "Fan Characterization",
+      "href": "../tej3-4/capstone/mission-briefs.html#fan-characterization",
+      "region": "signal-station",
+      "group": "Motion and machines",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "part_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 4,
+        "coding": 1,
+        "measurement": 5,
+        "building": 2,
+        "troubleshooting": 4
+      },
+      "summary": "Identify a salvaged fan and measure starting and running current from the correct guarded supply.",
+      "equipment": [
+        "Salvaged fan",
+        "current-limited external supply",
+        "multimeter",
+        "guard"
+      ],
+      "prerequisites": [
+        "salvage-machine-detective",
+        "meter-troubleshooter"
+      ],
+      "learns": [
+        "nameplate",
+        "current",
+        "startup",
+        "polarity",
+        "tachometer lead"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M B3.2",
+        "TEJ3M C1.1",
+        "TEJ3M D1.2"
+      ],
+      "grob_connections": [
+        "Motor load and power measurement pattern"
+      ],
+      "theory_gate": "Submit the label, supply setting, wire identification, current range, and guarding plan.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Part check",
+      "teacher_gate": true
+    },
+    {
+      "id": "temperature-fan-controller",
+      "order": 74,
+      "game_code": "TEJ-MOTION-02",
+      "title": "Temperature Fan Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#temperature-fan-controller",
+      "region": "signal-station",
+      "group": "Motion and machines",
+      "readiness": "driver_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 5,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Control a separately powered fan with two temperature thresholds so it does not chatter.",
+      "equipment": [
+        "Verified fan",
+        "temperature sensor",
+        "controller",
+        "driver",
+        "external supply"
+      ],
+      "prerequisites": [
+        "fan-characterization",
+        "transistor-switch-driver"
+      ],
+      "learns": [
+        "temperature",
+        "hysteresis",
+        "driver",
+        "state machine",
+        "logging"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A3.5",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "grob_connections": [
+        "Switching and feedback concepts"
+      ],
+      "theory_gate": "Submit the input range, ON and OFF thresholds, driver schematic, fan current, and fail-safe state.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Driver check",
+      "teacher_gate": true
+    },
+    {
+      "id": "stepper-coil-mapper",
+      "order": 75,
+      "game_code": "TEJ-MOTION-03",
+      "title": "Stepper Coil Mapper",
+      "href": "../tej3-4/capstone/mission-briefs.html#stepper-coil-mapper",
+      "region": "signal-station",
+      "group": "Motion and machines",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "power_off",
+      "effort": 3,
+      "stats": {
+        "circuits": 3,
+        "coding": 0,
+        "measurement": 5,
+        "building": 2,
+        "troubleshooting": 5
+      },
+      "summary": "Use resistance measurements to identify the coil groups of an unknown stepper motor without powering it.",
+      "equipment": [
+        "Unknown stepper motor",
+        "multimeter",
+        "labels"
+      ],
+      "prerequisites": [
+        "salvage-machine-detective"
+      ],
+      "learns": [
+        "coil",
+        "continuity",
+        "resistance matrix",
+        "unipolar",
+        "bipolar"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M B3.2",
+        "TEJ3M B3.3",
+        "TEJ3M C1.1"
+      ],
+      "grob_connections": [
+        "Experiments 16-1 and 17-1",
+        "coils and electromagnetic devices"
+      ],
+      "theory_gate": "Submit the unpowered test matrix and explain why no motor supply is needed.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Power-off ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "pulley-ratio-investigation",
+      "order": 76,
+      "game_code": "TEJ-MOTION-04",
+      "title": "Pulley and Gear Ratio Investigation",
+      "href": "../tej3-4/capstone/mission-briefs.html#pulley-and-gear-ratio-investigation",
+      "region": "signal-station",
+      "group": "Motion and machines",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "power_off",
+      "effort": 3,
+      "stats": {
+        "circuits": 1,
+        "coding": 2,
+        "measurement": 4,
+        "building": 4,
+        "troubleshooting": 3
+      },
+      "summary": "Predict a salvaged transmission's direction and ratio and test it by hand before power.",
+      "equipment": [
+        "Salvaged gears",
+        "pulleys",
+        "belts",
+        "ruler",
+        "marker"
+      ],
+      "prerequisites": [
+        "salvage-machine-detective"
+      ],
+      "learns": [
+        "ratio",
+        "speed",
+        "torque",
+        "direction",
+        "mechanical loss"
+      ],
+      "curriculum": [
+        "TEJ3M B2.1",
+        "TEJ3M B3.3",
+        "TEJ3M C1.1"
+      ],
+      "grob_connections": [
+        "Predict-measure-compare laboratory pattern"
+      ],
+      "theory_gate": "Submit the labelled mechanism, counts or diameters, predicted ratio, and pinch-point check.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Power-off ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "e-waste-parts-audit",
+      "order": 77,
+      "game_code": "TEJ-SUS-01",
+      "title": "E-Waste Parts Audit",
+      "href": "../tej3-4/capstone/mission-briefs.html#e-waste-parts-audit",
+      "region": "field-archive",
+      "group": "Sustainable systems",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "power_off",
+      "effort": 2,
+      "stats": {
+        "circuits": 2,
+        "coding": 1,
+        "measurement": 4,
+        "building": 1,
+        "troubleshooting": 4
+      },
+      "summary": "Identify salvaged parts and recommend reuse, repair, harvesting, or recycling.",
+      "equipment": [
+        "Salvaged parts bin",
+        "multimeter",
+        "labels",
+        "inventory form"
+      ],
+      "prerequisites": [
+        "resistor-detective"
+      ],
+      "learns": [
+        "part identification",
+        "condition",
+        "reuse",
+        "e-waste",
+        "inventory"
+      ],
+      "curriculum": [
+        "TEJ3M C1.1",
+        "TEJ3M C1.2",
+        "TEJ3M D1.2"
+      ],
+      "grob_connections": [
+        "Component identification and testing pattern"
+      ],
+      "theory_gate": "Submit the power-off inspection plan and sorting categories before removing parts.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Power-off ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "power-budget-investigation",
+      "order": 78,
+      "game_code": "TEJ-SUS-02",
+      "title": "Power Budget Investigation",
+      "href": "../tej3-4/capstone/mission-briefs.html#power-budget-investigation",
+      "region": "field-archive",
+      "group": "Sustainable systems",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 5,
+        "coding": 2,
+        "measurement": 5,
+        "building": 1,
+        "troubleshooting": 3
+      },
+      "summary": "Measure two approved operating states and calculate power, energy, and an operating comparison.",
+      "equipment": [
+        "Approved low-voltage load",
+        "supply",
+        "multimeter",
+        "optional data logger"
+      ],
+      "prerequisites": [
+        "meter-troubleshooter"
+      ],
+      "learns": [
+        "power",
+        "energy",
+        "efficiency",
+        "measurement uncertainty",
+        "cost"
+      ],
+      "curriculum": [
+        "TEJ3M A3.3",
+        "TEJ3M B3.2",
+        "TEJ3M C1.2"
+      ],
+      "grob_connections": [
+        "Experiments 10-1 and 10-2",
+        "load matching and maximum power"
+      ],
+      "theory_gate": "Submit the safe current-measurement connection, expected range, current limit, and calculation table.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "relay-pickup-dropout",
+      "order": 79,
+      "game_code": "TEJ-ANALOG-01",
+      "title": "Relay Pickup and Dropout",
+      "href": "../tej3-4/capstone/mission-briefs.html#relay-pickup-and-dropout",
+      "region": "signal-station",
+      "group": "Light, sound, and automotive",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "shared_station",
+      "effort": 3,
+      "stats": {
+        "circuits": 5,
+        "coding": 0,
+        "measurement": 5,
+        "building": 3,
+        "troubleshooting": 5
+      },
+      "summary": "Identify relay terminals, measure coil resistance, and verify pickup, dropout, and contact states.",
+      "equipment": [
+        "Verified relay",
+        "current-limited supply",
+        "multimeter",
+        "indicator load",
+        "flyback diode"
+      ],
+      "prerequisites": [
+        "meter-troubleshooter",
+        "transistor-switch-driver"
+      ],
+      "learns": [
+        "coil",
+        "contacts",
+        "normally open",
+        "normally closed",
+        "pickup",
+        "dropout",
+        "flyback"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M B3.1",
+        "TEJ3M B3.2",
+        "TEJ3M B3.3"
+      ],
+      "grob_connections": [
+        "Experiment 18-1",
+        "relays"
+      ],
+      "theory_gate": "Submit the terminal diagram, coil resistance, predicted current, contact test, and diode polarity.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "timer-555-blinker",
+      "order": 80,
+      "game_code": "TEJ-ANALOG-02",
+      "title": "555 Timer Blinker",
+      "href": "../tej3-4/capstone/mission-briefs.html#timer-blinker",
+      "region": "signal-station",
+      "group": "Light, sound, and automotive",
+      "pathway": "side quest",
+      "level": 4,
+      "readiness": "simulation_first",
+      "effort": 4,
+      "stats": {
+        "circuits": 5,
+        "coding": 0,
+        "measurement": 4,
+        "building": 4,
+        "troubleshooting": 4
+      },
+      "summary": "Simulate and build a 555 astable circuit, then change resistance or capacitance and measure the period.",
+      "equipment": [
+        "555 timer",
+        "resistors",
+        "capacitor",
+        "LED",
+        "breadboard",
+        "supply",
+        "meter or oscilloscope"
+      ],
+      "prerequisites": [
+        "capacitor-timer",
+        "voltage-divider-designer"
+      ],
+      "learns": [
+        "astable",
+        "frequency",
+        "duty cycle",
+        "RC timing",
+        "pinout"
+      ],
+      "curriculum": [
+        "TEJ3M A3.1",
+        "TEJ3M B3.1",
+        "TEJ3M B3.2",
+        "TEJ3M B3.4"
+      ],
+      "grob_connections": [
+        "Experiments 21-1 and 21-2",
+        "RC behaviour and multivibrator concepts"
+      ],
+      "theory_gate": "Submit the pinout, schematic, predicted period, simulation, and capacitor polarity.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Simulation first",
+      "teacher_gate": false
+    },
+    {
+      "id": "op-amp-threshold",
+      "order": 81,
+      "game_code": "TEJ-ANALOG-03",
+      "title": "Op-Amp Threshold Detector",
+      "href": "../tej3-4/capstone/mission-briefs.html#op-amp-threshold-detector",
+      "region": "signal-station",
+      "group": "Light, sound, and automotive",
+      "pathway": "side quest",
+      "level": 5,
+      "readiness": "shared_station",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 1,
+        "measurement": 5,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Compare a sensor voltage with a reference and switch an indicator while observing saturation and supply limits.",
+      "equipment": [
+        "Op-amp trainer or XL741",
+        "approved supply",
+        "potentiometer",
+        "sensor or divider",
+        "LED"
+      ],
+      "prerequisites": [
+        "voltage-divider-designer",
+        "scope-signal-detective"
+      ],
+      "learns": [
+        "op-amp",
+        "comparator",
+        "reference voltage",
+        "saturation",
+        "feedback"
+      ],
+      "curriculum": [
+        "TEJ3M A3.1",
+        "TEJ3M A3.2",
+        "TEJ3M B3.1",
+        "TEJ3M B3.2"
+      ],
+      "grob_connections": [
+        "Experiment 42-1",
+        "operational amplifiers"
+      ],
+      "theory_gate": "Submit the exact pinout, supply rails, reference calculation, expected outputs, and current limit.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
+      "teacher_gate": true
+    },
+    {
+      "id": "button-debounce",
+      "order": 82,
+      "game_code": "TEJ-CTL-01",
+      "title": "Button Debounce",
+      "href": "../tej3-4/capstone/mission-briefs.html#button-debounce",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "ready",
+      "effort": 2,
+      "stats": {
+        "circuits": 2,
+        "coding": 4,
+        "measurement": 3,
+        "building": 2,
+        "troubleshooting": 4
+      },
+      "summary": "Compare raw and corrected button events and make one physical press produce one software event.",
+      "equipment": [
+        "Controller",
+        "push button",
+        "resistor",
+        "breadboard"
+      ],
+      "prerequisites": [
+        "gpio-blink-button"
+      ],
+      "learns": [
+        "switch bounce",
+        "pull-up",
+        "timing",
+        "edge detection",
+        "testing"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "grob_connections": [
+        "Switch contact and digital-input troubleshooting pattern"
+      ],
+      "theory_gate": "Submit the input circuit, inactive state, debounce method, and test plan.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "multi-button-panel",
+      "order": 83,
+      "game_code": "TEJ-CTL-02",
+      "title": "Multi-Button Control Panel",
+      "href": "../tej3-4/capstone/mission-briefs.html#multi-button-panel",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 2,
+      "readiness": "ready",
+      "effort": 2,
+      "stats": {
+        "circuits": 3,
+        "coding": 4,
+        "measurement": 3,
+        "building": 3,
+        "troubleshooting": 4
+      },
+      "summary": "Build three labelled requests and a cancel/reset input with predictable inactive and simultaneous states.",
+      "equipment": [
+        "Controller",
+        "four push buttons",
+        "resistors",
+        "breadboard",
+        "labels"
+      ],
+      "prerequisites": [
+        "button-debounce"
+      ],
+      "learns": [
+        "multiple inputs",
+        "priority",
+        "reset",
+        "invalid combinations",
+        "test table"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the input table, circuit, priority rule, and simultaneous-press behaviour.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "limit-switch-homing",
+      "order": 84,
+      "game_code": "TEJ-CTL-03",
+      "title": "Limit Switch and Homing",
+      "href": "../tej3-4/capstone/mission-briefs.html#limit-switch-and-homing",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "teacher_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 3,
+        "coding": 4,
+        "measurement": 4,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Detect a safe mechanical limit and implement a slow homing, stop, and back-away sequence.",
+      "equipment": [
+        "Controller",
+        "limit switch",
+        "hand-operated or approved mechanism",
+        "meter"
+      ],
+      "prerequisites": [
+        "multi-button-panel",
+        "salvage-machine-detective"
+      ],
+      "learns": [
+        "limit switch",
+        "normally closed",
+        "homing",
+        "position reference",
+        "pinch-point safety"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A5.1",
+        "TEJ3M B3.2",
+        "TEJ3M B5.3"
+      ],
+      "grob_connections": [
+        "Switch testing",
+        "continuity",
+        "and control sequencing"
+      ],
+      "theory_gate": "Submit the switch wiring, motion direction, stop condition, back-away step, and pinch-point check.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "state-machine-sequencer",
+      "order": 85,
+      "game_code": "TEJ-CTL-04",
+      "title": "State Machine Sequencer",
+      "href": "../tej3-4/capstone/mission-briefs.html#state-machine-sequencer",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "ready",
+      "effort": 3,
+      "stats": {
+        "circuits": 2,
+        "coding": 5,
+        "measurement": 2,
+        "building": 2,
+        "troubleshooting": 5
+      },
+      "summary": "Implement a four-state sequence with an explicit reset path and logged transitions.",
+      "equipment": [
+        "Computer or controller",
+        "LEDs or simulated outputs"
+      ],
+      "prerequisites": [
+        "multi-button-panel",
+        "traffic-light"
+      ],
+      "learns": [
+        "state",
+        "transition",
+        "event",
+        "non-blocking timing",
+        "reset"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the state diagram, transition table, outputs, timers, and reset behaviour.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "h-bridge-direction-control",
+      "order": 86,
+      "game_code": "TEJ-CTL-05",
+      "title": "H-Bridge Direction Control",
+      "href": "../tej3-4/capstone/mission-briefs.html#h-bridge-direction-control",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 4,
+      "readiness": "driver_check",
+      "effort": 4,
+      "stats": {
+        "circuits": 5,
+        "coding": 4,
+        "measurement": 5,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Run a verified low-voltage motor forward, stop, and reverse using an approved integrated driver and external supply.",
+      "equipment": [
+        "Verified motor",
+        "approved H-bridge module",
+        "external supply",
+        "controller",
+        "meter"
+      ],
+      "prerequisites": [
+        "low-voltage-motor",
+        "transistor-switch-driver"
+      ],
+      "learns": [
+        "H-bridge",
+        "direction",
+        "coast",
+        "brake",
+        "interlock",
+        "external power"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A3.5",
+        "TEJ3M B3.1",
+        "TEJ3M B3.2"
+      ],
+      "grob_connections": [
+        "Transistor switching and inductive-load protection"
+      ],
+      "theory_gate": "Submit the driver part number, pinout, ratings, motor current, direction truth table, and forbidden state.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Driver check",
+      "teacher_gate": true
+    },
+    {
+      "id": "status-display-panel",
+      "order": 87,
+      "game_code": "TEJ-CTL-06",
+      "title": "Status Display Panel",
+      "href": "../tej3-4/capstone/mission-briefs.html#status-display-panel",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "part_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 3,
+        "coding": 4,
+        "measurement": 3,
+        "building": 4,
+        "troubleshooting": 4
+      },
+      "summary": "Represent at least four defined machine states using protected indicators or an approved display.",
+      "equipment": [
+        "Controller",
+        "LEDs or approved display",
+        "resistors",
+        "labels"
+      ],
+      "prerequisites": [
+        "state-machine-sequencer"
+      ],
+      "learns": [
+        "human-machine interface",
+        "status",
+        "mapping",
+        "current limiting",
+        "usability"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M B3.1",
+        "TEJ3M B5.1"
+      ],
+      "theory_gate": "Submit the state-to-display mapping, pinout, current limits, and test cases.",
+      "pilot": false,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Part check",
+      "teacher_gate": true
+    },
+    {
+      "id": "emergency-stop-watchdog",
+      "order": 88,
+      "game_code": "TEJ-CTL-07",
+      "title": "Emergency Stop and Watchdog",
+      "href": "../tej3-4/capstone/mission-briefs.html#emergency-stop-and-watchdog",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 4,
+      "readiness": "teacher_check",
+      "effort": 4,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 4,
+        "building": 3,
+        "troubleshooting": 5
+      },
+      "summary": "Force outputs to a safe state on emergency input or timeout and require a deliberate reset.",
+      "equipment": [
+        "Controller",
+        "emergency input",
+        "indicators",
+        "approved low-voltage load"
+      ],
+      "prerequisites": [
+        "state-machine-sequencer",
+        "transistor-switch-driver"
+      ],
+      "learns": [
+        "safe state",
+        "emergency stop",
+        "watchdog",
+        "timeout",
+        "latching fault",
+        "reset"
+      ],
+      "curriculum": [
+        "TEJ3M A5.2",
+        "TEJ3M B3.3",
+        "TEJ3M B5.3",
+        "TEJ3M D1.2"
+      ],
+      "theory_gate": "Submit the safe-state definition, stop circuit, timeout, latched-fault behaviour, and reset sequence.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "servo-door",
+      "order": 89,
+      "game_code": "TEJ-CTL-08",
+      "title": "Servo Door",
+      "href": "../tej3-4/capstone/mission-briefs.html#servo-door",
+      "region": "signal-station",
+      "group": "Machine control foundations",
+      "pathway": "side quest",
+      "level": 3,
+      "readiness": "driver_check",
+      "effort": 3,
+      "stats": {
+        "circuits": 3,
+        "coding": 4,
+        "measurement": 3,
+        "building": 5,
+        "troubleshooting": 4
+      },
+      "summary": "Open and close a lightweight model door with dwell, manual override, motion limits, and obstruction response.",
+      "equipment": [
+        "Servo",
+        "external supply if required",
+        "controller",
+        "lightweight model door",
+        "switch"
+      ],
+      "prerequisites": [
+        "servo-stepper-positioner",
+        "state-machine-sequencer"
+      ],
+      "learns": [
+        "servo",
+        "position",
+        "dwell",
+        "override",
+        "obstruction",
+        "mechanical limits"
+      ],
+      "curriculum": [
+        "TEJ3M A3.2",
+        "TEJ3M A5.1",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the position limits, power method, state diagram, mechanical drawing, and obstruction response.",
+      "pilot": true,
+      "mission_role": "side_quest",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Driver check",
+      "teacher_gate": true
+    },
+    {
+      "id": "elevator-controller",
+      "order": 90,
+      "game_code": "TEJ-AUTO-01",
+      "title": "Elevator Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#elevator-controller",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Build a staged model elevator with floor requests, homing, position limits, door timing, emergency stop, and fault tests.",
+      "equipment": [
+        "Controller",
+        "model elevator or mechanism",
+        "motor and driver",
+        "limit switches",
+        "buttons",
+        "indicators",
+        "external supply"
+      ],
+      "prerequisites": [
+        "limit-switch-homing",
+        "h-bridge-direction-control",
+        "state-machine-sequencer",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "elevator",
+        "homing",
+        "floor requests",
+        "interlock",
+        "door timing",
+        "fault handling"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3",
+        "TEJ3M D1.2"
+      ],
+      "grob_connections": [
+        "Switching",
+        "relays",
+        "motor loads",
+        "measurement",
+        "and systematic troubleshooting"
+      ],
+      "theory_gate": "Submit the block diagram, state diagram, floor logic, driver, limits, and safe-stop plan.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "vending-machine",
+      "order": 91,
+      "game_code": "TEJ-AUTO-02",
+      "title": "Vending Machine",
+      "href": "../tej3-4/capstone/mission-briefs.html#vending-machine",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 4,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Simulate credit, product selection, stock, dispensing, sold-out logic, cancellation, and jam timeout.",
+      "equipment": [
+        "Controller",
+        "buttons",
+        "indicators or display",
+        "servo or motor dispenser",
+        "external supply",
+        "model products"
+      ],
+      "prerequisites": [
+        "multi-button-panel",
+        "state-machine-sequencer",
+        "status-display-panel",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "credit logic",
+        "inventory",
+        "selection",
+        "dispensing",
+        "timeout",
+        "human-machine interface"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "grob_connections": [
+        "Sequential logic",
+        "switching",
+        "and fault isolation"
+      ],
+      "theory_gate": "Submit the input/output table, state diagram, prices, stock rules, actuator plan, and jam timeout.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "conveyor-sorter",
+      "order": 92,
+      "game_code": "TEJ-AUTO-03",
+      "title": "Conveyor Sorting Machine",
+      "href": "../tej3-4/capstone/mission-briefs.html#conveyor-sorting-machine",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Detect, classify, count, and divert safe test objects while detecting a jam or missing sensor event.",
+      "equipment": [
+        "Guarded conveyor or belt mechanism",
+        "motor driver",
+        "object sensor",
+        "sorting gate",
+        "controller",
+        "external supply"
+      ],
+      "prerequisites": [
+        "h-bridge-direction-control",
+        "limit-switch-homing",
+        "state-machine-sequencer",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "conveyor",
+        "sensing",
+        "sorting",
+        "counting",
+        "timing",
+        "jam detection"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3",
+        "TEJ3M D1.2"
+      ],
+      "theory_gate": "Submit the guarded mechanism drawing, sensor position, driver, sequence, counter rules, and jam response.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "parking-garage",
+      "order": 93,
+      "game_code": "TEJ-AUTO-04",
+      "title": "Parking Garage Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#parking-garage",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 4,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Control entry and exit gates while maintaining a bounded available-space count and obstruction response.",
+      "equipment": [
+        "Controller",
+        "entry and exit inputs",
+        "servo gate",
+        "indicators or display",
+        "model vehicles"
+      ],
+      "prerequisites": [
+        "servo-door",
+        "multi-button-panel",
+        "status-display-panel"
+      ],
+      "learns": [
+        "counter",
+        "capacity",
+        "gate",
+        "boundary conditions",
+        "obstruction",
+        "testing"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the capacity rules, transition table, gate limits, display mapping, and obstruction response.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "automatic-door",
+      "order": 94,
+      "game_code": "TEJ-AUTO-05",
+      "title": "Automatic Door",
+      "href": "../tej3-4/capstone/mission-briefs.html#automatic-door",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 4,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 4,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Detect a request, open, hold, and close a model door while responding safely to an obstruction.",
+      "equipment": [
+        "Controller",
+        "request sensor or switch",
+        "obstruction input",
+        "servo or approved motor drive",
+        "model door"
+      ],
+      "prerequisites": [
+        "servo-door",
+        "state-machine-sequencer",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "automatic door",
+        "presence request",
+        "dwell",
+        "obstruction",
+        "timeout",
+        "override"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the state diagram, sensor rules, actuator limits, timing, and obstruction response.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "greenhouse-controller",
+      "order": 95,
+      "game_code": "TEJ-AUTO-06",
+      "title": "Greenhouse Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#greenhouse-controller",
+      "region": "signal-station",
+      "group": "Smart systems",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Coordinate soil moisture, temperature, light, fan, lamp, and pump requests using thresholds, priority, and fail-safe states.",
+      "equipment": [
+        "Controller",
+        "soil sensor",
+        "temperature sensor",
+        "light sensor",
+        "indicators",
+        "approved drivers",
+        "optional fan and pump"
+      ],
+      "prerequisites": [
+        "plant-guardian",
+        "temperature-fan-controller",
+        "automatic-night-light",
+        "state-machine-sequencer"
+      ],
+      "learns": [
+        "greenhouse",
+        "multiple sensors",
+        "hysteresis",
+        "priority",
+        "data logging",
+        "fail-safe design"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.2",
+        "TEJ3M B5.3",
+        "TEJ3M C1.1"
+      ],
+      "grob_connections": [
+        "Sensor measurement",
+        "threshold comparison",
+        "switching",
+        "feedback",
+        "and load control"
+      ],
+      "theory_gate": "Submit the block diagram, thresholds, priority rules, drivers, power budget, and fail-safe states.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "water-tank-controller",
+      "order": 96,
+      "game_code": "TEJ-AUTO-07",
+      "title": "Water Tank Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#water-tank-controller",
+      "region": "signal-station",
+      "group": "Smart systems",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 5,
+        "measurement": 5,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Fill between low and high level inputs with maximum-time, contradictory-sensor, and overflow protections.",
+      "equipment": [
+        "Controller",
+        "two simulated or approved level sensors",
+        "indicators",
+        "approved pump driver",
+        "tray"
+      ],
+      "prerequisites": [
+        "water-pump-controller",
+        "state-machine-sequencer",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "level control",
+        "hysteresis",
+        "contradictory sensors",
+        "timeout",
+        "overflow alarm"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the state diagram, level truth table, pump driver, overflow alarm, timeout, and spill plan.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "security-system",
+      "order": 97,
+      "game_code": "TEJ-AUTO-08",
+      "title": "Security System",
+      "href": "../tej3-4/capstone/mission-briefs.html#security-system",
+      "region": "signal-station",
+      "group": "Smart systems",
+      "readiness": "teacher_check",
+      "effort": 4,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 3,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Implement disarmed, delay, armed, alarm, silence, and reset states with a logged event sequence.",
+      "equipment": [
+        "Controller",
+        "door or window switches",
+        "buttons",
+        "LEDs",
+        "quiet buzzer"
+      ],
+      "prerequisites": [
+        "linux-alarm",
+        "multi-button-panel",
+        "state-machine-sequencer"
+      ],
+      "learns": [
+        "arming",
+        "entry delay",
+        "exit delay",
+        "latched alarm",
+        "silence",
+        "reset",
+        "event log"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the state diagram, input rules, timing, safe output, reset authority, and complete test table.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "motorized-blinds",
+      "order": 98,
+      "game_code": "TEJ-AUTO-09",
+      "title": "Motorized Blinds",
+      "href": "../tej3-4/capstone/mission-briefs.html#motorized-blinds",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 5,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Combine light sensing, upper and lower limits, manual override, and reversible motion in a safe model blind.",
+      "equipment": [
+        "Controller",
+        "light sensor",
+        "two limits",
+        "reversible motor and driver",
+        "external supply",
+        "model blind"
+      ],
+      "prerequisites": [
+        "automatic-night-light",
+        "limit-switch-homing",
+        "h-bridge-direction-control"
+      ],
+      "learns": [
+        "automatic control",
+        "reversible drive",
+        "limits",
+        "manual priority",
+        "threshold",
+        "interlock"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the direction truth table, limit wiring, thresholds, driver, manual priority, and jam timeout.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "intersection-controller",
+      "order": 99,
+      "game_code": "TEJ-AUTO-10",
+      "title": "Intersection Controller",
+      "href": "../tej3-4/capstone/mission-briefs.html#intersection-controller",
+      "region": "signal-station",
+      "group": "Smart systems",
+      "readiness": "ready",
+      "effort": 4,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 3,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Coordinate two traffic directions and a pedestrian request with conflict prevention and all-red clearance.",
+      "equipment": [
+        "Controller",
+        "protected traffic LEDs",
+        "pedestrian button",
+        "optional display"
+      ],
+      "prerequisites": [
+        "traffic-light",
+        "state-machine-sequencer",
+        "multi-button-panel"
+      ],
+      "learns": [
+        "intersection phases",
+        "pedestrian request",
+        "clearance",
+        "conflict prevention",
+        "timing"
+      ],
+      "curriculum": [
+        "TEJ3M A5.1",
+        "TEJ3M A5.2",
+        "TEJ3M B5.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the phase table, timing diagram, request rules, reset state, and proof that conflicting greens are impossible.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Ready",
+      "teacher_gate": false
+    },
+    {
+      "id": "parts-dispenser",
+      "order": 100,
+      "game_code": "TEJ-AUTO-11",
+      "title": "Parts Dispenser",
+      "href": "../tej3-4/capstone/mission-briefs.html#parts-dispenser",
+      "region": "signal-station",
+      "group": "Automation Hall",
+      "readiness": "teacher_check",
+      "effort": 5,
+      "stats": {
+        "circuits": 4,
+        "coding": 5,
+        "measurement": 5,
+        "building": 5,
+        "troubleshooting": 5
+      },
+      "summary": "Home and index a carousel or linear mechanism, select a position, dispense for a bounded time, and track stock.",
+      "equipment": [
+        "Controller",
+        "indexed mechanism",
+        "verified motor and driver",
+        "home sensor",
+        "buttons",
+        "external supply"
+      ],
+      "prerequisites": [
+        "limit-switch-homing",
+        "servo-stepper-positioner",
+        "multi-button-panel",
+        "emergency-stop-watchdog"
+      ],
+      "learns": [
+        "indexing",
+        "homing",
+        "position map",
+        "selection",
+        "stock",
+        "jam timeout"
+      ],
+      "curriculum": [
+        "TEJ3M A3.5",
+        "TEJ3M A5.2",
+        "TEJ3M B3.1",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the position map, homing method, driver, stock rules, motion limit, and jam timeout.",
+      "pilot": false,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Teacher check",
+      "teacher_gate": true
+    },
+    {
+      "id": "networked-status-board",
+      "order": 101,
+      "game_code": "TEJ-AUTO-12",
+      "title": "Networked Status Board",
+      "href": "../tej3-4/capstone/mission-briefs.html#networked-status-board",
+      "region": "signal-station",
+      "group": "Smart systems",
+      "readiness": "shared_station",
+      "effort": 5,
+      "stats": {
+        "circuits": 2,
+        "coding": 5,
+        "measurement": 3,
+        "building": 4,
+        "troubleshooting": 5
+      },
+      "summary": "Publish a machine state on the isolated LAN and display it on a second Raspberry Pi while remaining safe if the network disappears.",
+      "equipment": [
+        "Two Raspberry Pi 4 computers",
+        "isolated switch",
+        "tested cables",
+        "status display or webpage"
+      ],
+      "prerequisites": [
+        "pi-local-web-server",
+        "state-machine-sequencer",
+        "status-display-panel"
+      ],
+      "learns": [
+        "local network",
+        "machine status",
+        "client-server",
+        "stale data",
+        "offline safety",
+        "recovery"
+      ],
+      "curriculum": [
+        "TEJ3M A4.3",
+        "TEJ3M A4.4",
+        "TEJ3M B4.4",
+        "TEJ3M B5.3"
+      ],
+      "theory_gate": "Submit the client-server diagram, port, message format, update interval, stale-data rule, and offline behaviour.",
+      "pilot": true,
+      "mission_role": "terminal_project",
+      "source": "tej3-4/capstone/mission-briefs.qmd",
+      "image": "",
+      "readiness_label": "Shared station",
       "teacher_gate": true
     }
   ]

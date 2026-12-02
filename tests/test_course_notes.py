@@ -79,7 +79,7 @@ class CourseNotesManifestTests(unittest.TestCase):
                 "/commons/design-fabrication/hand-tools/phone-holder.html",
             ],
         )
-        self.assertEqual(len(routes_by_course["tej"]), 61)
+        self.assertEqual(len(routes_by_course["tej"]), 63)
         self.assertEqual(routes_by_course["tej"][0], "/commons/tej3-4/portfolio/index.html")
         self.assertEqual(
             routes_by_course["tej"][1:9],
@@ -281,7 +281,10 @@ class CourseNotesManifestTests(unittest.TestCase):
 
     def test_all_published_laser_lessons_are_rendered(self) -> None:
         quarto = (course_notes.SITE_ROOT / "_quarto.yml").read_text(encoding="utf-8")
-        self.assertIn('"design-fabrication/03-laser-cutting/**/*.qmd"', quarto)
+        self.assertTrue(
+            '"design-fabrication/03-laser-cutting/**/*.qmd"' in quarto
+            or '"design-fabrication/**/*.qmd"' in quarto
+        )
         self.assertNotIn('"design-fabrication/03-laser-cutting/01-name-logo.qmd"', quarto)
 
     def test_numbered_slugs_require_an_explicit_legacy_exception(self) -> None:

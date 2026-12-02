@@ -1,0 +1,54 @@
+---
+title: "Offline Mission Packs"
+description: "Download versioned TEJ quest packs, copy them by USB, and install them on classroom Raspberry Pi computers without Wi-Fi."
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson mission-bank-page"
+toc: true
+execute: {enabled: false}
+format:
+  html:
+    css: ../../assets/mission-bank.css
+---
+
+The classroom Raspberry Pi image includes the Starter Pack. Other packs can be downloaded on an approved computer, copied to a USB key, and installed locally. The Raspberry Pi does not need Wi-Fi.
+
+Every mission in these packs comes from the same catalog used by the **PC Eng Project Board and playable world**. A student can use the mission code in the game, open the website instructions, or install the matching offline pack.
+
+## Download a pack
+
+{{< include ../../includes/generated/mission-packs.md >}}
+
+## Install from a USB key
+
+1. Copy the pack ZIP and `tej-mission-manager.py` to the USB key.
+2. Connect the USB key to the Raspberry Pi.
+3. Open Terminal in the folder containing the two files.
+4. Run:
+
+```bash
+python3 tej-mission-manager.py install PACK-NAME.zip
+```
+
+5. Open the `START-HERE.html` path printed by the installer.
+6. To see installed packs, run:
+
+```bash
+python3 tej-mission-manager.py list
+```
+
+## What the installer checks
+
+The installer rejects unsafe paths and verifies a SHA-256 checksum for every file before installation. A checksum detects a damaged or incomplete copy. It is not a digital signature, so install packs only from the course website or teacher USB key.
+
+## Update rule
+
+A newer version installs beside the old version and becomes the current pack. Keep the ZIP on the teacher USB key until the class confirms that it opens correctly. Packs do not change the operating system and do not require administrator access.
+
+## Teacher build command
+
+```bash
+python scripts/build_mission_packs.py
+python scripts/build_mission_packs.py --check
+```
+
+Each ZIP contains a manifest, checksums, a browser-ready start page, individual mission cards, the catalog data for that pack, relevant Quarto sources, and the offline installer.

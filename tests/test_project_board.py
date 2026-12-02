@@ -10,6 +10,7 @@ PAGE = ROOT / "site" / "learning-worlds" / "project-board.qmd"
 CSS = ROOT / "site" / "assets" / "pc-eng-world" / "project-board.css"
 JS = ROOT / "site" / "assets" / "pc-eng-world" / "project-board.js"
 CATALOGUE = ROOT / "site" / "assets" / "pc-eng-world" / "classroom-learning-paths.json"
+MISSION_CATALOGUE = ROOT / "site" / "assets" / "missions" / "mission-catalog.json"
 BUILDER = ROOT / "scripts" / "build_classroom_learning_paths.py"
 
 
@@ -17,6 +18,24 @@ class ProjectBoardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.payload = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+        cls.missions = json.loads(MISSION_CATALOGUE.read_text(encoding="utf-8"))["missions"]
+
+    def test_automation_missions_are_available_to_board_and_game(self):
+        missions = {mission["id"]: mission for mission in self.missions}
+        self.assertGreaterEqual(len(missions), 70)
+        for mission_id in {
+            "plant-guardian",
+            "elevator-controller",
+            "vending-machine",
+            "conveyor-sorter",
+            "greenhouse-controller",
+            "networked-status-board",
+        }:
+            self.assertIn(mission_id, missions)
+            self.assertTrue(missions[mission_id]["game_code"])
+            self.assertIn(".html", missions[mission_id]["href"])
+        codes = [mission["game_code"] for mission in self.missions]
+        self.assertEqual(len(codes), len(set(codes)))
 
     def test_project_metadata_supports_board_and_map(self):
         self.assertGreaterEqual(len(self.payload["open_missions"]), 8)
@@ -41,6 +60,7 @@ class ProjectBoardTests(unittest.TestCase):
         self.assertIn("pc-eng-pilot.html?mission=", script)
         self.assertIn("Playable world", page)
         self.assertIn('href="pc-eng-pilot.html"', page)
+        self.assertIn("Offline mission packs", page)
         self.assertNotIn("assets/pc-eng-world/rpg/index.html", page)
         self.assertNotIn("Play in world", script)
         self.assertIn("Present your learning portfolio", page)

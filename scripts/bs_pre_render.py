@@ -29,6 +29,13 @@ def main() -> int:
             str(REPO_ROOT / "scripts" / "build_mission_catalog.py"),
         ]
     )
+    print("Building versioned offline TEJ mission packs.")
+    run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_mission_packs.py"),
+        ]
+    )
     print("Generating the TEJ curriculum roadmap.")
     run(
         [

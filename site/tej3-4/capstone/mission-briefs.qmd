@@ -1,0 +1,291 @@
+---
+title: "Mission Briefs"
+description: "Theory gates and minimum-success instructions for PC Eng side quests and integrated machines."
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson mission-bank-page"
+toc: true
+execute: {enabled: false}
+format:
+  html:
+    css: ../../assets/mission-bank.css
+---
+
+These are concise student briefs for missions that do not yet need a separate lesson page. The **PC Eng Project Board, playable world, website, and offline packs all read the same mission catalog**.
+
+Before hardware, submit four things: exact parts, expected behaviour, a readable representation, and the relevant safety check. After approval, collect one labelled equipment container and return everything in it before the end of class.
+
+The electronics missions use the Grob-style pattern: identify, predict, draw, simulate when useful, build one stage, measure, compare, troubleshoot, and improve.
+
+## Networking missions
+
+### Switch and LAN Baseline
+
+Connect two Raspberry Pis through the isolated classroom switch. Record port numbers, cable labels, link lights, hostnames, MAC addresses, and current IP settings. Disconnect one cable and explain the observed change.
+
+**Gate:** network diagram, cable results, and addressing table. **Evidence:** photograph, completed table, and explanation of one link-state change.
+
+### Raspberry Pi Peer Ping
+
+Use teacher-approved addresses to make two Raspberry Pis communicate without Wi-Fi. Confirm the physical link, ping in both directions, record packet loss, introduce one approved addressing error, and repair it.
+
+**Gate:** addresses, subnet mask, and predicted result. **Evidence:** command output and fault log.
+
+### Local File Drop
+
+Transfer an approved file over the isolated LAN. Calculate SHA-256 checksums on both computers and confirm that the copies match. Stop any temporary sharing service.
+
+**Gate:** source, destination, transfer method, and privacy check. **Evidence:** matching checksums and commands.
+
+### Raspberry Pi Local Web Server
+
+Create a small status page, serve only its folder with Python, open it from a second Raspberry Pi, then stop the server and confirm it is unavailable.
+
+**Gate:** client-server diagram, port, and approved folder. **Evidence:** screenshot, server command, client address, and shutdown check.
+
+### Network Fault Hunt
+
+Diagnose one prepared cable, link, address, subnet, or service fault. Test in this order: power, cable, link lights, addresses, subnet, ping, then service.
+
+**Gate:** written test order. **Evidence:** fault, decisive test, correction, and working result.
+
+## Circuit and Grob-style missions
+
+### Voltage Divider Designer
+
+Choose two resistors to produce a target between 1 V and 4 V from 5 V. Calculate, simulate, build, and compare the measured result with the prediction.
+
+**Gate:** schematic, values, calculation, and simulation. **Evidence:** prediction-versus-measurement table with units.
+
+### Two-Source KCL and KVL Bench
+
+Label a teacher-built 5 V and 12 V resistor network. Write one KCL equation and two KVL equations, solve them, then verify node voltages and approved branch currents.
+
+**Gate:** labelled schematic, current directions, equations, solution, and meter sketches. **Evidence:** predicted and measured values with percent difference.
+
+### Oscilloscope Signal Detective
+
+Identify the ground reference, set coupling, volts per division, time per division, and trigger, then measure peak-to-peak voltage, period, and frequency on a safe prepared signal.
+
+**Gate:** ground point, expected ranges, and starting settings. **Evidence:** trace image or sketch with scale and calculations.
+
+### Transistor Switch Driver
+
+Use a verified transistor or MOSFET to control a separately powered load. Include a gate or base resistor, common reference, and flyback diode when the load is inductive. Test with a quiet indicator first.
+
+**Gate:** part number, pinout, load current, schematic, and protection. **Evidence:** control voltage, load voltage, current, and safe-OFF test.
+
+### Logic Gate Alarm
+
+Implement a two-input rule such as `armed AND door_open`. Complete the truth table and Boolean expression, then test every input combination using a logic IC, FPGA, or code.
+
+**Gate:** truth table, expression, pinout, and output protection. **Evidence:** complete test table and one corrected error.
+
+## Plant and water missions
+
+### Soil Moisture Calibrator
+
+Measure at least three dry, damp, and wet samples. Choose a threshold from the data and repeat one sample to check consistency.
+
+**Gate:** pinout, safe voltage, test table, and water-separation plan. **Evidence:** calibration data, threshold, and uncertainty note.
+
+### Plant Guardian
+
+Build the states `IDLE`, `CHECK`, `WATER`, `LOCKOUT`, and `FAULT`. Use a separately powered pump, approved driver, maximum run time, lockout, default-OFF startup, and spill tray. Test with an LED before using water.
+
+**Gate:** state diagram, driver schematic, threshold data, time limits, and spill plan. **Evidence:** dry/wet tests, timed cycle, event log, and fail-safe test.
+
+## Motion, salvage, and energy missions
+
+### Fan Characterization
+
+Read the label, identify power and signal wires, guard the blades, and measure starting and steady current using the correct current-limited supply. A 24 V fan is never powered from a controller rail.
+
+**Gate:** label, wires, supply, expected range, and guard. **Evidence:** start/run current and a usability decision.
+
+### Temperature Fan Controller
+
+Use separate ON and OFF thresholds so a verified fan does not chatter. Test the state logic with an LED before connecting the fan and approved driver.
+
+**Gate:** sensor range, two thresholds, load current, driver, and safe default. **Evidence:** heating/cooling table and state graph.
+
+### Stepper Coil Mapper
+
+With power disconnected, measure resistance between every wire pair, build a symmetric matrix, group the coils, and decide whether the pattern appears bipolar or unipolar.
+
+**Gate:** blank matrix and power-off explanation. **Evidence:** completed matrix, proposed coil map, and uncertainty.
+
+### Pulley and Gear Ratio Investigation
+
+Count teeth or measure pulley diameters. Predict ratio and direction, turn the mechanism by hand for ten input revolutions, and compare the actual output.
+
+**Gate:** labelled diagram, counts, predicted ratio, and pinch-point check. **Evidence:** calculation, hand test, and explanation of loss or slip.
+
+### E-Waste Parts Audit
+
+Sort an assigned tray into reuse, repair, harvesting, or recycling. Do not energize unknown boards, mains equipment, damaged batteries, or large capacitors.
+
+**Gate:** inspection plan and categories. **Evidence:** inventory rows and one justified reuse proposal.
+
+### Power Budget Investigation
+
+Predict voltage and current, draw the ammeter connection, measure two approved operating states, and calculate power and energy.
+
+**Gate:** meter connection, expected range, and current limit. **Evidence:** two measured states and calculations with units.
+
+## Light, sound, automotive, and analogue control
+
+### Relay Pickup and Dropout
+
+Identify coil, common, normally open, and normally closed terminals. Measure coil resistance, predict current, verify contacts, then energize only the coil using a current-limited supply and approved flyback diode.
+
+**Gate:** terminal diagram, resistance, current calculation, contact test, and diode direction. **Evidence:** de-energized and energized contact tables.
+
+### Timer Blinker
+
+Simulate and build a 555 astable circuit. Measure ten flashes, then change one resistor or capacitor and compare the new period with the prediction.
+
+**Gate:** pinout, schematic, polarity, calculation, and simulation. **Evidence:** two predicted and measured periods.
+
+### Op-Amp Threshold Detector
+
+Compare a variable input with an adjustable reference. Verify the exact op-amp supply and input limits before wiring. Test with a divider before adding a sensor. The XL741 remains a shared station until its dual supply is confirmed.
+
+**Gate:** pinout, rails, reference calculation, output states, and LED protection. **Evidence:** input, reference, and output measurements on both sides of the threshold.
+
+## Machine-control foundations
+
+### Button Debounce
+
+Press one button twenty times while logging detected transitions. Compare the raw input with a timed or state-based debounce method. The corrected program should produce one event per press.
+
+**Gate:** input circuit, pull-up or pull-down choice, and timing plan. **Evidence:** raw and corrected event counts.
+
+### Multi-Button Panel
+
+Create three labelled requests and one cancel/reset input. Give every input a clear inactive state and prove that simultaneous or invalid presses are handled predictably.
+
+**Gate:** input table and circuit. **Evidence:** full test table including one simultaneous press.
+
+### Limit Switch and Homing
+
+Use a hand-operated mechanism or disconnected motor shaft first. Identify normally open/closed behaviour, add a slow homing state, stop at the limit, back away, and record the home position.
+
+**Gate:** switch wiring, moving direction, stop condition, and pinch-point check. **Evidence:** continuity test, state trace, and safe repeatability test.
+
+### State Machine Sequencer
+
+Represent a four-state machine with a diagram and transition table. Implement it without long blocking delays. Include a reset path and one deliberately invalid input.
+
+**Gate:** states, outputs, transitions, and reset behaviour. **Evidence:** timestamped state log and test cases.
+
+### H-Bridge Direction Control
+
+Use an approved integrated driver to run a verified motor forward, stop, and reverse from an external supply. Prevent both bridge directions from being commanded simultaneously.
+
+**Gate:** driver part number, pinout, supply ratings, motor current, and truth table. **Evidence:** direction table, current measurements, and safe stop.
+
+### Status Display Panel
+
+Show at least four machine states using LEDs, a seven-segment display, or an approved character display. Every indication must match a defined system state rather than decorative animation.
+
+**Gate:** display mapping and current limits. **Evidence:** state-to-display test table.
+
+### Emergency Stop and Watchdog
+
+Make an emergency input force the system to a safe state. Add a timeout so a missing sensor event or excessively long motion also stops the output. Reset must be deliberate.
+
+**Gate:** safe-state definition, stop circuit, timeout, and reset sequence. **Evidence:** normal stop, emergency stop, timeout, and recovery tests.
+
+### Servo Door
+
+Open and close a lightweight model door using a servo. Add open/closed states, dwell time, manual override, and an obstruction simulation that prevents closing.
+
+**Gate:** motion limits, power method, state diagram, and obstruction response. **Evidence:** position table and safety tests.
+
+## Automation Hall projects
+
+### Elevator Controller
+
+Build in stages: floor-request indicators, state table, motor-free simulation, limit switches, low-speed motion, floor positions, door timing, and emergency stop. Students may use a previously built elevator mechanism only after its wiring is documented.
+
+**Gate:** system block diagram, state diagram, floor logic, motor driver, limits, and safe-stop plan. **Evidence:** request tests, homing test, floor accuracy, door sequence, and diagnosed fault.
+
+### Vending Machine
+
+Simulate credit and product selection before adding a dispenser. Track inventory, reject insufficient credit, prevent dispensing when sold out, and run the motor or servo for a bounded time.
+
+**Gate:** input/output table, states, price logic, actuator plan, and jam timeout. **Evidence:** valid purchase, insufficient credit, sold-out, cancel/refund, and jam tests.
+
+### Conveyor Sorting Machine
+
+Move one safe test object, detect it, classify it using one approved signal, and actuate a sorting gate. Add an item counter and jam timeout.
+
+**Gate:** guarded mechanism, sensor position, driver, sequence, and jam response. **Evidence:** ten-item test, sort accuracy, and fault recovery.
+
+### Parking Garage
+
+Use entry/exit inputs, a servo gate, and an available-space counter. The gate must not open when full, and the count may never fall below zero or exceed capacity.
+
+**Gate:** capacity rules, transition table, gate limits, and obstruction response. **Evidence:** arrival/departure test sequence and counter-boundary tests.
+
+### Automatic Door
+
+Detect a request, open, hold, and close a model door. A second input must represent an obstruction and return the door to open or stop safely.
+
+**Gate:** state diagram, sensor logic, actuator limits, and obstruction response. **Evidence:** normal cycle, repeated request, obstruction, and timeout tests.
+
+### Greenhouse Controller
+
+Combine calibrated soil moisture, temperature, light, a fan indicator, lamp indicator, and pump request. Physical pump and fan loads remain separate approved stages.
+
+**Gate:** block diagram, thresholds with hysteresis, priority rules, drivers, and fail-safe states. **Evidence:** environmental test matrix, event log, and one simulated sensor failure.
+
+### Water Tank Controller
+
+Use low and high level inputs to request a pump, stop at the high level, detect contradictory sensors, and enforce a maximum fill time. Test with switches and an LED before water.
+
+**Gate:** state diagram, level truth table, pump driver, overflow alarm, and timeout. **Evidence:** empty/filling/full/fault tests.
+
+### Security System
+
+Provide disarmed, exit-delay, armed, entry-delay, alarm, silence, and reset states. Use safe indicators or a quiet buzzer and log transitions.
+
+**Gate:** state diagram, input rules, timing, and reset authority. **Evidence:** normal arm/disarm, intrusion, false input, silence, and reset tests.
+
+### Motorized Blinds
+
+Use a light input, two position limits, manual controls, and a reversible drive. Automatic commands must never override an emergency or limit state.
+
+**Gate:** direction truth table, limits, thresholds, driver, and manual priority. **Evidence:** automatic and manual cycles plus limit tests.
+
+### Intersection Controller
+
+Expand the traffic-light mission to two directions with a pedestrian request. Prevent conflicting green lights, include all-red clearance, and log the state sequence.
+
+**Gate:** phase table, timing diagram, pedestrian rules, and conflict proof. **Evidence:** full cycle, pedestrian request at different phases, and reset test.
+
+### Parts Dispenser
+
+Index a carousel, wheel, or linear mechanism to several labelled positions. Home it, accept a selection, move to the correct position, run a bounded dispense action, and update stock.
+
+**Gate:** position map, homing method, driver, stock rules, and jam timeout. **Evidence:** repeated position tests, empty-stock test, and fault recovery.
+
+### Networked Status Board
+
+Have one Raspberry Pi publish a machine state on the isolated LAN and a second display it. The machine must continue safely if the network disappears.
+
+**Gate:** client-server diagram, approved port, message format, and offline behaviour. **Evidence:** normal updates, stale-data indication, disconnected-network test, and recovery.
+
+## Hardware platforms
+
+The existing BeagleBone Black, Basys 3, XBee, and Raspberry Pi Level 1 missions remain the entry gates for their hardware. No student connects external headers until the exact model, supply, pinout, voltage limits, and first protected output are approved.
+
+## Submission pattern
+
+1. **Identify:** exact part, rating, pinout, file, or command.
+2. **Predict:** expected behaviour and calculation where needed.
+3. **Represent:** schematic, network diagram, flowchart, state table, or command sequence.
+4. **Safety:** supply, current limit, polarity, water separation, moving-part guard, privacy, or fail-safe check.
+5. **Build and test:** one stage at a time, with measured evidence.
+6. **Troubleshoot:** one fault, decisive test, correction, and retest.
+7. **Save:** add the evidence to the course site and make a Git checkpoint.

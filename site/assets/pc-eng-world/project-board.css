@@ -639,8 +639,16 @@
 }
 
 @media (max-width: 720px) {
+  .project-board-page,
+  .project-board-page .page-columns,
+  .project-board-page main.content {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
   .project-board-shell {
-    width: min(100vw - 1rem, 1120px);
+    box-sizing: border-box;
+    width: calc(100% - 1rem);
   }
 
   .project-board-intro,
@@ -652,6 +660,13 @@
 
   .project-board-intro-actions {
     width: 100%;
+  }
+
+  .project-board-intro > div,
+  .project-board-intro h2,
+  .project-board-intro p {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .project-board-world-link {

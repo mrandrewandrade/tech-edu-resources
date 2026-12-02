@@ -136,7 +136,7 @@
           }
         ],
         "mission_id": "region-signal-station",
-        "note_count": 140
+        "note_count": 142
       },
       {
         "id": "field-archive",
@@ -1763,6 +1763,24 @@
           "source": "tej3-4/capstone/mission-bank.qmd"
         },
         {
+          "id": "lesson-tej3-4-capstone-mission-packs-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Offline Mission Packs",
+          "description": "Download versioned mission packs and install them by USB without Wi-Fi or administrator access.",
+          "href": "../tej3-4/capstone/mission-packs.html",
+          "source": "tej3-4/capstone/mission-packs.qmd"
+        },
+        {
+          "id": "lesson-tej3-4-capstone-mission-briefs-qmd",
+          "phase": "Missions and Physical Computing",
+          "classroom": "World note",
+          "title": "Mission Briefs",
+          "description": "Open concise theory gates and minimum-success instructions for networking, electronics, machines, and automation projects.",
+          "href": "../tej3-4/capstone/mission-briefs.html",
+          "source": "tej3-4/capstone/mission-briefs.qmd"
+        },
+        {
           "id": "lesson-tej3-4-capstone-projects-git-first-save-qmd",
           "phase": "Missions and Physical Computing",
           "classroom": "World note",
@@ -3079,7 +3097,7 @@
     }
   },
   "stats": {
-    "unique_notes": 267,
+    "unique_notes": 269,
     "regions": 6
   }
 }
