@@ -1,0 +1,148 @@
+---
+title: "Check Circuit Answers with CircuitJS"
+description: "Step-by-step instructions for checking the resistor-network worksheet in CircuitJS."
+sidebar: tej
+body-classes: "bs-learn-article ter-notes-lesson"
+toc: true
+toc-depth: 2
+execute:
+  enabled: false
+---
+
+Use CircuitJS after you finish a calculation. It checks the ideal circuit. It does not replace your GUESS work or the physical multimeter measurements.
+
+[Open the CircuitJS simulator](https://andrewandrade.ca/circuitjs/){.btn .btn-outline-primary target="_blank"}
+
+## Check one question
+
+1. Find the matching question below.
+2. Check the source voltage and resistor values on the schematic.
+3. Complete the calculation on a GUESS sheet.
+4. Select the **Open Question** button.
+5. Select **RUN** if the simulation is stopped.
+6. Read current from the labelled ammeters. Watch the unit. CircuitJS will display these currents in microamps, written as $\mu\mathrm{A}$.
+7. Hover over a resistor. CircuitJS shows its voltage, current, resistance, and power at the bottom of the simulator.
+8. Return to this page and open the check table.
+9. If your result is different, check the circuit shape, prefixes, units, and calculator entry.
+
+::: {.callout-warning title="Simulation and real measurements are different"}
+CircuitJS uses ideal resistor values. It can check the calculated circuit values. Use a physical multimeter to measure resistor tolerance and percent error.
+:::
+
+## Question A: two resistors in series
+
+<figure class="ter-circuit-figure">
+<img src="../../assets/electronics/schematics/circuitjs-question-a-series.svg" alt="A 5 volt source connected to two 100 kilo-ohm resistors in series." loading="lazy">
+<figcaption>One path means the same current flows through both resistors.</figcaption>
+</figure>
+
+[Open Question A in CircuitJS](https://andrewandrade.ca/circuitjs/sim/circuitjs.html?startCircuit=aa-question-a-resistors.txt&whiteBackground=true&conventionalCurrent=true&usResistors=true){.btn .btn-primary target="_blank"}
+
+1. Read $I_T$ from the ammeter.
+2. Hover over $R_1$ and record $V_{R1}$ and $P_1$.
+3. Hover over $R_2$ and record $V_{R2}$ and $P_2$.
+4. Check that $I_1=I_2=I_T$.
+5. Check KVL: $V_{R1}+V_{R2}=V_S$.
+
+::: {.callout-note collapse="true" title="Question A: ideal check values"}
+| Quantity | Ideal value | Quantity | Ideal value |
+|---|---:|---|---:|
+| $R_T$ | $200\,\mathrm{k\Omega}$ | $I_T$ | $25.0\,\mu\mathrm{A}$ |
+| $V_{R1}$ | $2.50\,\mathrm{V}$ | $V_{R2}$ | $2.50\,\mathrm{V}$ |
+| $P_1$ | $62.5\,\mu\mathrm{W}$ | $P_2$ | $62.5\,\mu\mathrm{W}$ |
+| $P_T$ | $125\,\mu\mathrm{W}$ | KVL | $2.50+2.50=5.00\,\mathrm{V}$ |
+:::
+
+For the real resistors, use:
+
+$$
+\begin{aligned}
+\text{percent error}
+&=\frac{\left|R_{\text{measured}}-R_{\text{nominal}}\right|}
+{R_{\text{nominal}}} \\
+&\quad\times100\%
+\end{aligned}
+$$
+
+## Question B: two resistors in parallel
+
+<figure class="ter-circuit-figure">
+<img src="../../assets/electronics/schematics/circuitjs-question-b-parallel.svg" alt="A 5 volt source connected across two parallel 120 kilo-ohm resistor branches." loading="lazy">
+<figcaption>Both branches connect to the same two nodes, so both resistors have the source voltage.</figcaption>
+</figure>
+
+[Open Question B in CircuitJS](https://andrewandrade.ca/circuitjs/sim/circuitjs.html?startCircuit=aa-question-b-resistors.txt&whiteBackground=true&conventionalCurrent=true&usResistors=true){.btn .btn-primary target="_blank"}
+
+1. Read $I_T$, $I_3$, and $I_4$ from the three ammeters.
+2. Hover over $R_3$ and $R_4$. Each resistor should have $5.0\,\mathrm{V}$.
+3. Check KCL: $I_T=I_3+I_4$.
+
+::: {.callout-note collapse="true" title="Question B: ideal check values"}
+| Quantity | Ideal value | Quantity | Ideal value |
+|---|---:|---|---:|
+| $R_{34}$ | $60.0\,\mathrm{k\Omega}$ | $I_T$ | $83.3\,\mu\mathrm{A}$ |
+| $I_3$ | $41.7\,\mu\mathrm{A}$ | $I_4$ | $41.7\,\mu\mathrm{A}$ |
+| $V_{R3}$ | $5.00\,\mathrm{V}$ | $V_{R4}$ | $5.00\,\mathrm{V}$ |
+| $P_3$ | $208\,\mu\mathrm{W}$ | $P_4$ | $208\,\mu\mathrm{W}$ |
+| $P_T$ | $417\,\mu\mathrm{W}$ | KCL | $83.3\approx41.7+41.7\,\mu\mathrm{A}$ |
+:::
+
+## Question C: series and parallel
+
+<figure class="ter-circuit-figure">
+<img src="../../assets/electronics/schematics/circuitjs-question-c-mixed.svg" alt="A 5 volt source and a 100 kilo-ohm resistor in series with two parallel 100 kilo-ohm resistors." loading="lazy">
+<figcaption>Reduce the two parallel branches first, then add the series resistor.</figcaption>
+</figure>
+
+[Open Question C in CircuitJS](https://andrewandrade.ca/circuitjs/sim/circuitjs.html?startCircuit=aa-question-c-resistors.txt&whiteBackground=true&conventionalCurrent=true&usResistors=true){.btn .btn-primary target="_blank"}
+
+1. Calculate $R_{23}$ before opening the simulator.
+2. Read $I_T$, $I_2$, and $I_3$ from the ammeters.
+3. Hover over each resistor to record voltage and power.
+4. Check KCL at TP2: $I_T=I_2+I_3$.
+5. Check KVL through either branch: $V_S=V_{R1}+V_{23}$.
+
+::: {.callout-note collapse="true" title="Question C: ideal check values"}
+| Quantity | Ideal value | Quantity | Ideal value |
+|---|---:|---|---:|
+| $R_{23}$ | $50.0\,\mathrm{k\Omega}$ | $R_T$ | $150\,\mathrm{k\Omega}$ |
+| $I_T$ | $33.3\,\mu\mathrm{A}$ | $V_{R1}$ | $3.33\,\mathrm{V}$ |
+| $V_{23}$ | $1.67\,\mathrm{V}$ | $I_2=I_3$ | $16.7\,\mu\mathrm{A}$ |
+| $P_1$ | $111\,\mu\mathrm{W}$ | $P_2=P_3$ | $27.8\,\mu\mathrm{W}$ |
+| $P_T$ | $167\,\mu\mathrm{W}$ | KCL | $33.3\approx16.7+16.7\,\mu\mathrm{A}$ |
+:::
+
+## Question D: a parallel network called R2
+
+<figure class="ter-circuit-figure">
+<img src="../../assets/electronics/schematics/circuitjs-question-d-equivalent.svg" alt="A 5 volt source and a 120 kilo-ohm resistor in series with two parallel 120 kilo-ohm resistors labelled as the equivalent R2 network." loading="lazy">
+<figcaption>The two physical branch resistors act as one equivalent resistor called $R_2$.</figcaption>
+</figure>
+
+[Open Question D in CircuitJS](https://andrewandrade.ca/circuitjs/sim/circuitjs.html?startCircuit=aa-question-d-resistors.txt&whiteBackground=true&conventionalCurrent=true&usResistors=true){.btn .btn-primary target="_blank"}
+
+1. Combine $R_{2a}$ and $R_{2b}$ to find the equivalent $R_2$.
+2. Add $R_1$ and $R_2$ to find $R_T$.
+3. Read $I_T$, $I_{2a}$, and $I_{2b}$ from the ammeters.
+4. Hover over every physical resistor to record voltage and power.
+5. Check KCL, KVL, and the power sum.
+
+::: {.callout-note collapse="true" title="Question D: ideal check values"}
+| Quantity | Ideal value | Quantity | Ideal value |
+|---|---:|---|---:|
+| $R_2$ | $60.0\,\mathrm{k\Omega}$ | $R_T$ | $180\,\mathrm{k\Omega}$ |
+| $I_T$ | $27.8\,\mu\mathrm{A}$ | $V_{R1}$ | $3.33\,\mathrm{V}$ |
+| $V_{R2}$ | $1.67\,\mathrm{V}$ | $I_{2a}=I_{2b}$ | $13.9\,\mu\mathrm{A}$ |
+| $P_1$ | $92.6\,\mu\mathrm{W}$ | $P_{2a}=P_{2b}$ | $23.1\,\mu\mathrm{W}$ |
+| $P_T$ | $139\,\mu\mathrm{W}$ | KCL | $27.8\approx13.9+13.9\,\mu\mathrm{A}$ |
+:::
+
+## If the value is wrong
+
+1. Confirm the source is $5.0\,\mathrm{V}$.
+2. Confirm each resistor is entered in kilohms, not ohms.
+3. Confirm series components have one path and parallel components share both end nodes.
+4. Check whether the simulator reports $\mathrm{A}$, $\mathrm{mA}$, or $\mu\mathrm{A}$.
+5. Re-enter the general equation before changing any arithmetic.
+
+CircuitJS verifies the answer. Your GUESS sheet shows how you found it.

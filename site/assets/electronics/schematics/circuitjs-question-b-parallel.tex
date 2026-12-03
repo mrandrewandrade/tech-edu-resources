@@ -1,0 +1,25 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[americanresistors,americanvoltages]{circuitikz}
+\usepackage{siunitx}
+\definecolor{TEJNavy}{HTML}{1E2B55}
+\definecolor{TEJBlue}{HTML}{1769AA}
+\begin{document}
+\begin{circuitikz}[line width=1.1pt,draw=TEJNavy,text=TEJNavy,font=\large]
+  \ctikzset{bipoles/length=1.15cm}
+  \draw (0,0) to[battery1,invert] (0,4.2)
+        -- (5.8,4.2) -- (5.8,0) -- (0,0);
+  \draw (2.0,4.2) to[R] (2.0,0);
+  \draw (4.4,4.2) to[R] (4.4,0);
+  \node[anchor=east] at (-0.25,2.1) {$V_S=\SI{5.0}{V}$};
+  \node[fill=white,inner sep=2pt] at (2.0,1.02) {$R_3=\SI{120}{k\ohm}$};
+  \node[fill=white,inner sep=2pt] at (4.4,0.52) {$R_4=\SI{120}{k\ohm}$};
+  \draw[->,>=latex] (2.0,3.7) -- (2.0,3.05) node[midway,left,font=\bfseries] {$I_3$};
+  \draw[->,>=latex] (4.4,3.7) -- (4.4,3.05) node[midway,right,font=\bfseries] {$I_4$};
+  \draw[->,>=latex,text=TEJBlue,draw=TEJBlue] (0.65,4.55) -- (1.55,4.55)
+    node[midway,above,font=\bfseries] {$I_T$};
+  \draw (0,0) node[ground] {};
+  \node[font=\bfseries,text=TEJBlue] at (2.9,-0.8) {Question B: two branches};
+\end{circuitikz}
+\end{document}

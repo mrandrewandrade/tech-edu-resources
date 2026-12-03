@@ -1,0 +1,32 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[americanresistors,americanvoltages]{circuitikz}
+\usepackage{siunitx}
+\usetikzlibrary{fit}
+\definecolor{TEJNavy}{HTML}{1E2B55}
+\definecolor{TEJBlue}{HTML}{1769AA}
+\begin{document}
+\begin{circuitikz}[line width=1.1pt,draw=TEJNavy,text=TEJNavy,font=\large]
+  \ctikzset{bipoles/length=1.15cm}
+  \draw (0,0) to[battery1,invert] (0,4.2)
+        to[R] (3.3,4.2)
+        -- (6.3,4.2) -- (6.3,0) -- (0,0);
+  \draw (3.3,4.2) node[circ,label=above:{TP2}] {}
+        to[R] (3.3,0);
+  \draw (5.2,4.2) to[R] (5.2,0);
+  \node[anchor=east] at (-0.25,2.1) {$V_S=\SI{5.0}{V}$};
+  \node[anchor=north] at (1.65,3.72) {$R_1=\SI{120}{k\ohm}$};
+  \node[anchor=east] at (2.95,1.8) {$R_{2a}=\SI{120}{k\ohm}$};
+  \node[anchor=west] at (5.55,1.8) {$R_{2b}=\SI{120}{k\ohm}$};
+  \draw[->,>=latex,text=TEJBlue,draw=TEJBlue] (0.35,4.8) -- (1.0,4.8)
+    node[midway,above,font=\bfseries] {$I_T$};
+  \draw[->,>=latex] (3.3,3.35) -- (3.3,2.8) node[midway,left,font=\bfseries] {$I_{2a}$};
+  \draw[->,>=latex] (5.2,3.35) -- (5.2,2.8) node[midway,right,font=\bfseries] {$I_{2b}$};
+  \draw[dashed,rounded corners=2mm,draw=TEJBlue] (2.35,-0.35) rectangle (6.65,3.6);
+  \node[fill=white,inner sep=2pt,font=\bfseries,text=TEJBlue] at (4.5,0.35)
+    {$R_2=R_{2a}\parallel R_{2b}$};
+  \draw (0,0) node[ground] {};
+  \node[font=\bfseries,text=TEJBlue] at (3.15,-0.8) {Question D: two parts act as one $R_2$};
+\end{circuitikz}
+\end{document}

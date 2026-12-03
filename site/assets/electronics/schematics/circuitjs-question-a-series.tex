@@ -1,0 +1,24 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[americanresistors,americanvoltages]{circuitikz}
+\usepackage{siunitx}
+\definecolor{TEJNavy}{HTML}{1E2B55}
+\definecolor{TEJBlue}{HTML}{1769AA}
+\begin{document}
+\begin{circuitikz}[line width=1.1pt,draw=TEJNavy,text=TEJNavy,font=\large]
+  \ctikzset{bipoles/length=1.15cm}
+  \draw
+    (0,0) to[battery1,invert] (0,2.8)
+    to[R] (3.4,2.8)
+    to[R] (6.8,2.8)
+    -- (6.8,0) -- (0,0);
+  \node[anchor=east] at (-0.25,1.4) {$V_S=\SI{5.0}{V}$};
+  \node[anchor=south] at (1.7,3.15) {$R_1=\SI{100}{k\ohm}$};
+  \node[anchor=south] at (5.1,3.15) {$R_2=\SI{100}{k\ohm}$};
+  \draw[->,>=latex,text=TEJBlue,draw=TEJBlue] (0.25,2.8) -- (1.0,2.8)
+    node[midway,below,font=\bfseries] {$I_T$};
+  \draw (0,0) node[ground] {};
+  \node[font=\bfseries,text=TEJBlue] at (3.4,-0.8) {Question A: one path};
+\end{circuitikz}
+\end{document}

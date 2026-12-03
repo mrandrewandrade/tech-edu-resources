@@ -14,6 +14,10 @@ $buildDirTeX = $buildDir.Replace('\', '/')
 
 $schematicNames = @(
     'component-symbols-foundation',
+    'circuitjs-question-a-series',
+    'circuitjs-question-b-parallel',
+    'circuitjs-question-c-mixed',
+    'circuitjs-question-d-equivalent',
     'first-led-circuit',
     'hands-on-kirchhoff-station',
     'hands-on-rc-station',
