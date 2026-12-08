@@ -2,6 +2,7 @@ import json
 import re
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,12 +48,92 @@ class IdleCharacterTests(unittest.TestCase):
         wisdom = json.loads(
             (SITE / "assets" / "idle-character-wisdom.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(len(wisdom["quotes"]), 5)
+        self.assertEqual(len(wisdom["quotes"]), 102)
+        self.assertEqual(len({quote["id"] for quote in wisdom["quotes"]}), 102)
+        self.assertEqual(len({quote["language"] for quote in wisdom["quotes"]}), 87)
         self.assertNotIn("konkani-value-water", {quote["id"] for quote in wisdom["quotes"]})
         for quote in wisdom["quotes"]:
             for key in ("id", "text", "translation", "language", "sourceLabel", "sourceUrl"):
                 self.assertTrue(quote[key], f"{quote['id']} missing {key}")
             self.assertTrue(quote["sourceUrl"].startswith("https://"))
+
+    def test_global_wisdom_uses_vetted_sources_and_independent_rotation(self):
+        wisdom = json.loads(
+            (SITE / "assets" / "idle-character-wisdom.json").read_text(encoding="utf-8")
+        )
+        self.assertIn("rotate independently", wisdom["notes"])
+        self.assertIn("not a claim that one saying represents an entire culture", wisdom["notes"])
+        self.assertIn("Exclude stereotypes", wisdom["selection_policy"])
+        self.assertIn("appearance-based cultural pairings", wisdom["selection_policy"])
+
+        approved_hosts = {
+            "akopanuku.education.govt.nz",
+            "blogs.pharmacy.umaryland.edu",
+            "blogs.ksbe.edu",
+            "byustudies.byu.edu",
+            "www.cebu.ph.emb-japan.go.jp",
+            "cstt.education.gov.in",
+            "ctext.org",
+            "crc.up.ac.th",
+            "cvc.cervantes.es",
+            "conservancy.umn.edu",
+            "dspace.allegheny.edu",
+            "www.diu.edu",
+            "education.alberta.ca",
+            "ekhsuir.kspu.edu",
+            "etd.aau.edu.et",
+            "files.eric.ed.gov",
+            "folklore.usc.edu",
+            "gdsnr.mef.gov.kh",
+            "giwmscdnone.gov.np",
+            "gtb.ivdnt.org",
+            "in.nau.edu",
+            "is.ku.edu.kz",
+            "iseees.berkeley.edu",
+            "storage.lib.uchicago.edu",
+            "stacks.cdc.gov",
+            "kiswahili.ku.edu",
+            "krdict.korean.go.kr",
+            "moet.gov.vn",
+            "newzealandcurriculum.tahurangi.education.govt.nz",
+            "news.engr.psu.edu",
+            "openreview.net",
+            "poj.peeters-leuven.be",
+            "pdfproc.lib.msu.edu",
+            "repositorio.minedu.gob.pe",
+            "repositori.kemendikdasmen.go.id",
+            "slaviccenters.duke.edu",
+            "sites.bu.edu",
+            "assets.gov.ie",
+            "forestryandland.gov.scot",
+            "sudalgaa.gov.mn",
+            "tile.loc.gov",
+            "translation.utdallas.edu",
+            "urdu.la.utexas.edu",
+            "wrexham.ac.uk",
+            "www.dbm.gov.ph",
+            "www.bu.edu",
+            "www.goethe.de",
+            "www.jsrd.org.pk",
+            "www.euskadi.eus",
+            "prpm.dbp.gov.my",
+            "www.mpp.govt.nz",
+            "www.moe.gov.af",
+            "www.pib.gov.in",
+            "www.premier.gov.nu.ca",
+            "www.qou.edu",
+            "www.tdk.gov.tr",
+            "www.uvm.edu",
+            "www.laits.utexas.edu",
+            "web.mit.edu",
+            "yoruba.unl.edu",
+            "zpe.gov.pl",
+        }
+        for quote in wisdom["quotes"]:
+            host = urlparse(quote["sourceUrl"]).hostname
+            self.assertIn(host, approved_hosts, quote["id"])
+            self.assertNotIn("portrait", quote)
+            self.assertNotIn("character", quote)
 
     def test_accessibility_and_suppression_contracts_are_present(self):
         script = SCRIPT.read_text(encoding="utf-8")
