@@ -19,6 +19,11 @@ project:
     - assets/bs-glossary.js
     - assets/bs-reference-titles.js
     - assets/commons-lore.js
+    - assets/idle-character.js
+    - "assets/about/characters/faces-128/**"
+    - "assets/about/characters/faces-idle/**"
+    - assets/about/quote-wallpapers/quotes.json
+    - assets/idle-character-wisdom.json
     - assets/teacher-slides.js
     - assets/teacher-slides.css
     - assets/tej-electronics.js
@@ -451,6 +456,7 @@ format:
       - assets/bs-shared.css
       - assets/bs-components.css
       - assets/commons-overrides.css
+      - assets/idle-character.css
       - assets/bs-learn.css
       - assets/tej-curriculum.css
       - assets/tej-systems-visual.css
