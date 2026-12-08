@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100">
+  <title>Guided AA Arrow Ornament</title>
+  <desc>Black-only fabrication SVG. Stroked paths are CUT. Filled paths are ENGRAVE.</desc>
+  <g id="CUT" fill="none" stroke="#000000" stroke-width="0.25" vector-effect="non-scaling-stroke">
+    <path id="outside-silhouette" d="M50 2C42.82 2 37 7.82 37 15V20C20.83 25.38 9 40.63 9 58C9 80.64 27.36 99 50 99S91 80.64 91 58C91 40.63 79.17 25.38 63 20V15C63 7.82 57.18 2 50 2Z"/>
+    <circle id="hanging-hole-5mm" cx="50" cy="13" r="2.5"/>
+  </g>
+  <g id="ENGRAVE" fill="#000000" stroke="none">
+    <path id="approved-aa-arrow" transform="translate(26.96 39) scale(0.09)" fill-rule="evenodd" d="M419.022 238.447 432.978 225.553 256 34.001 79.022 225.553 92.978 238.447 128.402 200.105C169.789 186.563 207.985 180.13 248 179.084V452H264V179.084C304.015 180.13 342.211 186.563 383.598 200.105ZM363.6 178.46C329.468 169.319 296.444 164.928 264 164.08V70.658ZM248 70.658V164.08C215.556 164.928 182.532 169.319 148.4 178.46Z"/>
+  </g>
+  <g id="GUIDES-DO-NOT-EXPORT" display="none">
+    <rect x="6" y="6" width="88" height="88" fill="none" stroke="#00b7ff" stroke-width="0.25"/>
+  </g>
+</svg>

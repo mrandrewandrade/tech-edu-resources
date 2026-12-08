@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300mm" height="110mm" viewBox="0 0 300 110">
+  <title>Exploded View of Three Nested Ornaments</title>
+  <desc>The outer circle, middle tree and inner lighthouse shown as separate products.</desc>
+  <g fill="none" stroke="#000000" stroke-width="0.6">
+    <circle cx="55" cy="55" r="48"/>
+    <circle cx="55" cy="13" r="2.5"/>
+    <path transform="translate(100 5)" d="M50 18 35 39H42L27 59H36L18 83H82L64 59H73L58 39H65Z"/>
+    <circle cx="150" cy="38" r="2.5"/>
+    <path transform="translate(200 8)" d="M42 78 44 48 40 48 50 38 60 48 56 48 58 78ZM46 55H54L55.4 72H44.6Z"/>
+    <circle cx="250" cy="54" r="2.5"/>
+  </g>
+  <g fill="#000000" font-family="sans-serif" font-size="5" text-anchor="middle">
+    <text x="55" y="108">1. Outer ornament</text>
+    <text x="150" y="108">2. Tree ornament</text>
+    <text x="250" y="108">3. Lighthouse ornament</text>
+  </g>
+</svg>

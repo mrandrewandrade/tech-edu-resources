@@ -1,0 +1,218 @@
+---
+title: "Build and Remix an AA Arrow Ornament"
+description: "Follow a verified Photopea build, preserve the original, and make three meaningful vector changes."
+sidebar: design-fabrication
+page-layout: full
+body-classes: "ter-design-fabrication bs-learn-article ter-notes-lesson"
+terms: [laser-cutter, laser-cutting, engraving, vector-cut, material-thickness]
+toc: true
+execute:
+  enabled: false
+---
+
+**Challenge:** Rebuild, preserve, and remix a laser-ready AA ornament.
+
+**Start now:** Open [Photopea](https://www.photopea.com/) and choose **Start using Photopea**.
+
+![Finished example from the verified vector source: notice the strong outside silhouette, reinforced tab, 5 mm hole, and centred engraved AA mark.](../../assets/laser-ornament-sequence/aa-arrow-ornament.png){fig-alt="Finished AA arrow ornament with a reinforced hanging tab, five millimetre hole, and centred engraved AA mark."}
+
+## Quick start
+
+1. Make the guided ornament, preserve it, then create a remix with three meaningful changes.
+2. Submit both PSD files, both SVG files, both PNG previews, and the completed evidence document.
+3. Submit everything to the **Assignment 1** post in Google Classroom.
+4. Use the due date shown on that Google Classroom post.
+5. Use Photopea in a browser; no account or sign-in is required.
+6. Use another vector program only after teacher approval; the same PSD, SVG, and evidence requirements still apply.
+
+## Class materials
+
+1. [Make your evidence document](https://docs.google.com/document/d/10zcoJ0jOjBHEaVIuOp75CDF0tWAuICrYKcizStXKbxo/copy) before you begin.
+2. [Download the verified guided SVG](../../assets/laser-ornament-sequence/aa-arrow-ornament.svg) when Step 8 asks for it.
+3. Keep this page open for the full Photopea procedure.
+
+## Finished files
+
+| Part | Exact filenames |
+|---|---|
+| FOLLOW | `studentnumber-lastname-aa-follow.psd`, `.svg`, and `.png` |
+| REMIX | `studentnumber-lastname-aa-remix.psd`, `.svg`, and `.png` |
+| Evidence | Your completed Assignment 1 evidence Google Doc |
+
+## Fabrication requirements
+
+| Feature | Required value |
+|---|---|
+| Material | Nominal `1/8 in` Baltic birch plywood; the teacher measures the actual sheet |
+| Overall size | Maximum `100 mm × 100 mm` |
+| Hanging hole | `5 mm` target; `4–6 mm` with teacher approval |
+| Material around a hole | `3 mm` minimum; `4 mm` preferred |
+| Narrow bridges | `3 mm` minimum; `4 mm` preferred |
+| Engraving clearance | `2–3 mm` from a cut |
+| CUT artwork | Black stroke, no fill |
+| ENGRAVE artwork | Black fill, no stroke |
+
+**Vector rule:** A PNG, JPG, screenshot, or placed picture inside an SVG is not genuine vector artwork. Your SVG must contain editable paths.
+
+## Part 1. FOLLOW the verified build
+
+### 1. Open Photopea
+
+Open [Photopea](https://www.photopea.com/) in Chrome. Choose **Start using Photopea**, then choose **New Project**. Photopea works without an account and does not autosave your work.
+
+![Verified Photopea start screen, captured 7 December 2026: choose New Project to begin this step.](../../assets/laser-ornament-sequence/photopea/01-open-photopea.png){fig-alt="Verified Photopea start screen with the New Project button visible."}
+
+### 2. Create the document
+
+Enter these exact settings, then choose **Create**.
+
+| Setting | Value |
+|---|---|
+| Name | `studentnumber-lastname-aa-follow` |
+| Width | `100` |
+| Height | `100` |
+| Units | **Millimeters** |
+| DPI | `300` |
+| Background | **Transparent** |
+
+![Verified Photopea New Project screen, captured 7 December 2026: confirm 100 by 100 millimetres, 300 DPI, and Transparent before choosing Create.](../../assets/laser-ornament-sequence/photopea/02-new-document-100mm.png){fig-alt="Photopea New Project settings showing a 100 by 100 millimetre transparent document at 300 DPI."}
+
+### 3. Save the editable file
+
+Choose **File > Save as PSD** and save `studentnumber-lastname-aa-follow.psd` in your Downloads folder. Photopea does not autosave, so press `Ctrl + S` after every major step.
+
+### 4. Resume next class
+
+Open Photopea, choose **Open From Computer**, select `studentnumber-lastname-aa-follow.psd`, and continue from the next incomplete numbered step.
+
+### 5. Create the operation groups
+
+Create three layer groups named `GUIDES-DO-NOT-EXPORT`, `ENGRAVE`, and `CUT`. Keep all laser-ready artwork inside `ENGRAVE` or `CUT`.
+
+### 6. Use Shape mode
+
+Press `U`, choose a Shape tool, and select **Shape** in the top options bar. Do not use **Pixels** mode.
+
+![Verified Photopea workspace, captured 7 December 2026: Shape mode appears at the left of the top options bar.](../../assets/laser-ornament-sequence/photopea/03-shape-tool-mode.png){fig-alt="Photopea workspace with Shape mode visible in the top options bar."}
+
+### 7. Build the cut geometry
+
+Inside `CUT`, draw a centred `90 mm` circle, add a rounded top tab, and add one `5 mm` hole. Use black stroke with no fill and keep at least `4 mm` of wood around the hole.
+
+### 8. Add the approved AA engraving
+
+Open the [verified guided SVG](../../assets/laser-ornament-sequence/aa-arrow-ornament.svg), copy the `approved-aa-arrow` shape, and paste it inside `ENGRAVE`. Use black fill with no stroke and keep it at least `3 mm` from every cut.
+
+![Verified SVG opened in Photopea, captured 7 December 2026: notice the named guide, engraving, hole, and outside-silhouette layers.](../../assets/laser-ornament-sequence/photopea/04-aa-ornament-opened.png){fig-alt="Verified AA ornament SVG open in Photopea with named GUIDE, ENGRAVE, and CUT layers."}
+
+### 9. Inspect the genuine vectors
+
+Choose **Window > Paths**, zoom to `400%`, and check for paths, duplicate lines, open boundaries, floating pieces, weak bridges, and a hole too close to the edge.
+
+![Verified Photopea Window menu, captured 7 December 2026: Paths is checked so students can confirm vector construction.](../../assets/laser-ornament-sequence/photopea/05-paths-panel.png){fig-alt="Photopea Window menu with Paths checked."}
+
+### 10. Export the FOLLOW SVG
+
+Choose **File > Export as > SVG**, turn **add hidden layers** off, turn **add raster graphics** off, and save `studentnumber-lastname-aa-follow.svg` in Downloads.
+
+### 11. Reopen the FOLLOW SVG
+
+Choose **File > Open**, reopen the SVG, and confirm that the physical size, outside path, tab, hole, engraving, and transparent background remain correct.
+
+### 12. Export the FOLLOW preview
+
+Choose **File > Export as > PNG** and save `studentnumber-lastname-aa-follow.png` in Downloads.
+
+## Part 2. REMIX with three meaningful changes
+
+![Finished FOLLOW and REMIX examples from verified vector sources: the callouts identify a changed silhouette, a rebalanced AA mark, and a new engraved theme.](../../assets/laser-ornament-sequence/aa-follow-remix-comparison.png){fig-alt="Side-by-side FOLLOW and REMIX AA ornaments with three numbered callouts identifying the changed silhouette, rebalanced AA mark, and added engraved stars."}
+
+**Example file:** [Inspect the REMIX SVG](../../assets/laser-ornament-sequence/aa-arrow-remix-example.svg) to see how the three changes remain genuine vectors.
+
+### 13. Preserve the FOLLOW result
+
+Close the reopened SVG, return to the FOLLOW PSD tab, and choose **File > Save as PSD** to save a duplicate named `studentnumber-lastname-aa-remix.psd`.
+
+### 14. Plan three changes
+
+Open your evidence document and record three changes that affect shape, function, layout, engraving, or attachment. A colour change alone does not count.
+
+### 15. Make the three changes
+
+Edit only the REMIX PSD. Keep the size, hole, bridge, clearance, vector, and black-only operation requirements in the fabrication table.
+
+### 16. Compare before and after
+
+Open both PNG previews. On a Chromebook, press `Ctrl + Shift + Show windows`, drag around the design, and save one screenshot of the FOLLOW design and one screenshot of the REMIX design.
+
+**BEFORE screenshot:** Show the complete, unchanged FOLLOW ornament from `studentnumber-lastname-aa-follow.png`. This proves what you made before remixing.
+
+**AFTER screenshot:** Show the complete, finished REMIX ornament from `studentnumber-lastname-aa-remix.png`. The teacher must be able to see all three meaningful changes immediately.
+
+Keep both ornaments upright and at about the same size so they are easy to compare. A valid AFTER changes the shape, function, layout, engraving, or attachment. Colour alone does not count. Do not use the same image twice or submit a cropped design.
+
+### 17. Insert the evidence images
+
+In the evidence document, place the unchanged FOLLOW image in the **BEFORE** box and the completed REMIX image in the **AFTER** box. Click the correct image box, choose **Insert > Image > Upload from computer**, and insert the matching screenshot. Check that each image is upright, bright, fills the box, shows the complete design, and can be read at 100% zoom.
+
+### 18. Annotate the three changes
+
+Use the three response fields under the REMIX screenshot to name Change 1, Change 2, and Change 3. Explain how each change improves purpose, strength, readability, or originality.
+
+### 19. Export and verify the REMIX files
+
+Save the PSD, export `studentnumber-lastname-aa-remix.svg` with hidden layers and raster graphics off, reopen the SVG, then export `studentnumber-lastname-aa-remix.png`.
+
+## Submit in Google Classroom
+
+### 20. Prepare the files
+
+Place the six correctly named files in one easy-to-find Downloads folder and finish every required field in the evidence document.
+
+### 21. Keep sharing private
+
+Use the assigned Google Doc copy and file attachments. Do not make the evidence document or Photopea files publicly editable.
+
+### 22. Attach the evidence document
+
+Open the **Assignment 1** post in Google Classroom, choose **Add or create > Google Drive**, select your evidence document, and confirm that your student number appears in it.
+
+### 23. Attach the six files
+
+Choose **Add or create > File > Upload**, attach both PSD files, both SVG files, and both PNG files, and wait until every upload finishes.
+
+### 24. Test the submission
+
+Open each attachment once, confirm the filename and file type, then choose **Turn in** and confirm again.
+
+## Required checkpoint
+
+1. Show the reopened FOLLOW SVG and REMIX SVG to the teacher before any laser setup.
+2. The teacher measures the actual plywood and assigns Cut and Engrave in the laser software.
+3. The website teaches design preparation and does not authorize independent machine use.
+
+## Troubleshooting
+
+| Problem | Numbered recovery action |
+|---|---|
+| New Project is missing | 1. Choose **Start using Photopea**; 2. choose **File > New** if the start tile is still missing. |
+| Save as PSD did not download | 1. Allow downloads for Photopea; 2. choose **File > Save as PSD** again; 3. check Downloads. |
+| SVG contains a picture | 1. Return to the PSD; 2. hide or remove the raster layer; 3. export with **add raster graphics** off. |
+| Paths is blank | 1. Select the shape; 2. confirm Shape mode; 3. rebuild any pixel layer as a shape. |
+| Photopea is blocked | 1. Tell the teacher; 2. complete the paper remix plan and evidence fields; 3. resume the approved software task when access returns. |
+| Classroom upload is missing | 1. Wait for the upload spinner to finish; 2. refresh once; 3. attach the file again before choosing Turn in. |
+
+## Optional early-finisher extension
+
+1. Add one fabrication-safe engraved detail that reinforces the same theme.
+2. Keep the required REMIX files unchanged by saving the extension as a separate PSD, SVG, and PNG.
+3. Put extension evidence only in the OPTIONAL box in the evidence document.
+
+## Source and verification record
+
+1. Photopea interface and menu names were verified in the live application on 7 December 2026.
+2. All downloadable examples use physical millimetre dimensions and editable SVG paths with no embedded raster images.
+3. The finished example and step screenshots are original Technology Commons instructional assets.
+4. Assignment standard: [Grade 10 Project and Digital Assignment Production SOP](https://docs.google.com/document/d/1g-Fx_Ss011eqeyIOjid7F3pEhQAHiLzWhtD2xWfriXw).
+
+Continue only after this assignment passes the checkpoint: [Design an Original Laser-Cut Gift](original-laser-gift-photopea.qmd).

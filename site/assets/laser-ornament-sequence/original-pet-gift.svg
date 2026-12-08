@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="100mm" viewBox="0 0 90 100">
+  <title>Original Pet Ornament or Gift Example</title>
+  <desc>Original paw-and-heart engraving on a reinforced hanging ornament.</desc>
+  <g id="CUT" fill="none" stroke="#000000" stroke-width="0.25" vector-effect="non-scaling-stroke">
+    <path id="outside-silhouette" d="M45 2C37.82 2 32 7.82 32 15V20.5C17.9 26.03 8 39.76 8 55.8 8 77.9 24.96 96 45 96S82 77.9 82 55.8C82 39.76 72.1 26.03 58 20.5V15C58 7.82 52.18 2 45 2Z"/>
+    <circle id="hanging-hole-5mm" cx="45" cy="13" r="2.5"/>
+  </g>
+  <g id="ENGRAVE" fill="#000000" stroke="none">
+    <ellipse id="paw-pad" cx="45" cy="59" rx="12" ry="10"/>
+    <ellipse id="toe-left" cx="29" cy="45" rx="5" ry="7" transform="rotate(-24 29 45)"/>
+    <ellipse id="toe-mid-left" cx="40" cy="40" rx="5" ry="7" transform="rotate(-8 40 40)"/>
+    <ellipse id="toe-mid-right" cx="51" cy="40" rx="5" ry="7" transform="rotate(8 51 40)"/>
+    <ellipse id="toe-right" cx="62" cy="45" rx="5" ry="7" transform="rotate(24 62 45)"/>
+    <path id="heart" d="M45 82C41.5 77.4 34 73.4 34 67.1 34 62.4 37.4 59 41.8 59 43.4 59 44.7 59.6 45.8 60.8 46.9 59.6 48.2 59 49.8 59 54.2 59 57.6 62.4 57.6 67.1 57.6 73.4 50.1 77.4 45 82Z" fill-rule="evenodd"/>
+  </g>
+</svg>

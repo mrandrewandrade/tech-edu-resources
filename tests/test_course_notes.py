@@ -20,7 +20,7 @@ class CourseNotesManifestTests(unittest.TestCase):
         for lesson in self.lessons:
             routes_by_course.setdefault(lesson["course_id"], []).append(lesson["route"])
         design_routes = routes_by_course["design-fabrication"]
-        self.assertEqual(len(design_routes), 47)
+        self.assertEqual(len(design_routes), 49)
         self.assertEqual(
             design_routes[0],
             "/commons/design-fabrication/culture-land-based-learning/grandmother-moon-seasons.html",
@@ -59,8 +59,10 @@ class CourseNotesManifestTests(unittest.TestCase):
             "/commons/design-fabrication/02-digital-design/animate-your-logo.html",
         )
         self.assertEqual(
-            design_routes[29:36],
+            design_routes[29:38],
             [
+                "/commons/design-fabrication/03-laser-cutting/aa-arrow-ornament-photopea.html",
+                "/commons/design-fabrication/03-laser-cutting/original-laser-gift-photopea.html",
                 "/commons/design-fabrication/03-laser-cutting/02-make-it-stand.html",
                 "/commons/design-fabrication/03-laser-cutting/03-measure-place.html",
                 "/commons/design-fabrication/03-laser-cutting/04-material-fit-calibration.html",
@@ -71,7 +73,7 @@ class CourseNotesManifestTests(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            design_routes[36:40],
+            design_routes[38:42],
             [
                 "/commons/design-fabrication/cad-parametric-modeling/phone-holder-design.html",
                 "/commons/design-fabrication/cad-parametric-modeling/introduction-to-cad.html",
