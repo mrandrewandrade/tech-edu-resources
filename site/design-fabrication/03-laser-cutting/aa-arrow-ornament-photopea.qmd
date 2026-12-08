@@ -97,7 +97,15 @@ Press `U`, choose a Shape tool, and select **Shape** in the top options bar. Do 
 
 ### 7. Build the cut geometry
 
-Inside `CUT`, draw a centred `90 mm` circle, add a rounded top tab, and add one `5 mm` hole. Use black stroke with no fill and keep at least `4 mm` of wood around the hole.
+Inside `CUT`, build **one merged outside silhouette** and one separate hanging-hole path. Use black stroke with no fill.
+
+1. Draw a `90 mm × 90 mm` circle body. Centre it at `X = 50 mm`, `Y = 55 mm` (top-left `X = 5 mm`, `Y = 10 mm`).
+2. Draw a `14 mm × 18 mm` rounded tab at `X = 43 mm`, `Y = 0 mm` with a `7 mm` corner radius. The tab must overlap the circle.
+3. Select the circle Shape layer. Switch the next shape to **Path** mode and **Union**, add the tab to the same shape, then use **Path Select** to select both paths and choose **Merge**. Rename the result `outside-silhouette`.
+4. Confirm that there is **no circle line underneath the tab**. The outside edge must be one closed path, not two overlapping cut shapes.
+5. Draw a separate `5 mm` circle for the hanging hole, centred at `X = 50 mm`, `Y = 7 mm`. Rename it `hanging-hole-5mm`. Do not merge the hole with the outside silhouette.
+
+The finished tab leaves `4.5 mm` of wood around the hole. If your result does not match the verified SVG, stop and reopen the [verified guided SVG](../../assets/laser-ornament-sequence/aa-arrow-ornament.svg) before continuing.
 
 ### 8. Add the approved AA engraving
 
