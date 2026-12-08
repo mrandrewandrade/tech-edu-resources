@@ -60,7 +60,9 @@ execute:
 
 Open [Photopea](https://www.photopea.com/) in Chrome. Choose **Start using Photopea**, then choose **New Project**. Photopea works without an account and does not autosave your work.
 
-![Verified Photopea start screen, captured 7 December 2026: choose New Project to begin this step.](../../assets/laser-ornament-sequence/photopea/01-open-photopea.png){fig-alt="Verified Photopea start screen with the New Project button visible."}
+![Photopea landing page, verified 8 December 2026: choose Start using Photopea.](../../assets/laser-ornament-sequence/photopea/01-open-photopea.png){fig-alt="Photopea landing page with the Start using Photopea button visible."}
+
+![Photopea home screen, verified 8 December 2026: choose New Project.](../../assets/laser-ornament-sequence/photopea/02-new-project-home.png){fig-alt="Photopea home screen with the New Project button visible."}
 
 ### 2. Create the document
 
@@ -100,10 +102,21 @@ Press `U`, choose a Shape tool, and select **Shape** in the top options bar. Do 
 Inside `CUT`, build **one merged outside silhouette** and one separate hanging-hole path. Use black stroke with no fill.
 
 1. Draw a `90 mm × 90 mm` circle body. Centre it at `X = 50 mm`, `Y = 55 mm` (top-left `X = 5 mm`, `Y = 10 mm`).
+
+![Checkpoint A: only the `body-circle-90mm` layer exists. The circle fills 90 mm of the 100 mm document.](../../assets/laser-ornament-sequence/photopea/04-circle-body.png){fig-alt="Photopea close-up showing the 90 millimetre circle body and the body-circle-90mm layer inside CUT."}
+
 2. Draw a `14 mm × 18 mm` rounded tab at `X = 43 mm`, `Y = 0 mm` with a `7 mm` corner radius. The tab must overlap the circle.
+
+![Checkpoint B: the rounded tab overlaps the top of the circle. At this moment the Layers panel still shows two separate shapes.](../../assets/laser-ornament-sequence/photopea/05-tab-overlap-before-merge.png){fig-alt="Photopea showing a separate rounded tab overlapping the circle before the two paths are merged."}
+
 3. Select the circle Shape layer. Switch the next shape to **Path** mode and **Union**, add the tab to the same shape, then use **Path Select** to select both paths and choose **Merge**. Rename the result `outside-silhouette`.
 4. Confirm that there is **no circle line underneath the tab**. The outside edge must be one closed path, not two overlapping cut shapes.
+
+![Checkpoint C: the circle and tab are now one `outside-silhouette` layer. The close-up shows one continuous outside edge and no circle line beneath the tab.](../../assets/laser-ornament-sequence/photopea/06-unified-outside-silhouette.png){fig-alt="Photopea close-up showing the merged outside silhouette with a continuous tab-to-circle edge and one outside-silhouette layer."}
+
 5. Draw a separate `5 mm` circle for the hanging hole, centred at `X = 50 mm`, `Y = 7 mm`. Rename it `hanging-hole-5mm`. Do not merge the hole with the outside silhouette.
+
+![Checkpoint D: the hole is a separate `hanging-hole-5mm` layer above `outside-silhouette`. Do not combine these two layers.](../../assets/laser-ornament-sequence/photopea/07-separate-hole-added.png){fig-alt="Photopea showing the separate five millimetre hanging hole and the merged outside silhouette as two CUT layers."}
 
 The finished tab leaves `4.5 mm` of wood around the hole. If your result does not match the verified SVG, stop and reopen the [verified guided SVG](../../assets/laser-ornament-sequence/aa-arrow-ornament.svg) before continuing.
 
@@ -111,21 +124,25 @@ The finished tab leaves `4.5 mm` of wood around the hole. If your result does no
 
 Open the [verified guided SVG](../../assets/laser-ornament-sequence/aa-arrow-ornament.svg), copy the `approved-aa-arrow` shape, and paste it inside `ENGRAVE`. Use black fill with no stroke and keep it at least `3 mm` from every cut.
 
-![Verified SVG opened in Photopea, captured 7 December 2026: notice the named guide, engraving, hole, and outside-silhouette layers.](../../assets/laser-ornament-sequence/photopea/04-aa-ornament-opened.png){fig-alt="Verified AA ornament SVG open in Photopea with named GUIDE, ENGRAVE, and CUT layers."}
+![Checkpoint E: the approved AA arrow appears inside `ENGRAVE`; the separate hole and unified outside silhouette remain inside `CUT`.](../../assets/laser-ornament-sequence/photopea/08-aa-engraving-and-layers.png){fig-alt="Verified AA ornament open in Photopea with approved-aa-arrow inside ENGRAVE and hanging-hole-5mm plus outside-silhouette inside CUT."}
 
 ### 9. Inspect the genuine vectors
 
 Choose **Window > Paths**, zoom to `400%`, and check for paths, duplicate lines, open boundaries, floating pieces, weak bridges, and a hole too close to the edge.
 
-![Verified Photopea Window menu, captured 7 December 2026: Paths is checked so students can confirm vector construction.](../../assets/laser-ornament-sequence/photopea/05-paths-panel.png){fig-alt="Photopea Window menu with Paths checked."}
+![Checkpoint F: after selecting the outside silhouette, the Paths panel must show `outside-silhouette` Shape Path. The blue outline confirms one continuous vector path.](../../assets/laser-ornament-sequence/photopea/09-paths-panel-vector-proof.png){fig-alt="Photopea Paths panel showing outside-silhouette Shape Path and a continuous selected vector outline around the ornament."}
 
 ### 10. Export the FOLLOW SVG
 
 Choose **File > Export as > SVG**, turn **add hidden layers** off, turn **add raster graphics** off, and save `studentnumber-lastname-aa-follow.svg` in Downloads.
 
+![Checkpoint G: use File, Export as, SVG. Do not choose PNG for the laser-cut file.](../../assets/laser-ornament-sequence/photopea/10-export-as-svg-menu.png){fig-alt="Photopea File menu with Export as expanded and SVG visible."}
+
 ### 11. Reopen the FOLLOW SVG
 
 Choose **File > Open**, reopen the SVG, and confirm that the physical size, outside path, tab, hole, engraving, and transparent background remain correct.
+
+![Checkpoint H: the reopened SVG still shows the unified tab, separate 5 mm hole, AA engraving, and transparent background.](../../assets/laser-ornament-sequence/photopea/11-svg-reopened.png){fig-alt="Reopened SVG in Photopea showing the complete ornament on a transparent background."}
 
 ### 12. Export the FOLLOW preview
 
@@ -218,7 +235,7 @@ Open each attachment once, confirm the filename and file type, then choose **Tur
 
 ## Source and verification record
 
-1. Photopea interface and menu names were verified in the live application on 7 December 2026.
+1. Photopea interface, geometry checkpoints, Paths proof, and SVG export menu were verified in the live application on 8 December 2026.
 2. All downloadable examples use physical millimetre dimensions and editable SVG paths with no embedded raster images.
 3. The finished example and step screenshots are original Technology Commons instructional assets.
 4. Assignment standard: [Grade 10 Project and Digital Assignment Production SOP](https://docs.google.com/document/d/1g-Fx_Ss011eqeyIOjid7F3pEhQAHiLzWhtD2xWfriXw).
