@@ -1,0 +1,93 @@
+---
+title: "Design Laser-Cut Earrings with Negative Space"
+description: "Study two real filigree constructions, then make an original connected earring or charm from closed vector paths."
+sidebar: design-fabrication
+page-layout: full
+body-classes: "ter-design-fabrication bs-learn-article ter-notes-lesson"
+terms: [laser-cutter, laser-cutting, vector-cut]
+toc: true
+execute:
+  enabled: false
+---
+
+**Challenge:** Design one connected earring or charm in which the outside silhouette, finding hole, and negative-space openings form one intentional product.
+
+These examples came from the teacher's [Project 2D Laser Cut reference chat](https://chatgpt.com/c/6b189ef7-7e44-83e8-a364-d5ca28a19ee5). They were reconstructed from product photographs as flat, symmetrical vectors for nominal `1/8 in` Baltic birch plywood.
+
+## Two construction references
+
+<div class="mb-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem">
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/filigree-heart-earring.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Symmetrical heart earring with swirling closed cutouts and an integrated hanging hole."><div class="card-body"><h3 class="card-title">Filigree heart</h3><p class="card-text">About 40 mm wide, 12 closed contours, a 1.8 mm mounting hole, and approximately 1 mm minimum material between some cutouts.</p><a href="../../assets/laser-product-guide/filigree-heart-earring.svg" download>Download the heart SVG</a></div></article></div>
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/curved-lattice-earring.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Long symmetrical earring with repeated curved lattice openings and an integrated top hole."><div class="card-body"><h3 class="card-title">Curved lattice</h3><p class="card-text">About 60 mm tall, 17 closed contours, a 2 mm mounting hole, vertical symmetry, and approximately 1.06 mm minimum web thickness.</p><a href="../../assets/laser-product-guide/curved-lattice-earring.svg" download>Download the lattice SVG</a></div></article></div>
+</div>
+
+Both files use cut paths only; there is no raster engraving. Their small webs make them **advanced test-cut references**. Student originals should keep at least `3 mm` of connected wood unless the teacher approves and physically tests a smaller feature.
+
+## What makes them successful
+
+1. One strong outside contour controls the product.
+2. The mounting hole is centred and built into the silhouette.
+3. Every decorative opening is a closed contour.
+4. The openings repeat a clear curve language instead of looking random.
+5. Symmetry makes spacing and weight feel intentional.
+6. No interior cut creates a floating island.
+7. The remaining wood forms a continuous structural network.
+
+## Student construction rules
+
+| Feature | Required result |
+|---|---|
+| Length | `25–60 mm` each |
+| Finding hole | Teacher-approved; test with the actual hardware |
+| Default material around openings | `3 mm` minimum |
+| CUT | Closed vector paths; red stroke, no fill in the class file |
+| SCORE | Optional blue vector paths only; no raster engraving |
+| Pair spacing | At least `5 mm` between outside cut paths |
+| Source | Original sketch or properly licensed vector used as reference |
+| Originality | New silhouette, opening pattern, and attachment treatment |
+
+## Photopea workflow
+
+### 1. Choose a simple design language
+
+Pick one repeated idea: curls, waves, leaves, lightning, geometric facets, sound waves, circuitry, stars, or another original motif. Make three thumbnail sketches before opening Photopea.
+
+### 2. Create the real-size document
+
+Create a transparent `300 DPI` document with a longest direction of `25–60 mm`. Save immediately as `studentnumber-lastname-earring.psd`.
+
+### 3. Draw half of the outside silhouette
+
+Use the Pen Tool in Shape mode to draw one side of the outer form. Keep the curves simple and remove narrow spikes. Duplicate, flip horizontally, align the centre, and join the two halves into one closed outside contour.
+
+### 4. Integrate the mounting area
+
+Widen the top before adding the hole. Centre the hole and leave at least `3 mm` of wood around it. The top should feel like part of the silhouette, not a loose circle attached to a thin neck.
+
+### 5. Draw one opening at a time
+
+Add one closed interior contour. Duplicate, transform, mirror, or repeat it to create a family of related openings. Keep the gaps consistent and delete any opening that creates a fragile sliver.
+
+### 6. Check the connected material
+
+Temporarily fill the remaining product shape black. If any part becomes isolated, the cutout would fall away. Revise until the entire earring remains one connected piece.
+
+### 7. Make the matching pair
+
+Group the complete first earring, duplicate the group, and use **Edit > Transform > Flip Horizontally** only when a mirrored pair improves the design. Leave at least `5 mm` between the two outside paths.
+
+### 8. Inspect at 400%
+
+Check every contour for closure, duplicate lines, overlaps, weak bridges, inconsistent spacing, and tiny slivers. Use the real millimetre dimensions, not only the on-screen appearance.
+
+### 9. Export and reopen
+
+Choose **File > Export as > SVG**. Turn **add hidden layers** and **add raster graphics** off. Reopen the SVG and confirm the physical size, closed paths, finding hole, spacing, and transparent background.
+
+### 10. Test before making a class set
+
+The teacher cuts one sample first, checks whether the openings release cleanly, and gently handles the narrow areas. Revise the file before cutting the pair or a full sheet.
+
+The teacher approves the material, machine settings, sanding, finish, and earring hardware before fabrication or wear. Students do not independently operate the laser cutter.
+
+[Compare the other product directions](laser-product-examples.qmd) · [Return to Assignment 2](original-laser-gift-photopea.qmd)

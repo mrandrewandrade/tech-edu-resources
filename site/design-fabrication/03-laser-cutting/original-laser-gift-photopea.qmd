@@ -4,7 +4,7 @@ description: "Apply the verified Photopea workflow to an original gift for a rea
 sidebar: design-fabrication
 page-layout: full
 body-classes: "ter-design-fabrication bs-learn-article ter-notes-lesson"
-terms: [laser-cutter, laser-cutting, engraving, vector-cut, material-thickness]
+terms: [laser-cutter, laser-cutting, scoring, closed-path, material-thickness]
 toc: true
 execute:
   enabled: false
@@ -14,7 +14,7 @@ execute:
 
 **Start now:** Open your [Assignment 2 evidence document](https://docs.google.com/document/d/1vYs2w0OvblB2xk5OSUjg8OJ_uw20GZDNaEJG1PGhUtw/copy) and identify the user.
 
-![Finished intermediate example from the verified vector source: notice the strong silhouette, protected hole, and original paw-and-heart engraving.](../../assets/laser-ornament-sequence/original-pet-gift.png){fig-alt="Finished original pet gift with a strong outside silhouette, protected hanging hole, and paw-and-heart engraving."}
+![Warrior Way medal and pennant keychain: both products use a purposeful silhouette, integrated attachment point, and laser-ready vector geometry.](../../assets/laser-product-guide/warrior-way-medal-and-keychain.png){fig-alt="Warrior Way circular medal and pointed pennant keychain shown as finished laser-cut product designs."}
 
 ## Quick start
 
@@ -40,46 +40,53 @@ execute:
 | Visual preview | `studentnumber-lastname-original-gift.png` |
 | Evidence | Your completed Assignment 2 evidence Google Doc |
 
-## Choose one project idea
+## Choose one product direction
 
 Choose **one** product type, then sketch three different versions of it. The ranges below are starting points for nominal `1/8 in` Baltic birch plywood; the teacher must approve the final size and attachment method before fabrication.
 
-| Project idea | Suggested finished size | Attachment and design focus |
+| Product direction | Suggested finished size | Construction focus |
 |---|---:|---|
-| Earring pair or small charms | `25–40 mm` each | Use a bold, lightweight silhouette. A `2.5–3.5 mm` finding hole requires teacher approval and a test cut. Keep at least `3 mm` of wood around it. |
-| Small pin or badge | `30–45 mm` | No hanging hole is required. Leave a solid, flat area on the back for approved pin hardware. Use one clear engraved symbol. |
-| Medal | `50–70 mm` | Use a `5 mm` ribbon hole with a strong bridge. Include a symbol, achievement, event, team, or positive message. |
-| Large pin or brooch | `55–80 mm` | Use a stronger statement silhouette and more detailed engraving. Leave a solid, flat hardware area on the back. |
-| Keychain or bag tag | `55–80 mm` | Use a `5 mm` attachment hole. Make the name, initials, icon, or message readable from a short distance. |
-| Ornament, hanging sign, or mini plaque | `75–100 mm` | Use a `5 mm` hole only if it hangs. The larger area can hold a scene, layered symbols, or a short engraved message. |
+| Cut-to-shape keychain or bag tag | `55–80 mm` | Make the silhouette communicate the idea. Integrate a reinforced loop or `5 mm` hole instead of placing an icon on a generic tag. |
+| Medal or flat award | `50–80 mm` | Use a strong badge, shield, pennant, or circular structure to organize the symbol, message, and ribbon hole. |
+| Earring pair or small charms | `25–60 mm` each | Use one connected silhouette, teacher-approved finding holes, and deliberate symmetry or a matching pair. Advanced cutouts require a test cut. |
+| Standing award | `100–160 mm` tall | Design an upright silhouette plus a separate tab-and-slot base. The slot must come from a measured material and fit test. |
+| Layered or nested ornament | `75–100 mm` | Use two or more purposeful pieces. Every removable hanging piece needs its own safe attachment point. |
 
 **Wearable-project rule:** Wood edges must be smooth, hardware and finish must be teacher-approved, and students do not independently operate the laser cutter. A pin or brooch may use approved flat-back hardware instead of a cut hole.
 
-**Simple-to-advanced path:** Earrings and small pins need the simplest shapes because small details become fragile. Medals and keychains allow moderate detail. A large brooch, ornament, or plaque can support the most detailed engraving.
+**Simple-to-advanced path:** Start with a cut-to-shape keychain or flat medal. Continue to a standing award, filigree earring, or layered/nested design only after the first SVG passes the vector and strength checkpoint.
 
 ## Choose an achievable level
 
-<div class="row row-cols-1 row-cols-lg-2 g-4 mb-5">
-<div class="col"><article class="card h-100"><img src="../../assets/laser-ornament-sequence/personal-logo-keychain.png" class="card-img-top" alt="Finished personal logo keychain with a rounded outline, protected hole, and mountain-and-sun engraving."><div class="card-body"><p class="ter-course-code">Minimum path</p><h3 class="card-title">Personal logo keychain</h3><p class="card-text">Notice one strong outline, one safe hole, and one original engraved symbol. Source: original Technology Commons vector example.</p><a href="../../assets/laser-ornament-sequence/personal-logo-keychain.svg" download>Inspect the keychain SVG</a></div></article></div>
-<div class="col"><article class="card h-100"><img src="../../assets/laser-ornament-sequence/original-pet-gift.png" class="card-img-top" alt="Finished pet gift with a strong outside silhouette, protected hanging hole, and original paw-and-heart engraving."><div class="card-body"><p class="ter-course-code">Intermediate</p><h3 class="card-title">Pet or family gift</h3><p class="card-text">Notice several original engraved shapes inside one simple, durable silhouette. Source: original Technology Commons vector example.</p><a href="../../assets/laser-ornament-sequence/original-pet-gift.svg" download>Inspect the pet-gift SVG</a></div></article></div>
-<div class="col"><article class="card h-100"><img src="../../assets/laser-ornament-sequence/nested-ornament-set.png" class="card-img-top" alt="Finished advanced nested ornament with a circular frame, tree, lighthouse, and separate hanging holes."><div class="card-body"><p class="ter-course-code">Optional advanced path</p><h3 class="card-title">Nested ornament set</h3><p class="card-text">Notice intentional removable pieces, independent holes, and shared boundaries without duplicate cuts. Source: original Technology Commons vector example.</p><a href="../../assets/laser-ornament-sequence/nested-ornament-set.svg" download>Inspect the nested SVG</a>; <a href="../../assets/laser-ornament-sequence/nested-ornament-exploded.svg" download>inspect the exploded SVG</a></div></article></div>
-<div class="col"><article class="card h-100"><img src="../../assets/laser-ornament-sequence/aa-arrow-ornament.png" class="card-img-top" alt="Finished guided AA ornament used as the verified construction reference."><div class="card-body"><p class="ter-course-code">Construction reference</p><h3 class="card-title">Guided AA ornament</h3><p class="card-text">Return to this example for layers, hole clearance, black-only operations, and vector export. Source: original Technology Commons vector example.</p><a href="aa-arrow-ornament-photopea.qmd">Review the verified workflow</a></div></article></div>
+<div class="mb-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem">
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/warrior-pennant-keychain.png" class="card-img-top" alt="Pointed Warrior pennant keychain with an integrated top loop and cut-out lettering."><div class="card-body"><p class="ter-course-code">Accessible starting point</p><h3 class="card-title">Cut-to-shape keychain</h3><p class="card-text">The pennant silhouette, top loop, and lettering work as one product. It is not a downloaded icon placed on a blank tag.</p><a href="../../assets/laser-product-guide/warrior-pennant-keychain.svg" download>Inspect the SVG</a></div></article></div>
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/warrior-way-medal.png" class="card-img-top" alt="Warrior Way circular medal with lighthouse and compass geometry."><div class="card-body"><p class="ter-course-code">Intermediate</p><h3 class="card-title">Medal or flat award</h3><p class="card-text">A strong border organizes the achievement symbol, message, and attachment area.</p><a href="../../assets/laser-product-guide/warrior-way-medal.svg" download>Inspect the SVG</a></div></article></div>
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/filigree-heart-earring.png" class="card-img-top" alt="Symmetrical laser-cut heart earring with decorative negative-space cutouts."><div class="card-body"><p class="ter-course-code">Advanced test-cut reference</p><h3 class="card-title">Filigree earring</h3><p class="card-text">Closed cutouts and repeated curves make the negative space become the decoration. Small webs require teacher approval and a physical test.</p><a href="score-cut-earrings-photopea.qmd">Study both earring examples</a></div></article></div>
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/nested-ornament-render.png" class="card-img-top" alt="Rendered three-piece nested ornament with an outer frame, tree, and lighthouse."><div class="card-body"><p class="ter-course-code">Optional advanced path</p><h3 class="card-title">Layered or nested product</h3><p class="card-text">Separate pieces share a visual system and can be checked in an exploded view before fabrication.</p><a href="laser-product-examples.qmd">Compare all product directions</a></div></article></div>
 </div>
 
 ## Originality and fabrication requirements
 
 | Requirement | Minimum evidence |
 |---|---|
-| Originality | Create your own silhouette and engraving from basic shapes or your own sketches |
-| Prohibited copying | Do not trace logos, characters, commercial designs, another student's work, or an online SVG |
+| Originality | Create your own silhouette and score-line design, or transform one properly licensed icon using the tutorial below |
+| Prohibited copying | Do not use logos, characters, commercial designs, another student's work, an unlicensed SVG, or a downloaded design as the complete product |
 | Material | Nominal `1/8 in` Baltic birch plywood |
 | Size | Use the approved range in the project-idea table; maximum `100 mm` in the longest direction |
 | Attachment | Use a `5 mm` target hole when the product hangs; earrings may use a tested `2.5–3.5 mm` hole with teacher approval; pins and brooches may use an approved flat back |
 | Hole and bridge strength | `3 mm` minimum; `4 mm` preferred |
-| Engraving clearance | `2–3 mm` from cuts and holes |
-| CUT artwork | Black stroke, no fill |
-| ENGRAVE artwork | Black fill, no stroke |
-| Deferred techniques | Do not add score, colour-fill, or embossing in this version |
+| Score clearance | `2–3 mm` from cuts and holes |
+| CUT artwork | Red stroke, no fill |
+| SCORE artwork | Blue stroke, no fill |
+| Speed rule | Vector paths only; no raster images, filled engraving, colour-fill, or embossing |
+
+## Study the examples, then pick a tutorial
+
+<div class="mb-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+<div class="col"><article class="card h-100"><div class="card-body"><p class="ter-course-code">Look first</p><h3 class="card-title">What a real product looks like</h3><p class="card-text">Compare a shaped keychain, medal, two filigree earrings, a standing award, and a nested ornament before sketching.</p><a class="btn btn-primary" href="laser-product-examples.qmd">Open the product guide</a></div></article></div>
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/warrior-pennant-keychain.png" class="card-img-top" alt="Warrior pennant keychain used as the shaped-product reference."><div class="card-body"><p class="ter-course-code">Keychain / bag tag</p><h3 class="card-title">Noun Project SVG → original keychain</h3><p class="card-text">Use a licensed icon as research, then redesign the silhouette, attachment, layout, and personalization as one product.</p><a class="btn btn-primary" href="noun-project-keychain-score-cut.qmd">Open the keychain tutorial</a></div></article></div>
+<div class="col"><article class="card h-100"><img src="../../assets/laser-product-guide/curved-lattice-earring.png" class="card-img-top" alt="Curved lattice earring used as an advanced cut-only construction reference."><div class="card-body"><p class="ter-course-code">Earrings / charms</p><h3 class="card-title">Design with negative space</h3><p class="card-text">Study how closed cutouts, symmetry, material webs, and the finding hole become one connected product.</p><a class="btn btn-primary" href="score-cut-earrings-photopea.qmd">Open the earring guide</a></div></article></div>
+</div>
 
 ## APPLY the workflow to an original product
 
@@ -89,7 +96,7 @@ In the evidence document, name the person who will use or receive the object and
 
 ### 2. Sketch three different ideas
 
-Choose one product type from the project-idea table. Create three thumbnail versions that change the silhouette, symbol, and placement. Label each approximate size, cut line, engraved area, attachment method, and possible weak point.
+Choose one product type from the project-idea table. Create three thumbnail versions that change the silhouette, symbol, and placement. Label each approximate size, cut line, scored area, attachment method, and possible weak point.
 
 ### 3. Photograph each sketch
 
@@ -113,7 +120,7 @@ Choose **File > Save as PSD** and save `studentnumber-lastname-original-gift.psd
 
 ### 8. Create the operation groups
 
-Create `GUIDES-DO-NOT-EXPORT`, `ENGRAVE`, and `CUT`. Use black stroke with no fill for CUT and black fill with no stroke for ENGRAVE.
+Create `GUIDES-DO-NOT-EXPORT`, `SCORE`, and `CUT`. Use red stroke with no fill for CUT and blue stroke with no fill for SCORE.
 
 ### 9. Build the outside silhouette
 
@@ -129,9 +136,9 @@ Use the attachment rule for your chosen product:
 
 Keep every attachment away from narrow corners and fragile decorative tips.
 
-### 11. Create the original engraving
+### 11. Create the original score lines
 
-Use editable paths made with Shape tools, the Pen Tool, or your own sketch. Keep engraving `2–3 mm` from cuts and holes.
+Use editable paths made with Shape tools, the Pen Tool, your own sketch, or the licensed-icon tutorial. Use blue stroke with no fill. Keep score lines `2–3 mm` from cuts and holes, and remove duplicate lines so the laser does not repeat a pass.
 
 ### 12. Inspect at high zoom
 
@@ -139,7 +146,7 @@ Choose **Window > Paths**, zoom to `400%`, and check for genuine paths, weak bri
 
 ### 13. Export and reopen the SVG
 
-Choose **File > Export as > SVG**, turn **add hidden layers** and **add raster graphics** off, save `studentnumber-lastname-original-gift.svg`, then reopen it and verify size, paths, engraving, hole, and transparency.
+Choose **File > Export as > SVG**, turn **add hidden layers** and **add raster graphics** off, save `studentnumber-lastname-original-gift.svg`, then reopen it and verify size, paths, red CUT lines, blue SCORE lines, hole, and transparency.
 
 ### 14. Export the PNG evidence
 
@@ -174,7 +181,7 @@ Open each attachment once, confirm its filename and file type, then choose **Tur
 ## Required checkpoint
 
 1. Show the reopened SVG to the teacher before any laser setup.
-2. The teacher measures the actual plywood, checks the paths, and assigns Cut and Engrave.
+2. The teacher measures the actual plywood, checks the paths, and assigns Cut and Score.
 3. The website teaches design preparation and does not authorize independent machine use.
 
 ## Troubleshooting

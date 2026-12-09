@@ -1,0 +1,100 @@
+---
+title: "Noun Project SVG → Original Laser-Cut Keychain"
+description: "Use a licensed SVG as research, then redesign it as a product-shaped vector keychain in Photopea."
+sidebar: design-fabrication
+page-layout: full
+body-classes: "ter-design-fabrication bs-learn-article ter-notes-lesson"
+terms: [laser-cutter, laser-cutting, scoring, vector-cut]
+toc: true
+execute:
+  enabled: false
+---
+
+**Challenge:** Use one properly licensed SVG as a starting reference, then turn it into an original laser-ready product, not an icon pasted on a blank tag.
+
+![The Warrior pennant is a product-shaped keychain: the outline, pointed form, lettering, and hanging loop all express the same idea.](../../assets/laser-product-guide/warrior-pennant-keychain.png){fig-alt="Warrior pennant keychain with an integrated loop, pointed silhouette, and cut-out lettering."}
+
+## First, choose a construction strategy
+
+### Strategy 1: score inside a shaped silhouette
+
+Use the icon's idea to design a new outside form, such as a pennant, animal profile, instrument, jersey, shoe, game controller, tool, plant, vehicle, or symbol. Add a reinforced loop or hole. Use a few blue SCORE paths for details.
+
+### Strategy 2: use negative-space cutouts
+
+Build a closed outside contour and turn important internal shapes into closed CUT paths. This is more advanced because every opening must leave enough connected material. Study the [heart and lattice earring examples](score-cut-earrings-photopea.qmd) before attempting it.
+
+## Rules
+
+| Feature | Required result |
+|---|---|
+| Final process | Vector score and vector cut only |
+| CUT | Red stroke, no fill |
+| SCORE | Blue stroke, no fill |
+| Images | No PNG, JPG, screenshot, or raster engraving |
+| Keyring hole | `5 mm`; keep at least `3 mm` of wood around it |
+| Weak areas | `3 mm` minimum; `4 mm` preferred |
+| Score clearance | Keep score lines `2–3 mm` from cuts |
+| Original change | Redesign the silhouette, attachment, layout, and at least one personal detail |
+
+## Photopea tutorial
+
+### 1. Find and credit an icon
+
+Open [Noun Project Icons](https://thenounproject.com/icons/). Search one simple idea, such as `mountain`, `music`, `soccer`, `cat`, `leaf`, `robot`, `tool`, `camera`, or `controller`. Avoid brands, game logos, characters, copied lettering, thin outlines, and complicated scenes.
+
+Open the icon page and record its **title, creator, link, and licence**. Free CC BY icons require credit; Public Domain icons do not; royalty-free downloads follow their purchased licence. Check the [Noun Project licence guide](https://help.thenounproject.com/hc/en-us/articles/200509798-What-licenses-do-you-offer-for-icons).
+
+### 2. Download SVG, not PNG
+
+Download the SVG. In Photopea choose **File > Open**, then choose **Window > Paths**. Select the icon and confirm that a Shape Path appears. If it is only pixels, choose another file.
+
+![A selected Shape Path proves that the artwork is a genuine vector.](../../assets/laser-ornament-sequence/photopea/09-paths-panel-vector-proof.png){fig-alt="Photopea Paths panel showing a selected editable Shape Path."}
+
+### 3. Start a product-sized document
+
+Create a transparent `300 DPI` document that is `55–80 mm` in its longest direction. Choose **File > Save as PSD** and name it `studentnumber-lastname-icon-keychain.psd`. Import the source icon and keep the unchanged copy inside `GUIDES-DO-NOT-EXPORT`.
+
+### 4. Sketch the product around the idea
+
+On paper or in a guide layer, make three small layouts that change the outside silhouette, attachment point, and placement of the symbol. Choose the version that looks like a finished product even before its interior details are added.
+
+### 5. Build one closed outside silhouette
+
+Use Shape mode and the Pen Tool to draw one simpler, thicker, closed contour. Put it in `CUT` as a red stroke with no fill. Remove fragile tips, narrow necks, floating pieces, and tiny interior openings.
+
+The silhouette must be redesigned; do not auto-trace and submit the downloaded icon unchanged.
+
+### 6. Integrate the attachment
+
+Add a reinforced loop or a separate `5 mm` hole. Keep at least `3 mm` of material around every side of the opening. The loop should grow naturally from the product, like the top of the Warrior pennant, rather than look like a small circle glued onto a fragile corner.
+
+### 7. Create only the essential details
+
+Copy or redraw only the paths that make the idea recognizable. Put score details in `SCORE`, remove the fill, and use a blue stroke. Delete tiny paths and floating details. Keep score lines `2–3 mm` from cuts.
+
+For an advanced cutout design, use closed red internal paths instead. Check every remaining bridge and remove any floating island.
+
+### 8. Make it personal
+
+Add initials, a short name, a date, a team, a club, or one original supporting symbol. Change the scale, orientation, rhythm, or pattern. The downloaded icon cannot be the complete finished product.
+
+### 9. Check the paths
+
+At `400%`, check for duplicate lines, weak bridges, tiny details, floating islands, and score lines too close to a cut. Hide `GUIDES-DO-NOT-EXPORT`.
+
+### 10. Export and reopen
+
+Choose **File > Export as > SVG**. Turn **add hidden layers** and **add raster graphics** off. Reopen the SVG and confirm the physical size, red CUT paths, blue SCORE paths, separate hole, transparent background, and editable paths.
+
+![Export the fabrication file as SVG.](../../assets/laser-ornament-sequence/photopea/10-export-as-svg-menu.png){fig-alt="Photopea File menu showing Export as and SVG."}
+
+## Credit line
+
+For a free CC BY icon, copy the exact credit supplied with the download. A typical format is:
+
+> “Icon title” by Creator Name, from Noun Project, CC BY 3.0; icon-page link
+
+Put the credit in your evidence document. If the object leaves class, include the credit on a small card or package. If you cannot provide the required credit, use a Public Domain icon, an appropriately licensed download, or your own drawing.
+
+[Return to Assignment 2](original-laser-gift-photopea.qmd)

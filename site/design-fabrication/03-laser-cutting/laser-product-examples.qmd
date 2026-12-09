@@ -1,0 +1,98 @@
+---
+title: "Design a Laser-Cut Product, Not Just a Tag"
+description: "Study strong keychain, medal, earring, award, and nested-product examples before building a vector-only SVG in Photopea."
+sidebar: design-fabrication
+page-layout: full
+body-classes: "ter-design-fabrication bs-learn-article ter-notes-lesson"
+terms: [laser-cutter, laser-cutting, scoring, vector-cut]
+toc: true
+execute:
+  enabled: false
+---
+
+**Goal:** Turn one clear idea into a product-shaped vector that can be cut quickly from nominal `1/8 in` Baltic birch plywood.
+
+Do not place a random icon on a generic tag and call it finished. The outside silhouette, attachment point, openings, score lines, and material left between cuts should all belong to the same design.
+
+## Four strong directions
+
+<div class="mb-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem">
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/warrior-pennant-keychain.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Warrior pennant keychain with an integrated top loop, cut-out lettering, and a pointed pennant silhouette."><div class="card-body"><p class="ter-course-code">Accessible starting point</p><h3 class="card-title">Cut-to-shape keychain</h3><p class="card-text">The pennant is the product, not decoration added to a rounded rectangle. The hanging loop grows from the silhouette, the lettering is large, and the remaining wood is strong.</p><a href="../../assets/laser-product-guide/warrior-pennant-keychain.svg" download>Inspect the SVG</a></div></article></div>
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/warrior-way-medal.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Circular Warrior Way medal with a lighthouse centre and compass points."><div class="card-body"><p class="ter-course-code">Intermediate</p><h3 class="card-title">Medal or flat award</h3><p class="card-text">A strong circular border organizes the symbol, message, and attachment point. The design reads as an award even before text is added.</p><a href="../../assets/laser-product-guide/warrior-way-medal.svg" download>Inspect the SVG</a></div></article></div>
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/filigree-heart-earring.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Laser-cut heart earring made from a symmetrical outside contour and many closed decorative cutouts."><div class="card-body"><p class="ter-course-code">Advanced cut-only example</p><h3 class="card-title">Filigree heart earring</h3><p class="card-text">Twelve closed contours create one 40 mm-wide design. The negative spaces are the decoration, and every opening leaves enough wood to keep the heart connected.</p><a href="../../assets/laser-product-guide/filigree-heart-earring.svg" download>Inspect the SVG</a></div></article></div>
+<div class="col-12 col-md-6"><article class="card h-100"><img src="../../assets/laser-product-guide/curved-lattice-earring.png" class="card-img-top" style="height:360px;object-fit:contain;background:#fff" alt="Long curved lattice earring with a built-in mounting hole and symmetrical cutout pattern."><div class="card-body"><p class="ter-course-code">Advanced cut-only example</p><h3 class="card-title">Curved lattice earring</h3><p class="card-text">Seventeen closed contours create a vertically symmetrical 60 mm design. Repeated curves make it look intentional while the one-piece outer frame keeps it manufacturable.</p><a href="../../assets/laser-product-guide/curved-lattice-earring.svg" download>Inspect the SVG</a></div></article></div>
+</div>
+
+The two earring files above were reconstructed from product photographs in the teacher's [Project 2D Laser Cut reference chat](https://chatgpt.com/c/6b189ef7-7e44-83e8-a364-d5ca28a19ee5). They are classroom construction references, not designs to submit unchanged.
+
+## What to notice
+
+| Product decision | Strong result | Weak result |
+|---|---|---|
+| Silhouette | Recognizable before interior details are added | A stock circle, hexagon, or rectangle chosen only because it is easy |
+| Attachment | Loop, hole, tab, slot, or base belongs to the form | A small hole drilled into a fragile corner |
+| Negative space | Openings repeat a visual idea and leave strong connected webs | Random tiny holes, floating islands, or intersecting cuts |
+| Score lines | A few important lines improve readability | Dense engraving or copied raster artwork |
+| Personalization | Name, initials, school, club, team, interest, or message changes the product | A downloaded icon is the complete design |
+| Fabrication | Closed paths, no duplicates, testable dimensions | Overlapping paths, open shapes, or details too small to survive |
+
+## Study real fabricated examples
+
+Use these to compare product construction, not to copy the artwork.
+
+- [Wood-and-acrylic award build](https://www.youtube.com/watch?v=KoybP-zCxCg): see how a finished award combines silhouette, layers, text, and assembly.
+- [Slotted and stacked-base award tutorial](https://www.youtube.com/watch?v=JoNkrbUFVJI): see how an upright piece becomes a standing product through a separate fitted base.
+- [School trophy examples](https://manuals.plus/m/4542410ac7ca1491f560e9533f68a8eb0356568cd459cba5ced18e589fadee0f.pdf#page=20): compare simple cup and star silhouettes made from plywood.
+- [Keychain construction guide](https://www.mylasertools.com/learn/guides/engraving-keychain-generator): notice the ring tab, safe hole, outside contour, and operation grouping.
+- [Layered ornament examples](https://www.atomm.com/creativetools/community/christmas-ornaments): notice separate layers, fit tests, and repeated geometry.
+
+## Pick a product type
+
+| Product | Suggested size | Minimum construction idea |
+|---|---:|---|
+| Cut-to-shape keychain or bag tag | `55–80 mm` | One recognizable outside silhouette, reinforced loop or `5 mm` hole, and optional score lines |
+| Medal or flat award | `50–80 mm` | Strong border or badge silhouette, readable symbol/message, and safe ribbon hole if used |
+| Earring pair or small charms | `25–60 mm` each | One connected cut silhouette, teacher-approved finding hole, deliberate symmetry or matching pair |
+| Standing award | `100–160 mm` tall | Upright silhouette plus separate tab-and-slot base sized from an actual material test |
+| Layered or nested ornament | `75–100 mm` | Two or more purposeful pieces with independent attachment points or a tested assembly |
+
+## Two design strategies
+
+### Strategy A: score inside one strong silhouette
+
+Use this for a first keychain, medal, plaque, or ornament.
+
+1. Choose or draw one simple vector symbol.
+2. Create a product-shaped outside contour around it.
+3. Add a reinforced attachment point.
+4. Turn only the most important interior details into blue SCORE paths.
+5. Add original personalization.
+
+[Follow the Noun Project keychain tutorial](noun-project-keychain-score-cut.qmd)
+
+### Strategy B: make the openings become the design
+
+Use this for an advanced earring, charm, ornament, or layered award.
+
+1. Draw one closed outside contour.
+2. Build a repeated opening pattern using closed vector paths.
+3. Mirror or repeat the geometry to make the pattern intentional.
+4. Keep every remaining bridge at least `3 mm` for student work unless the teacher approves and test-cuts a smaller feature.
+5. Remove overlaps, duplicates, floating islands, and tiny slivers.
+
+The heart and lattice files show this approach. Their smallest webs are approximately `1 mm`, so they are **advanced test-cut references**, not the default student minimum.
+
+## Product-quality checkpoint
+
+Before export, the design should answer **yes** to all eight questions:
+
+1. Does the outside silhouette communicate the idea without the score lines?
+2. Is every piece physically connected or intentionally separate?
+3. Is the hanging hole, loop, tab, slot, or base part of the design?
+4. Are the smallest bridges thick enough for the actual material and intended use?
+5. Are all cut paths closed?
+6. Are duplicate and overlapping paths removed?
+7. Is the final design meaningfully different from its source icon or inspiration?
+8. Has the SVG been reopened and checked at its real physical size?
+
+[Return to Assignment 2](original-laser-gift-photopea.qmd)
