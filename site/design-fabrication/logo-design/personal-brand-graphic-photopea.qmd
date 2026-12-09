@@ -106,7 +106,7 @@ Choose the file that matches your sketch:
 - [Merry Christmas name](../../assets/personal-logo-photopea/student-selected-ornaments/09-merry-christmas-name.svg){download="09-merry-christmas-name.svg"}
 - [Cute pet](../../assets/personal-logo-photopea/student-selected-ornaments/10-cute-pet.svg){download="10-cute-pet.svg"}
 
-Each SVG has only two top-level layers: `CUT — do not edit` and `STUDENT ARTWORK — edit here`. Major pieces inside the artwork layer have readable names. Students can move, resize or delete one piece without disturbing the cut outline.
+Each SVG has only two top-level layers. The cut layer begins with `CUT`. The editable artwork layer begins with `STUDENT ARTWORK`. Major pieces inside the artwork layer have readable names. Students can move, resize or delete one piece without disturbing the cut outline.
 
 The wording in `Who Dat`, `Sport Mom` and `Merry Christmas name` remains live text for easy editing. Convert edited wording to outlines before the teacher prepares the final laser file.
 
@@ -132,16 +132,16 @@ Use this rule: **trace the idea, not the wobble**.
 
 Do not try to finish the trace in one pass.
 
-1. **Pass 1 — silhouette:** trace only the outside shape or the largest object. Ignore texture and decoration.
-2. **Pass 2 — identity:** add the features that make it recognizable, such as the eyes and nose, guitar neck and buttons, football laces, or tree branches.
-3. **Pass 3 — polish:** align repeated shapes, make line weights consistent, remove collisions, and delete details that are too small to engrave clearly.
+1. **Pass 1, silhouette:** trace only the outside shape or the largest object. Ignore texture and decoration.
+2. **Pass 2, identity:** add the features that make it recognizable, such as the eyes and nose, guitar neck and buttons, football laces, or tree branches.
+3. **Pass 3, polish:** align repeated shapes, make line weights consistent, remove collisions, and delete details that are too small to engrave clearly.
 
 After each pass, hide the photograph or sketch layer. The design should still make sense without the reference visible.
 
 #### How to trace in Photopea
 
-1. Open the teacher's ornament PSD and place the sketch with **File → Open & Place**.
-2. Rename the placed layer `REFERENCE — DO NOT SUBMIT`.
+1. Open the teacher's ornament PSD and place the sketch with **File > Open & Place**.
+2. Rename the placed layer `REFERENCE: DO NOT SUBMIT`.
 3. Lower the reference layer's opacity to approximately `20–30%`, then lock it.
 4. Make a new group named `MY TRACE` inside `STUDENT ARTWORK`.
 5. Use the shape tools for regular geometry:
@@ -151,7 +151,7 @@ After each pass, hide the photograph or sketch layer. The design should still ma
 6. Press `P` for the Pen tool when the shape is not regular. Click once for a corner. Click and drag for a curve.
 7. Use as few points as possible. A simple eye, leaf or guitar curve usually needs only a few anchor points, not dozens.
 8. Use one black stroke style for related objects. Do not mix thick cartoon lines with hair-thin details.
-9. Duplicate repeated parts with `Ctrl+J`. Use **Edit → Transform → Flip Horizontally** when the other side should match.
+9. Duplicate repeated parts with `Ctrl+J`. Use **Edit > Transform > Flip Horizontally** when the other side should match.
 10. Hide the reference layer, zoom out, and remove any line that does not help the design read clearly.
 
 ::: {.callout-tip title="Do not auto-trace the whole photograph"}
@@ -168,7 +168,7 @@ Use this option only when your teacher approves a vector editor.
 4. Press `B` for the Bézier/Pen tool. Click for corners and click-drag for curves.
 5. Use the Ellipse, Rectangle and Star tools for regular shapes instead of tracing them by hand.
 6. Press `N` for the Node tool and adjust the handles until each curve is smooth.
-7. If a path has too many nodes, use **Path → Simplify** once, then inspect it. Undo if the character changes too much.
+7. If a path has too many nodes, use **Path > Simplify** once, then inspect it. Undo if the character changes too much.
 8. Keep engraving artwork black and keep the red cut layer locked.
 9. Leave wording editable until the spelling and layout are approved. The teacher can convert it to paths for the final machine file.
 
@@ -179,7 +179,7 @@ Use this option only when your teacher approves a vector editor.
 - Keep ears, glasses and whiskers clear of the outside cut line.
 - Remove one detail when the face feels crowded; adding more detail rarely fixes the problem.
 - Zoom out until the ornament is about the size of your palm on screen. If the expression disappears, enlarge or simplify the important features.
-- Preserve one charming hand-drawn feature—such as an unusual ear, smile or hat—so the cleanup does not erase the student's personality.
+- Preserve one charming hand-drawn feature, such as an unusual ear, smile or hat, so the cleanup does not erase the student's personality.
 
 #### Stop-and-check points
 
@@ -190,6 +190,69 @@ Ask for a teacher or peer check at these moments:
 3. with the reference layer hidden, before export.
 
 At the final check, the viewer should be able to name the main idea in five seconds. Nothing black should touch the red cut outline or hanging hole.
+
+### Worked examples: turn a sketch into an SVG
+
+These classroom-use diagrams are anonymized vector interpretations of submitted sketches. The original photographs and handwriting are not shown.
+
+Choose the example that is closest to your idea. Download the editable SVG if you want to inspect the layers and shapes while you work.
+
+#### Example 1: reindeer face
+
+![A student reindeer idea simplified into a round ornament. The red line is the cut path. The black face, antlers and cheek marks are engraved.](../../assets/personal-logo-photopea/student-selected-ornaments/11-reindeer-face-worked-example.svg){fig-alt="A round reindeer ornament with mirrored antlers, two eyes, a nose, a small mouth and cheek marks. The outside cut path and hanging hole are red." width="60%"}
+
+[Download the editable reindeer SVG](../../assets/personal-logo-photopea/student-selected-ornaments/11-reindeer-face-worked-example.svg){.btn .btn-primary download="11-reindeer-face-worked-example.svg"}
+
+The sketch already had a strong idea. The cleanup keeps the round face, antlers, eyes, nose, mouth and cheek marks. It removes the doubled pencil lines and light shading.
+
+1. **Open** the teacher's ornament PSD in Photopea.
+2. **Choose** **File > Open & Place**. Place the reindeer photograph.
+3. **Rename** the photograph layer `REFERENCE`. Lower its opacity to `25%`, then lock it.
+4. **Make** a group named `MY REINDEER` inside `STUDENT ARTWORK`.
+5. **Draw** one large ellipse for the face. Use no fill and one black stroke.
+6. **Trace** one antler with the Pen tool. Use only the points needed to make the main bends.
+7. **Duplicate** the antler with `Ctrl+J`. Choose **Edit > Transform > Flip Horizontally**, then move it to the other side.
+8. **Draw** the eyes and nose with filled black ellipses.
+9. **Draw** the mouth with the Pen tool. Use the Line tool for the cheek marks.
+10. **Hide** the `REFERENCE` layer. Remove any line that does not help the face read clearly.
+11. **Keep** the red `CUT` layer locked. Nothing black should touch the red outline or hanging hole.
+12. **Choose** **File > Export As > SVG**. Save the file as `studentnumber-lastname-reindeer.svg`.
+
+The downloadable example uses named groups for the face, antlers, eyes, nose, mouth and cheek marks. Open the Layers panel to see how the parts are organized.
+
+#### Example 2: winter forest
+
+![A student winter forest idea simplified into a round ornament. The red line is the cut path. The black trees, snow, moon and stars are engraved.](../../assets/personal-logo-photopea/student-selected-ornaments/12-winter-forest-worked-example.svg){fig-alt="A round winter ornament with four simple pine trees, curved snow lines, a crescent moon and four stars. The outside cut path and hanging hole are red." width="60%"}
+
+[Download the editable winter forest SVG](../../assets/personal-logo-photopea/student-selected-ornaments/12-winter-forest-worked-example.svg){.btn .btn-primary download="12-winter-forest-worked-example.svg"}
+
+This example uses one tree shape more than once. Reusing a clean shape is faster and makes the scene look intentional.
+
+1. **Open** the teacher's ornament PSD in Photopea.
+2. **Place** the winter forest photograph. Rename the layer `REFERENCE`, lower its opacity to `25%`, and lock it.
+3. **Make** a group named `MY WINTER FOREST` inside `STUDENT ARTWORK`.
+4. **Draw** one curved snow line with the Pen tool. Add a second curve only if it makes the ground clearer.
+5. **Draw** one pine tree with the Pen tool. Use a few large branch points instead of tracing every pencil zigzag.
+6. **Duplicate** the tree. Resize the copies to make a foreground, middle ground and background.
+7. **Draw** a crescent moon with the Pen tool.
+8. **Add** three to five simple stars. Do not trace every small mark from the paper.
+9. **Hide** the `REFERENCE` layer. Check that the trees remain readable when the ornament is shown at palm size.
+10. **Keep** all engraving artwork black. Keep the red `CUT` layer locked.
+11. **Choose** **File > Export As > SVG**. Save the file as `studentnumber-lastname-winter-forest.svg`.
+
+::: {.callout-important title="The teacher checks the machine file"}
+An exported SVG is not automatically ready for the laser cutter. Submit the SVG to your teacher. The teacher will check the physical size, cut path, hanging hole, engraving detail, material and machine settings.
+:::
+
+#### Check either SVG before you submit it
+
+- [ ] The idea is recognizable in five seconds.
+- [ ] The red cut layer is still separate and locked.
+- [ ] All engraving artwork is black.
+- [ ] Nothing black touches the red outline or hanging hole.
+- [ ] Repeated parts use the same line thickness.
+- [ ] Tiny pencil marks and paper shadows are not included.
+- [ ] The filename begins with your student number and last name.
 
 ### Optional add-on SVGs
 
@@ -233,7 +296,7 @@ Never unlock, resize, delete, recolour, or move **CUT &mdash; DO NOT EDIT**. If 
 ### 2. Save a personal copy
 
 1. Open the PSD supplied by your teacher.
-2. Choose **File → Save as PSD** immediately.
+2. Choose **File > Save as PSD** immediately.
 3. Save your copy as `studentnumber-lastname-ornament.psd`.
 4. Confirm that the new filename appears on the Photopea tab.
 5. Press `Ctrl+S` often while you work.
@@ -341,7 +404,7 @@ If you are unsure whether an icon needs credit, record the source and ask your t
 ### 8. Export and submit
 
 1. Press `Ctrl+S` to save the editable PSD.
-2. Choose **File → Export As → PNG**.
+2. Choose **File > Export As > PNG**.
 3. Save the preview as `studentnumber-lastname-ornament.png`.
 4. Submit:
    - `studentnumber-lastname-ornament.psd`;

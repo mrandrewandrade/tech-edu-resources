@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100mm" height="112mm" viewBox="0 0 100 112">
+  <title>Student reindeer face ornament worked example</title>
+  <desc>A simplified vector interpretation of a student sketch. Red paths are cut. Black paths are engraved.</desc>
+  <defs>
+    <style>.cut{fill:none;stroke:#f00;stroke-width:.15;vector-effect:non-scaling-stroke}.art{fill:none;stroke:#000;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.fine{stroke-width:.6}.fill{fill:#000;stroke:none}</style>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="CUT - do not edit" id="CUT">
+    <path class="cut" d="M43 17v-6C43 3 57 3 57 11v6c22 3 37 21 37 43 0 24.3-19.7 44-44 44S6 84.3 6 60c0-22 15-40 37-43z"/>
+    <circle class="cut" cx="50" cy="10.5" r="3.5"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="STUDENT ARTWORK - edit here" id="STUDENT_ARTWORK">
+    <g inkscape:label="Face outline" id="face-outline" class="art">
+      <ellipse cx="50" cy="64" rx="32" ry="30"/>
+      <path d="M46 35l2-5 1 5 4-6-1 7"/>
+    </g>
+    <g inkscape:label="Antlers" id="antlers">
+      <path class="art" d="M34 42c-5-4-8-8-8-13 0-4 2-7 4-8 1 4 1 7 0 10 3-4 6-7 9-8 1 4-1 8-4 11 3-2 6-2 8-1-1 4-4 7-9 9z"/>
+      <path class="art" d="M34 42c-5-4-8-8-8-13 0-4 2-7 4-8 1 4 1 7 0 10 3-4 6-7 9-8 1 4-1 8-4 11 3-2 6-2 8-1-1 4-4 7-9 9z" transform="translate(100 0) scale(-1 1)"/>
+    </g>
+    <g inkscape:label="Eyes and brows" id="eyes-brows">
+      <circle class="fill" cx="39" cy="59" r="2.3"/>
+      <circle class="fill" cx="61" cy="59" r="2.3"/>
+      <path class="art fine" d="M35 52q4-3 8 0m14 0q4-3 8 0"/>
+    </g>
+    <g inkscape:label="Nose and mouth" id="nose-mouth">
+      <ellipse class="fill" cx="50" cy="70" rx="4.2" ry="3.2"/>
+      <path class="art" d="M50 73v6m0 0c-4 5-9 4-11 0m11 0c4 5 9 4 11 0"/>
+    </g>
+    <g inkscape:label="Cheek marks" id="cheeks" class="art fine">
+      <path d="M29 70l5 2m-6 2l5 2m-5 2l5 2m38-10l-5 2m6 2l-5 2m5 2l-5 2"/>
+    </g>
+  </g>
+</svg>

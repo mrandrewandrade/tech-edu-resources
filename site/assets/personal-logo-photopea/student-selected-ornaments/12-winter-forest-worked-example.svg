@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100mm" height="112mm" viewBox="0 0 100 112">
+  <title>Student winter forest ornament worked example</title>
+  <desc>A simplified vector interpretation of a student winter forest sketch. Red paths are cut. Black paths are engraved.</desc>
+  <defs>
+    <style>.cut{fill:none;stroke:#f00;stroke-width:.15;vector-effect:non-scaling-stroke}.art{fill:none;stroke:#000;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.fine{stroke-width:.55}.fill{fill:#000;stroke:none}</style>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="CUT - do not edit" id="CUT">
+    <path class="cut" d="M43 17v-6C43 3 57 3 57 11v6c22 3 37 21 37 43 0 24.3-19.7 44-44 44S6 84.3 6 60c0-22 15-40 37-43z"/>
+    <circle class="cut" cx="50" cy="10.5" r="3.5"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="STUDENT ARTWORK - edit here" id="STUDENT_ARTWORK">
+    <g inkscape:label="Moon and stars" id="sky">
+      <path class="art" d="M70 31c-7 2-10 10-5 16 3 4 8 5 12 2-8 0-11-11-7-18z"/>
+      <path class="art fine" d="M28 32l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3z"/>
+      <path class="art fine" d="M49 25.6l.72 1.44 1.6.24-1.16 1.12.28 1.6-1.44-.72-1.44.72.28-1.6-1.16-1.12 1.6-.24z"/>
+      <path class="art fine" d="M78 51.3l.81 1.62 1.8.27-1.3 1.26.31 1.8-1.62-.81-1.62.81.31-1.8-1.3-1.26 1.8-.27z"/>
+      <path class="art fine" d="M22 58.05l.59 1.17 1.3.2-.94.9.23 1.3-1.18-.58-1.18.58.23-1.3-.94-.9 1.3-.2z"/>
+    </g>
+    <g inkscape:label="Snowy ground" id="ground" class="art">
+      <path d="M16 82c11-8 22-8 32-2 12-9 27-8 37 1"/>
+      <path class="fine" d="M18 88c12-5 23-4 32 1 11-6 22-6 32-1"/>
+    </g>
+    <g inkscape:label="Forest" id="forest">
+      <g class="art" transform="translate(32 49) scale(1.05)"><path d="M0 0l-7 10h4l-6 9h5l-7 11h22L4 19h5l-6-9h4L0 0z"/><path d="M0 30v8"/></g>
+      <g class="art" transform="translate(53 42) scale(1.2)"><path d="M0 0l-7 10h4l-6 9h5l-7 11h22L4 19h5l-6-9h4L0 0z"/><path d="M0 30v8"/></g>
+      <g class="art" transform="translate(72 54) scale(.9)"><path d="M0 0l-7 10h4l-6 9h5l-7 11h22L4 19h5l-6-9h4L0 0z"/><path d="M0 30v8"/></g>
+      <g class="art" transform="translate(20 62) scale(.65)"><path d="M0 0l-7 10h4l-6 9h5l-7 11h22L4 19h5l-6-9h4L0 0z"/><path d="M0 30v8"/></g>
+    </g>
+    <g inkscape:label="Snow marks" id="snow-marks" class="art fine">
+      <path d="M26 68l4-1m17-9l5-1m16 14l4-1m-31 15l4-1m18 2l4-1"/>
+    </g>
+  </g>
+</svg>
