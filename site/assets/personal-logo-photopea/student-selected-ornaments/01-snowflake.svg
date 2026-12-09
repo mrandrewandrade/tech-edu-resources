@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100mm" height="112mm" viewBox="0 0 100 112">
+  <title>Student snowflake ornament</title>
+  <defs>
+    <style>.cut{fill:none;stroke:#f00;stroke-width:.15;vector-effect:non-scaling-stroke}.art{fill:none;stroke:#000;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.fine{stroke-width:.6}</style>
+    <g id="arm" class="art"><path d="M50 60V29"/><path d="M50 39l-6-5m6 5l6-5M50 49l-8-6m8 6l8-6"/></g>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="CUT — do not edit" id="CUT">
+    <path class="cut" d="M43 17v-6C43 3 57 3 57 11v6c22 3 37 21 37 43 0 24.3-19.7 44-44 44S6 84.3 6 60c0-22 15-40 37-43z"/>
+    <circle class="cut" cx="50" cy="10.5" r="3.5"/>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="STUDENT ARTWORK — edit here" id="STUDENT_ARTWORK">
+    <g inkscape:label="Main snowflake" id="main-snowflake">
+      <use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(60 50 60)"/><use xlink:href="#arm" transform="rotate(120 50 60)"/><use xlink:href="#arm" transform="rotate(180 50 60)"/><use xlink:href="#arm" transform="rotate(240 50 60)"/><use xlink:href="#arm" transform="rotate(300 50 60)"/>
+      <circle class="art" cx="50" cy="60" r="4"/>
+    </g>
+    <g inkscape:label="Small sparkles — optional" id="sparkles" class="art fine">
+      <path d="M23 42v9m-4.5-4.5h9m-6.5-2l4 4m0-4l-4 4M78 39v9m-4.5-4.5h9m-6.5-2l4 4m0-4l-4 4"/>
+      <circle cx="23" cy="72" r="1.8"/><circle cx="79" cy="72" r="1.8"/><circle cx="35" cy="90" r="1.2"/><circle cx="66" cy="90" r="1.2"/>
+    </g>
+  </g>
+</svg>
