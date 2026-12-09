@@ -203,22 +203,47 @@ Choose the example that is closest to your idea. Download the editable SVG if yo
 
 [Download the editable reindeer SVG](../../assets/personal-logo-photopea/student-selected-ornaments/11-reindeer-face-worked-example.svg){.btn .btn-primary download="11-reindeer-face-worked-example.svg"}
 
-The sketch already had a strong idea. The cleanup keeps the round face, antlers, eyes, nose, mouth and cheek marks. It removes the doubled pencil lines and light shading.
+The sketch already had a strong idea. The cleanup keeps the round face, antlers, eyes, nose, mouth and cheek marks. It removes doubled pencil lines and light shading.
 
-1. **Open** the teacher's ornament PSD in Photopea.
-2. **Choose** **File > Open & Place**. Place the reindeer photograph.
-3. **Rename** the photograph layer `REFERENCE`. Lower its opacity to `25%`, then lock it.
-4. **Make** a group named `MY REINDEER` inside `STUDENT ARTWORK`.
-5. **Draw** one large ellipse for the face. Use no fill and one black stroke.
-6. **Trace** one antler with the Pen tool. Use only the points needed to make the main bends.
-7. **Duplicate** the antler with `Ctrl+J`. Choose **Edit > Transform > Flip Horizontally**, then move it to the other side.
-8. **Draw** the eyes and nose with filled black ellipses.
-9. **Draw** the mouth with the Pen tool. Use the Line tool for the cheek marks.
-10. **Hide** the `REFERENCE` layer. Remove any line that does not help the face read clearly.
-11. **Keep** the red `CUT` layer locked. Nothing black should touch the red outline or hanging hole.
-12. **Choose** **File > Export As > SVG**. Save the file as `studentnumber-lastname-reindeer.svg`.
+The screenshots below show the actual Photopea interface. They use an anonymized copy of the reindeer idea instead of the student's original photograph.
 
-The downloadable example uses named groups for the face, antlers, eyes, nose, mouth and cheek marks. Open the Layers panel to see how the parts are organized.
+1. **Open** the teacher's ornament PSD in Photopea. Press `Ctrl+0` to fit the ornament on the screen. Expand `STUDENT_ARTWORK` in the Layers panel.
+
+   ![Photopea showing the reindeer ornament and its named artwork groups in the Layers panel.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/01-open-svg-and-layers.png){fig-alt="Photopea with the reindeer ornament fitted on the canvas and the cheeks, nose, eyes, antlers and face groups visible in the Layers panel." width="90%"}
+
+2. **Choose** **File > Open & Place**. Place your sketch photograph. Rename its layer `REFERENCE`, set its opacity to `25%`, and lock it. Make a group named `MY REINDEER` inside `STUDENT_ARTWORK`.
+
+3. **Select** the Ellipse tool. In the top bar, choose **Shape**, use no fill, and use a `1 px` black stroke. Drag one large ellipse for the face. Put this layer in a group named `face-outline`.
+
+   ![Photopea with the Ellipse tool selected and the face-outline group highlighted.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/02-draw-face-ellipse.png){fig-alt="The Ellipse tool is selected in Photopea. The top bar shows the shape, fill and stroke controls, and the face-outline group is highlighted in Layers." width="90%"}
+
+4. **Select** the Pen tool. Trace one antler with a few clean points. Follow the main bends instead of every pencil wobble. Put the antler in a group named `antlers`.
+
+   ![Photopea with the Pen tool selected and the antlers group highlighted.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/03-trace-one-antler.png){fig-alt="The Pen tool is selected in Photopea and the antlers group is highlighted in the Layers panel." width="90%"}
+
+5. **Duplicate** the antler layer with `Ctrl+J`. Choose **Edit > Transform > Flip Horizontally**. Use the Move tool to place the copy on the other side.
+
+   ![Photopea showing Edit, Transform and Flip Horizontally for mirroring the antler.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/04-mirror-antler.png){fig-alt="Photopea's Edit menu and Transform submenu are open, with Flip Horizontally visible." width="90%"}
+
+6. **Draw** the eyes and nose with filled black ellipses. Draw the eyebrows and mouth with the Pen tool. Use short straight lines for the cheek marks. Keep the parts in separate named groups.
+
+   ![Photopea showing the finished face and separate detail groups in Layers.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/05-add-face-details.png){fig-alt="The finished reindeer face is visible in Photopea. Separate groups for cheeks, nose and mouth, eyes and brows, antlers, and the face outline appear in Layers." width="90%"}
+
+7. **Hide** the `REFERENCE` layer. View the design at about palm size. Remove marks that do not help the reindeer read clearly.
+
+8. **Select** the red `CUT` group. Turn on the lock icon. Do not move, resize, recolour, or delete the red outline. Keep all black artwork away from the red outline and hanging hole.
+
+   ![Photopea showing the red cut group selected and locked.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/06-check-and-lock-cut-layer.png){fig-alt="The CUT group is selected in the Photopea Layers panel and its lock icons are visible. The red cut outline remains separate from the black engraving artwork." width="90%"}
+
+9. **Choose** **File > Export as > SVG**.
+
+   ![Photopea showing the File, Export as, SVG menu path.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/07-export-as-svg.png){fig-alt="The Photopea File menu is open. The Export as submenu is open with SVG visible." width="90%"}
+
+10. **Confirm** that the format is `SVG` in the Save for web window. Keep **vectorize text** checked. Leave **rasterize text** and **minify** unchecked. Name the file `studentnumber-lastname-reindeer`, then select **Save**.
+
+    ![Photopea showing the SVG export settings before saving.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-walkthrough/08-svg-export-settings.png){fig-alt="Photopea's Save for web window shows SVG as the format, vectorize text checked, and the Save button." width="90%"}
+
+The finished file should be named `studentnumber-lastname-reindeer.svg`. Open it once after export and confirm that the design still looks correct.
 
 #### Example 2: winter forest
 
