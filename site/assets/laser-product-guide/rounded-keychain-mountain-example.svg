@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="32mm" viewBox="0 0 70 32">
+  <title>Finished rounded mountain keychain example</title>
+  <desc>A completed laser-ready keychain. The integrated outside body and 5 millimetre hole are red CUT paths. The mountain mark is made from blue SCORE paths.</desc>
+  <style>
+    .cut{fill:none;stroke:#e3262e;stroke-width:.35;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .score{fill:none;stroke:#2452d6;stroke-width:.42;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  </style>
+  <g id="SCORE" class="score" aria-label="SCORE">
+    <path id="mountain-ridge" d="M23 25 L36 8 L45 20 L52 13 L65 25"/>
+    <path id="snowcap-left" d="M33.4 11.4 L36 8 L38.8 11.7"/>
+    <path id="snowcap-right" d="M49.7 15.8 L52 13 L54.6 16"/>
+    <path id="lower-ridge" d="M27 25 L36.5 17.5 L43 24 L49.5 18.5 L58 25"/>
+    <circle id="sun" cx="60" cy="8" r="2.2"/>
+  </g>
+  <g id="CUT" class="cut" aria-label="CUT">
+    <rect id="outside-cut" x="1" y="1" width="68" height="30" rx="9.5" ry="9.5"/>
+    <circle id="keyring-hole-5mm" cx="10" cy="16" r="2.5"/>
+  </g>
+</svg>

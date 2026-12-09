@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="32mm" viewBox="0 0 70 32">
+  <title>Rounded keychain starter</title>
+  <desc>A measured 70 by 32 millimetre laser-cut keychain body with an integrated 5 millimetre keyring hole. Red paths are CUT.</desc>
+  <style>
+    .cut{fill:none;stroke:#e3262e;stroke-width:.35;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  </style>
+  <g id="CUT" class="cut" aria-label="CUT">
+    <rect id="outside-cut" x="1" y="1" width="68" height="30" rx="9.5" ry="9.5"/>
+    <circle id="keyring-hole-5mm" cx="10" cy="16" r="2.5"/>
+  </g>
+</svg>
