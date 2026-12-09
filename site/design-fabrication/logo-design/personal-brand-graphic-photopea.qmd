@@ -110,6 +110,87 @@ Each SVG has only two top-level layers: `CUT — do not edit` and `STUDENT ARTWO
 
 The wording in `Who Dat`, `Sport Mom` and `Merry Christmas name` remains live text for easy editing. Convert edited wording to outlines before the teacher prepares the final laser file.
 
+### Make the digitization look intentional
+
+The goal is **not** to copy every pencil mark. Keep the student's recognizable idea, then redraw it with fewer, clearer shapes.
+
+![Comparison between a literal wobbly trace and a clean simplified trace of the same student cat ornament.](../../assets/personal-logo-photopea/student-selected-ornaments/trace-cleanup-comparison.svg){fig-alt="The left cat has doubled outlines, uneven curves and unnecessary pencil marks. The right cat keeps the same idea with a smooth outline, consistent line weight and clear facial features." width="100%"}
+
+Use this rule: **trace the idea, not the wobble**.
+
+| In the sketch | In the cleaned design |
+|---|---|
+| Two or three lines trying to make one edge | Draw one confident edge. |
+| Pencil hatching or scribbled shading | Use one filled black shape, three short texture marks, or remove it. |
+| A lumpy circle | Replace it with the Ellipse tool. |
+| A nearly straight line | Replace it with the Line tool. |
+| Many tiny details | Keep the three to five details that make the idea recognizable. |
+| Two sides that are meant to match | Draw one side, duplicate it, and flip it. |
+| Text written at different angles | Retype it, centre it, and check the spelling. |
+
+#### The three-pass cleanup method
+
+Do not try to finish the trace in one pass.
+
+1. **Pass 1 — silhouette:** trace only the outside shape or the largest object. Ignore texture and decoration.
+2. **Pass 2 — identity:** add the features that make it recognizable, such as the eyes and nose, guitar neck and buttons, football laces, or tree branches.
+3. **Pass 3 — polish:** align repeated shapes, make line weights consistent, remove collisions, and delete details that are too small to engrave clearly.
+
+After each pass, hide the photograph or sketch layer. The design should still make sense without the reference visible.
+
+#### How to trace in Photopea
+
+1. Open the teacher's ornament PSD and place the sketch with **File → Open & Place**.
+2. Rename the placed layer `REFERENCE — DO NOT SUBMIT`.
+3. Lower the reference layer's opacity to approximately `20–30%`, then lock it.
+4. Make a new group named `MY TRACE` inside `STUDENT ARTWORK`.
+5. Use the shape tools for regular geometry:
+   - **Ellipse** for eyes, balls, ornaments and buttons;
+   - **Rectangle** for pickups, signs and simple panels;
+   - **Line** for strings, frets, sticks and snowflake arms.
+6. Press `P` for the Pen tool when the shape is not regular. Click once for a corner. Click and drag for a curve.
+7. Use as few points as possible. A simple eye, leaf or guitar curve usually needs only a few anchor points, not dozens.
+8. Use one black stroke style for related objects. Do not mix thick cartoon lines with hair-thin details.
+9. Duplicate repeated parts with `Ctrl+J`. Use **Edit → Transform → Flip Horizontally** when the other side should match.
+10. Hide the reference layer, zoom out, and remove any line that does not help the design read clearly.
+
+::: {.callout-tip title="Do not auto-trace the whole photograph"}
+Automatic tracing often captures paper shadows, ruled lines, eraser marks and every pencil wobble. Trace one important object at a time. Use circles, rectangles and straight lines before reaching for the Pen tool.
+:::
+
+#### Cleaner vector tracing in Inkscape
+
+Use this option only when your teacher approves a vector editor.
+
+1. Import the photograph and place it on a layer named `REFERENCE`.
+2. Lower its opacity to `25%` and lock the layer.
+3. Add a layer named `STUDENT ARTWORK`.
+4. Press `B` for the Bézier/Pen tool. Click for corners and click-drag for curves.
+5. Use the Ellipse, Rectangle and Star tools for regular shapes instead of tracing them by hand.
+6. Press `N` for the Node tool and adjust the handles until each curve is smooth.
+7. If a path has too many nodes, use **Path → Simplify** once, then inspect it. Undo if the character changes too much.
+8. Keep engraving artwork black and keep the red cut layer locked.
+9. Leave wording editable until the spelling and layout are approved. The teacher can convert it to paths for the final machine file.
+
+#### How to make a character look less awkward
+
+- Make paired eyes the same height and similar size unless the expression intentionally uses different sizes.
+- Put the nose between the eyes, then centre the mouth under the nose.
+- Keep ears, glasses and whiskers clear of the outside cut line.
+- Remove one detail when the face feels crowded; adding more detail rarely fixes the problem.
+- Zoom out until the ornament is about the size of your palm on screen. If the expression disappears, enlarge or simplify the important features.
+- Preserve one charming hand-drawn feature—such as an unusual ear, smile or hat—so the cleanup does not erase the student's personality.
+
+#### Stop-and-check points
+
+Ask for a teacher or peer check at these moments:
+
+1. after the silhouette, before tracing details;
+2. after the main features, before adding decoration; and
+3. with the reference layer hidden, before export.
+
+At the final check, the viewer should be able to name the main idea in five seconds. Nothing black should touch the red cut outline or hanging hole.
+
 ### Optional add-on SVGs
 
 These small teacher-provided icons are available when a student wants to add one simple supporting detail:
