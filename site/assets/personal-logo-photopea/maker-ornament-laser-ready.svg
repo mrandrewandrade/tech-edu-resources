@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100">
+  <title>Maker Ornament - Laser Ready</title>
+  <desc>Teacher-prepared fabrication example for nominal 1/8 inch Baltic birch. Red paths are CUT. Black shapes and strokes are ENGRAVE. Confirm scale, material thickness, process mapping and machine settings before fabrication.</desc>
+  <metadata>
+    <fabrication units="mm" overall-width="100" overall-height="100" hanging-hole-diameter="5" nominal-material="1/8 inch Baltic birch plywood" verification="Teacher must confirm scale, material, operation mapping and machine settings before cutting."/>
+  </metadata>
+
+  <g id="CUT-DO-NOT-EDIT" data-name="CUT — DO NOT EDIT" aria-label="CUT — DO NOT EDIT"
+     fill="none" stroke="#ff0000" stroke-width="0.10" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <path id="outside-cut" d="M50 0C46.134 0 43 3.134 43 7V10.548A45 45 0 1 0 57 10.548V7C57 3.134 53.866 0 50 0Z"/>
+    <circle id="hanging-hole-5mm" cx="50" cy="7" r="2.5"/>
+  </g>
+
+  <g id="STUDENT-ARTWORK" data-name="STUDENT ARTWORK" aria-label="STUDENT ARTWORK" fill="#000000" stroke="#000000">
+    <g id="make-title" fill="none" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <path id="letter-m" d="M33 29V20L36.5 25L40 20V29"/>
+      <path id="letter-a" d="M42 29L45.5 20L49 29M43.6 25.2H47.4"/>
+      <path id="letter-k" d="M51 20V29M51 25L58 20M51 25L58 29"/>
+      <path id="letter-e" d="M67 20H60V29H67M60 24.5H65"/>
+    </g>
+
+    <path id="approved-aa-arrow" fill-rule="evenodd" stroke="none"
+      transform="translate(27.5 32) scale(0.088)"
+      d="M419.022 238.447 432.978 225.553 256 34.001 79.022 225.553 92.978 238.447 128.402 200.105C169.789 186.563 207.985 180.13 248 179.084V452H264V179.084C304.015 180.13 342.211 186.563 383.598 200.105ZM363.6 178.46C329.468 169.319 296.444 164.928 264 164.08V70.658ZM248 70.658V164.08C215.556 164.928 182.532 169.319 148.4 178.46Z"/>
+
+    <g id="pencil-icon" stroke="none">
+      <path d="M25 83L32 76L36 80L29 87L25 88Z"/>
+      <path d="M32 76L34 74L38 78L36 80Z"/>
+    </g>
+
+    <g id="lightbulb-icon" fill="none" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="70" cy="80" r="4.2"/>
+      <path d="M67 83.2Q70 86.8 73 83.2M68 87.5H72M68.7 90H71.3"/>
+    </g>
+
+    <g id="gear-icon" fill="none" stroke-width="1.15" stroke-linecap="round">
+      <circle cx="50" cy="86" r="4.2"/>
+      <circle cx="50" cy="86" r="1.6" fill="#000000" stroke="none"/>
+      <path d="M50 79.8V77.8M50 92.2V94.2M43.8 86H41.8M56.2 86H58.2M45.6 81.6L44.2 80.2M54.4 90.4L55.8 91.8M54.4 81.6L55.8 80.2M45.6 90.4L44.2 91.8"/>
+    </g>
+  </g>
+</svg>

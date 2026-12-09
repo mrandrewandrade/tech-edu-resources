@@ -67,6 +67,182 @@ Choose **one** short build-first tutorial. Make a banner, thumbnail, logo, or an
 
 The tutorial is a starting point. Your final graphic must use your own words, images, colours, and design choices. It should not be a copy of the example.
 
+## Optional pathway: Improve a Digitized Laser-Cut Ornament
+
+Your teacher may give you a partially digitized ornament based on your hand-drawn concept. In this pathway, you will improve the composition in Photopea. You may edit text, move or remove existing artwork, and add licensed SVG icons.
+
+If your teacher assigns this pathway, complete the steps below instead of building the screen graphic in Sections 3 and 4. The original personal-brand pathway remains available for students making a banner, thumbnail, logo, or other screen graphic.
+
+::: {.callout-important title="Your teacher prepares the laser file"}
+You are improving the artwork, not preparing the machine file. **Do not edit the cut outline or create a final cut path.** Your teacher will prepare and verify the final laser-cutting SVG.
+:::
+
+### Worked example: Maker ornament
+
+This completed example follows the same process: the cut geometry stayed unchanged, the black artwork was reorganized around one central AA mark, and three simple supporting icons were spaced around it.
+
+![Completed 100 mm Maker ornament. Red paths are cut; black artwork is engraved.](../../assets/personal-logo-photopea/maker-ornament-laser-ready.svg){fig-alt="Circular Maker ornament with a red outside cut and hanging hole, black MAKE title, central AA arrow, pencil, lightbulb and gear." width="70%"}
+
+[Download the teacher-prepared Maker ornament SVG](../../assets/personal-logo-photopea/maker-ornament-laser-ready.svg){.btn .btn-primary download="maker-ornament-laser-ready.svg"}
+
+The example is `100 mm × 100 mm` with a `5 mm` hanging hole. Its artwork is original course geometry, so no outside icon credit is required.
+
+::: {.callout-warning title="Check before cutting"}
+The SVG separates red CUT paths from black ENGRAVE artwork, but the teacher must still confirm the physical size, actual material, operation mapping, focus and machine settings before fabrication.
+:::
+
+### 1. What the colours mean
+
+| What you see | What it means |
+|---|---|
+| Red line | The laser will cut this path. |
+| Black artwork | The laser will engrave this artwork. |
+
+Do not rely on colour alone. In the Layers panel, identify these groups or layers:
+
+- **CUT &mdash; DO NOT EDIT**
+- `STUDENT ARTWORK`
+
+::: {.callout-warning title="Never change the cut outline"}
+Never unlock, resize, delete, recolour, or move **CUT &mdash; DO NOT EDIT**. If the red outline looks wrong, stop and tell your teacher.
+:::
+
+### 2. Save a personal copy
+
+1. Open the PSD supplied by your teacher.
+2. Choose **File → Save as PSD** immediately.
+3. Save your copy as `studentnumber-lastname-ornament.psd`.
+4. Confirm that the new filename appears on the Photopea tab.
+5. Press `Ctrl+S` often while you work.
+
+### 3. Improve the existing design
+
+Work only in `STUDENT ARTWORK`.
+
+#### Move artwork
+
+1. Find the artwork in the Layers panel.
+2. Click its layer once.
+3. Press `V` for the Move tool.
+4. Drag the artwork to a better position.
+
+#### Resize or rotate artwork
+
+1. Select the layer in the Layers panel.
+2. Press `Ctrl+T`.
+3. Drag a **corner handle** to resize it.
+4. Move the pointer just outside a corner, then drag to rotate it.
+5. Press `Enter` to finish, or press `Esc` to cancel.
+
+#### Hide, delete, or duplicate artwork
+
+1. Click the eye beside a black artwork layer to hide it.
+2. To remove it permanently, select the layer and press `Delete`.
+3. To make a copy, select the layer and press `Ctrl+J`.
+4. Rename important layers so you can find them again.
+
+#### Edit wording
+
+1. Select the correct text layer.
+2. Press `T` for the Text tool.
+3. Click inside the wording.
+4. Correct or replace the text.
+5. Check the spelling before moving on.
+
+Use these composition goals:
+
+- one clear main idea;
+- one central image or title;
+- three to five supporting icons;
+- consistent icon styles;
+- even spacing; and
+- some empty space so the ornament does not feel crowded.
+
+### 4. Add an SVG icon
+
+Use a teacher-provided icon or download a properly licensed SVG. [The Noun Project](https://thenounproject.com/icons/) is one possible source, but not every icon is attribution-free. Free icons may require credit. Teacher-provided icons may already have their licensing recorded.
+
+1. Choose an icon that supports the ornament's main idea.
+2. Use an **SVG**, not a screenshot, JPG, or low-quality PNG.
+3. When attribution is required, record:
+   - the icon name;
+   - the creator;
+   - the source URL; and
+   - the licence.
+4. Return to the open ornament PSD in Photopea.
+5. Drag the SVG file onto the open canvas.
+6. Press `Enter` to place it.
+7. Press `Ctrl+T` to resize and position it.
+8. Press `Enter` to finish the transform.
+9. Keep the placed SVG as a **Smart Object**. Do not rasterize it.
+10. Keep all engraving artwork black.
+
+::: {.callout-note title="Icon credit"}
+If you are unsure whether an icon needs credit, record the source and ask your teacher. Do not assume that a free download is attribution-free.
+:::
+
+### 5. Follow the laser-friendly design rules
+
+- Keep all black artwork inside the red outline.
+- Leave approximately `5 mm` between artwork and the red border or hanging hole.
+- Avoid tiny lettering and extremely thin details.
+- Use bold, simple fonts.
+- Do not add photographs, gradients, shadows, textures, coloured backgrounds, or extra red lines.
+- Do not let icons or text overlap the hanging hole.
+- Do not edit nodes or try to create the final cut path.
+
+### 6. Complete the five-second improvement test
+
+1. Show the design to someone for five seconds.
+2. Hide the design.
+3. Ask:
+   - What did you notice first?
+   - What is the theme?
+   - What was difficult to read?
+   - Does anything feel crowded or unbalanced?
+4. Record the feedback.
+5. Make at least **one revision** based on the feedback.
+
+### 7. Complete the final checklist
+
+- [ ] The cut layer is still locked and unchanged.
+- [ ] All engraving artwork is black.
+- [ ] Nothing touches the red border or hanging hole.
+- [ ] The wording is spelled correctly.
+- [ ] The design has one clear focus.
+- [ ] Icons have a consistent style.
+- [ ] Downloaded icons have credits when required.
+- [ ] Important layers have useful names.
+- [ ] The PSD is still editable.
+
+### 8. Export and submit
+
+1. Press `Ctrl+S` to save the editable PSD.
+2. Choose **File → Export As → PNG**.
+3. Save the preview as `studentnumber-lastname-ornament.png`.
+4. Submit:
+   - `studentnumber-lastname-ornament.psd`;
+   - `studentnumber-lastname-ornament.png`;
+   - icon credits or sources; and
+   - one sentence explaining the most important improvement you made.
+
+::: {.callout-important title="Do not submit the machine file"}
+**Do not submit a laser-ready SVG unless your teacher asks. Your teacher will check the size, cut paths and machine settings.**
+:::
+
+### 9. Photopea shortcut table
+
+| Shortcut | Action |
+|---|---|
+| `V` | Move |
+| `T` | Text |
+| `Ctrl+T` | Resize or rotate |
+| `Ctrl+J` | Duplicate layer |
+| `Ctrl+Z` | Undo |
+| `Ctrl+S` | Save |
+| `Enter` | Finish transform |
+| `Esc` | Cancel transform |
+
 ## 3. Build the first personal-brand version
 
 1. Choose a canvas size that fits what you are making. Use the tutorial's size or an appropriate Photopea preset for a banner, thumbnail, or logo graphic.
