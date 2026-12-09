@@ -37,57 +37,200 @@ Build a closed outside contour and turn important internal shapes into closed CU
 | Score clearance | Keep score lines `2–3 mm` from cuts |
 | Original change | Redesign the silhouette, attachment, layout, and at least one personal detail |
 
-## Photopea tutorial
+## Step-by-step Photopea tutorial
 
-### 1. Find and credit an icon
+Follow every numbered step. The screenshots show the actual Photopea controls. Your icon and outside shape will look different because your product must be original.
 
-Open [Noun Project Icons](https://thenounproject.com/icons/). Search one simple idea, such as `mountain`, `music`, `soccer`, `cat`, `leaf`, `robot`, `tool`, `camera`, or `controller`. Avoid brands, game logos, characters, copied lettering, thin outlines, and complicated scenes.
+### 1. Choose one simple icon
 
-Open the icon page and record its **title, creator, link, and licence**. Free CC BY icons require credit; Public Domain icons do not; royalty-free downloads follow their purchased licence. Check the [Noun Project licence guide](https://help.thenounproject.com/hc/en-us/articles/200509798-What-licenses-do-you-offer-for-icons).
+1. Open [Noun Project Icons](https://thenounproject.com/icons/).
+2. Search one simple subject, such as `mountain`, `music`, `soccer`, `cat`, `leaf`, `robot`, `tool`, `camera`, or `controller`.
+3. Choose an icon with a clear silhouette and only a few large details.
+4. Do not use a brand, game logo, character, copied lettering, thin line drawing, or complicated scene.
+5. Record the icon's **title, creator, page link, and licence** in your evidence document.
 
-### 2. Download SVG, not PNG
+### 2. Download the SVG
 
-Download the SVG. In Photopea choose **File > Open**, then choose **Window > Paths**. Select the icon and confirm that a Shape Path appears. If it is only pixels, choose another file.
+1. On the icon page, choose the SVG download.
+2. Save the file in **Downloads**.
+3. Do not download a PNG for the laser file.
+4. If SVG is unavailable under the licence you are using, choose a different icon.
 
-![A selected Shape Path proves that the artwork is a genuine vector.](../../assets/laser-ornament-sequence/photopea/09-paths-panel-vector-proof.png){fig-alt="Photopea Paths panel showing a selected editable Shape Path."}
+### 3. Open Photopea
 
-### 3. Start a product-sized document
+1. Open [Photopea](https://www.photopea.com/) in Chrome.
+2. Choose **Start using Photopea**.
+3. Choose **New Project**.
 
-Create a transparent `300 DPI` document that is `55–80 mm` in its longest direction. Choose **File > Save as PSD** and name it `studentnumber-lastname-icon-keychain.psd`. Import the source icon and keep the unchanged copy inside `GUIDES-DO-NOT-EXPORT`.
+![Screenshot checkpoint 1: choose Start using Photopea.](../../assets/laser-ornament-sequence/photopea/01-open-photopea.png){fig-alt="Photopea landing page with the Start using Photopea button visible."}
 
-### 4. Sketch the product around the idea
+![Screenshot checkpoint 2: choose New Project on the Photopea home screen.](../../assets/laser-ornament-sequence/photopea/02-new-project-home.png){fig-alt="Photopea home screen with the New Project button visible."}
 
-On paper or in a guide layer, make three small layouts that change the outside silhouette, attachment point, and placement of the symbol. Choose the version that looks like a finished product even before its interior details are added.
+### 4. Create the keychain document
 
-### 5. Build one closed outside silhouette
+Enter these settings, then choose **Create**.
 
-Use Shape mode and the Pen Tool to draw one simpler, thicker, closed contour. Put it in `CUT` as a red stroke with no fill. Remove fragile tips, narrow necks, floating pieces, and tiny interior openings.
+| Setting | Value |
+|---|---|
+| Name | `studentnumber-lastname-icon-keychain` |
+| Width | `80 mm` |
+| Height | `60 mm` |
+| DPI | `300` |
+| Background | **Transparent** |
 
-The silhouette must be redesigned; do not auto-trace and submit the downloaded icon unchanged.
+The screenshot uses a square ornament document. For this keychain, enter the `80 mm × 60 mm` values above.
 
-### 6. Integrate the attachment
+![Screenshot checkpoint 3: use millimetres, 300 DPI, and a transparent background before choosing Create.](../../assets/laser-ornament-sequence/photopea/02-new-document-100mm.png){fig-alt="Photopea New Project settings showing millimetres, 300 DPI, and Transparent background."}
 
-Add a reinforced loop or a separate `5 mm` hole. Keep at least `3 mm` of material around every side of the opening. The loop should grow naturally from the product, like the top of the Warrior pennant, rather than look like a small circle glued onto a fragile corner.
+### 5. Save the editable PSD
 
-### 7. Create only the essential details
+1. Choose **File > Save as PSD**.
+2. Save `studentnumber-lastname-icon-keychain.psd` in Downloads.
+3. Press `Ctrl + S` after every major step. Photopea does not autosave.
 
-Copy or redraw only the paths that make the idea recognizable. Put score details in `SCORE`, remove the fill, and use a blue stroke. Delete tiny paths and floating details. Keep score lines `2–3 mm` from cuts.
+### 6. Create the three layer groups
 
-For an advanced cutout design, use closed red internal paths instead. Check every remaining bridge and remove any floating island.
+In the Layers panel, create these groups in this order:
 
-### 8. Make it personal
+1. `GUIDES-DO-NOT-EXPORT`
+2. `SCORE`
+3. `CUT`
 
-Add initials, a short name, a date, a team, a club, or one original supporting symbol. Change the scale, orientation, rhythm, or pattern. The downloaded icon cannot be the complete finished product.
+Keep the downloaded icon inside `GUIDES-DO-NOT-EXPORT`. Put only final blue paths in `SCORE` and final red paths in `CUT`.
 
-### 9. Check the paths
+![Screenshot checkpoint 4: operation groups keep reference artwork separate from fabrication paths. The screenshot shows the same organization system in a completed Photopea file.](../../assets/laser-ornament-sequence/photopea/04-aa-ornament-opened.png){fig-alt="Photopea Layers panel showing guide and fabrication-operation groups in an editable vector file."}
 
-At `400%`, check for duplicate lines, weak bridges, tiny details, floating islands, and score lines too close to a cut. Hide `GUIDES-DO-NOT-EXPORT`.
+### 7. Open and copy the downloaded icon
 
-### 10. Export and reopen
+1. Choose **File > Open** and select the downloaded SVG.
+2. In the SVG tab, select the icon Shape layer.
+3. Press `Ctrl + C`.
+4. Return to the keychain PSD tab and press `Ctrl + V`.
+5. Move the pasted icon into `GUIDES-DO-NOT-EXPORT`.
+6. Reduce its opacity to about `35%` so it behaves like tracing paper.
 
-Choose **File > Export as > SVG**. Turn **add hidden layers** and **add raster graphics** off. Reopen the SVG and confirm the physical size, red CUT paths, blue SCORE paths, separate hole, transparent background, and editable paths.
+### 8. Confirm that the icon is a real vector
 
-![Export the fabrication file as SVG.](../../assets/laser-ornament-sequence/photopea/10-export-as-svg-menu.png){fig-alt="Photopea File menu showing Export as and SVG."}
+1. Select the imported icon layer.
+2. Choose **Window > Paths**.
+3. Confirm that a **Shape Path** appears.
+4. Click the Shape Path and look for a blue editable outline.
+5. If the Paths panel is blank and the icon is made of pixels, stop and choose a genuine SVG.
+
+![Screenshot checkpoint 5: open Window and confirm that Paths is enabled.](../../assets/laser-ornament-sequence/photopea/05-paths-panel.png){fig-alt="Photopea Window menu with Paths enabled."}
+
+![Screenshot checkpoint 6: a selected Shape Path and blue outline prove that the artwork is editable vector geometry.](../../assets/laser-ornament-sequence/photopea/09-paths-panel-vector-proof.png){fig-alt="Photopea Paths panel showing a selected editable Shape Path and vector outline."}
+
+### 9. Plan a product shape, not a blank tag
+
+Make three small sketches. Each sketch must change:
+
+1. the outside silhouette;
+2. the position of the keyring hole; and
+3. the way the icon or personal detail fits the product.
+
+Choose the strongest sketch. A mountain might become a mountain-shaped keychain. A sports icon might become a jersey, shield, pennant, or medal. A pet icon might become an animal profile. Do not place the icon inside a generic rectangle or circle unless that outside shape has a clear design purpose.
+
+![Screenshot checkpoint 7: the Warrior pennant is one finished example. Its outside contour, hole, lettering, and symbol belong to one product idea.](../../assets/laser-product-guide/warrior-pennant-keychain.png){fig-alt="Warrior pennant keychain with a pointed product silhouette, integrated hole, and blue score details."}
+
+### 10. Draw one closed outside CUT path
+
+1. Press `P` for the Pen Tool.
+2. In the top options bar, choose **Shape**, not Pixels.
+3. Set **Fill** to none.
+4. Set **Stroke** to red.
+5. Draw the outside silhouette by clicking around the planned form.
+6. Click the first point again to close the path.
+7. Move the new Shape layer into `CUT` and name it `outside-cut`.
+8. Delete extra points that create tiny bumps or fragile tips.
+
+![Screenshot checkpoint 8: Shape must be selected in the top options bar before drawing fabrication geometry.](../../assets/laser-ornament-sequence/photopea/03-shape-tool-mode.png){fig-alt="Photopea workspace with Shape mode visible in the top options bar."}
+
+### 11. Add the keyring hole
+
+1. Press `U` and choose the Ellipse tool.
+2. Keep **Shape** mode, no fill, and a red stroke.
+3. Hold `Shift` and draw a circle.
+4. In the Properties panel, set the hole to `5 mm × 5 mm`.
+5. Name the layer `keyring-hole-5mm` and keep it inside `CUT`.
+6. Position it so at least `3 mm` of wood remains between the hole and every outside edge.
+7. Zoom to `400%` and confirm that the hole does not touch the outside path.
+
+### 12. Redraw only the useful icon details as SCORE paths
+
+1. Use the faded source icon as a guide, not as the finished product.
+2. Copy or redraw only the two to five paths that make the subject recognizable.
+3. Use **Shape** mode, no fill, and a blue stroke.
+4. Put every blue path inside `SCORE`.
+5. Keep each score line `2–3 mm` away from every red cut.
+6. Delete tiny marks that will burn together or add no meaning.
+
+For an advanced negative-space design, use closed red internal paths instead of blue score paths. Every remaining bridge must be at least `3 mm`, and the design cannot contain floating islands.
+
+### 13. Add one personal change
+
+Add at least one original feature:
+
+- initials or a short name;
+- a team, club, or graduating year;
+- a second supporting symbol;
+- a changed orientation, pattern, or rhythm; or
+- a silhouette that connects the subject to you or your community.
+
+The downloaded icon cannot be the complete finished product.
+
+### 14. Run the fabrication check
+
+At `400%` zoom, check every item:
+
+- one closed outside path;
+- one separate `5 mm` hole;
+- no duplicate red lines;
+- no floating pieces;
+- no bridge narrower than `3 mm`;
+- no score line closer than `2 mm` to a cut;
+- no hidden PNG or JPG; and
+- the design still reads clearly at its real size.
+
+Hide `GUIDES-DO-NOT-EXPORT` before exporting.
+
+### 15. Export the laser SVG
+
+1. Choose **File > Export as > SVG**.
+2. Turn **add hidden layers** off.
+3. Turn **add raster graphics** off.
+4. Save `studentnumber-lastname-icon-keychain.svg` in Downloads.
+
+![Screenshot checkpoint 9: choose File, Export as, SVG.](../../assets/laser-ornament-sequence/photopea/10-export-as-svg-menu.png){fig-alt="Photopea File menu with Export as expanded and SVG visible."}
+
+### 16. Reopen and test the SVG
+
+1. Choose **File > Open**.
+2. Reopen the exported SVG.
+3. Confirm the transparent background and physical size.
+4. Confirm that the outside contour and hole are red.
+5. Confirm that score paths are blue.
+6. Choose **Window > Paths** and confirm that editable paths still exist.
+7. If anything disappeared or became pixels, return to the PSD and fix it before submitting.
+
+![Screenshot checkpoint 10: a reopened SVG should still show its complete vector geometry and transparent background.](../../assets/laser-ornament-sequence/photopea/11-svg-reopened.png){fig-alt="Reopened SVG in Photopea showing complete vector geometry on a transparent background."}
+
+### 17. Export the preview PNG
+
+1. Return to the PSD.
+2. Choose **File > Export as > PNG**.
+3. Save `studentnumber-lastname-icon-keychain.png`.
+4. The PNG is only the classroom preview. The SVG is the fabrication file.
+
+### 18. Submit the evidence
+
+Submit these items in Google Classroom:
+
+1. the editable PSD;
+2. the laser-ready SVG;
+3. the PNG preview;
+4. a screenshot of the reopened SVG; and
+5. the icon title, creator, source link, and required licence credit.
 
 ## Credit line
 
