@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="72mm" height="44mm" viewBox="0 0 72 44">
+  <title>Blank pennant keychain starter</title>
+  <desc>A measured laser-cut pennant keychain body with one 5 millimetre keyring hole. Red paths are CUT.</desc>
+  <style>
+    .cut{fill:none;stroke:#ff0000;stroke-width:.20;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <g id="CUT">
+    <path id="outside-cut" class="cut" d="M4 7 L68 22 L4 37 Z"/>
+    <circle id="keyring-hole-5mm" class="cut" cx="10" cy="22" r="2.5"/>
+  </g>
+</svg>
