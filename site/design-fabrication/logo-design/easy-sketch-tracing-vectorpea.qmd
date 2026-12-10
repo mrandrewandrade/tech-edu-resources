@@ -1,93 +1,55 @@
 ---
-title: "Edit Your Digitized Pencil Sketch"
-subtitle: "Simple Vectorpea instructions"
+title: "Draw It, Photograph It, Make an SVG"
+subtitle: "The easy marker-drawing workflow"
 sidebar: design-fabrication
-description: "Open a teacher-prepared SVG based on a real pencil sketch, make small edits, add a name and export a laser-ready SVG."
+description: "Draw with a black marker, photograph the paper, and use the website to create a laser-ready SVG."
 toc: true
 execute:
   enabled: false
 ---
 
-Your teacher has already cleaned the pencil sketch into an editable SVG. **Do not trace the photograph from scratch.** Open the prepared SVG and make small improvements.
+You do not need to trace with the Pen tool. The website will turn a clear marker drawing into red cut paths and blue score paths.
 
-[Open Vectorpea](https://www.vectorpea.com/){.btn .btn-primary}
-[Download the editable reindeer SVG](../../assets/personal-logo-photopea/student-selected-ornaments/14-reindeer-outside-antlers-cut-example.svg){.btn .btn-outline-primary download="14-reindeer-outside-antlers-cut-example.svg"}
+[Open the Marker Drawing to Laser SVG tool](black-white-to-laser-svg.qmd){.btn .btn-primary}
 
-**Original student pencil sketch**
+## Example: Santa guitar
 
-![A real student pencil sketch of a round reindeer with antlers, eyes, nose, mouth and cheek marks.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg){width="100%"}
+![A student's black-marker drawing of a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A hand-drawn electric guitar wearing a Santa hat, with handwritten notes and shaded areas around it." width="62%"}
 
-**Teacher-prepared editable SVG**
+This is **almost ready**. The dark outside edge is good. Redraw it once on clean white paper, keeping the guitar outline, hat outline, frets, pickups and knobs. Remove the notes, colour and diagonal shading; otherwise the laser will score all of those marks too.
 
-![The same student reindeer cleaned into one red outside cut with antlers plus blue score paths for the face.](../../assets/personal-logo-photopea/student-selected-ornaments/14-reindeer-outside-antlers-cut-example.svg){width="100%"}
+## 1. Draw
 
-## 1. Open the prepared SVG
+- Use a black felt pen or marker on plain white paper.
+- Draw one large idea with simple, bold shapes.
+- Leave space between parts.
+- Do not shade, colour or add tiny details.
+- Leave an empty margin around the drawing.
 
-1. Download the SVG that matches your sketch.
-2. Open [Vectorpea](https://www.vectorpea.com/).
-3. Choose **File > Open** and select the SVG.
-4. Immediately choose **File > Save as** and save your own working copy.
+## 2. Photograph
 
-## 2. Use the correct layer
+- Put the paper flat in bright, even light.
+- Hold the camera straight above the paper.
+- Keep your hands and shadows out of the photograph.
+- Crop close to the drawing.
+- Save or share it as JPG or PNG.
 
-Open the Layers panel.
+## 3. Upload
 
-- **CUT-do-not-edit** contains the red outside silhouette, antlers and hanging hole. Leave it alone.
-- **SCORE-edit-here** contains the blue reindeer details. Edit only this group.
+1. Open the [Marker Drawing to Laser SVG tool](black-white-to-laser-svg.qmd).
+2. Choose the photograph.
+3. Move **Make the marker solid black** until the marker is clear and the paper is white.
+4. Increase **Remove tiny dots** if dust or pencil marks remain.
+5. Keep the circle ornament and hanging-hole defaults.
 
-Red paths cut through the material. Blue paths make shallow score lines.
+The preview shows **red cuts** and **blue scores**.
 
-## 3. Move, resize or remove a detail
-
-1. Press **V** for the Move tool.
-2. Select one blue detail in the Layers panel, such as an eye, antler or nose.
-3. Drag it to move it.
-4. Drag a corner handle to resize it.
-5. Use the arrow keys for small adjustments.
-6. Press **Delete** to remove a detail that makes the design crowded.
-7. Press **Ctrl+J** to duplicate a selected detail.
-
-Keep every blue detail inside the red outside cut.
-
-## 4. Add one simple detail
-
-Use **blue stroke, no fill**.
-
-- Use the **Ellipse tool** for an eye, nose or round decoration.
-- Use the **Line tool** for a short straight detail.
-- Use the **Pen tool** only for a simple curve.
-
-With the Pen tool, click once to start, click and drag where the line curves, then press **Enter** to finish. Use only a few points.
-
-## 5. Add a short name if wanted
-
-1. Press **T** for the Type tool.
-2. Type a short first name or nickname.
-3. Use a plain, bold font.
-4. Keep the name away from the red cut lines.
-5. Choose **Type > Create Outlines**.
-6. Set the outlined letters to blue stroke with no fill.
-
-![Vectorpea's Type menu showing Create Outlines.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/12-create-text-outlines.jpg){width="95%"}
-
-## 6. Export the SVG
-
-1. Choose **File > Export as > SVG**.
-2. Uncheck **add raster graphics**.
-3. Leave **add hidden layers** unchecked.
-4. Leave **rasterize text** unchecked.
-5. Choose **Save**.
-
-![Choose SVG from Vectorpea's Export as menu.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/09-export-svg-menu.jpg){width="95%"}
-
-![Turn off raster graphics and hidden layers before saving.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/10-export-settings.jpg){width="95%"}
+## 4. Download
 
 Name the file **YYYYMMDD-lastname-design-1.svg**.
 
-Example: **20261210-Smith-reindeer-1.svg**
+Example: **20261210-Smith-design-1.svg**
 
-Reopen the exported SVG. The red cuts and blue scores should be visible, and there should be no pencil photograph.
+Select **Download editable SVG**, reopen it in the website if you want to check it, and submit it. You may submit as many different SVG ideas as you want. Give each design a new number.
 
-## If your sketch has not been digitized yet
-
-Submit or resubmit a clear photograph of the pencil sketch. Your teacher will prepare the starting SVG, then you can return to these instructions to edit it.
+If the result looks messy, do not fight with software. Redraw the idea with a thicker marker, take a clearer photograph and upload it again.

@@ -1,0 +1,126 @@
+---
+title: "Marker Drawing to Laser SVG"
+description: "Photograph a bold black-marker drawing and turn it into a clean red-cut and blue-score SVG in the browser."
+sidebar: design-fabrication
+page-layout: full
+toc: true
+body-classes: "ter-design-fabrication bs-laser-vector-tool"
+execute: {enabled: false}
+---
+
+<link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
+
+Everything happens in this page. Your photograph stays in the browser and is not uploaded.
+
+## 1. Draw with a black marker
+
+- Use plain white paper and a black felt pen or marker.
+- Draw large, simple shapes with clear spaces between them.
+- Do not shade, colour, scribble or add tiny details.
+- Leave an empty margin around the drawing.
+
+## 2. Photograph the drawing
+
+- Put the paper flat in bright, even light.
+- Hold the camera straight above it.
+- Avoid shadows and glare.
+- Crop close to the drawing and save it as JPG or PNG.
+
+## Example: is this Santa guitar ready?
+
+![A student's black-marker drawing of a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A hand-drawn electric guitar wearing a Santa hat, with handwritten notes and shaded areas around it." width="62%"}
+
+**Almost.** The main guitar outline is dark enough. Before uploading, crop away the writing and redraw the idea once on clean white paper. Keep the guitar outline, hat outline, frets, pickups and knobs. Leave out the diagonal shading, colour and tiny scribbles so the laser does not score every mark.
+
+Photograph the clean copy straight from above. For the first version, keep the tool's **Circle ornament** setting; the guitar lines will be scored inside it.
+
+## 3. Upload and clean it
+
+```{=html}
+<div id="bw-laser-tool" class="bw-tool" data-tool-version="1">
+  <section class="bw-tool__controls" aria-label="Laser SVG controls">
+    <div class="bw-field bw-field--file">
+      <label for="bw-source">Choose the marker photograph</label>
+      <input id="bw-source" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="bw-help">Use a clear JPG or PNG photographed straight from above.</p>
+    </div>
+
+    <div class="bw-field">
+      <label for="bw-threshold">Make the marker solid black <output id="bw-threshold-value">145</output></label>
+      <input id="bw-threshold" type="range" min="40" max="235" value="145">
+      <p class="bw-help">Move right to include lighter pixels. Stop before shadows become artwork.</p>
+    </div>
+
+    <div class="bw-field">
+      <label for="bw-speckle">Remove tiny dots <output id="bw-speckle-value">12 px</output></label>
+      <input id="bw-speckle" type="range" min="0" max="100" value="12">
+    </div>
+
+    <div class="bw-field">
+      <label for="bw-size">Finished size</label>
+      <div class="bw-unit-field"><input id="bw-size" type="number" min="40" max="100" step="1" value="95"><span>mm</span></div>
+      <p class="bw-help">The tool limits the design to 100 mm, just under 4 inches.</p>
+    </div>
+
+    <details class="bw-advanced">
+      <summary>Advanced options</summary>
+    <fieldset class="bw-field">
+      <legend>Outside cut</legend>
+      <label class="bw-choice"><input type="radio" name="bw-cut" value="circle" checked> Circle ornament</label>
+      <label class="bw-choice"><input type="radio" name="bw-cut" value="silhouette"> Follow transparent artwork</label>
+      <p id="bw-cut-note" class="bw-help">Use Follow artwork only when the PNG has a transparent background.</p>
+    </fieldset>
+
+    <div class="bw-field bw-field--two">
+      <label for="bw-hole-x">Hole left/right <output id="bw-hole-x-value">50%</output></label>
+      <input id="bw-hole-x" type="range" min="15" max="85" value="50">
+      <label for="bw-hole-y">Hole up/down <output id="bw-hole-y-value">9%</output></label>
+      <input id="bw-hole-y" type="range" min="5" max="35" value="9">
+    </div>
+
+    <div class="bw-field">
+      <label class="bw-choice"><input id="bw-hatch" type="checkbox"> Add optional 45° hatch scores</label>
+      <label for="bw-hatch-space">Hatch spacing <output id="bw-hatch-value">2.5 mm</output></label>
+      <input id="bw-hatch-space" type="range" min="1" max="6" step="0.5" value="2.5" disabled>
+      <p class="bw-help">Hatching adds time. Leave it off for the simplest, fastest design.</p>
+    </div>
+    </details>
+
+    <div class="bw-field">
+      <label for="bw-filename">Filename</label>
+      <input id="bw-filename" type="text" inputmode="text" value="design-1.svg">
+    </div>
+
+    <div class="bw-actions">
+      <button id="bw-download" class="btn btn-primary" type="button" disabled>Download editable SVG</button>
+      <button id="bw-reset" class="btn btn-outline-secondary" type="button">Reset</button>
+    </div>
+    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Choose an image to begin.</p>
+  </section>
+
+  <section class="bw-tool__preview" aria-label="Conversion preview">
+    <div class="bw-preview-card">
+      <h3>Original</h3>
+      <canvas id="bw-original" width="640" height="480" aria-label="Original uploaded image preview"></canvas>
+    </div>
+    <div class="bw-preview-card">
+      <h3>Laser SVG preview</h3>
+      <div id="bw-svg-preview" class="bw-svg-preview" aria-label="Generated SVG preview">
+        <p>Upload an image to see red cuts and blue scores.</p>
+      </div>
+    </div>
+  </section>
+</div>
+```
+
+<script src="../../assets/black-white-to-laser-svg.js" defer></script>
+
+## 4. Download and submit
+
+1. Move **Make the marker solid black** until the drawing is clear but paper shadows are gone.
+2. Increase **Remove tiny dots** if dust or pencil marks remain.
+3. Keep the simple circle ornament and hanging-hole defaults unless your teacher says otherwise.
+4. Name the file **YYYYMMDD-lastname-design-1.svg**.
+5. Select **Download editable SVG**.
+
+The SVG contains red cut paths and blue score paths. It does not contain the photograph, and it does not require Photopea or Vectorpea.
