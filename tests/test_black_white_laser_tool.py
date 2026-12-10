@@ -29,16 +29,15 @@ class BlackWhiteLaserToolTests(unittest.TestCase):
         self.assertNotIn("<image", script)
         self.assertNotIn("data:image", script)
 
-    def test_student_page_has_complete_vectorpea_sop(self) -> None:
+    def test_student_page_has_complete_one_class_workflow(self) -> None:
         page = (SITE / "design-fabrication/logo-design/easy-sketch-tracing-vectorpea.qmd").read_text(encoding="utf-8")
-        self.assertIn("SOP: Turn a Hand-Drawn Reindeer into a Laser SVG", page)
-        self.assertIn("Step 1: Decide what to keep", page)
-        self.assertIn("Step 8: Export the laser SVG", page)
-        self.assertIn("Open Vectorpea", page)
-        self.assertIn("03-who-dat-football.svg", page)
-        self.assertIn("04-sport-mom.svg", page)
-        screenshots = SITE / "assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop"
-        self.assertEqual(6, len(list(screenshots.glob("*.png"))))
+        self.assertIn("Make a Laser Ornament from Your Drawing", page)
+        self.assertIn("Step 1: Choose or simplify a drawing", page)
+        self.assertIn("Step 5: Check and submit it", page)
+        self.assertIn("black-white-to-laser-svg.qmd", page)
+        self.assertIn("20261210-smith-design-1.svg", page)
+        self.assertIn("https://www.vectorpea.com/", page)
+        self.assertIn("Do not redraw the whole ornament with the Pen tool", page)
 
     def test_classroom_page_links_to_tool(self) -> None:
         index = (SITE / "design-fabrication/logo-design/index.qmd").read_text(encoding="utf-8")
