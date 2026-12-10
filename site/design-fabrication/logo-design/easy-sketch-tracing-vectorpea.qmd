@@ -1,104 +1,109 @@
 ---
-title: "Clean a Marker Drawing and Make a Laser SVG"
-subtitle: "A complete Photopea example using the Santa guitar"
+title: "Trace a Photograph in Photopea"
+subtitle: "Draw clean vector lines directly over your own sketch"
 sidebar: design-fabrication
-description: "Follow one real student drawing from a phone photograph to a simple, editable cut-and-score SVG."
+description: "A simple Photopea tutorial that keeps a student's design while replacing rough marker lines with editable vector curves."
 toc: true
 execute:
   enabled: false
 ---
 
-This example starts in **Photopea**. The automatic SVG tool can make a quick first trace, but a gift should not look like a rough photocopy. The final example keeps the student's idea and rebuilds only the important shapes as clean vector curves. No AI-generated artwork is used.
+This method does **not** automatically trace or redesign your drawing. You place your photograph underneath and draw a small number of clean vector lines directly over it. Your finished SVG stays close to your own idea, but the laser does not follow every marker wobble or pencil mark.
 
-[Open Photopea](https://www.photopea.com/){.btn .btn-primary target="_blank"} [Open the SVG tool](black-white-to-laser-svg.qmd){.btn .btn-secondary}
+[Open Photopea](https://www.photopea.com/){.btn .btn-primary target="_blank"}
 
-## Start with the student's photograph
+## 1. Open your photograph
 
-![The original student drawing: a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A photographed student drawing of an electric guitar wearing a Santa hat, with handwritten notes, colour and diagonal shading." width="55%"}
+1. Photograph the drawing straight from above in bright, even light.
+2. In Photopea, choose **File → Open** and open the photograph.
+3. Use the **Crop tool** to keep only the design.
 
-The outside guitar line is strong enough to use, but the notes, colour, shadows and diagonal shading would all become laser marks. We will remove them.
+This is the student example used in the lesson:
 
-## Clean it in Photopea
+![A student's marker drawing of a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A photographed student drawing of an electric guitar wearing a Santa hat." width="48%"}
 
-### 1. Open and crop
+## 2. Fade and lock the photograph
 
-1. Go to **File → Open** and choose the photograph.
-2. Choose the **Crop tool** from the left side.
-3. Drag the crop box around the guitar and Santa hat. Leave a little white paper around the drawing.
-4. Press **Enter**.
+1. In the **Layers** panel, select the photograph layer.
+2. Change **Opacity** to about **35%**.
+3. Select the **lock** icon so the photograph cannot move.
+4. Select **New Layer** at the bottom of the Layers panel.
 
-### 2. Remove the writing
+![The photograph is faint and locked. A new empty layer is ready above it.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-1-reference.png){fig-alt="Photopea showing the faded guitar photograph locked below a new empty layer."}
 
-1. Choose the **Rectangle Select tool**.
-2. Drag a box around the handwritten notes without touching the guitar.
-3. Press **Shift + F5**.
-4. Choose **White** and select **OK**.
-5. Press **Ctrl + D** to remove the selection.
+## 3. Set up the Pen tool
 
-Repeat those five clicks for any other marks outside the design.
+1. Select the **Pen tool**, or press **P**.
+2. At the top, choose **Shape**.
+3. Set **Fill** to **None** (the white box with a red slash).
+4. Set **Stroke** to black and **2 px**.
+5. Leave the shape operation set to **New Layer** when starting a new part.
 
-### 3. Make it pure black and white
+![Photopea Pen settings: Shape, no fill, black stroke and 2 px.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-2-pen-settings.png){fig-alt="Photopea showing Shape mode, no fill, a black stroke and a two-pixel width."}
 
-1. Go to **Image → Adjustments → Threshold**.
-2. Start at **128**.
-3. Move the slider only if the outline is broken or the paper is not white.
-4. Select **OK**.
+## 4. Trace one large outline
 
-### 4. Remove detail that would slow the laser
+Start with the guitar body.
 
-Use the **Rectangle Select tool**, then **Shift + F5 → White → OK**, to erase large areas of diagonal shading.
+- **Click once** to make a corner or straight section.
+- **Click and drag** to make a curve. Drag in the direction that the outline is travelling.
+- Put a new point only where the curve changes direction.
+- Use about **8–15 points** around a large shape. Do not place a point on every marker wobble.
+- To finish a closed shape, click the first point again.
 
-For this guitar we kept:
+![The guitar body being traced with a small number of curve points.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-3-curve-drag.png){fig-alt="Photopea showing the lower half of the guitar body traced with smooth Bezier points."}
 
-- the outside guitar and Santa-hat outlines;
-- the neck and frets;
-- one pickup; and
-- the round control knobs.
+If a curve misses the marker line slightly, that is fine. The goal is a smooth version of the student's line, not a perfect copy of every bump.
 
-We removed the writing, colour, most shading and tiny pencil marks. Do not erase a line that makes the object recognizable.
+## 5. Put each main part on its own layer
 
-### 5. Export the cleaned image
+Finish the body, then make a **new layer** before tracing the neck, headstock or hat. Separate layers are easier to select, move and correct.
 
-1. Go to **File → Export As → PNG**.
-2. Use a clear name such as `20261210-smith-guitar-clean.png`.
+![The completed smooth guitar-body outline over the faded photograph.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-4-body-path.png){fig-alt="A smooth closed vector path following the student's guitar body."}
+
+Important: if the Pen tool suddenly draws a long line to an old point, press **Ctrl + Z**, make a new layer, and start that part again. This happens when you begin too close to an existing path.
+
+## 6. Use the easy shape tools for details
+
+Do not use the Pen tool for everything.
+
+- Use the **Line tool** for four or five frets.
+- Use the **Ellipse tool** for the hat pom-pom and control knobs.
+- Use the **Rectangle tool** for a pickup if it improves the design.
+- Skip shading, handwriting and tiny decorations. Each extra line becomes another laser score.
+
+Here the important shapes follow the photograph, while the diagonal shading and most small marks are ignored:
+
+![The main vector shapes and a few simple details shown over the faded photograph.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-5-details.png){fig-alt="The student guitar photo with clean vector body, neck, hat, fret and circular detail lines on top."}
+
+## 7. Hide the photograph and check the drawing
+
+Select the eye beside the photograph layer to hide it.
+
+The vector should still look like the student's object. If it does not, turn the photograph back on and move or redraw only the shape that is wrong.
+
+![The photograph hidden, leaving only the editable vector lines.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-6-hide-photo.png){fig-alt="A clean vector guitar and Santa hat after the reference photograph is hidden."}
+
+Keep the design simple. For a small ornament, aim for one outside cut, one hanging hole and roughly **5–15 useful score lines**.
+
+## 8. Make it an ornament
+
+1. Use the **Ellipse tool** to draw one outside oval or circle around the whole design.
+2. Add one small circle near the top for the hanging hole.
+3. Keep the drawing lines as score lines. The outside border and hanging hole are cut lines.
+4. Make sure every important part stays inside the outside border.
+
+On our laser files, **red means cut** and **blue means score**. If your exported lines are black, the teacher can assign the cut and score operations in the laser software.
+
+## 9. Export the SVG
+
+1. Choose **File → Export As → SVG**.
+2. Leave **add raster graphics** turned off. The photograph must not be included.
 3. Select **Save**.
+4. Name the file `YYYYMMDD-lastname-design-1.svg`, for example `20261210-andrade-guitar-1.svg`.
 
-This is the actual cleaned PNG from those steps:
+[Download the manually traced Photopea SVG](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-photo-trace.svg){.btn .btn-secondary download="20261210-santa-guitar-photo-trace.svg"}
 
-![The cleaned black-and-white guitar exported from Photopea.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-cleaned-photopea.png){fig-alt="A cropped black-and-white guitar with Santa hat. The notes, colour and most diagonal shading have been removed." width="45%"}
+[Download the laser-ready cut-and-score version](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-photo-trace-laser.svg){.btn .btn-primary download="20261210-santa-guitar-photo-trace-laser.svg"}
 
-## Check it with the automatic SVG tool
-
-1. Open the [Black-and-White Image to Laser SVG tool](black-white-to-laser-svg.qmd).
-2. Select **Choose a black-and-white image** and choose the cleaned PNG.
-3. Leave **Black/white threshold** near **145**.
-4. Move **Remove tiny specks** to **100 px**. The guitar drops from 122 noisy outlines to **40 editable score outlines**.
-5. Leave **Finished size** at **95 mm** so the ornament stays under 4 inches.
-6. Name the file `YYYYMMDD-lastname-design-1.svg`.
-7. Select **Download editable SVG**.
-
-In the preview, **red lines cut** and **blue lines score**. The tool adds the red outside circle and red hanging hole. This trace is useful for checking the idea, but it still copies every wobble in the marker line. Do not call a rough automatic trace finished.
-
-## Rebuild the important shapes cleanly
-
-Use the cleaned image as a reference, not as the final artwork.
-
-1. Keep the photograph on the bottom layer and reduce its opacity.
-2. Lock that layer so it cannot move.
-3. On a new layer, draw the body outline with a few smooth curve points.
-4. Make the neck, headstock and pickup as separate simple shapes.
-5. Use straight lines for the frets and small circles for the knobs.
-6. Draw the Santa hat with one curved outline, one brim line and one circle.
-7. Hide the photograph before exporting the SVG.
-
-The polished version uses **16 score objects** instead of copying hundreds of pencil and shading marks. Students can select and edit each object separately.
-
-## Finished student example
-
-![The polished editable laser SVG: a red circular cut, red hanging hole and clean blue scored Santa guitar.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-polished.svg){fig-alt="A circular laser ornament with red cut lines and a polished blue guitar wearing a Santa hat." width="55%"}
-
-[Download the polished guitar SVG](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-polished.svg){.btn .btn-primary download="20261210-santa-guitar-polished.svg"}
-
-This SVG contains editable vector paths only. The photograph is not hidden inside it.
-
-If your preview still has too many blue marks, return to Photopea, erase more shading or tiny details, export a new PNG and upload it again. Keep the lines that identify your idea; remove decoration that does not help.
+The downloadable example was drawn with the same Photopea steps shown above. It is a simplified manual trace of the student's photograph, not an automatic or AI-generated replacement.
