@@ -20,14 +20,20 @@ class BlackWhiteLaserToolTests(unittest.TestCase):
         for marker in (
             "CUT - OUTSIDE",
             "CUT - HOLE",
-            "SCORE - ARTWORK",
-            "SCORE - OPTIONAL HATCH",
+            "ENGRAVE - ARTWORK",
+            "SCORE - OUTLINES",
             "image/svg+xml",
             "traceMask",
         ):
             self.assertIn(marker, script)
         self.assertNotIn("<image", script)
         self.assertNotIn("data:image", script)
+
+    def test_student_page_offers_two_easy_paths(self) -> None:
+        page = (SITE / "design-fabrication/logo-design/easy-sketch-tracing-vectorpea.qmd").read_text(encoding="utf-8")
+        self.assertIn("Option 1: Personalize a clean SVG", page)
+        self.assertIn("Option 2: Use your own marker drawing", page)
+        self.assertIn("reindeer-marker-example.png", page)
 
     def test_classroom_page_links_to_tool(self) -> None:
         index = (SITE / "design-fabrication/logo-design/index.qmd").read_text(encoding="utf-8")

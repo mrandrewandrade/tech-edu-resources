@@ -6,6 +6,33 @@
   margin: 1.25rem 0 2rem;
 }
 
+.bw-pathways,
+.bw-example-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.bw-pathway,
+.bw-example-step {
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 8%);
+  padding: 1.2rem;
+}
+
+.bw-pathway h3,
+.bw-example-step h3,
+.bw-example-step h4 { margin-top: 0; }
+.bw-pathway--recommended { border: 2px solid #0f766e; background: #f0fdfa; }
+.bw-example-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bw-example-flow--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bw-example-step img,
+.bw-example-step svg { width: 100%; height: auto; }
+.bw-example-button { margin-top: .75rem; }
+
 .bw-tool__controls,
 .bw-preview-card {
   border: 1px solid #cbd5e1;
@@ -51,8 +78,16 @@
 
 @media (max-width: 980px) {
   .bw-tool { grid-template-columns: 1fr; }
+  .bw-example-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 680px) {
   .bw-tool__preview { grid-template-columns: 1fr; }
+  .bw-pathways,
+  .bw-example-flow,
+  .bw-example-flow--three { grid-template-columns: 1fr; }
+  .bw-tool__controls,
+  .bw-preview-card,
+  .bw-pathway,
+  .bw-example-step { border-radius: .75rem; }
 }

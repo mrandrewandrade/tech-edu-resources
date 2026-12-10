@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 100 100">
+  <title>Reindeer redrawn with black marker</title>
+  <desc>A simplified marker redraw of the student reindeer sketch with no shading or notes.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf5"/>
+      <stop offset="1" stop-color="#eee9de"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#paper)"/>
+  <g fill="none" stroke="#171717" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 58 C17 40 31 28 50 28 C69 28 83 40 83 58 C83 77 69 88 50 88 C31 88 17 77 17 58 Z"/>
+    <path d="M39 32 C35 29 28 27 26 22 C25 19 27 16 30 20 C29 14 31 11 34 13 C38 15 36 20 38 23 C40 20 43 21 44 24 C45 28 42 30 41 32"/>
+    <path d="M61 32 C65 29 72 27 74 22 C75 19 73 16 70 20 C71 14 69 11 66 13 C62 15 64 20 62 23 C60 20 57 21 56 24 C55 28 58 30 59 32"/>
+    <path d="M35 47 Q39 44 43 47"/>
+    <path d="M57 47 Q61 44 65 47"/>
+    <path d="M50 66 L50 70 M50 70 Q46 75 43 71 M50 70 Q54 75 57 71"/>
+    <path d="M28 62 L31 65 M33 61 L36 64 M38 61 L41 63"/>
+    <path d="M59 63 L62 61 M64 64 L67 61 M69 65 L72 62"/>
+  </g>
+  <g fill="#171717">
+    <ellipse cx="40" cy="54" rx="2.6" ry="3.5"/>
+    <ellipse cx="60" cy="54" rx="2.6" ry="3.5"/>
+    <path d="M45.5 62 Q50 58.5 54.5 62 Q54 67 50 68 Q46 67 45.5 62 Z"/>
+  </g>
+</svg>

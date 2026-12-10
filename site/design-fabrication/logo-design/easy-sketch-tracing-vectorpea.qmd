@@ -1,109 +1,111 @@
 ---
-title: "Trace a Photograph in Photopea"
-subtitle: "Draw clean vector lines directly over your own sketch"
+title: "Make a Laser-Cut Gift: Choose an Easy Path"
+subtitle: "Use a clean SVG or turn your marker drawing into one"
 sidebar: design-fabrication
-description: "A simple Photopea tutorial that keeps a student's design while replacing rough marker lines with editable vector curves."
+description: "Two simple student pathways for making a small, personal laser-cut gift without manually tracing a photograph."
 toc: true
+body-classes: "ter-design-fabrication bs-laser-vector-tool"
 execute:
   enabled: false
 ---
 
-This method does **not** automatically trace or redesign your drawing. You place your photograph underneath and draw a small number of clean vector lines directly over it. Your finished SVG stays close to your own idea, but the laser does not follow every marker wobble or pencil mark.
+<link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
 
-[Open Photopea](https://www.photopea.com/){.btn .btn-primary target="_blank"}
+Choose **one** path. Both can produce a small gift under **100 × 100 mm** (about 4 × 4 inches).
 
-## 1. Open your photograph
+::: {.bw-pathways}
+::: {.bw-pathway .bw-pathway--recommended}
+### Option 1: Personalize a clean SVG
 
-1. Photograph the drawing straight from above in bright, even light.
-2. In Photopea, choose **File → Open** and open the photograph.
-3. Use the **Crop tool** to keep only the design.
+**Fastest and easiest to make look polished.**
 
-This is the student example used in the lesson:
+1. Download one simple SVG from an approved source.
+2. Open it in [Photopea](https://www.photopea.com/) or [Vectorpea](https://www.vectorpea.com/).
+3. Add one personal change: a name, date, Christmas detail or different arrangement.
+4. Add one outside shape and one hanging hole.
+5. Export a new SVG.
 
-![A student's marker drawing of a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A photographed student drawing of an electric guitar wearing a Santa hat." width="48%"}
+[Open The Noun Project](https://thenounproject.com/icons/){.btn .btn-outline-primary target="_blank"}
+[Open OpenMoji](https://openmoji.org/){.btn .btn-outline-primary target="_blank"}
 
-## 2. Fade and lock the photograph
+Record the creator, source page and licence. Do not submit one downloaded icon unchanged.
+:::
 
-1. In the **Layers** panel, select the photograph layer.
-2. Change **Opacity** to about **35%**.
-3. Select the **lock** icon so the photograph cannot move.
-4. Select **New Layer** at the bottom of the Layers panel.
+::: {.bw-pathway}
+### Option 2: Use your own marker drawing
 
-![The photograph is faint and locked. A new empty layer is ready above it.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-1-reference.png){fig-alt="Photopea showing the faded guitar photograph locked below a new empty layer."}
+**Best when you want to keep your own idea.**
 
-## 3. Set up the Pen tool
+1. Redraw only the important lines with a thick black marker.
+2. Do not add shading, colour, handwriting or tiny details.
+3. Photograph the paper straight from above in even light.
+4. Upload the photograph to our converter.
+5. Adjust the threshold and download the SVG.
 
-1. Select the **Pen tool**, or press **P**.
-2. At the top, choose **Shape**.
-3. Set **Fill** to **None** (the white box with a red slash).
-4. Set **Stroke** to black and **2 px**.
-5. Leave the shape operation set to **New Layer** when starting a new part.
+[Turn your drawing into an ornament](black-white-to-laser-svg.qmd){.btn .btn-primary}
+:::
+:::
 
-![Photopea Pen settings: Shape, no fill, black stroke and 2 px.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-2-pen-settings.png){fig-alt="Photopea showing Shape mode, no fill, a black stroke and a two-pixel width."}
+## A good design is intentionally simple
 
-## 4. Trace one large outline
+Use one main image, one personal addition and one outside cut. A small gift does not need every detail from the original sketch.
 
-Start with the guitar body.
+::: {.callout-tip title="The five-second test"}
+Show the preview at about palm size. If another person cannot recognize the main idea in five seconds, remove details or make the main shape larger.
+:::
 
-- **Click once** to make a corner or straight section.
-- **Click and drag** to make a curve. Drag in the direction that the outline is travelling.
-- Put a new point only where the curve changes direction.
-- Use about **8–15 points** around a large shape. Do not place a point on every marker wobble.
-- To finish a closed shape, click the first point again.
+## Worked example: the student reindeer
 
-![The guitar body being traced with a small number of curve points.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-3-curve-drag.png){fig-alt="Photopea showing the lower half of the guitar body traced with smooth Bezier points."}
+The original pencil sketch has a strong idea, but it includes doubled pencil lines and shading. The student redraws only the antlers, face and a few cheek marks with a black marker. The website then creates a red ornament cut and black engraving artwork.
 
-If a curve misses the marker line slightly, that is fine. The goal is a smooth version of the student's line, not a perfect copy of every bump.
+::: {.bw-example-flow}
+::: {.bw-example-step}
+#### 1. Pencil idea
 
-## 5. Put each main part on its own layer
+![The original student pencil sketch of a round reindeer face.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg){fig-alt="A pencil sketch of a round reindeer face with antlers, eyes, nose, mouth and cheek marks."}
+:::
 
-Finish the body, then make a **new layer** before tracing the neck, headstock or hat. Separate layers are easier to select, move and correct.
+::: {.bw-example-step}
+#### 2. Marker redraw
 
-![The completed smooth guitar-body outline over the faded photograph.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-4-body-path.png){fig-alt="A smooth closed vector path following the student's guitar body."}
+![The reindeer redrawn with only thick black marker lines on plain paper.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){fig-alt="A simplified black-marker drawing of the student reindeer with no shading or pencil notes."}
+:::
 
-Important: if the Pen tool suddenly draws a long line to an old point, press **Ctrl + Z**, make a new layer, and start that part again. This happens when you begin too close to an existing path.
+::: {.bw-example-step}
+#### 3. Laser SVG
 
-## 6. Use the easy shape tools for details
+![The marker drawing converted into black engraving artwork with a red outside cut and hanging hole.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){fig-alt="A round reindeer ornament with red cut lines and black engraving artwork."}
+:::
 
-Do not use the Pen tool for everything.
+::: {.bw-example-step}
+#### 4. Personal edit
 
-- Use the **Line tool** for four or five frets.
-- Use the **Ellipse tool** for the hat pom-pom and control knobs.
-- Use the **Rectangle tool** for a pickup if it improves the design.
-- Skip shading, handwriting and tiny decorations. Each extra line becomes another laser score.
+![The converted reindeer SVG after a short name was added below the face.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){fig-alt="The reindeer ornament personalized with the name SAM."}
+:::
+:::
 
-Here the important shapes follow the photograph, while the diagonal shading and most small marks are ignored:
+[Download the marker PNG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){.btn .btn-outline-primary download="reindeer-marker-example.png"}
+[Download the converted SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){.btn .btn-outline-primary download="reindeer-marker-converted.svg"}
+[Download the edited SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){.btn .btn-primary download="reindeer-marker-edited.svg"}
 
-![The main vector shapes and a few simple details shown over the faded photograph.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-5-details.png){fig-alt="The student guitar photo with clean vector body, neck, hat, fret and circular detail lines on top."}
+## Make one easy edit in Photopea
 
-## 7. Hide the photograph and check the drawing
+1. Open the converted SVG in Photopea.
+2. Lock the two red **CUT** groups.
+3. Use the **Type tool** to add a short first name below the face.
+4. Use a plain bold font and keep it well inside the red circle.
+5. Right-click the text layer and choose **Convert to Shape**.
+6. Set the name to a black fill so it engraves with the drawing.
+7. Choose **File → Export As → SVG** and leave raster graphics turned off.
 
-Select the eye beside the photograph layer to hide it.
+Students may instead delete a detail, move one feature or add one simple licensed SVG. They do not need to trace the photograph with the Pen tool.
 
-The vector should still look like the student's object. If it does not, turn the photograph back on and move or redraw only the shape that is wrong.
+## Submit as many versions as you want
 
-![The photograph hidden, leaving only the editable vector lines.](../../assets/personal-logo-photopea/marker-photo-workflow/trace-step-6-hide-photo.png){fig-alt="A clean vector guitar and Santa hat after the reference photograph is hidden."}
+Use a different dated filename for every design, such as:
 
-Keep the design simple. For a small ornament, aim for one outside cut, one hanging hole and roughly **5–15 useful score lines**.
+- `20261210-smith-design-1.svg`
+- `20261210-smith-design-2.svg`
+- `20261210-smith-design-3.svg`
 
-## 8. Make it an ornament
-
-1. Use the **Ellipse tool** to draw one outside oval or circle around the whole design.
-2. Add one small circle near the top for the hanging hole.
-3. Keep the drawing lines as score lines. The outside border and hanging hole are cut lines.
-4. Make sure every important part stays inside the outside border.
-
-On our laser files, **red means cut** and **blue means score**. If your exported lines are black, the teacher can assign the cut and score operations in the laser software.
-
-## 9. Export the SVG
-
-1. Choose **File → Export As → SVG**.
-2. Leave **add raster graphics** turned off. The photograph must not be included.
-3. Select **Save**.
-4. Name the file `YYYYMMDD-lastname-design-1.svg`, for example `20261210-andrade-guitar-1.svg`.
-
-[Download the manually traced Photopea SVG](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-photo-trace.svg){.btn .btn-secondary download="20261210-santa-guitar-photo-trace.svg"}
-
-[Download the laser-ready cut-and-score version](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-photo-trace-laser.svg){.btn .btn-primary download="20261210-santa-guitar-photo-trace-laser.svg"}
-
-The downloadable example was drawn with the same Photopea steps shown above. It is a simplified manual trace of the student's photograph, not an automatic or AI-generated replacement.
+Your teacher can give feedback on each SVG before it is laser cut.

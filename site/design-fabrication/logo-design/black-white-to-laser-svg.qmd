@@ -1,6 +1,6 @@
 ---
-title: "Black-and-White Image to Editable Laser SVG"
-description: "Turn a clean digital black-and-white image into an editable cut-and-score SVG for Photopea and the laser cutter."
+title: "Turn Your Drawing into a Laser Ornament"
+description: "Clean a black-marker photograph and download an editable laser SVG with black engraving artwork and red cut lines."
 sidebar: design-fabrication
 page-layout: full
 toc: true
@@ -10,68 +10,60 @@ execute: {enabled: false}
 
 <link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
 
-Use this first version for a **clean digital black-and-white image**. It makes blue double-outline score paths, a red outside cut and a red hanging-hole cut. Everything runs in your browser; the image is not uploaded.
+Draw with a thick black marker, photograph the paper and let this page clean the contrast. The normal result has **black engraving artwork**, **one red outside cut** and **one red hanging-hole cut**. The image stays in your browser and is not uploaded.
 
-::: {.callout-important}
-## Use the right starting image
-
-Choose artwork with solid black shapes, a white or transparent background, and no shadows or blurry pencil texture. For a hand drawing, first follow [Draw It, Photograph It, Make an SVG](easy-sketch-tracing-vectorpea.qmd) to prepare a clean, high-contrast marker photograph.
+::: {.callout-tip title="Before you photograph the drawing"}
+Use plain white paper. Draw only the important outlines. Do not add pencil shading, coloured lines, notes or tiny texture.
 :::
 
 ## Make the SVG
 
 ```{=html}
-<div id="bw-laser-tool" class="bw-tool" data-tool-version="1">
+<div id="bw-laser-tool" class="bw-tool" data-tool-version="2" data-example-src="../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png">
   <section class="bw-tool__controls" aria-label="Laser SVG controls">
     <div class="bw-field bw-field--file">
-      <label for="bw-source">1. Choose a black-and-white image</label>
+      <label for="bw-source">1. Choose your marker photograph</label>
       <input id="bw-source" type="file" accept="image/png,image/jpeg,image/webp">
-      <p class="bw-help">PNG with transparency works best for the follow-art cut.</p>
+      <button id="bw-example" class="btn btn-outline-primary bw-example-button" type="button">Try the reindeer example</button>
+      <p class="bw-help">JPG, PNG or WebP. A straight, evenly lit photograph works best.</p>
     </div>
 
     <div class="bw-field">
-      <label for="bw-threshold">2. Black/white threshold <output id="bw-threshold-value">145</output></label>
+      <label for="bw-threshold">2. Make the marker lines clear <output id="bw-threshold-value">145</output></label>
       <input id="bw-threshold" type="range" min="40" max="235" value="145">
-      <p class="bw-help">Move right to include lighter pixels. Stop before shadows become artwork.</p>
+      <p class="bw-help">Move right until the marker is complete. Stop before paper shadows appear.</p>
     </div>
 
     <div class="bw-field">
-      <label for="bw-speckle">3. Remove tiny specks <output id="bw-speckle-value">12 px</output></label>
+      <label for="bw-speckle">3. Remove tiny dots <output id="bw-speckle-value">12 px</output></label>
       <input id="bw-speckle" type="range" min="0" max="100" value="12">
     </div>
 
     <div class="bw-field">
       <label for="bw-size">4. Finished size</label>
       <div class="bw-unit-field"><input id="bw-size" type="number" min="40" max="100" step="1" value="95"><span>mm</span></div>
-      <p class="bw-help">The tool limits the design to 100 mm, just under 4 inches.</p>
+      <p class="bw-help">The design stays under 100 mm, just under 4 inches.</p>
     </div>
 
     <details class="bw-advanced">
-      <summary>Advanced options</summary>
-    <fieldset class="bw-field">
-      <legend>Outside cut</legend>
-      <label class="bw-choice"><input type="radio" name="bw-cut" value="circle" checked> Circle ornament</label>
-      <label class="bw-choice"><input type="radio" name="bw-cut" value="silhouette"> Follow transparent artwork</label>
-      <p id="bw-cut-note" class="bw-help">Use Follow artwork only when the PNG has a transparent background.</p>
-    </fieldset>
+      <summary>Optional settings</summary>
+      <fieldset class="bw-field">
+        <legend>Artwork operation</legend>
+        <label class="bw-choice"><input type="radio" name="bw-operation" value="engrave" checked> Engrave the black marks (recommended)</label>
+        <label class="bw-choice"><input type="radio" name="bw-operation" value="score"> Score both edges of each mark</label>
+        <p class="bw-help">Engrave looks most like the marker drawing. Score mode is only suitable for very thin, clean digital lines.</p>
+      </fieldset>
 
-    <div class="bw-field bw-field--two">
-      <label for="bw-hole-x">Hole left/right <output id="bw-hole-x-value">50%</output></label>
-      <input id="bw-hole-x" type="range" min="15" max="85" value="50">
-      <label for="bw-hole-y">Hole up/down <output id="bw-hole-y-value">9%</output></label>
-      <input id="bw-hole-y" type="range" min="5" max="35" value="9">
-    </div>
-
-    <div class="bw-field">
-      <label class="bw-choice"><input id="bw-hatch" type="checkbox"> Add optional 45° hatch scores</label>
-      <label for="bw-hatch-space">Hatch spacing <output id="bw-hatch-value">2.5 mm</output></label>
-      <input id="bw-hatch-space" type="range" min="1" max="6" step="0.5" value="2.5" disabled>
-      <p class="bw-help">Hatching adds time. Leave it off for the simplest, fastest design.</p>
-    </div>
+      <div class="bw-field bw-field--two">
+        <label for="bw-hole-x">Hole left/right <output id="bw-hole-x-value">50%</output></label>
+        <input id="bw-hole-x" type="range" min="15" max="85" value="50">
+        <label for="bw-hole-y">Hole up/down <output id="bw-hole-y-value">9%</output></label>
+        <input id="bw-hole-y" type="range" min="5" max="35" value="9">
+      </div>
     </details>
 
     <div class="bw-field">
-      <label for="bw-filename">Filename</label>
+      <label for="bw-filename">5. Filename</label>
       <input id="bw-filename" type="text" inputmode="text" value="design-1.svg">
     </div>
 
@@ -79,18 +71,18 @@ Choose artwork with solid black shapes, a white or transparent background, and n
       <button id="bw-download" class="btn btn-primary" type="button" disabled>Download editable SVG</button>
       <button id="bw-reset" class="btn btn-outline-secondary" type="button">Reset</button>
     </div>
-    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Choose an image to begin.</p>
+    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Choose a photograph or try the reindeer example.</p>
   </section>
 
   <section class="bw-tool__preview" aria-label="Conversion preview">
     <div class="bw-preview-card">
-      <h3>Original</h3>
+      <h3>Your photograph</h3>
       <canvas id="bw-original" width="640" height="480" aria-label="Original uploaded image preview"></canvas>
     </div>
     <div class="bw-preview-card">
-      <h3>Laser SVG preview</h3>
+      <h3>Laser result</h3>
       <div id="bw-svg-preview" class="bw-svg-preview" aria-label="Generated SVG preview">
-        <p>Upload an image to see red cuts and blue scores.</p>
+        <p>Choose a photograph or try the example to see the result.</p>
       </div>
     </div>
   </section>
@@ -99,12 +91,39 @@ Choose artwork with solid black shapes, a white or transparent background, and n
 
 <script src="../../assets/black-white-to-laser-svg.js" defer></script>
 
-## Download and submit
+## Reindeer example from start to finish
 
-1. Move **Black/white threshold** until the artwork is complete and the background stays clean.
-2. Increase **Remove tiny specks** only if unwanted dots remain.
-3. Keep the simple circle ornament and hanging-hole defaults unless your teacher says otherwise.
-4. Name the file **YYYYMMDD-lastname-design-1.svg**.
-5. Select **Download editable SVG**.
+::: {.bw-example-flow .bw-example-flow--three}
+::: {.bw-example-step}
+### 1. Marker drawing
 
-The SVG contains editable, named groups for red cut paths and blue score paths. It does not contain the original bitmap, and it does not require Photopea or Vectorpea.
+![A simplified reindeer drawn with thick black marker and no shading.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){fig-alt="A clean black-marker drawing of a round reindeer face."}
+:::
+
+::: {.bw-example-step}
+### 2. Downloaded SVG
+
+![The marker drawing converted to black engraving artwork with red cut lines.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){fig-alt="A reindeer ornament with black engraving artwork, a red outside cut and a red hanging hole."}
+:::
+
+::: {.bw-example-step}
+### 3. Edited SVG
+
+![The reindeer SVG personalized with the name SAM.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){fig-alt="The reindeer ornament with the engraved name SAM below the face."}
+:::
+:::
+
+[Download the marker PNG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){.btn .btn-outline-primary download="reindeer-marker-example.png"}
+[Download the converted SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){.btn .btn-outline-primary download="reindeer-marker-converted.svg"}
+[Download the edited SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){.btn .btn-primary download="reindeer-marker-edited.svg"}
+
+## Download, edit and submit
+
+1. Adjust the two sliders until the paper is clean and the marker drawing is complete.
+2. Keep **Engrave the black marks** unless your teacher asks for score outlines.
+3. Name the file `YYYYMMDD-lastname-design-1.svg`.
+4. Select **Download editable SVG**.
+5. To personalize it, open the SVG in Photopea, lock the red cut groups and add one short black name or one simple shape.
+6. Export the edited file as SVG with raster graphics turned off.
+
+The downloaded SVG contains editable, named groups. It does not contain the original photograph.
