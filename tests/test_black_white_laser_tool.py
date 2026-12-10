@@ -29,18 +29,16 @@ class BlackWhiteLaserToolTests(unittest.TestCase):
         self.assertNotIn("<image", script)
         self.assertNotIn("data:image", script)
 
-    def test_student_page_has_complete_noun_project_path(self) -> None:
+    def test_student_page_has_complete_vectorpea_sop(self) -> None:
         page = (SITE / "design-fabrication/logo-design/easy-sketch-tracing-vectorpea.qmd").read_text(encoding="utf-8")
-        self.assertIn("Make a Laser Ornament from a Noun Project SVG", page)
-        self.assertIn("Part 1: Choose an icon", page)
-        self.assertIn("Part 7: Export the SVG", page)
-        self.assertIn("noun-project-ornament-template.svg", page)
-        template = SITE / "assets/personal-logo-photopea/noun-project-ornament-template.svg"
-        self.assertTrue(template.is_file())
-        template_text = template.read_text(encoding="utf-8")
-        self.assertIn('width="95mm"', template_text)
-        self.assertIn('id="CUT_OUTSIDE"', template_text)
-        self.assertIn('id="CUT_HANGING_HOLE"', template_text)
+        self.assertIn("SOP: Turn a Hand-Drawn Reindeer into a Laser SVG", page)
+        self.assertIn("Step 1: Decide what to keep", page)
+        self.assertIn("Step 8: Export the laser SVG", page)
+        self.assertIn("Open Vectorpea", page)
+        self.assertIn("03-who-dat-football.svg", page)
+        self.assertIn("04-sport-mom.svg", page)
+        screenshots = SITE / "assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop"
+        self.assertEqual(6, len(list(screenshots.glob("*.png"))))
 
     def test_classroom_page_links_to_tool(self) -> None:
         index = (SITE / "design-fabrication/logo-design/index.qmd").read_text(encoding="utf-8")

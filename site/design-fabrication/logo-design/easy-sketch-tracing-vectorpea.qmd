@@ -1,8 +1,8 @@
 ---
-title: "Make a Laser Ornament from a Noun Project SVG"
-subtitle: "A complete Photopea walkthrough"
+title: "SOP: Turn a Hand-Drawn Reindeer into a Laser SVG"
+subtitle: "A screenshot-by-screenshot Vectorpea example"
 sidebar: design-fabrication
-description: "Step-by-step instructions for choosing a simple Noun Project SVG, personalizing it in Photopea and exporting a laser-ready ornament."
+description: "A complete student SOP for using a hand-drawn reindeer as a reference and rebuilding it as a clean cut-and-score SVG in Vectorpea."
 toc: true
 body-classes: "ter-design-fabrication bs-laser-vector-tool"
 execute:
@@ -11,125 +11,144 @@ execute:
 
 <link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
 
-This is the easiest way to make a polished ornament. You are **not tracing anything**. You will put one clean SVG into a prepared ornament template and make it your own.
+This example starts with a real student pencil sketch. The goal is **not** to trace every pencil wobble. The goal is to keep the student's idea and rebuild it with a few clean vector shapes.
 
-The finished file uses only two laser operations:
+The finished file uses:
 
-- **Black shapes engrave:** the icon and optional name.
-- **Red lines cut:** the outside circle and hanging hole.
+- **red paths for cutting** the ornament and hanging hole;
+- **blue paths for scoring** the reindeer details;
+- **no photograph, shading or raster image** in the exported SVG.
 
-::: {.callout-important title="Do not change the red circles"}
-The starter file already has a 95 mm square page, a red outside cut and a red 4.8 mm hanging-hole cut. Keep both red layers.
+## The quality target
+
+The reindeer should look as clean and balanced as the existing **Who Dat** and **Sport Mom** ornaments.
+
+::: {.bw-example-flow}
+::: {.bw-example-step}
+### Who Dat
+
+![A clean Who Dat football ornament with a red outside cut and simple black artwork.](../../assets/personal-logo-photopea/student-selected-ornaments/03-who-dat-football.svg){fig-alt="A clean Who Dat football ornament."}
 :::
 
-[Download the ornament template](../../assets/personal-logo-photopea/noun-project-ornament-template.svg){.btn .btn-primary download="noun-project-ornament-template.svg"}
-[Open The Noun Project](https://thenounproject.com/icons/){.btn .btn-outline-primary target="_blank"}
-[Open Photopea](https://www.photopea.com/){.btn .btn-outline-primary target="_blank"}
+::: {.bw-example-step}
+### Sport Mom
 
-## Part 1: Choose an icon
-
-1. Open **The Noun Project**.
-2. Search for one Christmas or gift-related word, such as [**reindeer**](https://thenounproject.com/browse/icons/term/reindeer/), **hockey**, **music**, **cat** or **snowflake**.
-3. Choose an icon that has:
-   - one clear subject;
-   - solid black shapes;
-   - no grey shading;
-   - no tiny dots or extremely thin details.
-4. Do not choose a complicated scene. The icon must still be recognizable when it is about the size of your thumb.
-5. Select the icon and choose **Download**.
-6. If asked, sign in with a free account and choose the free option with attribution.
-7. Choose **SVG**, not PNG or JPG.
-8. Before leaving the download page, copy the icon's **title, creator and page link** into your assignment notes. A free Noun Project icon normally requires creator credit. Use the [Noun Project attribution guide](https://help.thenounproject.com/hc/en-us/articles/200509928-How-do-I-give-creators-credit-in-my-work) if you are unsure what to record.
-
-At this point, you should have two files in **Downloads**:
-
-- `noun-project-ornament-template.svg`
-- the icon you downloaded from Noun Project, such as `reindeer.svg`
-
-::: {.callout-tip title="Choose a different icon if necessary"}
-If SVG is not offered, or the preview contains many tiny pieces, go back and choose a simpler icon. Do not take a screenshot of the icon.
+![A clean Sport Mom ornament with a red outside cut and evenly spaced sports symbols.](../../assets/personal-logo-photopea/student-selected-ornaments/04-sport-mom.svg){fig-alt="A clean Sport Mom ornament."}
 :::
 
-## Part 2: Open the template and icon in Photopea
+::: {.bw-example-step}
+### Reindeer result
 
-1. Open [Photopea](https://www.photopea.com/).
-2. Choose **File → Open**.
-3. Select `noun-project-ornament-template.svg`, then choose **Open**.
-4. Photopea opens the template in its own tab. In the **Layers** panel, confirm that you can see:
-   - `CUT - HANGING HOLE`
-   - `CUT - OUTSIDE`
-   If they are inside one folder, select the small arrow beside the folder to show both layers.
-5. Choose **File → Open** again.
-6. Select the Noun Project SVG you downloaded.
-7. The icon opens in a second Photopea tab. Keep both tabs open.
+![The finished reindeer made from clean blue score paths and two red cut paths.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/05-final-no-reference.svg){fig-alt="A clean reindeer ornament with blue score paths and red cut paths."}
+:::
+:::
 
-## Part 3: Copy the icon into the ornament
+[Open Vectorpea](https://www.vectorpea.com/){.btn .btn-primary target="_blank"}
+[Download the pencil reference](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg){.btn .btn-outline-primary download="student-reindeer-reference.jpg"}
+[Download the reindeer starter](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/00-template-with-reference.svg){.btn .btn-outline-primary download="reindeer-vectorpea-starter.svg"}
+[Download the finished example](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/05-final-no-reference.svg){.btn .btn-outline-primary download="reindeer-vectorpea-finished.svg"}
 
-1. In the icon tab, look at the **Layers** panel on the right.
-2. Click the layer containing the black icon.
-3. If the icon has several layers, click the first icon layer, then **Shift-click** the last icon layer so all icon layers are selected.
-4. Press **Ctrl+C** to copy the selected vector layer or layers.
-5. Click the `noun-project-ornament-template.svg` tab at the top of Photopea.
-6. Press **Ctrl+V** to paste the icon.
-7. In the **Layers** panel, drag the pasted icon layer above the two red cut layers.
-8. Double-click the pasted layer's name and rename it `ENGRAVE - ICON`.
+## Step 1: Decide what to keep
 
-Do not flatten, rasterize or merge the icon with the red circles.
+Keep only the round face, two antlers, eyes, eyebrows, nose, mouth and six short cheek marks. Ignore the doubled pencil circle, shading and stray marks.
 
-## Part 4: Resize and position the icon
+![The original student pencil sketch. Keep the idea, but do not trace every pencil line.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg){fig-alt="A pencil sketch of a round reindeer face with antlers and simple facial details." width="70%"}
 
-1. Select `ENGRAVE - ICON` in the **Layers** panel.
-2. Choose the **Move tool** at the top of the left toolbar, or press **V**.
-3. Press **Ctrl+T** for **Free Transform**.
-4. Drag a **corner handle** inward or outward to resize the icon. Do not drag a side handle because that can stretch it.
-5. Move the icon into the middle of the large red circle.
-6. Leave clear white space between the icon and:
-   - the outside red circle;
-   - the small red hanging hole;
-   - the area where a name will go.
-7. Press **Enter** to finish the transform.
+## Step 2: Open the reference and starter
 
-The icon should be the main thing you notice, but it must not touch either red cut line.
+1. Download both the pencil reference and `reindeer-vectorpea-starter.svg` using the buttons above.
+2. Open the pencil reference in one browser tab. Keep it visible so you can look back at it.
+3. Open [Vectorpea](https://www.vectorpea.com/) in another tab.
+4. Select **Open From Computer** and choose the starter SVG.
+5. In the Layers panel, expand the two groups:
+   - `CUT-do-not-edit`
+   - `SCORE-edit-here`
+6. Lock `CUT-do-not-edit`. Do not move or resize the two red circles.
 
-## Part 5: Add a short name or date
+![The reindeer starter open in Vectorpea. The red cut group and blue score group are visible in the Layers panel.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/01-open-reference.png){fig-alt="Vectorpea showing the blank ornament starter and its cut and score groups." width="100%"}
 
-This step is optional, but it is an easy way to make the design personal.
+## Step 3: Draw one clean face ellipse
 
-1. Select the **Type tool** or press **T**.
-2. Click once below the icon, safely inside the red circle.
-3. Type a short first name, initials or year.
-4. Select a plain bold font. Avoid script fonts and very thin letters.
-5. Set the text colour to **black**.
-6. Use the Move tool to centre the text and keep it away from the red cut line.
-7. In the Layers panel, right-click the text layer.
-8. Select **Convert to Shape**. The name is now vector artwork instead of editable font text.
-9. Rename the layer `ENGRAVE - NAME`.
+1. Select the `SCORE-edit-here` group.
+2. Choose the **Ellipse tool** from the left toolbar.
+3. Set **Fill** to none.
+4. Set the **Stroke** to blue.
+5. Look at the pencil reference and drag one ellipse with the same overall proportion.
+6. Use the Move tool to centre it. Use the corner handles to resize it.
 
-## Part 6: Check the laser operations
+Do not follow the two or three pencil circles. Replace them with **one smooth ellipse**.
 
-Before exporting, inspect the Layers panel:
+![Vectorpea after one clean face ellipse has been added.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/02-face-circle.png){fig-alt="Vectorpea showing one clean blue face ellipse inside the red ornament cut." width="100%"}
 
-1. `CUT - HANGING HOLE` must still be a red circle with no fill.
-2. `CUT - OUTSIDE` must still be a red circle with no fill.
-3. `ENGRAVE - ICON` must be black.
-4. `ENGRAVE - NAME`, if used, must be black.
-5. Nothing black should touch either red circle.
-6. Do not turn the icon into a red cut. Every closed red shape becomes a hole or a loose piece.
+[Download this checkpoint](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/01-face.svg){download="reindeer-checkpoint-1-face.svg"}
 
-## Part 7: Export the SVG
+## Step 4: Draw only one antler with the Pen tool
+
+1. Choose the **Pen tool**, or press **P**.
+2. Start at one side of the antler where it meets the head.
+3. Click at a corner. **Click and drag** when the line needs to curve.
+4. Use about **8–12 anchor points**, not dozens of tiny points.
+5. Finish at the other side of the antler base and press **Enter**.
+6. Choose the Direct Selection tool, or press **A**, to move a bad anchor point or its curve handles.
+7. If the antler looks lumpy, remove anchor points instead of adding more.
+
+You are drawing a cleaner version of the antler, not tracing every pencil bump.
+
+![Vectorpea after one clean antler has been drawn with a small number of anchor points.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/03-one-antler.png){fig-alt="Vectorpea showing the face ellipse and one clean blue antler." width="100%"}
+
+[Download this checkpoint](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/02-one-antler.svg){download="reindeer-checkpoint-2-one-antler.svg"}
+
+## Step 5: Duplicate and mirror the antler
+
+1. Select the finished antler.
+2. Press **Ctrl+C**, then **Ctrl+V**.
+3. With the copy selected, choose **Object → Transform → Reflect** and reflect it horizontally.
+4. Move the copy to the other side of the face.
+5. Use the red hanging hole and the face centre as guides so both antlers are balanced.
+
+Mirroring is faster and cleaner than drawing the second antler again.
+
+![Vectorpea showing one drawn antler and its mirrored copy.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/04-mirrored-antlers.png){fig-alt="Vectorpea showing two balanced blue antlers." width="100%"}
+
+[Download this checkpoint](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/03-mirrored-antlers.svg){download="reindeer-checkpoint-3-antlers.svg"}
+
+## Step 6: Add only the important face details
+
+1. Use the **Ellipse tool** for the two eyes.
+2. Use the **Pen tool** for the eyebrows, nose, mouth and cheek marks.
+3. Keep both eyes the same size. Duplicate the first eye instead of drawing it twice.
+4. Keep the mouth centred under the nose.
+5. Use three short cheek lines on each side.
+6. Delete any detail that looks crowded at ornament size.
+
+![Vectorpea showing the antlers, eyes, eyebrows, nose, mouth and cheek marks as separate editable layers.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/05-face-details.png){fig-alt="Vectorpea showing the clean reindeer facial details and named layers." width="100%"}
+
+[Download this checkpoint](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/04-face-details.svg){download="reindeer-checkpoint-4-details.svg"}
+
+## Step 7: Check the clean design
+
+1. Compare the clean vector to the pencil reference in the other tab. It should keep the same idea without the pencil wobble or shading.
+2. Confirm that only two colours remain:
+   - red cut paths;
+   - blue score paths.
+3. Check that no blue line touches a red cut line.
+4. Zoom out until the ornament is about palm size. Remove any detail that disappears or looks messy.
+5. Confirm that there is no JPG, PNG or other raster layer in the SVG.
+
+![The clean final reindeer in Vectorpea with the photograph removed.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-vectorpea-sop/06-final-clean.png){fig-alt="Vectorpea showing the final clean reindeer with only blue score paths and red cut paths." width="100%"}
+
+## Step 8: Export the laser SVG
 
 1. Choose **File → Export As → SVG**.
-2. In the export window, leave the width and height unchanged.
-3. Do not choose an option that rasterizes the artwork.
-4. Select **Save**.
-5. Use a dated filename such as `20261210-smith-design-1.svg`.
-6. Open the exported SVG in a browser. Zoom in and confirm that the icon and name stay sharp.
-7. Submit the SVG and the Noun Project credit you copied earlier.
+2. Do not include hidden layers or raster graphics.
+3. Save the file with a dated name such as `20261210-smith-reindeer-1.svg`.
+4. Open the exported SVG in a browser and zoom in. The curves must stay sharp.
+5. Submit the SVG for laser feedback.
 
-You may submit several versions. Give each one a new number, such as `design-1`, `design-2` and `design-3`.
+::: {.callout-important title="Stop and fix it before submitting if…"}
+Do not submit if the photograph is still visible, the red circles moved, the antlers are lumpy, the two sides are badly unbalanced or the design contains dozens of tiny marks.
+:::
 
-## If you want to use your own drawing instead
+## Make it your own
 
-Use the marker-drawing converter only when you want to keep your original hand-drawn idea. It is a separate process.
-
-[Turn a marker drawing into an SVG](black-white-to-laser-svg.qmd){.btn .btn-outline-primary}
+After completing the example, students may use the same process with another hand drawing. Change the subject, arrangement or facial details. A short name can be added, but keep it simple and convert the text to vector outlines before export.
