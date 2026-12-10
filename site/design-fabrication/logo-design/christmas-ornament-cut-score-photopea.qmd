@@ -122,12 +122,41 @@ Each outside antler must be a **closed shape**, overlap the circle by at least 4
 
 ### Advanced step 2: draw one closed red antler
 
-1. Choose the **Pen tool**.
-2. In the top bar choose **Shape**, not Pixels.
-3. Set **Fill** to none and **Stroke** to red.
-4. Use only a few smooth points to draw the left antler.
-5. Bring the last point back to the first point and click it to **close the shape**.
-6. Let the bottom of the antler overlap the circle by 4 to 6 mm.
+::: {.callout-tip title="Easiest classroom option"}
+Students do not have to draw the first antler from nothing. Open the practice file below, reshape the supplied closed antler, then duplicate and mirror it in the next step.
+
+[Download the one-antler practice file](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-02-one-closed-antler.svg){.btn .btn-outline-primary download="reindeer-one-antler-practice.svg"}
+:::
+
+#### If you draw it with the Pen tool
+
+You are tracing only the **simple outside silhouette**, not every pencil wobble.
+
+1. Zoom in to about **200% to 300%**.
+2. Choose the **Pen tool**.
+3. In the top bar choose **Shape**, not Path or Pixels.
+4. Set **Fill** to none and **Stroke** to red.
+5. Click once inside the circle where the antler will begin. This is the first anchor point.
+6. Move around the **outside edge** of the antler. Use one click at each important bend. Do not hold the mouse button for ordinary corners.
+7. At a rounded antler tip, click and drag only a short distance in the direction the curve should travel. Release the mouse, move to the next bend, then continue.
+8. Use about **8 to 12 points**, not dozens. Fewer points make a cleaner laser path.
+9. Travel back down the **inside edge** of the antler until you reach the first point.
+10. Hover over the first point. When a small circle appears beside the Pen cursor, click the first point. This closes the shape.
+11. Press **A** and choose the **Direct Select tool** (white arrow). Drag individual anchor points or handles to improve the shape.
+12. Press **Ctrl+Z** if a curve becomes worse. Use the **Path Select tool** (black arrow) when you want to move the whole antler.
+
+#### Easier Pen method: click only
+
+If click-and-drag curves are frustrating, make a slightly geometric antler:
+
+1. follow the same route around the outside and inside edges;
+2. click once at each bend and **do not drag**;
+3. click the first point at the end to close the shape;
+4. adjust a few points with the white arrow.
+
+A clean angular antler is better than a wobbly antler with 50 points. Avoid the Brush and Free Pen tools for the final red cut because they can produce dense or accidentally open paths.
+
+Let the bottom of the finished antler overlap the circle by 4 to 6 mm.
 
 Keep every narrow bridge and antler tip at least **3 mm wide**. Aim for **4 mm** so it is less likely to snap.
 
