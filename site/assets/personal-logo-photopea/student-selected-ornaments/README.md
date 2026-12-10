@@ -1,12 +1,12 @@
-# Student-selected ornaments — editable laser SVGs
+# Student-selected ornaments - editable laser SVGs
 
 These SVGs are simplified from the supplied student drawings while keeping each student's composition and main idea.
 
 ## Student workflow
 
 1. Open **one** SVG in Photopea, Inkscape, or Illustrator.
-2. Leave `CUT — do not edit` alone.
-3. Open `STUDENT ARTWORK — edit here` and change only the named artwork groups.
+2. Leave `CUT - do not edit` alone.
+3. Open `STUDENT ARTWORK - edit here` and change only the named artwork groups.
 4. Keep black artwork at least 3 mm away from the red outside edge and hanging hole.
 5. If you edit live wording, convert it to outlines/paths before the teacher sends it to the laser.
 

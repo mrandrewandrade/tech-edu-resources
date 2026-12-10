@@ -18,10 +18,10 @@ class BlackWhiteLaserToolTests(unittest.TestCase):
     def test_svg_export_is_vector_only_and_editable(self) -> None:
         script = (SITE / "assets/black-white-to-laser-svg.js").read_text(encoding="utf-8")
         for marker in (
-            "CUT — OUTSIDE",
-            "CUT — HOLE",
-            "SCORE — ARTWORK",
-            "SCORE — OPTIONAL HATCH",
+            "CUT - OUTSIDE",
+            "CUT - HOLE",
+            "SCORE - ARTWORK",
+            "SCORE - OPTIONAL HATCH",
             "image/svg+xml",
             "traceMask",
         ):

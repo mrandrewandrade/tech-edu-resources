@@ -290,16 +290,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${size}mm" height="${size}mm" viewBox="0 0 ${size} ${size}">
   <title>Editable black-and-white laser ornament</title>
   <desc>${description}</desc>
-  <g inkscape:groupmode="layer" inkscape:label="CUT — OUTSIDE" id="CUT_OUTSIDE" fill="none" stroke="${RED}" stroke-width="0.15" vector-effect="non-scaling-stroke">
+  <g inkscape:groupmode="layer" inkscape:label="CUT - OUTSIDE" id="CUT_OUTSIDE" fill="none" stroke="${RED}" stroke-width="0.15" vector-effect="non-scaling-stroke">
     ${outside}
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="CUT — HOLE" id="CUT_HOLE" fill="none" stroke="${RED}" stroke-width="0.15" vector-effect="non-scaling-stroke">
+  <g inkscape:groupmode="layer" inkscape:label="CUT - HOLE" id="CUT_HOLE" fill="none" stroke="${RED}" stroke-width="0.15" vector-effect="non-scaling-stroke">
     <circle id="hanging-hole" cx="${holeX.toFixed(3)}" cy="${holeY.toFixed(3)}" r="2.5"/>
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="SCORE — ARTWORK" id="SCORE_ARTWORK" fill="none" stroke="${BLUE}" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+  <g inkscape:groupmode="layer" inkscape:label="SCORE - ARTWORK" id="SCORE_ARTWORK" fill="none" stroke="${BLUE}" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
       ${scorePaths}
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="SCORE — OPTIONAL HATCH" id="SCORE_HATCH" fill="none" stroke="${BLUE}" stroke-width="0.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
+  <g inkscape:groupmode="layer" inkscape:label="SCORE - OPTIONAL HATCH" id="SCORE_HATCH" fill="none" stroke="${BLUE}" stroke-width="0.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
       ${hatch}
   </g>
 </svg>`;
