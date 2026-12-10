@@ -1,0 +1,123 @@
+---
+title: "Student Sketch to Crisp Cut-and-Score Ornament"
+subtitle: "Clean a Christmas drawing in Photopea without raster engraving"
+sidebar: design-fabrication
+description: "A student-friendly Photopea walkthrough for turning a hand-drawn Christmas idea into a laser-cut SVG with red cut paths and blue score paths."
+toc: true
+execute:
+  enabled: false
+---
+
+## What you will make
+
+You will turn one hand-drawn Christmas idea into a simple SVG:
+
+- **red** paths cut the outside and hanging hole;
+- **blue** paths score crisp centreline details;
+- the photograph is only a reference and is deleted before export.
+
+The final SVG has **no black fills, no pencil shading, no PNG icons and no raster engraving**.
+
+[Download the blank cut-and-score template](../../assets/personal-logo-photopea/student-artwork-svg/blank-ornament-cut-score-template.svg){.btn .btn-primary download="blank-ornament-cut-score-template.svg"}
+[Download the finished reindeer example](../../assets/personal-logo-photopea/student-selected-ornaments/13-reindeer-cut-score-example.svg){.btn .btn-outline-primary download="13-reindeer-cut-score-example.svg"}
+
+## The three-layer rule
+
+| Layer or group | What it does | Student rule |
+|---|---|---|
+| **CUT-do-not-edit** | Red outside cut and hanging hole | Lock it. Do not move, resize, redraw or recolour it. |
+| **SCORE-edit-here** | Blue vector details | Draw with no fill and one consistent blue stroke. |
+| **REFERENCE-delete-before-export** | Your photograph | Set it to about 25% opacity, then delete it before export. |
+
+## Real example: clean a student reindeer sketch
+
+This cropped classroom sketch contains no name or handwriting. The cleanup preserves the friendly reindeer while removing doubled outlines, shading and extra pencil marks.
+
+![Cropped student sketch of a round reindeer face with antlers, eyes, nose, mouth and cheek marks.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg){fig-alt="A pencil sketch of a round reindeer face with antlers." width="55%"}
+
+![Finished red-cut and blue-score reindeer SVG.](../../assets/personal-logo-photopea/student-selected-ornaments/13-reindeer-cut-score-example.svg){fig-alt="A circular reindeer ornament with a red outside cut and hanging hole plus crisp blue score lines for the antlers and face." width="55%"}
+
+### Step 1: open your sketch
+
+In Photopea choose **File > Open**. Decide which three to five details make the idea recognizable. For this reindeer they are the antlers, eyes, nose, mouth and cheek marks.
+
+![The cropped student reindeer sketch open in Photopea.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/01-open-student-sketch.jpg){fig-alt="Photopea displaying the student reindeer pencil sketch." width="95%"}
+
+### Step 2: open the template and place the sketch
+
+Open the blank SVG template. Lock **CUT-do-not-edit**. Choose **File > Open & Place** and place your sketch. Rename it **REFERENCE-delete-before-export**, set opacity to about 25%, and keep it below **SCORE-edit-here**.
+
+The red circle already supplies the round face, so this example does not trace another circle.
+
+![The ornament template in Photopea with separate CUT, SCORE and REFERENCE groups.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/02-template-and-layers.jpg){fig-alt="Photopea showing the round red cut outline and named CUT, SCORE and REFERENCE groups." width="95%"}
+
+### Step 3: trace one antler
+
+Select the Pen tool. Use a blue stroke, no fill and only a few smooth points. Follow the main bends; ignore pencil shading and doubled edges.
+
+![One clean blue antler traced inside the red ornament cut line in Photopea.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/03-trace-one-antler.jpg){fig-alt="Photopea showing one blue score-path antler and the locked red cut circle." width="95%"}
+
+### Step 4: duplicate and mirror it
+
+Press **Ctrl+J**, then choose **Edit > Transform > Flip Horizontally**. Move the copy to the other side. Mirroring keeps the ornament balanced and saves time.
+
+![Two mirrored blue antlers inside the red ornament outline.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/04-mirror-the-antler.jpg){fig-alt="Photopea showing matching blue antlers created by duplicating and flipping one antler." width="95%"}
+
+### Step 5: add only identity details
+
+Use Ellipse shapes for the eyes and the Pen tool for brows, nose, mouth and cheeks. Keep every object blue with no fill. Do not copy the sketch's shading.
+
+![The antlers and facial details traced as crisp blue score paths.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/05-add-score-details.jpg){fig-alt="Photopea showing the complete reindeer face as blue vector score paths." width="95%"}
+
+### Step 6: delete the reference and check spacing
+
+Delete **REFERENCE-delete-before-export**. The finished file should have only **CUT-do-not-edit** and **SCORE-edit-here**.
+
+- Keep blue paths at least 4 mm from the red cut and hanging hole.
+- Show the ornament at about palm size. The idea should be recognizable in five seconds.
+- Delete any detail that looks crowded or does not help the design.
+
+![The finished red-cut and blue-score reindeer in Photopea with no photograph layer.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/06-hide-reference-and-check.jpg){fig-alt="Photopea showing a crisp final reindeer with separate red cut and blue score groups and no raster reference." width="95%"}
+
+### Step 7: export an SVG
+
+Choose **File > Export as > SVG**. A PNG is only a picture; it is not the laser file.
+
+![Photopea File menu showing Export as and SVG.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/07-export-as-svg.jpg){fig-alt="Photopea menu path File, Export as, SVG." width="95%"}
+
+### Step 8: turn off raster graphics
+
+In the SVG export window:
+
+1. uncheck **add raster graphics**;
+2. leave **add hidden layers** unchecked;
+3. leave **rasterize text** unchecked;
+4. leave **minify** unchecked;
+5. save as **studentnumber-lastname-ornament.svg**.
+
+![Photopea SVG export window with add raster graphics turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/08-svg-export-no-raster.jpg){fig-alt="Photopea SVG export settings with add raster graphics unchecked and vectorize text checked." width="95%"}
+
+## Adding a library icon
+
+You may add one small supporting icon from The Noun Project or another approved source.
+
+1. Download an **SVG**, never a PNG.
+2. Follow the licence shown on the icon page. Record the creator and source if attribution is required.
+3. Place the SVG in Photopea.
+4. Copy only the useful paths into **SCORE-edit-here**.
+5. Remove fills and recolour the paths blue.
+6. Delete the icon if it makes your own idea harder to recognize.
+
+## Final student check
+
+- [ ] I can recognize the idea in five seconds.
+- [ ] The red cut group is locked and unchanged.
+- [ ] Every student-created line is blue and has no fill.
+- [ ] The photograph/reference layer is deleted.
+- [ ] There are no black fills, PNGs, brushes or shaded areas.
+- [ ] Blue score paths stay at least 4 mm from red cut paths.
+- [ ] The filename begins with my student number and last name.
+
+::: {.callout-important title="Teacher machine check"}
+The teacher reopens the SVG before fabrication and confirms one red cut group, one blue score group, no image layer, no engraving fill, correct physical size, safe spacing, material and machine settings.
+:::
