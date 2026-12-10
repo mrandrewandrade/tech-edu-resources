@@ -1,204 +1,121 @@
 ---
-title: "The Easiest Hand-Sketch to Laser SVG Workflow"
-subtitle: "Rebuild a Christmas sketch with simple shapes in Vectorpea"
+title: "Turn a Pencil Sketch into a Laser SVG"
+subtitle: "Simple Vectorpea instructions"
 sidebar: design-fabrication
-description: "A beginner-friendly Vectorpea tutorial for turning a hand-drawn Christmas idea into a crisp laser-cut SVG with a few cut and score paths."
+description: "Short, step-by-step instructions for rebuilding a pencil sketch as a crisp laser-cut SVG in Vectorpea."
 toc: true
 execute:
   enabled: false
 ---
 
-## Is Vectorpea the right tool?
-
-**Yes. Use Vectorpea for this lesson.** It is easier than Photopea when the goal is a clean SVG rebuilt from circles, rectangles and lines.
-
-Students can drag shapes smoothly, resize them with handles, nudge them with the arrow keys, duplicate them and combine overlapping pieces. Photopea is still useful for photographs and pixel editing, but Vectorpea is the better fit for building a laser file.
-
 [Open Vectorpea](https://www.vectorpea.com/){.btn .btn-primary}
-[Download the simple example SVG](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/reindeer-shape-method-example.svg){.btn .btn-outline-primary download="reindeer-shape-method-example.svg"}
+[Download the editable reindeer SVG](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/reindeer-shape-method-example.svg){.btn .btn-outline-primary download="reindeer-shape-method-example.svg"}
 
-::: {.callout-important title="The easiest rule: rebuild, do not auto-trace"}
-Do **not** trace every pencil wobble. Do **not** click **Vectorize Bitmap** for this activity. Automatic tracing can turn pencil texture, doubled lines and shading into many unnecessary paths.
+Red lines **cut**. Blue lines **score**. The pencil photograph is only a reference and must not be exported.
 
-Use the sketch as a guide, then rebuild only the important parts with about **3 to 8 clean vector shapes**.
-:::
+![Finished reindeer example: red outside cut and hanging hole, with blue scored antlers, ears, face and forehead tuft.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/reindeer-shape-method-example.svg){fig-alt="A recognizable reindeer ornament with a round red cut outline, a red hanging hole and simple blue scored reindeer details." width="58%"}
 
-## What the laser colours mean
-
-| Colour | Laser job | Use it for |
-|---|---|---|
-| **Red** | Cut | One closed outside shape and any closed internal holes |
-| **Blue** | Score | A few open detail lines, such as eyes, a mouth or a short outlined name |
-| Faded photograph | Reference only | Hide it before export; never include it in the SVG |
-
-The small example on this page has one red outside cut, one red hanging-hole cut and only three blue score lines.
-
-## Step 1: make a 4 × 4 inch project
+## 1. Start a 4 × 4 inch file
 
 1. Open Vectorpea and choose **New Project**.
-2. Name it after the idea, such as `reindeer-ornament`.
-3. Set **Width** to **4 inches** and **Height** to **4 inches**.
-4. Choose **Create**.
+2. Set the width and height to **4 inches**.
+3. Choose **Create**.
 
-Your finished design must remain under 4 × 4 inches.
+![Vectorpea New Project set to four inches square.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/01-new-project.jpg){width="95%"}
 
-![Vectorpea's New Project window set to a four-inch square artboard.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/01-new-project.jpg){fig-alt="Vectorpea New Project window with a project name and width and height both set to four inches." width="95%"}
-
-## Step 2: place the sketch
+## 2. Place and fade the pencil sketch
 
 1. Choose **File > Open & Place**.
-2. Choose the photograph or scan of the sketch.
-3. Drag a corner handle to scale the image over the artboard.
-4. Press **Enter** to finish placing it.
+2. Choose the photograph of the sketch.
+3. Resize it to fit the artboard and press **Enter**.
+4. Set its opacity to about **30%**.
+5. Keep this image layer at the bottom.
 
-The photograph is only tracing paper. It will not be part of the laser file.
+![The reindeer sketch placed in Vectorpea.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/02-place-sketch.jpg){width="95%"}
 
-![The student reindeer sketch placed on the square Vectorpea artboard.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/02-place-sketch.jpg){fig-alt="Vectorpea showing a student reindeer sketch placed on the four-inch artboard with resize handles." width="95%"}
+![The reference sketch faded to 30 percent opacity.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/03-fade-reference.jpg){width="95%"}
 
-## Step 3: fade the sketch
+## 3. Draw the red outside cut
 
-1. Keep the sketch layer selected.
-2. Change **Opacity** in the top bar to about **25% to 30%**.
-3. In the Layers panel, keep the image at the bottom.
-4. If you want, double-click its layer name and rename it `REFERENCE-hide-before-export`.
+1. Hold the **Rectangle tool** and choose **Ellipse**.
+2. Set **Fill** to **None**.
+3. Set the stroke colour to **ff0000**.
+4. Drag a clean circle or oval around the main design.
+5. Ignore doubled pencil lines and small wobbles.
+6. Draw a second small red ellipse for the hanging hole. Make it about **4.5 mm** wide and keep it inside the outside cut.
 
-Now new vector paths will be easy to see over the light sketch.
+![Hold the shape tool to choose Ellipse, Line or another simple shape.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/04-choose-shape.jpg){width="95%"}
 
-![The reindeer sketch faded to 30 percent opacity in Vectorpea.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/03-fade-reference.jpg){fig-alt="A pale reindeer reference sketch is visible on the artboard after its opacity was lowered." width="95%"}
+![A clean red ellipse replaces the rough pencil outline.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/05-draw-clean-outline.jpg){width="95%"}
 
-## Step 4: choose a simple shape
+## 4. Add blue reindeer details
 
-Hold the mouse on the **Rectangle tool** in the left toolbar to open the shape list. Choose the shape that is closest to the sketch:
+Change the stroke colour to **0000ff** and keep **Fill** set to **None**.
 
-| Sketch part | Easiest Vectorpea tool |
-|---|---|
-| Round head, ornament, eye or hole | Ellipse |
-| Sign, gift or robot body | Rectangle |
-| Star, polygon or another regular symbol | Parametric Shape |
-| Straight score detail | Line |
+- Use the **Line tool** for antler branches.
+- Use the **Ellipse tool** for the eyes and nose.
+- Keep the antlers, ears and face completely inside the red outside cut.
+- Use only the details needed to recognize the reindeer.
 
-For the reindeer, choose **Ellipse** for the round head.
+For a curved ear or mouth:
 
-![Vectorpea's shape menu showing Rectangle, Ellipse, Line, Parametric Shape and Custom Shape.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/04-choose-shape.jpg){fig-alt="The Vectorpea shape tool menu is open beside the faded reindeer sketch." width="95%"}
+1. Choose the **Pen tool**.
+2. Click once where the curve starts.
+3. Click and drag where the curve bends.
+4. Click and drag at the end.
+5. Press **Enter** to finish the open score line.
 
-## Step 5: draw the main cut shape
+Use as few points as possible. Press **Ctrl+Z** and try again if the curve becomes lumpy.
 
-1. In the top bar, open the **Fill** menu and choose **None**.
-2. Click the **Stroke** colour and enter `ff0000` for red.
-3. Use a thin stroke, such as **1 px**. The laser follows the path; the screen thickness is only for visibility.
-4. Drag the ellipse over the outside of the head.
-5. Ignore tiny bumps and doubled pencil lines. Make the result balanced and intentional.
-
-![A clean red ellipse replaces the doubled pencil outline of the reindeer head.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/05-draw-clean-outline.jpg){fig-alt="A crisp red ellipse is drawn over the faded round reindeer sketch in Vectorpea." width="95%"}
-
-## Step 6: move and resize smoothly
+## 5. Move and resize parts
 
 1. Choose the **Move tool** or press **V**.
-2. Click a vector shape.
-3. Drag inside the box to move it.
+2. Click a shape.
+3. Drag it to move it.
 4. Drag a corner handle to resize it.
-5. Use the arrow keys for small nudges.
-6. Press **Ctrl+Z** if the move makes the design worse.
+5. Use the arrow keys for small adjustments.
 
-Add the hanging hole with another small ellipse. Keep it completely inside the outside cut and make it about **4.5 mm** wide.
+The design should look balanced after the pencil layer is hidden.
 
-![A small hanging-hole ellipse selected with move and resize handles.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/06-move-resize-shape.jpg){fig-alt="A small ellipse near the top of the ornament is selected with a bounding box and handles." width="95%"}
+## 6. Add a short name if wanted
 
-::: {.callout-note title="Internal cuts are allowed"}
-Yes, you can use internal cuts. Every internal cut must be a **closed red shape**. Good examples are a hanging hole, a simple window or a large cut-out star. Avoid many tiny holes because they add cutting time and can weaken the gift.
-:::
+1. Choose the **Type tool** and type a short name.
+2. Use a plain, bold font.
+3. Keep the name at least **4 mm** away from every red cut.
+4. Choose **Type > Create Outlines**.
+5. Give the outlined letters a blue stroke and no fill.
 
-## Step 7: add only a few score lines
+![Vectorpea's Type menu showing Create Outlines.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/12-create-text-outlines.jpg){width="95%"}
 
-1. Hold the shape tool and choose **Line**.
-2. Change the stroke colour to `0000ff` for blue.
-3. Keep **Fill** set to **None**.
-4. Add only the details that make the idea recognizable.
+## 7. Optional: make the antlers part of the outside cut
 
-This quick example uses two eye lines and one nose line. A more finished version could replace the nose line with one simple blue oval and add one mouth curve, but it should still remain sparse.
+Finish the easy version first, then save a copy.
 
-![A red outside cut and red hanging hole with three simple blue score lines over the faded sketch.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/07-cut-and-score-lines.jpg){fig-alt="The Vectorpea artboard shows red cut paths and three blue score details over the faded reference." width="95%"}
-
-## Step 8: hide the sketch and perform the five-second test
-
-Click the eye beside the reference image in the Layers panel.
-
-You should see:
-
-- one clear closed red outside cut;
-- one closed red hanging hole;
-- only a few blue score paths;
-- no pencil image, shading, black fill or raster artwork.
-
-If the design does not read clearly in five seconds, improve the proportions or add **one** useful detail. If it looks crowded, delete something.
-
-![The reference image hidden so only crisp red cut paths and blue score paths remain.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/08-hide-sketch-check.jpg){fig-alt="A clean vector-only ornament with a red outside cut, red hanging hole and three blue score lines." width="95%"}
-
-## Optional: add a short name
-
-1. Choose the **Type tool** or press **T**.
-2. Type a short first name or nickname inside the ornament.
-3. Use a plain, bold font. Avoid thin script lettering.
-4. Keep the letters at least **8 mm high** and at least **4 mm** away from every red cut.
-5. Select the text, then choose **Type > Create Outlines**.
-6. Set the outlined name to a blue stroke with no fill.
-
-Creating outlines prevents a missing font from changing the SVG.
-
-![Vectorpea's Type menu showing Create Outlines.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/12-create-text-outlines.jpg){fig-alt="The Vectorpea Type menu is open and shows the Create Outlines command." width="95%"}
-
-## Optional challenge: antlers outside the circle
-
-This variation is harder. Complete the simple ornament first and save a copy.
-
-1. Make each antler a **closed red shape**, not one open red line.
-2. Keep each branch and tip at least **3 mm wide**; aim for **4 mm**.
-3. Overlap each antler with the red circle by at least **4 mm**.
-4. Select the circle and both antler shapes.
+1. Draw each antler as a **closed red shape**.
+2. Make every branch at least **3 mm wide**.
+3. Overlap the antlers with the red circle.
+4. Select the circle and both antlers.
 5. Open **Pathfinder** and choose **Unite**.
 
-Unite removes the overlapping interior edges and makes one outside silhouette. If the antlers remain inside the circle as decorative score lines, leave them blue and do not unite them.
+![Pathfinder showing the Unite command.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/11-pathfinder-panel.jpg){width="95%"}
 
-![Vectorpea's Pathfinder panel showing Unite, Subtract, Intersect, Exclude and other operations.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/11-pathfinder-panel.jpg){fig-alt="The Pathfinder panel is open in Vectorpea and the first Shape Mode is Unite." width="95%"}
+## 8. Hide the photograph and export
 
-## Step 9: export the SVG
+1. Click the eye beside the pencil-image layer to hide it.
+2. Choose **File > Export as > SVG**.
+3. Uncheck **add raster graphics**.
+4. Leave **add hidden layers** unchecked.
+5. Leave **rasterize text** unchecked.
+6. Choose **Save**.
 
-Choose **File > Export as > SVG**.
+![Choose SVG from Vectorpea's Export as menu.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/09-export-svg-menu.jpg){width="95%"}
 
-![Vectorpea's File menu showing Export as and SVG.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/09-export-svg-menu.jpg){fig-alt="The Vectorpea File menu is open with SVG selected under Export as." width="95%"}
+![SVG export with raster graphics and hidden layers turned off.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/10-export-settings.jpg){width="95%"}
 
-In the export window:
+## 9. Name and reopen the SVG
 
-1. keep the format set to **SVG**;
-2. uncheck **add raster graphics**;
-3. leave **add hidden layers** unchecked;
-4. leave **rasterize text** unchecked;
-5. choose **Save**.
+Name the file **YYYYMMDD-lastname-design-1.svg**.
 
-![Vectorpea's SVG export window with raster graphics and hidden layers turned off.](../../assets/personal-logo-photopea/vectorpea-sketch-tracing/10-export-settings.jpg){fig-alt="Vectorpea Save for web window set to SVG with add raster graphics and add hidden layers unchecked." width="95%"}
+Example: **20261210-Smith-reindeer-1.svg**
 
-## Step 10: name, reopen and submit
-
-Use the date so each round of feedback has a unique file:
-
-`YYYYMMDD-lastname-design-1.svg`
-
-Example: `20261210-Smith-reindeer-1.svg`
-
-Reopen the SVG in Vectorpea. Make sure the red cuts and blue scores are still visible and the photograph is gone. Submit as many different SVGs as you want. Use a new design number for each idea and add `-v2`, `-v3` and so on after revisions.
-
-::: {.callout-tip title="Continue resubmitting sketches"}
-If you prefer drawing by hand, keep submitting clear photographs of your sketches. Your teacher can help digitize the main idea, and you can use this workflow to improve the proportions, move pieces and add or remove details.
-:::
-
-## Final laser checklist
-
-- [ ] The design is under 4 × 4 inches.
-- [ ] There is one closed red outside cut.
-- [ ] Every red internal cut is closed.
-- [ ] Narrow bridges and tips are at least 3 mm wide; 4 mm is safer.
-- [ ] There are only a few blue score paths.
-- [ ] All fills, pencil shading and raster images are removed.
-- [ ] Text was converted with **Type > Create Outlines**.
-- [ ] The SVG was reopened and checked before submission.
-
+Reopen the SVG in Vectorpea. Make sure the red cuts and blue scores are visible and the pencil photograph is gone.
