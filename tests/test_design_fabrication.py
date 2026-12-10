@@ -415,12 +415,15 @@ class DesignFabricationTests(unittest.TestCase):
         gallery = self.read("design-fabrication/laser-cutting/gallery.qmd")
         turkey = self.read("design-fabrication/laser-cutting/turkey.qmd")
         headphones = self.read("design-fabrication/laser-cutting/headphone-stand.qmd")
+        lighthouse = self.read("design-fabrication/laser-cutting/port-credit-lighthouse.qmd")
         reindeer = self.read("design-fabrication/laser-cutting/reindeer-outline-kit.qmd")
         for page in ("turkey.qmd", "headphone-stand.qmd", "reindeer-outline-kit.qmd"):
             self.assertIn(page, gallery)
         self.assertIn("bs-laser-feature-card--turkey", gallery)
         laser_css = self.read("assets/laser-cutting.css")
         self.assertIn("object-position: 50% 30%", laser_css)
+        self.assertIn("bs-laser-example-photo--left", laser_css)
+        self.assertIn("bs-laser-example-photo--right", laser_css)
         for asset in (
             "turkey.svg",
             "turkey-front.jpg",
@@ -429,8 +432,18 @@ class DesignFabricationTests(unittest.TestCase):
         ):
             self.assertTrue((SITE / "assets" / "laser-gallery" / asset).is_file())
         reindeer_dir = SITE / "assets" / "laser-gallery" / "reindeer-outline-kit"
-        for asset in ("reindeer-outlines-only.svg", "reindeer-construction-drawing-original.svg"):
+        for asset in (
+            "reindeer-outlines-only.svg",
+            "reindeer-construction-drawing-original.svg",
+            "reindeer-test-cut-examples.webp",
+        ):
             self.assertTrue((reindeer_dir / asset).is_file())
+        lighthouse_photo = "finished-lighthouse-examples.webp"
+        self.assertTrue((SITE / "assets" / "laser-gallery" / "port-credit-lighthouse" / lighthouse_photo).is_file())
+        self.assertIn(lighthouse_photo, gallery)
+        self.assertIn(lighthouse_photo, lighthouse)
+        self.assertIn("reindeer-test-cut-examples.webp", gallery)
+        self.assertIn("reindeer-test-cut-examples.webp", reindeer)
         clean_reindeer = (reindeer_dir / "reindeer-outlines-only.svg").read_text(encoding="utf-8")
         self.assertEqual(clean_reindeer.count("<path "), 2)
         self.assertNotIn("<polyline", clean_reindeer)

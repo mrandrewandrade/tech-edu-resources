@@ -111,6 +111,26 @@ body.bs-laser-collection #title-block-header { margin-bottom: 1.5rem; }
   object-position: 50% 30%;
 }
 
+.bs-laser-project-grid .bs-laser-feature-card--photo > a {
+  background: #201f1d;
+}
+
+.bs-laser-project-grid .bs-laser-feature-card--photo > a img {
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+}
+
+.bs-laser-project-grid .bs-laser-feature-card--lighthouse-photo > a img {
+  object-position: 50% 46%;
+  transform: rotate(-1.1deg) scale(1.035);
+}
+
+.bs-laser-project-grid .bs-laser-feature-card--reindeer-photo > a img {
+  object-position: 50% 48%;
+  transform: rotate(1.2deg) scale(1.035);
+}
+
 .bs-laser-project-grid .bs-laser-feature-card > div { padding: .8rem 1rem 1rem; }
 .bs-laser-project-grid .bs-laser-feature-card h2 { margin: 0 0 .65rem; }
 .bs-laser-file-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; }
@@ -159,6 +179,33 @@ body.bs-laser-collection #title-block-header { margin-bottom: 1.5rem; }
 
 .bs-laser-project-figure figcaption {
   margin-top: .7rem;
+  color: var(--bs-text-secondary);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.bs-laser-example-photo {
+  width: min(86%, 760px);
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 3rem;
+  padding: .65rem .65rem 1rem;
+  border: 1px solid var(--bs-border);
+  border-radius: 7px;
+  background: #fffdf8;
+  box-shadow: 0 16px 34px rgba(18, 36, 52, .16);
+}
+
+.bs-laser-example-photo--left { transform: rotate(-1.15deg); }
+.bs-laser-example-photo--right { transform: rotate(1.15deg); }
+
+.bs-laser-example-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.bs-laser-example-photo figcaption {
+  margin: .8rem .45rem 0;
   color: var(--bs-text-secondary);
   font-size: .9rem;
   line-height: 1.5;
@@ -213,6 +260,7 @@ body.bs-laser-collection #title-block-header { margin-bottom: 1.5rem; }
   .bs-laser-filter-grid { grid-template-columns: 1fr 1fr; }
   .bs-laser-card-grid, .bs-laser-feature-grid, .bs-laser-guides { grid-template-columns: 1fr; }
   .bs-laser-feature-card > a { height: 210px; }
+  .bs-laser-example-photo { width: 94%; }
 }
 
 @media (max-width: 430px) {
