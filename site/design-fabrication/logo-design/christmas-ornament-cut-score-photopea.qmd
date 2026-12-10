@@ -97,6 +97,95 @@ In the SVG export window:
 
 ![Photopea SVG export window with add raster graphics turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/08-svg-export-no-raster.jpg){fig-alt="Photopea SVG export settings with add raster graphics unchecked and vectorize text checked." width="95%"}
 
+## Advanced variation: put the antlers outside the circle
+
+Do this variation only after the basic round ornament works. Save a copy first so you can return to the easier version.
+
+[Download the finished outside-antler example](../../assets/personal-logo-photopea/student-selected-ornaments/14-reindeer-outside-antlers-cut-example.svg){.btn .btn-primary download="14-reindeer-outside-antlers-cut-example.svg"}
+
+::: {.callout-warning title="The most important rule"}
+Do **not** recolour the open blue antler lines red. Red open lines would tell the laser to cut loose slots through the ornament.
+
+Each outside antler must be a **closed shape**, overlap the circle by at least 4 mm, and become part of **one closed outside cut path**.
+:::
+
+### Advanced step 1: save a copy and remove the blue antlers
+
+1. Choose **File > Save as PSD**.
+2. Name the copy **studentnumber-lastname-reindeer-outside-antlers.psd**.
+3. Delete or hide only the two blue antler paths.
+4. Keep the blue eyes, nose, mouth and cheek marks.
+
+**Checkpoint:** you should see one red circle, one red hanging hole and a blue face with no antlers.
+
+![The basic reindeer after its blue score antlers have been removed.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-01-remove-score-antlers.jpg){fig-alt="Photopea showing a red circular ornament and hanging hole with a blue reindeer face, after the blue antlers have been removed." width="95%"}
+
+### Advanced step 2: draw one closed red antler
+
+1. Choose the **Pen tool**.
+2. In the top bar choose **Shape**, not Pixels.
+3. Set **Fill** to none and **Stroke** to red.
+4. Use only a few smooth points to draw the left antler.
+5. Bring the last point back to the first point and click it to **close the shape**.
+6. Let the bottom of the antler overlap the circle by 4 to 6 mm.
+
+Keep every narrow bridge and antler tip at least **3 mm wide**. Aim for **4 mm** so it is less likely to snap.
+
+**Checkpoint:** the antler is a closed loop, not one open line, and its bottom clearly crosses into the circle.
+
+![One closed red cut antler overlapping the circular body.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-02-one-closed-cut-antler.jpg){fig-alt="Photopea showing one closed red antler shape overlapping the red circular ornament by several millimetres." width="95%"}
+
+### Advanced step 3: duplicate and mirror the antler
+
+1. Select the antler layer.
+2. Press **Ctrl+J** to duplicate it.
+3. Choose **Edit > Transform > Flip Horizontally**.
+4. Move the copy to the right side.
+5. Check that both antlers overlap the circle by at least 4 mm.
+
+**Checkpoint:** both antlers are closed, balanced and thick enough to survive cutting.
+
+![Two mirrored closed red antler shapes overlapping the circular body.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-03-two-closed-antlers.jpg){fig-alt="Photopea showing matching left and right closed red antler shapes, each overlapping the red circle." width="95%"}
+
+### Advanced step 4: unite the circle and antlers
+
+This is the part to do slowly.
+
+1. Choose the **Path Select tool** (black arrow, shortcut **A**).
+2. Select the left antler path and press **Ctrl+C**.
+3. Click the thumbnail of the red circle shape layer and press **Ctrl+V**.
+4. Repeat for the right antler.
+5. Hold **Shift** and select the circle path and both antler paths.
+6. In the path-operation menu in the top bar choose **Union**, then choose **Merge**.
+7. Delete the two old separate antler layers.
+8. Leave the hanging hole as a separate red circle.
+
+Photopea calls these vector actions **Union** and **Merge**. Merge removes the hidden overlap edges so the laser does not cut extra lines inside the antlers.
+
+**Checkpoint:** the CUT group contains only **one-united-outside-cut** and **hanging-hole**. There must be no red circle arc running through either antler.
+
+![The final united red outside silhouette and separate red hanging hole.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-04-one-united-cut.jpg){fig-alt="Photopea showing a single red outside cut path that includes both antlers and the circular face, plus one separate red hanging hole and blue face score lines." width="95%"}
+
+::: {.callout-important title="Teacher checkpoint before export"}
+Zoom in where each antler meets the head. Confirm there is no doubled red line, no gap and no narrow neck under 3 mm. The complete file should have exactly **one outside cut, one hanging-hole cut and blue face score paths**.
+:::
+
+### Advanced step 5: export the clean SVG
+
+Choose **File > Export as > SVG**.
+
+![Photopea File menu with SVG selected under Export as.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-05-export-svg-menu.jpg){fig-alt="Photopea showing File, Export as, SVG for the outside-antler ornament." width="95%"}
+
+In the export window:
+
+1. keep **add raster graphics** unchecked;
+2. keep **add hidden layers** unchecked;
+3. keep **rasterize text** unchecked;
+4. save as **studentnumber-lastname-reindeer-outside-antlers.svg**;
+5. reopen the exported SVG and perform the checkpoint one more time.
+
+![Photopea SVG export settings with raster graphics turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/advanced-06-no-raster-export.jpg){fig-alt="Photopea SVG export window with add raster graphics, add hidden layers and rasterize text all unchecked." width="95%"}
+
 ## Adding a library icon
 
 You may add one small supporting icon from The Noun Project or another approved source.
@@ -111,8 +200,9 @@ You may add one small supporting icon from The Noun Project or another approved 
 ## Final student check
 
 - [ ] I can recognize the idea in five seconds.
-- [ ] The red cut group is locked and unchanged.
-- [ ] Every student-created line is blue and has no fill.
+- [ ] For the basic version, the red cut group is locked and unchanged.
+- [ ] For the advanced version, every added red outside piece is closed, overlapped and united with the outside cut.
+- [ ] Decorative detail lines are blue and have no fill.
 - [ ] The photograph/reference layer is deleted.
 - [ ] There are no black fills, PNGs, brushes or shaded areas.
 - [ ] Blue score paths stay at least 4 mm from red cut paths.
