@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="112mm" viewBox="0 0 100 112">
+  <title>Advanced step: one closed cut antler overlaps the circle</title>
+  <g id="SCORE-face-only" fill="none" stroke="#0057b8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 55 Q39 52 43 55 M57 55 Q61 52 65 55"/><ellipse cx="40" cy="62" rx="2.4" ry="3.2"/><ellipse cx="60" cy="62" rx="2.4" ry="3.2"/><path d="M46.5 70 Q50 67.5 53.5 70 Q53 75 50 76 Q47 75 46.5 70 Z M50 76 L50 80 M50 80 Q47 85 44 81 M50 80 Q53 85 56 81 M32 72 L35 75 M36 71 L39 74 M40 71 L43 73 M57 73 L60 71 M61 74 L64 71 M65 75 L68 72"/>
+  </g>
+  <g id="CUT-parts-before-unite" fill="none" stroke="#e2231a" stroke-width="0.25" stroke-linejoin="round">
+    <circle id="circle-body" cx="50" cy="61" r="44"/><circle id="hanging-hole" cx="50" cy="22" r="3.5"/>
+    <path id="left-closed-antler" d="M38 35 C35 29 34 18 31 10 C30 7 26 8 27 13 C23 9 19 10 19 14 C19 18 23 22 26 24 C22 23 19 25 20 29 C21 34 28 36 34 33 L41 40 Z"/>
+  </g>
+</svg>
