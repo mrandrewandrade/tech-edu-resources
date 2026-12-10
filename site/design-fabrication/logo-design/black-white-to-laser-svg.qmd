@@ -1,6 +1,6 @@
 ---
-title: "Marker Drawing to Laser SVG"
-description: "Photograph a bold black-marker drawing and turn it into a clean red-cut and blue-score SVG in the browser."
+title: "Black-and-White Image to Editable Laser SVG"
+description: "Turn a clean digital black-and-white image into an editable cut-and-score SVG for Photopea and the laser cutter."
 sidebar: design-fabrication
 page-layout: full
 toc: true
@@ -10,54 +10,38 @@ execute: {enabled: false}
 
 <link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
 
-Everything happens in this page. Your photograph stays in the browser and is not uploaded.
+Use this first version for a **clean digital black-and-white image**. It makes blue double-outline score paths, a red outside cut and a red hanging-hole cut. Everything runs in your browser; the image is not uploaded.
 
-## 1. Draw with a black marker
+::: {.callout-important}
+## Use the right starting image
 
-- Use plain white paper and a black felt pen or marker.
-- Draw large, simple shapes with clear spaces between them.
-- Do not shade, colour, scribble or add tiny details.
-- Leave an empty margin around the drawing.
+Choose artwork with solid black shapes, a white or transparent background, and no shadows or blurry pencil texture. We will add a separate hand-drawn-photo workflow later.
+:::
 
-## 2. Photograph the drawing
-
-- Put the paper flat in bright, even light.
-- Hold the camera straight above it.
-- Avoid shadows and glare.
-- Crop close to the drawing and save it as JPG or PNG.
-
-## Example: is this Santa guitar ready?
-
-![A student's black-marker drawing of a guitar wearing a Santa hat.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-marker-example.png){fig-alt="A hand-drawn electric guitar wearing a Santa hat, with handwritten notes and shaded areas around it." width="62%"}
-
-**Almost.** The main guitar outline is dark enough. Before uploading, crop away the writing and redraw the idea once on clean white paper. Keep the guitar outline, hat outline, frets, pickups and knobs. Leave out the diagonal shading, colour and tiny scribbles so the laser does not score every mark.
-
-Photograph the clean copy straight from above. For the first version, keep the tool's **Circle ornament** setting; the guitar lines will be scored inside it.
-
-## 3. Upload and clean it
+## Make the SVG
 
 ```{=html}
 <div id="bw-laser-tool" class="bw-tool" data-tool-version="1">
   <section class="bw-tool__controls" aria-label="Laser SVG controls">
     <div class="bw-field bw-field--file">
-      <label for="bw-source">Choose the marker photograph</label>
+      <label for="bw-source">1. Choose a black-and-white image</label>
       <input id="bw-source" type="file" accept="image/png,image/jpeg,image/webp">
-      <p class="bw-help">Use a clear JPG or PNG photographed straight from above.</p>
+      <p class="bw-help">PNG with transparency works best for the follow-art cut.</p>
     </div>
 
     <div class="bw-field">
-      <label for="bw-threshold">Make the marker solid black <output id="bw-threshold-value">145</output></label>
+      <label for="bw-threshold">2. Black/white threshold <output id="bw-threshold-value">145</output></label>
       <input id="bw-threshold" type="range" min="40" max="235" value="145">
       <p class="bw-help">Move right to include lighter pixels. Stop before shadows become artwork.</p>
     </div>
 
     <div class="bw-field">
-      <label for="bw-speckle">Remove tiny dots <output id="bw-speckle-value">12 px</output></label>
+      <label for="bw-speckle">3. Remove tiny specks <output id="bw-speckle-value">12 px</output></label>
       <input id="bw-speckle" type="range" min="0" max="100" value="12">
     </div>
 
     <div class="bw-field">
-      <label for="bw-size">Finished size</label>
+      <label for="bw-size">4. Finished size</label>
       <div class="bw-unit-field"><input id="bw-size" type="number" min="40" max="100" step="1" value="95"><span>mm</span></div>
       <p class="bw-help">The tool limits the design to 100 mm, just under 4 inches.</p>
     </div>
@@ -115,12 +99,12 @@ Photograph the clean copy straight from above. For the first version, keep the t
 
 <script src="../../assets/black-white-to-laser-svg.js" defer></script>
 
-## 4. Download and submit
+## Download and submit
 
-1. Move **Make the marker solid black** until the drawing is clear but paper shadows are gone.
-2. Increase **Remove tiny dots** if dust or pencil marks remain.
+1. Move **Black/white threshold** until the artwork is complete and the background stays clean.
+2. Increase **Remove tiny specks** only if unwanted dots remain.
 3. Keep the simple circle ornament and hanging-hole defaults unless your teacher says otherwise.
 4. Name the file **YYYYMMDD-lastname-design-1.svg**.
 5. Select **Download editable SVG**.
 
-The SVG contains red cut paths and blue score paths. It does not contain the photograph, and it does not require Photopea or Vectorpea.
+The SVG contains editable, named groups for red cut paths and blue score paths. It does not contain the original bitmap, and it does not require Photopea or Vectorpea.

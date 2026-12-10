@@ -285,7 +285,7 @@
     const holeX = size * Number(ui.holeX.value) / 100;
     const holeY = size * Number(ui.holeY.value) / 100;
     const hatch = ui.hatch.checked ? hatchPaths(black, t, Number(ui.hatchSpace.value)).map((d, i) => `<path id="hatch-${i + 1}" d="${d}"/>`).join("\n      ") : "";
-    const description = `Generated from a black-marker drawing. Red cuts; blue scores. ${loops.length} score contours.`;
+    const description = `Generated from a clean black-and-white image. Red cuts; blue scores. ${loops.length} score contours.`;
     state.svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${size}mm" height="${size}mm" viewBox="0 0 ${size} ${size}">
   <title>Editable black-and-white laser ornament</title>
