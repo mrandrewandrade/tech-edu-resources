@@ -29,6 +29,81 @@ The final SVG has **no black fills, no pencil shading, no PNG icons and no raste
 | **SCORE-edit-here** | Blue vector details | Draw with no fill and one consistent blue stroke. |
 | **REFERENCE-delete-before-export** | Your photograph | Set it to about 25% opacity, then delete it before export. |
 
+## Today's simple Photopea task
+
+For today's class, use the supplied ornament and make small, safe edits. Do **not** redraw the outside red cut shape.
+
+### 1. Open the supplied SVG
+
+Download and open the finished reindeer example in Photopea.
+
+[Download the editable reindeer](../../assets/personal-logo-photopea/student-selected-ornaments/13-reindeer-cut-score-example.svg){.btn .btn-primary download="editable-reindeer.svg"}
+
+Choose **File > Save as PSD** immediately. Name the working file **studentnumber-lastname-ornament.psd**.
+
+### 2. Lock the red CUT group
+
+In the Layers panel, select the red **CUT** group and click the lock. The red outside circle and hanging hole must not move.
+
+![The ornament template in Photopea with separate CUT, SCORE and REFERENCE groups.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/02-template-and-layers.jpg){fig-alt="Photopea showing the red CUT group, blue SCORE group and reference group in the Layers panel." width="95%"}
+
+### 3. Make one or two simple blue edits
+
+Open the blue **SCORE** group. You may:
+
+- move a blue detail with the **Move tool** (**V**);
+- delete a blue detail you do not want;
+- duplicate a blue detail with **Ctrl+J**;
+- resize a selected detail with **Edit > Free Transform**.
+
+Keep every blue detail at least **4 mm** away from the red outside cut and hanging hole.
+
+### 4. Add a short name if you want
+
+1. Choose the **Type tool** (**T**).
+2. Click near the bottom of the ornament and type a first name or short nickname.
+3. Use a plain bold font such as **Arial Bold**. Avoid script fonts.
+4. Make the letters at least **8 mm high** and keep the name inside the red circle.
+5. In the Layers panel, right-click the text layer and choose **Convert to Shape**.
+6. With a vector tool selected, set **Fill** to none and **Stroke** to the same blue used by the other score paths.
+7. Move the new blue name layer into the **SCORE** group.
+
+The laser will score the outlines of the letters. Use a short name so the two outlines do not crowd together.
+
+::: {.callout-warning title="Do not leave ordinary text in the final SVG"}
+Convert the name to a shape before export. Do not use a black fill, raster text, a PNG name or a brush.
+:::
+
+### 5. Perform the five-second check
+
+Hide the reference photograph if one is present. You should see:
+
+- one unchanged red outside cut;
+- one unchanged red hanging hole;
+- a few clear blue score details;
+- an optional short blue name;
+- no photograph, black fill or shading.
+
+If the design looks crowded, delete something.
+
+![A finished red-cut and blue-score reindeer in Photopea with no photograph layer.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/06-hide-reference-and-check.jpg){fig-alt="Photopea showing a simple finished reindeer with red cut paths, blue score details and no raster reference." width="95%"}
+
+### 6. Export the laser SVG
+
+Choose **File > Export as > SVG**. Keep **add raster graphics**, **add hidden layers** and **rasterize text** unchecked. Save as **studentnumber-lastname-ornament.svg**.
+
+![Photopea File menu showing Export as and SVG.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/07-export-as-svg.jpg){fig-alt="Photopea menu path File, Export as, SVG." width="95%"}
+
+![Photopea SVG export window with raster graphics turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/08-svg-export-no-raster.jpg){fig-alt="Photopea SVG export settings with add raster graphics, add hidden layers and rasterize text unchecked." width="95%"}
+
+### 7. Reopen and verify
+
+Open the exported SVG in Photopea. If the name, blue details, red outline and hanging hole are all still visible, submit the SVG and keep the PSD as your editable working file.
+
+::: {.callout-tip title="Finished for today"}
+Students who complete these seven steps have a valid submission. The detailed tracing lesson below is for students who want to replace more of the artwork. The outside-antler activity is an optional extension for another class.
+:::
+
 ## Real example: clean a student reindeer sketch
 
 This cropped classroom sketch contains no name or handwriting. The cleanup preserves the friendly reindeer while removing doubled outlines, shading and extra pencil marks.
@@ -97,9 +172,9 @@ In the SVG export window:
 
 ![Photopea SVG export window with add raster graphics turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/08-svg-export-no-raster.jpg){fig-alt="Photopea SVG export settings with add raster graphics unchecked and vectorize text checked." width="95%"}
 
-## Advanced variation: put the antlers outside the circle
+## Optional extension: put the antlers outside the circle
 
-Do this variation only after the basic round ornament works. Save a copy first so you can return to the easier version.
+Skip this section during the simple Photopea lesson. Do this variation only after the basic round ornament works, or save it for a later vector lesson. Save a copy first so you can return to the easier version.
 
 [Download the finished outside-antler example](../../assets/personal-logo-photopea/student-selected-ornaments/14-reindeer-outside-antlers-cut-example.svg){.btn .btn-primary download="14-reindeer-outside-antlers-cut-example.svg"}
 
@@ -232,6 +307,7 @@ You may add one small supporting icon from The Noun Project or another approved 
 - [ ] For the basic version, the red cut group is locked and unchanged.
 - [ ] For the advanced version, every added red outside piece is closed, overlapped and united with the outside cut.
 - [ ] Decorative detail lines are blue and have no fill.
+- [ ] Any name is converted to a blue vector shape and placed inside the SCORE group.
 - [ ] The photograph/reference layer is deleted.
 - [ ] There are no black fills, PNGs, brushes or shaded areas.
 - [ ] Blue score paths stay at least 4 mm from red cut paths.
