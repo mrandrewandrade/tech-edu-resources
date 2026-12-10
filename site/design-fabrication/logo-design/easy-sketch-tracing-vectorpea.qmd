@@ -8,7 +8,7 @@ execute:
   enabled: false
 ---
 
-This example uses only **Photopea** and our **Black-and-White Image to Laser SVG** tool. Photopea cleans the photograph. The website traces the cleaned image. You do not need the Pen tool, Vectorpea or AI-generated artwork.
+This example starts in **Photopea**. The automatic SVG tool can make a quick first trace, but a gift should not look like a rough photocopy. The final example keeps the student's idea and rebuilds only the important shapes as clean vector curves. No AI-generated artwork is used.
 
 [Open Photopea](https://www.photopea.com/){.btn .btn-primary target="_blank"} [Open the SVG tool](black-white-to-laser-svg.qmd){.btn .btn-secondary}
 
@@ -67,7 +67,7 @@ This is the actual cleaned PNG from those steps:
 
 ![The cleaned black-and-white guitar exported from Photopea.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-cleaned-photopea.png){fig-alt="A cropped black-and-white guitar with Santa hat. The notes, colour and most diagonal shading have been removed." width="45%"}
 
-## Turn the cleaned PNG into an SVG
+## Check it with the automatic SVG tool
 
 1. Open the [Black-and-White Image to Laser SVG tool](black-white-to-laser-svg.qmd).
 2. Select **Choose a black-and-white image** and choose the cleaned PNG.
@@ -77,13 +77,27 @@ This is the actual cleaned PNG from those steps:
 6. Name the file `YYYYMMDD-lastname-design-1.svg`.
 7. Select **Download editable SVG**.
 
-In the preview, **red lines cut** and **blue lines score**. The tool adds the red outside circle and red hanging hole. The blue guitar lines are scores, so the guitar does not fall into separate pieces.
+In the preview, **red lines cut** and **blue lines score**. The tool adds the red outside circle and red hanging hole. This trace is useful for checking the idea, but it still copies every wobble in the marker line. Do not call a rough automatic trace finished.
+
+## Rebuild the important shapes cleanly
+
+Use the cleaned image as a reference, not as the final artwork.
+
+1. Keep the photograph on the bottom layer and reduce its opacity.
+2. Lock that layer so it cannot move.
+3. On a new layer, draw the body outline with a few smooth curve points.
+4. Make the neck, headstock and pickup as separate simple shapes.
+5. Use straight lines for the frets and small circles for the knobs.
+6. Draw the Santa hat with one curved outline, one brim line and one circle.
+7. Hide the photograph before exporting the SVG.
+
+The polished version uses **16 score objects** instead of copying hundreds of pencil and shading marks. Students can select and edit each object separately.
 
 ## Finished student example
 
-![The final editable laser SVG: a red circular cut, red hanging hole and blue scored Santa guitar.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-laser-example.svg){fig-alt="A circular laser ornament with red cut lines and a blue scored guitar wearing a Santa hat." width="55%"}
+![The polished editable laser SVG: a red circular cut, red hanging hole and clean blue scored Santa guitar.](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-polished.svg){fig-alt="A circular laser ornament with red cut lines and a polished blue guitar wearing a Santa hat." width="55%"}
 
-[Download the finished guitar SVG](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-laser-example.svg){.btn .btn-primary download="20261210-santa-guitar-1.svg"}
+[Download the polished guitar SVG](../../assets/personal-logo-photopea/marker-photo-workflow/santa-guitar-polished.svg){.btn .btn-primary download="20261210-santa-guitar-polished.svg"}
 
 This SVG contains editable vector paths only. The photograph is not hidden inside it.
 
