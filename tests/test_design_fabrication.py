@@ -4,6 +4,7 @@ import html
 import re
 import unittest
 import json
+import zipfile
 from pathlib import Path
 
 import yaml
@@ -424,8 +425,23 @@ class DesignFabricationTests(unittest.TestCase):
             "black vector strokes",
             "add raster graphics",
             "03-sport-mom-finished.svg",
+            "tabler-outline-icons-3.57.0.zip",
+            "5,561 Tabler outline icons",
+            "source code beginning with `<svg`",
         ):
             self.assertIn(expected, sport_mom)
+        icon_zip = (
+            SITE
+            / "assets/personal-logo-photopea/student-selected-ornaments"
+            / "sport-mom-library-tutorial/tabler-outline-icons-3.57.0.zip"
+        )
+        with zipfile.ZipFile(icon_zip) as archive:
+            svg_names = [name for name in archive.namelist() if name.endswith(".svg")]
+            self.assertEqual(len(svg_names), 5561)
+            self.assertIn(
+                "tabler-outline-icons-3.57.0/TABLER-LICENSE.txt",
+                archive.namelist(),
+            )
 
     def test_about_page_links_live_projects_and_tools(self) -> None:
         about = self.read("about.qmd")
