@@ -1,108 +1,124 @@
 ---
-title: "Make a Laser Ornament from Your Drawing"
-subtitle: "A simple activity you can finish in one class"
+title: "Make a Single-Line Score Ornament from Your Drawing"
+subtitle: "A real student deer example from photograph to laser SVG"
 sidebar: design-fabrication
-description: "Redraw a student ornament with black marker, photograph it and use the website to make an editable laser SVG."
+description: "Upload a simple drawing, darken the photographed lines and create a laser SVG that scores each line once."
 toc: true
 body-classes: "ter-design-fabrication bs-laser-vector-tool"
 execute: {enabled: false}
 ---
 
-You do **not** need to trace your drawing with the Pen tool. Redraw the important parts with black marker, photograph the paper and let the website make the SVG.
+This example uses a real student deer drawing. The student's writing was cropped out, but the deer was not redrawn by AI.
+
+You do **not** need Photopea, Vectorpea or the Pen tool for this process.
 
 [Open the drawing-to-ornament tool](black-white-to-laser-svg.qmd){.btn .btn-primary}
-[Try the reindeer example](black-white-to-laser-svg.qmd#make-the-svg){.btn .btn-outline-primary}
+[Download the deer photograph](../../assets/personal-logo-photopea/marker-photo-workflow/student-deer-source.png){.btn .btn-outline-primary download="student-deer-source.png"}
+[Download the finished deer SVG](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg){.btn .btn-outline-primary download="20261210-deer-score-1.svg"}
 
-## What you are making
-
-Make one small ornament that could be laser cut and given to someone. It must be less than `100 mm × 100 mm` (about `4 in × 4 in`).
-
-The downloaded file will already contain:
-
-- one red outside cut;
-- one red hanging-hole cut; and
-- your black artwork.
-
-![A simple black-marker reindeer becomes a clean ornament SVG and can then be personalized.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){fig-alt="A clean reindeer ornament with a red outside cut, a red hanging hole, black artwork and the name SAM." width="65%"}
-
-## Step 1: Choose or simplify a drawing
-
-Use one of your ornament sketches, or draw something similar that is meaningful to you.
-
-Keep only the largest, most recognizable parts. Remove shading, tiny texture, background scenery and doubled pencil lines.
-
-::: {.callout-tip title="Make it easy"}
-A face, animal, sports object, music symbol, hobby or simple holiday object works well. One large object is better than a complicated scene.
+::: {.callout-important title="Darker does not automatically mean one laser path"}
+Darkening the photograph helps the computer find the drawing. **Single-line score** is the setting that places one blue path through the centre of each drawn line. **Score both edges** creates two paths around every mark.
 :::
 
-## Step 2: Redraw it with black marker
+## What the laser file contains
 
-1. Use plain white paper and a black felt-tip marker.
-2. Make the drawing large enough to fill most of the paper.
-3. Draw clear black outlines and a small number of details.
-4. Do not shade large areas with scribbles.
-5. Erase or ignore all writing and notes that are not part of the ornament.
+- **Red circle:** cut the ornament outside edge.
+- **Red small circle:** cut the hanging hole.
+- **Blue deer lines:** score each drawn line once.
 
-You may write a short name in black marker as part of the drawing.
+This deer produces 13 separate blue score paths because the body, eye, nose and five spots are separate marks. Each path is followed once; the laser does not outline both sides of the pencil mark.
 
-![A simplified reindeer drawn with clear black marker and no pencil shading.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){fig-alt="A simple black-marker drawing of a round reindeer face with two antlers and a few facial details." width="65%"}
+![The finished deer ornament has two red cut paths and clean blue single-line score artwork.](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg){fig-alt="A standing deer inside a round ornament. The outside circle and hanging hole are red cut paths. The deer is made from blue single-line score paths." width="65%"}
 
-## Step 3: Take a clear photograph
+## Step 1: Choose a simple drawing
 
-1. Put the paper on a flat surface in bright, even light.
-2. Hold the camera directly above the paper.
-3. Keep your hands and shadows out of the photograph.
-4. Crop the photograph so it shows the drawing and a little white paper around it.
+Choose one drawing with:
 
-If the paper looks grey, yellow or shadowy, take the photograph again. A clear photograph is much faster to fix than a poor one.
+1. one recognizable object;
+2. clear outside lines;
+3. very little shading;
+4. no background scene; and
+5. only a few important details.
 
-## Step 4: Let the website make the SVG
+The standing deer works because it has a clean body outline, one eye, one nose and five spots.
+
+![The original student deer drawing after the name beside it was removed.](../../assets/personal-logo-photopea/marker-photo-workflow/student-deer-source.png){fig-alt="A light brown outline drawing of a standing deer on white paper." width="55%"}
+
+## Step 2: Prepare and photograph the drawing
+
+1. If the pencil is extremely light, trace the important lines once with a fine black marker.
+2. Do not colour in or shade the body.
+3. Erase or crop out names, notes and unwanted drawings.
+4. Put the paper in bright, even light.
+5. Hold the camera directly above the paper.
+6. Crop the photograph so the drawing fills most of the picture.
+
+A fine, clean line is better than a thick scribbled line. The website will find the centre of the line.
+
+## Step 3: Upload the photograph
 
 1. Open the [drawing-to-ornament tool](black-white-to-laser-svg.qmd).
-2. Select **Choose your marker photograph** and choose your picture.
-3. Move **Make the marker lines clear** until the paper disappears but every important line remains.
-4. Move **Remove tiny dots** only until the unwanted specks disappear.
-5. Leave the finished size at `95 mm`.
-6. Keep **Engrave the black marks** selected. It is the most dependable choice for a marker drawing.
-7. Enter a filename such as `20261210-smith-design-1.svg`.
-8. Select **Download editable SVG**.
+2. Select **Choose your marker photograph**.
+3. Choose your JPG, PNG or WebP photograph.
+4. Confirm that the correct drawing appears under **Your photograph**.
 
-![The marker drawing converted into black artwork with a red outside cut and hanging hole.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){fig-alt="The marker reindeer converted into a laser ornament with black artwork and red cut paths." width="65%"}
+The laser preview may still be empty when the drawing is very light. That is normal.
 
-::: {.callout-important title="If the preview looks messy"}
-Do not spend the class repairing hundreds of dots. Take a better photograph or redraw the important lines on a clean sheet with a darker marker.
-:::
+![The real deer photograph uploaded before its light lines have been adjusted.](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/01-upload-photo.png){fig-alt="The ornament converter showing the uploaded deer photograph, an empty laser preview and the default line-clarity setting." width="100%"}
 
-## Step 5: Check and submit it
+## Step 4: Make the lines clear
 
-Open the downloaded SVG in a browser and check that:
+1. Move **Make the marker lines clear** slowly to the right.
+2. Stop when every important deer line is visible in the laser preview.
+3. Do not continue if paper shadows or unwanted writing begin to appear.
+4. Move **Remove tiny dots** to the right until small specks disappear.
 
-1. the complete design is visible;
-2. there is one red outside cut;
-3. there is one red hanging hole;
-4. the black artwork is clear; and
-5. no paper shadows, notes or random dots remain.
+For this photograph, `205` for line clarity and `30 px` for tiny dots worked well. Your photograph may need different settings. Judge the preview instead of copying the numbers.
 
-Submit as many different SVGs as you want. Give each one a different dated filename, for example:
+![The deer photograph at line clarity 205 and tiny-dot removal 30 pixels.](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/02-adjust-contrast.png){fig-alt="The converter after the deer lines have been made dark enough to produce a complete laser preview." width="100%"}
 
-- `20261210-smith-design-1.svg`
-- `20261210-smith-design-2.svg`
-- `20261210-smith-design-3.svg`
+## Step 5: Choose one line per laser pass
 
-You will receive feedback about whether each SVG is ready for the laser cutter.
+1. Open **Optional settings**.
+2. Under **Artwork operation**, select **Single-line score from the centre of each mark**.
+3. Look at the laser result:
+   - the ornament and hole must be red;
+   - the deer must be blue;
+   - each deer line should appear once.
+4. Read the green message. This example reports `13 single-pass blue score lines`.
 
-## Optional: make one small edit in Vectorpea
+Do **not** select **Score both edges of each mark** for this activity. That option puts a path on both sides of the photographed line.
 
-Only open [Vectorpea](https://www.vectorpea.com/) if the downloaded SVG already looks good and you want to make one small change.
+![Single-line score selected, with one blue centreline for every deer mark.](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/03-single-line-score.png){fig-alt="The converter with Single-line score selected. The deer appears as blue centreline paths inside two red cut paths." width="100%"}
 
-You may:
+## Step 6: Check the size and hanging hole
 
-- move or resize the artwork;
-- delete one unwanted shape; or
-- add a short name.
+1. Leave **Finished size** at `95 mm` unless your teacher gives another size.
+2. Confirm that the design stays below `100 mm × 100 mm`.
+3. Keep the hanging hole near the top centre.
+4. Make sure no blue artwork touches the hanging hole or red outside cut.
 
-Do not redraw the whole ornament with the Pen tool. Do not move or delete the two red cut paths. Export the edited file as SVG when finished.
+## Step 7: Name and download the SVG
 
-## Fast backup option
+1. Enter a dated filename such as `20261210-smith-deer-1.svg`.
+2. Select **Download editable SVG**.
+3. Open the downloaded SVG in a browser.
+4. Zoom in and confirm that the lines remain sharp.
+5. Submit the SVG for laser feedback.
 
-If your own photograph is not working, select **Try the reindeer example** in the drawing-to-ornament tool. Practise the sliders, download the SVG and then make a second attempt with your own drawing.
+![The finished settings with a dated filename and the Download editable SVG button.](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/04-name-download.png){fig-alt="The finished deer conversion with the filename field, download button and green single-pass score confirmation." width="100%"}
+
+## If the result does not look right
+
+| Problem | Easiest fix |
+|---|---|
+| No artwork appears | Move **Make the marker lines clear** to the right. |
+| Paper shadows appear | Move the slider left or take a brighter photograph. |
+| Parts of the drawing disappear | Use a darker pencil or fine marker and photograph it again. |
+| Every line has two outlines | Select **Single-line score**, not **Score both edges**. |
+| The preview contains many tiny marks | Increase **Remove tiny dots** or simplify the drawing. |
+| The drawing contains heavy shading | Redraw only the important outlines on clean paper. |
+
+## Optional small edit
+
+If the SVG already looks good, it can be opened in Vectorpea to move the artwork or add a short name. Do not redraw the deer. Do not move or delete the two red cut paths.

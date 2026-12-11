@@ -1,6 +1,6 @@
 ---
 title: "Turn Your Drawing into a Laser Ornament"
-description: "Clean a black-marker photograph and download an editable laser SVG with black engraving artwork and red cut lines."
+description: "Clean a drawing photograph and download an editable laser SVG with single-line scoring, engraving or outline scoring."
 sidebar: design-fabrication
 page-layout: full
 toc: true
@@ -10,7 +10,7 @@ execute: {enabled: false}
 
 <link rel="stylesheet" href="../../assets/black-white-to-laser-svg.css">
 
-Draw with a thick black marker, photograph the paper and let this page clean the contrast. The normal result has **black engraving artwork**, **one red outside cut** and **one red hanging-hole cut**. The image stays in your browser and is not uploaded.
+Photograph a clean drawing and let this page fix the contrast. Choose **Single-line score** when you want the laser to follow the centre of each drawn line once. The result also contains **one red outside cut** and **one red hanging-hole cut**. The image stays in your browser and is not uploaded.
 
 ::: {.callout-tip title="Before you photograph the drawing"}
 Use plain white paper. Draw only the important outlines. Do not add pencil shading, coloured lines, notes or tiny texture.
@@ -49,9 +49,10 @@ Use plain white paper. Draw only the important outlines. Do not add pencil shadi
       <summary>Optional settings</summary>
       <fieldset class="bw-field">
         <legend>Artwork operation</legend>
-        <label class="bw-choice"><input type="radio" name="bw-operation" value="engrave" checked> Engrave the black marks (recommended)</label>
+        <label class="bw-choice"><input type="radio" name="bw-operation" value="engrave" checked> Engrave the dark marks</label>
+        <label class="bw-choice"><input type="radio" name="bw-operation" value="centerline"> Single-line score from the centre of each mark</label>
         <label class="bw-choice"><input type="radio" name="bw-operation" value="score"> Score both edges of each mark</label>
-        <p class="bw-help">Engrave looks most like the marker drawing. Score mode is only suitable for very thin, clean digital lines.</p>
+        <p class="bw-help">Single-line score makes one laser pass along each clean drawn line. It works best on simple outlines without shading.</p>
       </fieldset>
 
       <div class="bw-field bw-field--two">

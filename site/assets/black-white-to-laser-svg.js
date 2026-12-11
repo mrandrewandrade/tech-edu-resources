@@ -156,6 +156,126 @@
     return loops.filter((loop) => Math.abs(area(loop)) > 3);
   }
 
+  function thinMask(source, width, height) {
+    const mask = source.slice();
+    const at = (x, y) => mask[indexOf(x, y, width)];
+    let changed = true;
+    let passes = 0;
+    const maximumPasses = Math.max(width, height) * 2;
+
+    while (changed && passes++ < maximumPasses) {
+      changed = false;
+      for (let phase = 0; phase < 2; phase += 1) {
+        const remove = [];
+        for (let y = 1; y < height - 1; y += 1) {
+          for (let x = 1; x < width - 1; x += 1) {
+            const i = indexOf(x, y, width);
+            if (!mask[i]) continue;
+            const p = [
+              at(x, y - 1), at(x + 1, y - 1), at(x + 1, y), at(x + 1, y + 1),
+              at(x, y + 1), at(x - 1, y + 1), at(x - 1, y), at(x - 1, y - 1)
+            ];
+            const neighbours = p.reduce((sum, value) => sum + value, 0);
+            if (neighbours < 2 || neighbours > 6) continue;
+            let transitions = 0;
+            for (let n = 0; n < 8; n += 1) {
+              if (!p[n] && p[(n + 1) % 8]) transitions += 1;
+            }
+            if (transitions !== 1) continue;
+            const phaseOne = p[0] * p[2] * p[4] === 0 && p[2] * p[4] * p[6] === 0;
+            const phaseTwo = p[0] * p[2] * p[6] === 0 && p[0] * p[4] * p[6] === 0;
+            if ((phase === 0 && phaseOne) || (phase === 1 && phaseTwo)) remove.push(i);
+          }
+        }
+        if (remove.length) changed = true;
+        for (const i of remove) mask[i] = 0;
+      }
+    }
+    return mask;
+  }
+
+  function traceSkeleton(mask, width, height) {
+    const offsets = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+    const on = (x, y) => x >= 0 && y >= 0 && x < width && y < height && mask[indexOf(x, y, width)];
+    const neighbours = (i) => {
+      const x = i % width;
+      const y = Math.floor(i / width);
+      return offsets
+        .filter(([dx, dy]) => {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (!on(nx, ny)) return false;
+          if (dx !== 0 && dy !== 0 && (on(x + dx, y) || on(x, y + dy))) return false;
+          return true;
+        })
+        .map(([dx, dy]) => indexOf(x + dx, y + dy, width));
+    };
+    const point = (i) => [i % width + .5, Math.floor(i / width) + .5];
+    const edgeKey = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
+    const used = new Set();
+    const result = [];
+
+    const finish = (pixelPath, closed = false) => {
+      if (pixelPath.length < 3) return;
+      const points = simplifyOpen(pixelPath.map(point), 1.4);
+      let length = 0;
+      for (let i = 1; i < points.length; i += 1) {
+        length += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+      }
+      if (length >= 5) result.push({ points, closed });
+    };
+
+    for (let start = 0; start < mask.length; start += 1) {
+      if (!mask[start] || neighbours(start).length === 2) continue;
+      for (const next of neighbours(start)) {
+        if (used.has(edgeKey(start, next))) continue;
+        const path = [start, next];
+        used.add(edgeKey(start, next));
+        let previous = start;
+        let current = next;
+        let guard = 0;
+        while (guard++ < mask.length) {
+          const currentNeighbours = neighbours(current);
+          if (currentNeighbours.length !== 2) break;
+          const candidate = currentNeighbours.find((i) => i !== previous);
+          if (candidate === undefined || used.has(edgeKey(current, candidate))) break;
+          used.add(edgeKey(current, candidate));
+          previous = current;
+          current = candidate;
+          path.push(current);
+        }
+        finish(path);
+      }
+    }
+
+    for (let start = 0; start < mask.length; start += 1) {
+      if (!mask[start]) continue;
+      const first = neighbours(start).find((next) => !used.has(edgeKey(start, next)));
+      if (first === undefined) continue;
+      const path = [start, first];
+      used.add(edgeKey(start, first));
+      let previous = start;
+      let current = first;
+      let closed = false;
+      let guard = 0;
+      while (guard++ < mask.length) {
+        const next = neighbours(current).find((candidate) =>
+          candidate !== previous && !used.has(edgeKey(current, candidate)));
+        if (next === undefined) break;
+        used.add(edgeKey(current, next));
+        previous = current;
+        current = next;
+        if (current === start) {
+          closed = true;
+          break;
+        }
+        path.push(current);
+      }
+      finish(path, closed);
+    }
+    return result;
+  }
+
   function area(points) {
     let total = 0;
     for (let i = 0; i < points.length; i += 1) {
@@ -255,6 +375,12 @@
     return `M${mapped.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join(" L")} Z`;
   }
 
+  function openPathData(points, transform, closed = false) {
+    if (!points.length) return "";
+    const mapped = points.map(([x, y]) => [x * transform.scale + transform.tx, y * transform.scale + transform.ty]);
+    return `M${mapped.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join(" L")}${closed ? " Z" : ""}`;
+  }
+
   function selectedOperation() {
     return root.querySelector('input[name="bw-operation"]:checked').value;
   }
@@ -271,22 +397,31 @@
       return;
     }
 
-    const loops = traceMask(black, state.width, state.height);
-    if (!loops.length) {
+    const operation = selectedOperation();
+    const loops = operation === "centerline" ? [] : traceMask(black, state.width, state.height);
+    const centreLines = operation === "centerline"
+      ? traceSkeleton(thinMask(black, state.width, state.height), state.width, state.height)
+      : [];
+    if ((operation === "centerline" && !centreLines.length) || (operation !== "centerline" && !loops.length)) {
       status("No usable artwork was found. Try a clearer photograph.", "error");
       ui.download.disabled = true;
       return;
     }
 
     const paths = loops.map((loop) => pathData(loop, transform));
-    const operation = selectedOperation();
     const artwork = operation === "engrave"
       ? `<g inkscape:groupmode="layer" inkscape:label="ENGRAVE - ARTWORK" id="ENGRAVE_ARTWORK" fill="${BLACK}" fill-rule="evenodd" stroke="none">\n    <path id="engrave-artwork" fill-rule="evenodd" d="${paths.join(" ")}"/>\n  </g>`
-      : `<g inkscape:groupmode="layer" inkscape:label="SCORE - OUTLINES" id="SCORE_OUTLINES" fill="none" stroke="${BLUE}" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">\n    ${paths.map((d, i) => `<path id="score-${i + 1}" d="${d}"/>`).join("\n    ")}\n  </g>`;
+      : operation === "centerline"
+        ? `<g inkscape:groupmode="layer" inkscape:label="SCORE - CENTERLINES" id="SCORE_CENTERLINES" fill="none" stroke="${BLUE}" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">\n    ${centreLines.map((line, i) => `<path id="score-centreline-${i + 1}" d="${openPathData(line.points, transform, line.closed)}"/>`).join("\n    ")}\n  </g>`
+        : `<g inkscape:groupmode="layer" inkscape:label="SCORE - OUTLINES" id="SCORE_OUTLINES" fill="none" stroke="${BLUE}" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">\n    ${paths.map((d, i) => `<path id="score-${i + 1}" d="${d}"/>`).join("\n    ")}\n  </g>`;
 
     const holeX = size * Number(ui.holeX.value) / 100;
     const holeY = size * Number(ui.holeY.value) / 100;
-    const operationText = operation === "engrave" ? "Black artwork engraves." : "Blue outlines score both edges of each black mark.";
+    const operationText = operation === "engrave"
+      ? "Black artwork engraves."
+      : operation === "centerline"
+        ? "Blue centre lines score each drawn line once."
+        : "Blue outlines score both edges of each black mark.";
     state.svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${size}mm" height="${size}mm" viewBox="0 0 ${size} ${size}">
   <title>Editable marker-drawing laser ornament</title>
@@ -304,7 +439,9 @@
     ui.download.disabled = false;
     status(operation === "engrave"
       ? "Ready: black artwork engraves; the two red paths cut."
-      : `Ready: ${loops.length} blue score contours; the two red paths cut.`, "ok");
+      : operation === "centerline"
+        ? `Ready: ${centreLines.length} single-pass blue score lines; the two red paths cut.`
+        : `Ready: ${loops.length} blue score contours; the two red paths cut.`, "ok");
   }
 
   function scheduleBuild() {
