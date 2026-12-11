@@ -1,0 +1,135 @@
+---
+title: "Make a Sport Mom Ornament with Ready-Made SVG Icons"
+subtitle: "An easier Photopea method with crisp score lines and no tracing"
+sidebar: design-fabrication
+description: "A screenshot-by-screenshot tutorial for arranging open-source outline SVG icons in a laser-cut ornament."
+toc: true
+execute:
+  enabled: false
+---
+
+## What you will make
+
+You will make a simple **Sport Mom** ornament from ready-made outline SVG icons. You will not trace a photograph or draw sports equipment with the Pen tool.
+
+![The finished Sport Mom ornament uses one red cut outline and a small number of black vector score paths.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/03-sport-mom-finished.svg){fig-alt="A circular Sport Mom ornament with a red outside cut and hanging hole, plus black outline icons for basketball, football and a trophy." width="60%"}
+
+[Download the finished example](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/03-sport-mom-finished.svg){.btn .btn-primary download="sport-mom-example.svg"}
+[Download the blank ornament template](../../assets/personal-logo-photopea/student-artwork-svg/blank-ornament-cut-score-template.svg){.btn .btn-outline-primary download="blank-ornament-template.svg"}
+
+The machine setup is simple:
+
+- **red vector paths:** Cut;
+- **black vector strokes:** Score;
+- **filled shapes or photographs:** do not use them in this activity.
+
+## 1. Find outline SVG icons
+
+Open [Tabler Icons](https://tabler.io/icons). It provides free, MIT-licensed SVG icons without requiring an account. Search for one icon at a time and keep **Outline** selected.
+
+For this example, search for:
+
+- `ball basketball`;
+- `ball american football`; and
+- `trophy`.
+
+![Tabler Icons showing outline search results for a basketball.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/01-find-outline-icons.png){fig-alt="The Tabler Icons website with Outline selected and basketball search results visible." width="95%"}
+
+Open an icon and choose **Download SVG**. Do not download a PNG.
+
+You may also use [The Noun Project](https://thenounproject.com/), but choose a simple outline icon, download the SVG, and record the icon name, creator and source link when attribution is required.
+
+::: {.callout-tip title="Why outline icons?"}
+These Tabler files already use open vector strokes and no fill. The laser can follow those paths once as a Score operation. A filled silhouette would require engraving or extra cleanup.
+:::
+
+The three SVGs used in this example are included here:
+
+[Basketball](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/ball-basketball.svg){download="ball-basketball.svg"}
+[American football](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/ball-american-football.svg){download="ball-american-football.svg"}
+[Trophy](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/trophy.svg){download="trophy.svg"}
+[Tabler MIT licence](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/TABLER-LICENSE.txt){download="TABLER-LICENSE.txt"}
+
+## 2. Open the ornament template
+
+1. Open [Photopea](https://www.photopea.com/).
+2. Choose **File > Open** and open `blank-ornament-template.svg`.
+3. Choose **File > Save as PSD** and save a working copy.
+4. In Layers, lock **CUT-do-not-edit**.
+5. Open **SCORE-edit-here**. This is where the black outline icons belong.
+
+![The blank ornament template in Photopea with separate CUT and SCORE groups.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/02-open-template.png){fig-alt="Photopea displaying the blank ornament with the red CUT group and empty SCORE group visible in Layers." width="95%"}
+
+Do not resize, move or recolour the red outside shape or hanging hole.
+
+## 3. Place the first SVG icon
+
+1. Choose **File > Open & Place**.
+2. Select `ball-basketball.svg`.
+3. Press **Enter** to place it.
+4. Move its layer into **SCORE-edit-here**.
+5. Press **Ctrl+T**, drag a corner to resize it, and press **Enter**.
+6. Place it near the upper-left side, away from the red line and hanging hole.
+
+![One black basketball outline placed inside the red ornament cut path in Photopea.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/03-place-first-icon.png){fig-alt="Photopea displaying one black basketball outline placed near the upper-left of the blank ornament." width="95%"}
+
+The imported icon must stay as an SVG Smart Object. Do not rasterize it.
+
+## 4. Add two more icons
+
+Repeat **File > Open & Place** for the football and trophy.
+
+Use **Ctrl+T** to resize and position each icon. Keep the composition simple:
+
+- one icon at the upper left;
+- one icon at the upper right;
+- one smaller icon near the bottom; and
+- open space in the middle for the title.
+
+![Three black outline sports icons arranged inside the ornament in Photopea.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/04-arrange-three-icons.png){fig-alt="Photopea displaying a basketball, American football and trophy arranged around open space for a title." width="95%"}
+
+Three icons are enough. Adding ten small icons creates more laser travel and makes the ornament harder to read.
+
+## 5. Add the title
+
+The example uses a teacher-prepared single-line `SPORT MOM` title so every black line is scored once.
+
+1. Download the [finished Sport Mom example](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/03-sport-mom-finished.svg).
+2. Open it in Photopea.
+3. In Layers, open **SCORE-edit-here** and select **Single-line SPORT MOM**.
+4. Copy that group.
+5. Return to your ornament and paste it into **SCORE-edit-here**.
+6. Use **Ctrl+T** to centre and resize it.
+
+![The finished Sport Mom layout in Photopea with the single-line title and three outline icons.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/05-add-title.png){fig-alt="Photopea displaying the finished Sport Mom ornament with black single-line lettering and three black outline icons." width="95%"}
+
+Students making a different message can submit the SVG with the icons arranged and ask the teacher for help creating a short single-line title.
+
+## 6. Export the SVG
+
+Check the Layers panel before exporting:
+
+- the red paths are still in **CUT-do-not-edit**;
+- every icon and the title are in **SCORE-edit-here**;
+- there are no photos, PNGs, filled silhouettes or hidden reference layers.
+
+Choose **File > Export as > SVG**.
+
+![Photopea File menu showing Export as and SVG.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/06-export-svg.png){fig-alt="Photopea with File, Export as, SVG selected for the Sport Mom ornament." width="95%"}
+
+In the SVG export window:
+
+1. uncheck **add raster graphics**;
+2. uncheck **add hidden layers**;
+3. leave **rasterize text** unchecked; and
+4. save as `YYYYMMDD-sport-mom-1.svg`.
+
+![Photopea SVG export settings with raster graphics and hidden layers turned off.](../../assets/personal-logo-photopea/student-selected-ornaments/sport-mom-library-tutorial/07-export-settings.png){fig-alt="Photopea SVG export settings prepared to save the Sport Mom ornament without raster graphics." width="95%"}
+
+Open the exported SVG once. If the red cut outline, hanging hole, black title and three black icons are still visible, submit it for teacher feedback.
+
+## What made this easier
+
+You still made the design decisions: which sports matter, which three icons work together, where they go, what should be largest, and what wording belongs in the middle. The icon library only replaced the difficult job of drawing clean sports equipment from scratch.
+
+Tabler Icons is released under the [MIT License](https://github.com/tabler/tabler-icons/blob/main/LICENSE). The example uses `ball-basketball`, `ball-american-football` and `trophy` from Tabler Icons.

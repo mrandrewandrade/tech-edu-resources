@@ -363,6 +363,7 @@ class DesignFabricationTests(unittest.TestCase):
         materials = self.read("teaching-materials/index.qmd")
         slides = self.read("teacher-slides/index.qmd")
         personal_brand = self.read("design-fabrication/logo-design/personal-brand-graphic-photopea.qmd")
+        sport_mom = self.read("design-fabrication/logo-design/sport-mom-outline-icons-photopea.qmd")
         course_notes = self.read("data/course-notes.json")
         worksheet_id = "1-wqGI8FIPJ-cW7bpEiIhJqWkCEuuI4CPLDTlg5gm6xM"
         for heading in (
@@ -404,11 +405,12 @@ class DesignFabricationTests(unittest.TestCase):
             "FULL TUTORIAL",
             "easy-sketch-tracing-vectorpea.qmd",
             "christmas-ornament-cut-score-photopea.qmd#real-example-clean-a-student-reindeer-sketch",
+            "sport-mom-outline-icons-photopea.qmd",
         ):
             self.assertIn(expected, personal_brand)
         self.assertEqual(
             personal_brand.count("{.ornament-pair-card .has-tutorial}"),
-            2,
+            3,
         )
         self.assertEqual(personal_brand.count("{.ornament-pair-card}"), 10)
         for number in range(1, 11):
@@ -416,6 +418,14 @@ class DesignFabricationTests(unittest.TestCase):
                 f"original-sketches/{number:02d}-",
                 personal_brand,
             )
+        for expected in (
+            "Tabler Icons",
+            "File > Open & Place",
+            "black vector strokes",
+            "add raster graphics",
+            "03-sport-mom-finished.svg",
+        ):
+            self.assertIn(expected, sport_mom)
 
     def test_about_page_links_live_projects_and_tools(self) -> None:
         about = self.read("about.qmd")
