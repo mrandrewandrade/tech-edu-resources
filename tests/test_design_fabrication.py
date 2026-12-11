@@ -398,6 +398,25 @@ class DesignFabricationTests(unittest.TestCase):
             self.assertIn("emotions/index.qmd", source)
         self.assertIn(f"{worksheet_id}/copy", notes)
 
+        for expected in (
+            "Examples with a complete tutorial",
+            "All ten cleaned student designs",
+            "FULL TUTORIAL",
+            "easy-sketch-tracing-vectorpea.qmd",
+            "christmas-ornament-cut-score-photopea.qmd#real-example-clean-a-student-reindeer-sketch",
+        ):
+            self.assertIn(expected, personal_brand)
+        self.assertEqual(
+            personal_brand.count("{.ornament-pair-card .has-tutorial}"),
+            2,
+        )
+        self.assertEqual(personal_brand.count("{.ornament-pair-card}"), 10)
+        for number in range(1, 11):
+            self.assertIn(
+                f"original-sketches/{number:02d}-",
+                personal_brand,
+            )
+
     def test_about_page_links_live_projects_and_tools(self) -> None:
         about = self.read("about.qmd")
         for text in (

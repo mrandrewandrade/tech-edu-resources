@@ -93,24 +93,228 @@ You are improving the artwork, not preparing the machine file. **Do not edit the
 
 ### Start from the student-selected designs
 
-These designs were rebuilt from the class sketches. The main idea and composition stay recognizable, but tiny pencil marks and crowded details were simplified so the files are practical to edit and engrave.
+These designs were rebuilt from the class sketches. Each comparison shows the submitted idea on the left and the cleaned SVG on the right. Tiny pencil marks and crowded details were simplified so the files are practical to edit and laser cut.
 
-![Ten editable student-selected ornaments: snowflake, Christmas tree, Who Dat football, Sport Mom, guitar gamer, JD Bot, forest friends, furry friend, name ornament and cute pet. Red paths are cut and black artwork is engraved.](../../assets/personal-logo-photopea/student-selected-ornaments/student-selected-ornaments-preview.png){fig-alt="Contact sheet of ten student-designed laser ornaments. Each design has a red cut outline and black engraving artwork." width="100%"}
+<style>
+.ornament-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+}
+.ornament-pair-card {
+  border: 1px solid #c9d2df;
+  border-radius: 0.85rem;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 0.2rem 0.8rem rgba(15, 23, 42, 0.07);
+}
+.ornament-pair-card.has-tutorial {
+  border: 3px solid #198754;
+  background: #f4fff8;
+}
+.ornament-pair-card h4 {
+  margin-top: 0;
+}
+.ornament-pair-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+.ornament-pair-images figure {
+  margin: 0;
+}
+.ornament-pair-images img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #f8fafc;
+  border: 1px solid #d7dee8;
+  border-radius: 0.55rem;
+}
+.ornament-pair-images figcaption {
+  margin-top: 0.35rem;
+  text-align: center;
+  font-weight: 700;
+  color: #334155;
+}
+.tutorial-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #198754;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+</style>
+
+#### Examples with a complete tutorial
+
+The green cards are the examples for which we have a full, screenshot-by-screenshot tutorial.
+
+::: {.ornament-pair-grid}
+::: {.ornament-pair-card .has-tutorial}
+<span class="tutorial-badge">FULL TUTORIAL</span>
+
+#### Standing deer
+
+::: {.ornament-pair-images}
+<figure>
+<img src="../../assets/personal-logo-photopea/marker-photo-workflow/student-deer-source.png" alt="The original student drawing of a standing deer.">
+<figcaption>Student drawing</figcaption>
+</figure>
+<figure>
+<img src="../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg" alt="The cleaned standing deer ornament with red cut paths and blue score paths.">
+<figcaption>Laser SVG</figcaption>
+</figure>
+:::
+
+[Open the standing-deer tutorial](easy-sketch-tracing-vectorpea.qmd){.btn .btn-success .btn-sm}
+[Download the deer SVG](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg){.btn .btn-outline-success .btn-sm download="20261210-deer-score-1.svg"}
+:::
+
+::: {.ornament-pair-card .has-tutorial}
+<span class="tutorial-badge">FULL TUTORIAL</span>
+
+#### Reindeer face
+
+::: {.ornament-pair-images}
+<figure>
+<img src="../../assets/personal-logo-photopea/student-selected-ornaments/reindeer-score-walkthrough/student-reindeer-source-crop.jpg" alt="The original student pencil sketch of a round reindeer face.">
+<figcaption>Student drawing</figcaption>
+</figure>
+<figure>
+<img src="../../assets/personal-logo-photopea/student-selected-ornaments/13-reindeer-cut-score-example.svg" alt="The cleaned reindeer ornament with red cut paths and blue score paths.">
+<figcaption>Laser SVG</figcaption>
+</figure>
+:::
+
+[Open the reindeer tutorial](christmas-ornament-cut-score-photopea.qmd#real-example-clean-a-student-reindeer-sketch){.btn .btn-success .btn-sm}
+[Download the reindeer SVG](../../assets/personal-logo-photopea/student-selected-ornaments/13-reindeer-cut-score-example.svg){.btn .btn-outline-success .btn-sm download="13-reindeer-cut-score-example.svg"}
+:::
+:::
+
+#### All ten cleaned student designs
+
+These ten cards show the original idea beside the editable SVG that was made from it.
+
+::: {.ornament-pair-grid}
+::: {.ornament-pair-card}
+#### 1. Snowflake
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/01-snowflake-sketch.jpg" alt="Original hand-drawn snowflake ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/01-snowflake.svg" alt="Cleaned snowflake laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/01-snowflake.svg){.btn .btn-outline-primary .btn-sm download="01-snowflake.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 2. Christmas tree
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/02-christmas-tree-sketch.jpg" alt="Original hand-drawn Christmas tree ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/02-christmas-tree.svg" alt="Cleaned Christmas tree laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/02-christmas-tree.svg){.btn .btn-outline-primary .btn-sm download="02-christmas-tree.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 3. Who Dat football
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/03-who-dat-sketch.jpg" alt="Original hand-drawn Who Dat football ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/03-who-dat-football.svg" alt="Cleaned Who Dat football laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/03-who-dat-football.svg){.btn .btn-outline-primary .btn-sm download="03-who-dat-football.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 4. Sport Mom
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/04-sport-mom-sketch.jpg" alt="Original hand-drawn Sport Mom ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/04-sport-mom.svg" alt="Cleaned Sport Mom laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/04-sport-mom.svg){.btn .btn-outline-primary .btn-sm download="04-sport-mom.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 5. Guitar gamer
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/05-guitar-sketch.jpg" alt="Original hand-drawn guitar and game-controller ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/05-guitar-gamer.svg" alt="Cleaned guitar gamer laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/05-guitar-gamer.svg){.btn .btn-outline-primary .btn-sm download="05-guitar-gamer.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 6. JD Bot Christmas
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/06-jd-bot-source.png" alt="Submitted JD Bot Christmas artwork."><figcaption>Submitted artwork</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/06-jd-bot-christmas.svg" alt="Cleaned JD Bot Christmas laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/06-jd-bot-christmas.svg){.btn .btn-outline-primary .btn-sm download="06-jd-bot-christmas.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 7. Forest friends
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/07-forest-sketch.jpg" alt="Original page of hand-drawn winter forest ideas."><figcaption>Student idea sheet</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/07-forest-friends.svg" alt="Cleaned forest friends laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/07-forest-friends.svg){.btn .btn-outline-primary .btn-sm download="07-forest-friends.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 8. Furry friend
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/08-furry-friend-sketch.jpg" alt="Original hand-drawn furry friend in a Santa hat."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/08-furry-friend.svg" alt="Cleaned furry friend laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/08-furry-friend.svg){.btn .btn-outline-primary .btn-sm download="08-furry-friend.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 9. Merry Christmas name
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/09-merry-name-sketch.jpg" alt="Original hand-drawn Merry Christmas name ornament with the student's name removed."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/09-merry-christmas-name.svg" alt="Cleaned Merry Christmas name laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/09-merry-christmas-name.svg){.btn .btn-outline-primary .btn-sm download="09-merry-christmas-name.svg"}
+:::
+
+::: {.ornament-pair-card}
+#### 10. Cute pet
+
+::: {.ornament-pair-images}
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/original-sketches/10-cute-pet-sketch.jpg" alt="Original hand-drawn cute pet ornament."><figcaption>Student drawing</figcaption></figure>
+<figure><img src="../../assets/personal-logo-photopea/student-selected-ornaments/10-cute-pet.svg" alt="Cleaned cute pet laser SVG."><figcaption>Cleaned SVG</figcaption></figure>
+:::
+
+[Download SVG](../../assets/personal-logo-photopea/student-selected-ornaments/10-cute-pet.svg){.btn .btn-outline-primary .btn-sm download="10-cute-pet.svg"}
+:::
+:::
 
 [Download all ten editable SVGs](../../assets/personal-logo-photopea/student-selected-ornaments/student-selected-ornaments-v2.zip){.btn .btn-primary download="student-selected-ornaments-v2.zip"}
-
-Choose the file that matches your sketch:
-
-- [Snowflake](../../assets/personal-logo-photopea/student-selected-ornaments/01-snowflake.svg){download="01-snowflake.svg"}
-- [Christmas tree](../../assets/personal-logo-photopea/student-selected-ornaments/02-christmas-tree.svg){download="02-christmas-tree.svg"}
-- [Who Dat football](../../assets/personal-logo-photopea/student-selected-ornaments/03-who-dat-football.svg){download="03-who-dat-football.svg"}
-- [Sport Mom](../../assets/personal-logo-photopea/student-selected-ornaments/04-sport-mom.svg){download="04-sport-mom.svg"}
-- [Guitar gamer](../../assets/personal-logo-photopea/student-selected-ornaments/05-guitar-gamer.svg){download="05-guitar-gamer.svg"}
-- [JD Bot Christmas](../../assets/personal-logo-photopea/student-selected-ornaments/06-jd-bot-christmas.svg){download="06-jd-bot-christmas.svg"}
-- [Forest friends](../../assets/personal-logo-photopea/student-selected-ornaments/07-forest-friends.svg){download="07-forest-friends.svg"}
-- [Furry friend](../../assets/personal-logo-photopea/student-selected-ornaments/08-furry-friend.svg){download="08-furry-friend.svg"}
-- [Merry Christmas name](../../assets/personal-logo-photopea/student-selected-ornaments/09-merry-christmas-name.svg){download="09-merry-christmas-name.svg"}
-- [Cute pet](../../assets/personal-logo-photopea/student-selected-ornaments/10-cute-pet.svg){download="10-cute-pet.svg"}
 
 Each SVG has only two top-level layers. The cut layer begins with `CUT`. The editable artwork layer begins with `STUDENT ARTWORK`. Major pieces inside the artwork layer have readable names. Students can move, resize or delete one piece without disturbing the cut outline.
 
