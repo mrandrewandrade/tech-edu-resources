@@ -62,6 +62,19 @@ For the practice example, download these three blue score icons:
 
 Do not resize, move, delete or recolour the red outside circle or hanging hole.
 
+![Photopea with the blank ornament open and the Layers panel visible.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/01-template-with-layers.png){fig-alt="Photopea showing a blank round ornament. In the Layers panel, the expanded CUT-do-not-edit group contains hanging-hole and outside-cut, and the SCORE-edit-here group is empty." width="100%"}
+
+Your Layers panel should now show this structure:
+
+```text
+CUT-do-not-edit
+  hanging-hole
+  outside-cut
+SCORE-edit-here
+```
+
+Click the small arrow beside a group to show what is inside it. Keep **CUT-do-not-edit** closed and locked after checking it.
+
 ## Step 3: Place the first icon
 
 1. Choose **File > Open & Place**.
@@ -72,6 +85,10 @@ Do not resize, move, delete or recolour the red outside circle or hanging hole.
 6. Keep it at least about `5 mm` away from the red border and hanging hole.
 
 Leave the icon as a vector Smart Object. Do not rasterize it.
+
+![Photopea after placing the first hammer icon, with its layer inside the score group.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/02-first-icon-with-layers.png){fig-alt="Photopea showing one blue hammer inside the ornament. The Layers panel shows a hammer-icon group inside SCORE-edit-here, while hanging-hole and outside-cut remain in CUT-do-not-edit." width="100%"}
+
+Double-click the new icon's group name and rename it **hammer-icon**. A clear name makes it much easier to select the right object later.
 
 ## Step 4: Add and arrange the other icons
 
@@ -84,6 +101,10 @@ Use `Ctrl+T` to resize, rotate and position each icon. Try this simple layout:
 - open space in the middle for the title.
 
 Three icons are enough. Many tiny icons take longer to score and become difficult to recognize.
+
+![Photopea with the hammer, wrench and ruler arranged across the ornament and named in Layers.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/03-three-icons-with-layers.png){fig-alt="Photopea showing three blue outline tool icons across the top of a round ornament. The Layers panel shows ruler-icon, wrench-icon and hammer-icon inside SCORE-edit-here." width="100%"}
+
+Rename the new groups **wrench-icon** and **ruler-icon**. All three icon groups must be under **SCORE-edit-here**, not under **CUT-do-not-edit**.
 
 ## Step 5: Add the title
 
@@ -107,6 +128,10 @@ This prepared title gives the laser one score path for each letter stroke.
 
 Converted font letters normally have an inside and outside outline, so the laser may make two passes around each letter. Keep the wording short. If you need a true single-line custom title, ask your teacher to prepare it.
 
+![The finished Tool Dad layout in Photopea with the title group and icon groups visible in Layers.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/04-finished-with-layers.png){fig-alt="Photopea showing the finished Tool Dad ornament. Blue tool icons and the words Tool Dad are inside the red circle. The Layers panel shows the title and icon groups inside SCORE-edit-here and the two cut paths inside CUT-do-not-edit." width="100%"}
+
+The finished Layers panel should have two main jobs: **CUT-do-not-edit** contains only the two red cut paths; **SCORE-edit-here** contains the title and every blue icon.
+
 ## Step 6: Check the layout
 
 Before exporting, confirm that:
@@ -125,6 +150,12 @@ Before exporting, confirm that:
 3. Turn off **rasterize text**, **add raster graphics** and **add hidden layers**.
 4. Save the file as `YYYYMMDD-lastname-tool-icons.svg`.
 5. Open the downloaded SVG once and confirm that the red cut lines and blue score artwork are sharp.
+
+![Photopea's File menu with Export as open and SVG selected.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/05-export-svg-menu.png){fig-alt="Photopea with File, Export as and the list of export formats open. SVG is visible in the format list. The Layers panel remains visible beside the ornament." width="100%"}
+
+In the SVG settings window, match the checkboxes shown below. The width and height numbers may be different for your file.
+
+![Photopea's SVG export settings with vectorize text on and raster options off.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/screenshots/06-svg-settings.png){fig-alt="Photopea Save for web window set to SVG. Vectorize text is checked. Add raster graphics, add hidden layers, rasterize text and minify are unchecked." width="100%"}
 
 ::: {.callout-warning title="Keep the SVG sharp"}
 Upload the actual downloaded `.svg` file. Do not submit a screenshot, Drive preview, JPG or PNG copy. A raster copy becomes blurry and can create rough laser paths.
