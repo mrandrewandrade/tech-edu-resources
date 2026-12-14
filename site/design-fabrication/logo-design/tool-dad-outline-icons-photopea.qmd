@@ -1,0 +1,155 @@
+---
+title: "Make a Tool Dad Ornament with SVG Icons and Text"
+subtitle: "An easy Photopea method using ready-made outline icons"
+sidebar: design-fabrication
+description: "Arrange open-source tool icons and a short title in Photopea, then export a cut-and-score SVG without engraving."
+toc: true
+execute:
+  enabled: false
+---
+
+## What you will make
+
+You will make a simple **Tool Dad** ornament from ready-made outline SVG icons and a short title. You do not need to trace a photograph or draw the tools with the Pen tool.
+
+![A finished Tool Dad ornament with a hammer, wrench, ruler and single-line title.](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/tool-dad-finished.svg){fig-alt="A round ornament with a red outside cut and hanging hole. Blue score paths form a hammer, wrench, ruler and the words Tool Dad." width="60%"}
+
+[Download the finished Tool Dad example](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/tool-dad-finished.svg){.btn .btn-primary download="tool-dad-example.svg"}
+[Download the blank ornament template](../../assets/personal-logo-photopea/student-artwork-svg/blank-ornament-cut-score-template.svg){.btn .btn-outline-primary download="blank-ornament-template.svg"}
+
+The laser setup is simple:
+
+- **red paths:** Cut;
+- **blue paths:** Score; and
+- **engraving:** none.
+
+::: {.callout-important title="Make your own version"}
+**Tool Dad is the practice example, not the class answer.** Change the words, choose icons that fit your person and make your own layout.
+:::
+
+## Step 1: Choose a short message and two or three icons
+
+Use a title that can be read quickly, such as `TOOL DAD`, `FIX IT`, `MAKER MOM` or a first name. Keep it to about **10 characters** when possible.
+
+Open [Tabler Icons](https://tabler.io/icons), keep **Outline** selected and search for simple objects. Good search words include:
+
+- `hammer`;
+- `tool` for a wrench;
+- `ruler`;
+- `saw`;
+- `drill`; or
+- `screwdriver`.
+
+Choose only **two or three** icons. A small number of large icons is clearer and gives the laser a shorter tool path.
+
+::: {.callout-tip title="Why outline SVG icons?"}
+Outline SVGs already contain clean vector paths. They can be scored quickly. Do not download a PNG, screenshot or filled silhouette.
+:::
+
+For the practice example, download these three blue score icons:
+
+[Hammer](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/hammer-score.svg){.btn .btn-outline-primary download="hammer-score.svg"}
+[Wrench](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/wrench-score.svg){.btn .btn-outline-primary download="wrench-score.svg"}
+[Ruler](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/ruler-score.svg){.btn .btn-outline-primary download="ruler-score.svg"}
+
+## Step 2: Open and save the template
+
+1. Open [Photopea](https://www.photopea.com/).
+2. Choose **File > Open** and open `blank-ornament-template.svg`.
+3. Choose **File > Save as PSD** and save a working copy.
+4. In the Layers panel, lock **CUT-do-not-edit**.
+5. Open **SCORE-edit-here**. Your icons and title belong in this group.
+
+Do not resize, move, delete or recolour the red outside circle or hanging hole.
+
+## Step 3: Place the first icon
+
+1. Choose **File > Open & Place**.
+2. Select `hammer-score.svg`.
+3. Press **Enter** to place it.
+4. Move its layer into **SCORE-edit-here**.
+5. Press `Ctrl+T`, drag a **corner handle** to resize it and press **Enter**.
+6. Keep it at least about `5 mm` away from the red border and hanging hole.
+
+Leave the icon as a vector Smart Object. Do not rasterize it.
+
+## Step 4: Add and arrange the other icons
+
+Repeat **File > Open & Place** for the wrench and ruler.
+
+Use `Ctrl+T` to resize, rotate and position each icon. Try this simple layout:
+
+- three icons across the upper half;
+- the most important icon slightly larger; and
+- open space in the middle for the title.
+
+Three icons are enough. Many tiny icons take longer to score and become difficult to recognize.
+
+## Step 5: Add the title
+
+### Fastest option: use the prepared single-line title
+
+1. Open the [finished Tool Dad example](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/tool-dad-finished.svg) in Photopea.
+2. In Layers, open **SCORE-edit-here**.
+3. Copy **single-line-tool-dad-title**.
+4. Return to your ornament and paste it inside **SCORE-edit-here**.
+5. Use `Ctrl+T` to centre and resize it.
+
+This prepared title gives the laser one score path for each letter stroke.
+
+### To write different words
+
+1. Select the **Text tool** and type a short title.
+2. Use a simple sans-serif font and make the letters large enough to read.
+3. Right-click the text layer and choose **Convert to Shape**.
+4. Set the shape **Fill** to **None** and its **Stroke** to the same blue as the icons.
+5. Move the title layer into **SCORE-edit-here**.
+
+Converted font letters normally have an inside and outside outline, so the laser may make two passes around each letter. Keep the wording short. If you need a true single-line custom title, ask your teacher to prepare it.
+
+## Step 6: Check the layout
+
+Before exporting, confirm that:
+
+- the title is easy to read;
+- no icon or letter touches the red border or hanging hole;
+- all blue artwork is inside **SCORE-edit-here**;
+- the red paths are still inside **CUT-do-not-edit**;
+- there are no photographs, PNGs, fills or hidden reference images; and
+- the design still looks clear when shown about `3–4 inches` wide.
+
+## Step 7: Export the SVG
+
+1. Choose **File > Export as > SVG**.
+2. Turn on **vectorize text** if any editable text remains.
+3. Turn off **rasterize text**, **add raster graphics** and **add hidden layers**.
+4. Save the file as `YYYYMMDD-lastname-tool-icons.svg`.
+5. Open the downloaded SVG once and confirm that the red cut lines and blue score artwork are sharp.
+
+::: {.callout-warning title="Keep the SVG sharp"}
+Upload the actual downloaded `.svg` file. Do not submit a screenshot, Drive preview, JPG or PNG copy. A raster copy becomes blurry and can create rough laser paths.
+:::
+
+## Step 8: Set the Glowforge operations
+
+In Glowforge:
+
+1. set the blue icons and title to **Score**;
+2. set the red hanging hole and outside circle to **Cut**;
+3. run the score operation before the cuts; and
+4. check the physical size and material settings before starting.
+
+Do not use **Engrave** for this activity.
+
+## Final checklist
+
+- [ ] The design uses original words and icon choices.
+- [ ] It contains no more than three simple outline icons.
+- [ ] All artwork is vector, not a screenshot or PNG.
+- [ ] The title is short and readable.
+- [ ] Blue artwork will be scored.
+- [ ] Red paths will be cut.
+- [ ] The hanging hole and inside score work run before the outside cut.
+- [ ] The exported file is an SVG.
+
+The hammer, wrench and ruler are adapted from [Tabler Icons](https://tabler.io/icons), released under the [MIT License](../../assets/personal-logo-photopea/tool-dad-icons-tutorial/TABLER-LICENSE.txt).
