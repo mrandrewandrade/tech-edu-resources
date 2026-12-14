@@ -16,6 +16,12 @@ Photograph a clean drawing and let this page fix the contrast. Choose **Single-l
 Use plain white paper. Draw only the important outlines. Do not add pencil shading, coloured lines, notes or tiny texture.
 :::
 
+::: {.callout-important title="Keep the downloaded SVG sharp"}
+After downloading, open the actual `.svg` file directly in Vectorpea or your laser software. Do not take a screenshot, export a PNG/JPG or upload a Classroom/Drive preview image back into this converter. Those previews are raster images and become blurry when traced again.
+:::
+
+[Need to cut out deer spots or other inside shapes? Open the Vectorpea interior cut-outs tutorial.](interior-cutouts-vectorpea.qmd){.btn .btn-outline-primary}
+
 ## Make the SVG
 
 ```{=html}
@@ -124,7 +130,9 @@ Use plain white paper. Draw only the important outlines. Do not add pencil shadi
 2. Keep **Engrave the black marks** unless your teacher asks for score outlines.
 3. Name the file `YYYYMMDD-lastname-design-1.svg`.
 4. Select **Download editable SVG**.
-5. To personalize it, open the SVG in Photopea, lock the red cut groups and add one short black name or one simple shape.
-6. Export the edited file as SVG with raster graphics turned off.
+5. Open the downloaded `.svg` directly. Do not re-upload a screenshot or preview image to the converter.
+6. To personalize it, open the SVG in Photopea or Vectorpea, lock the red cut groups and add one short black name or one simple shape.
+7. To make inside details into holes, follow [Make Interior Cut-Outs in Vectorpea](interior-cutouts-vectorpea.qmd).
+8. Export the edited file as SVG with raster graphics turned off.
 
 The downloaded SVG contains editable, named groups. It does not contain the original photograph.

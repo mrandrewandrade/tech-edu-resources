@@ -1,0 +1,150 @@
+---
+title: "Make Interior Cut-Outs in Vectorpea"
+subtitle: "Turn deer spots, windows and other inside shapes into real laser-cut holes"
+sidebar: design-fabrication
+description: "Open an ornament SVG in Vectorpea, trace closed interior shapes, colour them as separate cut paths and order the laser operations safely."
+toc: true
+body-classes: "ter-design-fabrication bs-laser-vector-tool"
+execute: {enabled: false}
+---
+
+Use this tutorial after downloading an SVG from the [drawing-to-ornament tool](https://andrewandrade.ca/tech-edu-resources/design-fabrication/logo-design/black-white-to-laser-svg.html). It uses the attached deer example and turns its five outlined spots into holes that will fall out of the ornament.
+
+::: {.callout-important title="A cut-out must be a closed path"}
+A score line can be open. A cut-out cannot. Every interior cut needs one closed loop that returns to its starting point.
+:::
+
+## What changes
+
+:::: {.columns}
+::: {.column width="50%"}
+### Before
+
+![The original deer ornament has a red outside cut and hanging hole. Its five spots are black engraving outlines, not holes.](../../assets/laser-cutting/vectorpea-interior-cutouts/20261214-deer-original.svg){fig-alt="A deer inside a circular ornament. The outside and hanging hole are red. Five outlined spots on the deer's back are black engraving artwork." width="100%"}
+
+The spots are part of the black engraving artwork. They will **not** fall out.
+:::
+
+::: {.column width="50%"}
+### After
+
+![The revised deer ornament has five magenta closed spot paths and a magenta hanging hole.](../../assets/laser-cutting/vectorpea-interior-cutouts/20261214-deer-interior-cutouts.svg){fig-alt="The same deer ornament with five magenta closed cut paths replacing the black spots. The hanging hole is also magenta and the outside circle remains red." width="100%"}
+
+The five magenta loops are interior cuts. The red outside circle remains a separate final cut.
+:::
+::::
+
+[Download the original deer SVG](../../assets/laser-cutting/vectorpea-interior-cutouts/20261214-deer-original.svg){.btn .btn-outline-primary download="20261214-deer-original.svg"}
+[Download the finished cut-out example](../../assets/laser-cutting/vectorpea-interior-cutouts/20261214-deer-interior-cutouts.svg){.btn .btn-primary download="20261214-deer-interior-cutouts.svg"}
+
+::: {.callout-warning title="Keep the SVG sharp—do not re-upload a preview"}
+Use the original downloaded `.svg` from beginning to end.
+
+- Do **not** take a screenshot of it.
+- Do **not** export it as PNG or JPG.
+- Do **not** upload a Classroom, Drive or browser preview image back into the ornament converter.
+- In Vectorpea, use **File → Open** and select the actual `.svg` file.
+
+A Google Classroom or Drive thumbnail can look blurry because it is a raster preview. Downloading and opening the actual SVG preserves the sharp vector paths.
+:::
+
+## Step 1: Open the SVG
+
+1. Open [Vectorpea](https://www.vectorpea.com/).
+2. Choose **File → Open**.
+3. Open the SVG downloaded from the ornament tool.
+4. Zoom in until one spot is large enough to trace accurately.
+
+Do not move or resize the ornament after you begin tracing the cut-outs.
+
+## Step 2: Make an interior-cut group
+
+1. In the **Layers** panel, select **New Folder**.
+2. Rename it `CUT - INTERIOR`.
+3. Keep this folder above the artwork group so the new paths are easy to see.
+4. Select the new folder before drawing.
+
+The folder name helps you find the paths later. The laser cutter responds to the vector paths and operation settings, not the name by itself.
+
+## Step 3: Set the cut-path colour
+
+1. Select the **Pen tool (P)**.
+2. Set **Fill** to **none**.
+3. Set **Stroke** to **magenta** (`#ff00ff`).
+4. Use a thin display stroke, about **1 px**.
+
+Magenta is used so the interior cuts appear as their own operation in the laser software. Leave the outside circle red.
+
+## Step 4: Trace one closed spot
+
+1. Click around the **outside edge** of one black spot.
+2. Use about **5–8 points** for a smooth oval or irregular spot.
+3. Finish by clicking the **first point again**. This closes the loop.
+4. Switch to the **Direct Select tool (A)** and adjust any point that is out of place.
+
+The magenta line should form one complete loop. It must not have a gap, cross itself or touch another cut path.
+
+::: {.callout-tip title="Why trace the outside edge of the spot?"}
+The black spot ring will be inside the piece that falls out. This removes the whole spot instead of leaving a small engraved ring around the hole.
+:::
+
+## Step 5: Repeat and check the spacing
+
+Repeat the same process for each spot you want to cut out.
+
+Before continuing, check that:
+
+- each spot is one closed magenta loop;
+- the smallest dimension is about **3 mm or larger** when possible;
+- at least **2–3 mm of wood** remains between nearby holes;
+- no spot touches the deer outline, hanging hole or outside circle; and
+- the deer still looks strong enough to handle after the pieces fall out.
+
+If a spot is too small, leave it as a score or engraving detail instead of cutting it out.
+
+## Step 6: Separate the hanging hole from the outside cut
+
+For reliable cut order, make the hanging hole magenta too:
+
+1. Select the `CUT - HOLE` group in the Layers panel.
+2. Change its stroke from red to magenta.
+3. Leave the large outside circle red.
+
+This lets the laser cut all small inside pieces before releasing the ornament from the sheet.
+
+## Step 7: Hide unnecessary spot artwork
+
+If each black spot is a separate object, hide or delete that black spot after the magenta cut path is complete.
+
+If all artwork is one combined object, as in this deer file, leave it alone. The black ring is inside the spot piece that will fall out. The downloadable finished example removes those five black rings for a cleaner file.
+
+## Step 8: Export the SVG
+
+1. Hide any photograph or reference layer.
+2. Confirm that every cut-out still has no fill.
+3. Choose **File → Export as → SVG**.
+4. Name the file clearly, such as `20261214-deer-interior-cutouts.svg`.
+5. Reopen the exported SVG and check that all magenta loops are still present.
+
+## Step 9: Set the laser operations in order
+
+Set the operations from top to bottom:
+
+1. **Black artwork → Engrave** or **blue artwork → Score**;
+2. **Magenta hanging hole and spots → Cut**;
+3. **Red outside circle → Cut last**.
+
+::: {.callout-warning title="Keep the outside cut last"}
+If the outside circle is cut first, the ornament may shift before the small interior holes are finished.
+:::
+
+## Final checklist
+
+- [ ] Every intended hole is a closed magenta path.
+- [ ] No cut-out has a fill.
+- [ ] Small details have enough material around them.
+- [ ] Artwork runs before interior cuts.
+- [ ] Interior cuts run before the outside circle.
+- [ ] A small test is made before producing the final ornament.
+
+Return to the [single-line ornament tutorial](https://andrewandrade.ca/tech-edu-resources/design-fabrication/logo-design/easy-sketch-tracing-vectorpea.html) or the [Holiday Ornament project](../03-laser-cutting/holiday-ornament-reindeer.qmd).

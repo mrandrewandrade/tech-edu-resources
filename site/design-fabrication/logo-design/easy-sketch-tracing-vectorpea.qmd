@@ -15,6 +15,7 @@ You do **not** need Photopea, Vectorpea or the Pen tool for this process.
 [Open the drawing-to-ornament tool](black-white-to-laser-svg.qmd){.btn .btn-primary}
 [Download the deer photograph](../../assets/personal-logo-photopea/marker-photo-workflow/student-deer-source.png){.btn .btn-outline-primary download="student-deer-source.png"}
 [Download the finished deer SVG](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg){.btn .btn-outline-primary download="20261210-deer-score-1.svg"}
+[Make the deer spots into cut-outs](interior-cutouts-vectorpea.qmd){.btn .btn-outline-primary}
 
 ::: {.callout-important title="Darker does not automatically mean one laser path"}
 Darkening the photograph helps the computer find the drawing. **Single-line score** is the setting that places one blue path through the centre of each drawn line. **Score both edges** creates two paths around every mark.
@@ -122,3 +123,7 @@ Do **not** select **Score both edges of each mark** for this activity. That opti
 ## Optional small edit
 
 If the SVG already looks good, it can be opened in Vectorpea to move the artwork or add a short name. Do not redraw the deer. Do not move or delete the two red cut paths.
+
+Open the downloaded `.svg` itself with **File → Open**. Do not screenshot it, export a PNG/JPG or upload a browser/Classroom preview back into the converter; that rasterizes the vector paths and makes the retraced result blurry.
+
+To turn the five deer spots—or another design's windows, eyes or openings—into real holes, continue with [Make Interior Cut-Outs in Vectorpea](interior-cutouts-vectorpea.qmd).
