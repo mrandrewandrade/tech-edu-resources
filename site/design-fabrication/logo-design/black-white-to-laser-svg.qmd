@@ -25,12 +25,12 @@ After downloading, open the actual `.svg` file directly in Vectorpea or your las
 ## Make the SVG
 
 ```{=html}
-<div id="bw-laser-tool" class="bw-tool" data-tool-version="2" data-example-src="../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png">
+<div id="bw-laser-tool" class="bw-tool" data-tool-version="2" data-example-src="../../assets/personal-logo-photopea/marker-photo-workflow/hand-drawn-deer-source.png">
   <section class="bw-tool__controls" aria-label="Laser SVG controls">
     <div class="bw-field bw-field--file">
       <label for="bw-source">1. Choose your marker photograph</label>
       <input id="bw-source" type="file" accept="image/png,image/jpeg,image/webp">
-      <button id="bw-example" class="btn btn-outline-primary bw-example-button" type="button">Try the reindeer example</button>
+      <button id="bw-example" class="btn btn-outline-primary bw-example-button" type="button">Try the hand-drawn deer</button>
       <p class="bw-help">JPG, PNG or WebP. A straight, evenly lit photograph works best.</p>
     </div>
 
@@ -78,7 +78,7 @@ After downloading, open the actual `.svg` file directly in Vectorpea or your las
       <button id="bw-download" class="btn btn-primary" type="button" disabled>Download editable SVG</button>
       <button id="bw-reset" class="btn btn-outline-secondary" type="button">Reset</button>
     </div>
-    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Choose a photograph or try the reindeer example.</p>
+    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Choose a photograph or try the hand-drawn deer.</p>
   </section>
 
   <section class="bw-tool__preview" aria-label="Conversion preview">
@@ -98,31 +98,15 @@ After downloading, open the actual `.svg` file directly in Vectorpea or your las
 
 <script src="../../assets/black-white-to-laser-svg.js" defer></script>
 
-## Reindeer example from start to finish
+## Hand-drawn deer pathway
 
-::: {.bw-example-flow .bw-example-flow--three}
-::: {.bw-example-step}
-### 1. Marker drawing
+Use the standing deer as the only worked example. First turn the photographed marker drawing into a clean, sharp SVG. Then make the spots into true interior cut-outs.
 
-![A simplified reindeer drawn with thick black marker and no shading.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){fig-alt="A clean black-marker drawing of a round reindeer face."}
-:::
+[1. Trace the hand-drawn deer](easy-sketch-tracing-vectorpea.qmd){.btn .btn-primary}
+[2. Cut out the spots](interior-cutouts-vectorpea.qmd){.btn .btn-outline-primary}
 
-::: {.bw-example-step}
-### 2. Downloaded SVG
-
-![The marker drawing converted to black engraving artwork with red cut lines.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){fig-alt="A reindeer ornament with black engraving artwork, a red outside cut and a red hanging hole."}
-:::
-
-::: {.bw-example-step}
-### 3. Edited SVG
-
-![The reindeer SVG personalized with the name SAM.](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){fig-alt="The reindeer ornament with the engraved name SAM below the face."}
-:::
-:::
-
-[Download the marker PNG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-example.png){.btn .btn-outline-primary download="reindeer-marker-example.png"}
-[Download the converted SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-converted.svg){.btn .btn-outline-primary download="reindeer-marker-converted.svg"}
-[Download the edited SVG](../../assets/personal-logo-photopea/marker-photo-workflow/reindeer-marker-edited.svg){.btn .btn-primary download="reindeer-marker-edited.svg"}
+[Download the deer photograph](../../assets/personal-logo-photopea/marker-photo-workflow/hand-drawn-deer-source.png){.btn .btn-outline-primary download="hand-drawn-deer.png"}
+[Download the finished score SVG](../../assets/personal-logo-photopea/marker-photo-workflow/deer-score-tutorial/20261210-deer-score-1.svg){.btn .btn-outline-primary download="hand-drawn-deer-score.svg"}
 
 ## Download, edit and submit
 

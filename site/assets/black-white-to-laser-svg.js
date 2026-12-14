@@ -489,11 +489,11 @@
   ui.source.addEventListener("change", () => loadImage(ui.source.files[0], "Photograph"));
   ui.example.addEventListener("click", async () => {
     ui.example.disabled = true;
-    status("Loading the reindeer example…");
+    status("Loading the hand-drawn deer…");
     try {
       const response = await fetch(root.dataset.exampleSrc);
       if (!response.ok) throw new Error(`Example request failed: ${response.status}`);
-      await loadImage(await response.blob(), "Reindeer example");
+      await loadImage(await response.blob(), "Hand-drawn deer");
     } catch (error) {
       console.error(error);
       status("The example could not be loaded. Try refreshing the page.", "error");
@@ -535,7 +535,7 @@
     ui.preview.innerHTML = "<p>Choose a photograph or try the example to see the result.</p>";
     ui.download.disabled = true;
     scheduleBuild();
-    status("Choose a photograph or try the reindeer example.");
+    status("Choose a photograph or try the hand-drawn deer.");
   });
 
   scheduleBuild();
