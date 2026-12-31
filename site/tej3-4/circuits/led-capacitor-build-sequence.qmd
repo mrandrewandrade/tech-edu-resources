@@ -52,7 +52,7 @@ With the simulation stopped:
 2. Find one five-hole terminal group. All five holes in that group are the same electrical node.
 3. Confirm that the centre gap separates the left and right terminal groups.
 4. Check whether each red or blue power rail is continuous or split in the middle. Do not assume every breadboard is identical.
-5. Record the exact row used by each Stage 1 connection:
+5. Record both ends of each Stage 1 connection. For a terminal hole, write its letter and row number. For a power rail, identify the rail and its section if split.
 
 | Stage 1 connection | Tinkercad breadboard location |
 |---|---|
@@ -61,7 +61,7 @@ With the simulation stopped:
 | Resistor to LED anode | ____________________ |
 | LED cathode to ground | ____________________ |
 
-The row number is not electrically special. It is a location that helps the student reproduce the approved simulation accurately.
+**Partner check.** On a board labelled A to J with the gap between E and F, ask a partner to point to “row 9”. Could you both be right and still point to different groups? A9 and E9 share a strip. F9 is on the other side of the gap. Now read one entry from your table and have your partner point to both ends in the stopped simulation.
 
 ### Then, reproduce only the placement
 
