@@ -2,69 +2,178 @@
 title: "The Fellowship of the Bot"
 subtitle: "MiniBot robotics workshop"
 description: "Make a small CAD change in Onshape, export a MiniBot lift-arm STL, and compare the design with the stock arm in the Webots Claw Lab."
-image: ../../assets/robotics/fellowship-of-the-bot/05-claw-lab-result.jpg
+image: ../../assets/robotics/fellowship-of-the-bot/tile-flipped.png
 page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
 execute: {enabled: false}
 ---
 
-Change one dimension on a MiniBot lift arm, export the whole part, and see what the change does in a tile-flip test.
+## Learning goals
+
+- I can change one dimension on a MiniBot lift arm and export the full part as an STL.
+- I can test two arms on the same tile and compare the results.
+
+You'll make a wider twin-tine fork. Changing one dimension at a time lets you see whether that change affects the tile flip.
+
+## Before you start
 
 [Open the fork in Onshape](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/3b055941b3fbe91ac706ee30){.btn .btn-primary} [Download the 23 mm fork STL](../../assets/robotics/fellowship-of-the-bot/twin-tine-fork-23mm.stl){.btn .btn-outline-primary download="twin-tine-fork-23mm.stl"}
 
 ::: {.callout-note title="Where to run the test"}
-Use the Claw Lab address provided by your club leader. Claw Lab runs in a browser and gets its simulation from a running Webots instance. You can read the guide, open the CAD, and download the STL from TechEdu Commons any time.
+Use the Claw Lab address provided by your club leader. Claw Lab runs in your browser while the club's Webots instance is running. Keep Onshape and Claw Lab open in separate tabs.
 :::
 
 ## 1. Run the stock arm
 
-In Claw Lab, select **Base version** and click **Test lift**. Wait for the result and record whether the tile flipped and its **Peak rise**. Keep that tab open for your upload.
+1. Select **Base version**.
+2. Click **Test lift**. Wait for **Ready** under the viewer. Record **Tile** and **Peak rise** from the **Base version** row.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:333px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/stock-controls.png" width="333" height="167" alt="Base version is selected above the Test lift button.">
+    <span class="robotics-target" aria-hidden="true" data-number="1" style="--x:6%;--y:35%;--w:43%;--h:24%"></span>
+    <span class="robotics-target" aria-hidden="true" data-number="2" style="--x:6%;--y:65%;--w:88%;--h:24%"></span>
+  </div>
+  <figcaption>Run the stock arm first so you have a result to compare against.</figcaption>
+</figure>
+```
 
 ## 2. Open the fork in Onshape
 
-Open **Design 3 - Twin-tine fork arm**. Under **Parts (1)**, the fork is a single solid with a pivot mount, stem, and two tines. The same document also has a [beveled scoop](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/19d26b853b7bd633bf43b9e5) and a [side-catch claw](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/5176be6accfc9a33b3004e1c) to explore.
+Open **Design 3 - Twin-tine fork arm**. Find **Twin-tine fork arm** under **Parts (1)**. The mount, stem, and tines make up one part.
 
-![The full twin-tine fork arm in the Onshape Part Studio, including the pivot bore.](../../assets/robotics/fellowship-of-the-bot/01-onshape-fork-arm.jpg)
+![The complete fork has a round pivot mount at the upper end and two tines at the lower end.](../../assets/robotics/fellowship-of-the-bot/fork-model.jpg){width=290}
 
 ## 3. Widen the fork by 2 mm {#change-the-arm}
 
-1. Sign in to Onshape. Open the document menu (**☰**) and choose **Copy workspace…**. Name your copy and confirm. The Free plan uses the **Create public document** button.
-2. In your copy, go to **Design 3 - Twin-tine fork arm**. Under **Features**, double-click **Complete MiniBot lift arm 1**.
-3. In **Arm width**, enter `25 mm` in place of `23 mm`. In an inch workspace the starting value displays as **0.906 in**. Press **Tab** to preview the change. The new value may display as **0.984 in**.
-4. Click the green check to save. The full arm rebuilds with the wider fork. Keep the original 23 mm STL for comparison.
+### Copy the workspace
 
-::: {.columns}
-::: {.column width="46%"}
-![The Onshape document menu with Copy workspace.](../../assets/robotics/fellowship-of-the-bot/07-onshape-copy-workspace.jpg)
-:::
-::: {.column width="54%"}
-![Arm width set to 25 mm in the Complete MiniBot lift arm feature. The green check saves the edit.](../../assets/robotics/fellowship-of-the-bot/06-onshape-arm-width.jpg)
-:::
-:::
+Sign in to Onshape. Open the **document menu (☰)** in the top left, then choose **Copy workspace…**.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:244px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/copy-workspace.jpg" width="244" height="211" alt="The document menu is beside the title. Copy workspace appears below Restore deleted workspaces.">
+    <span class="robotics-target" aria-hidden="true" style="--x:3%;--y:2%;--w:14%;--h:16%"></span>
+    <span class="robotics-target" aria-hidden="true" style="--x:6%;--y:80%;--w:53%;--h:12%"></span>
+  </div>
+  <figcaption>Choose <strong>Copy workspace…</strong> to make an editable copy.</figcaption>
+</figure>
+```
+
+Enter a name for the copy and confirm. On the Free plan, the button reads **Create public document**.
+
+### Open the arm feature
+
+In your copy, select the **Design 3 - Twin-tine fork arm** tab. In the left **Features** list, double-click **Complete MiniBot lift arm 1**.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:209px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/edit-feature.jpg" width="209" height="202" alt="The Complete MiniBot lift arm feature is the last row under Features, below Right.">
+    <span class="robotics-target" aria-hidden="true" style="--x:10%;--y:82%;--w:84%;--h:12%"></span>
+  </div>
+</figure>
+```
+
+### Set the width and save
+
+1. Enter `25 mm` in **Arm width**. Press **Tab** to preview it. An inch workspace shows the change from **0.906 in** to **0.984 in**.
+2. Click the green check. The part rebuilds with the wider fork.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:240px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/set-arm-width.jpg" width="240" height="174" alt="The Arm width field contains 25 mm. The green check is at the top of the same dialog.">
+    <span class="robotics-target" aria-hidden="true" data-number="1" style="--x:2%;--y:49%;--w:81%;--h:17%"></span>
+    <span class="robotics-target" aria-hidden="true" data-number="2" style="--x:69%;--y:2%;--w:13%;--h:17%"></span>
+  </div>
+  <figcaption>Change <strong>Arm width</strong> and keep the other settings for this comparison.</figcaption>
+</figure>
+```
 
 ## 4. Export the revised STL
 
-1. Under **Parts**, right-click **Twin-tine fork arm** and choose **Export…**.
-2. Set **Format** to **STL**, **STL Format** to **Binary**, **Units** to **Millimeter**, and **Resolution** to **Medium**. Leave **Y axis up** unchecked.
-3. Name the file `Twin-tine fork 25 mm`, choose **Download**, and click **Export**. Wait for the `.stl` to appear in Downloads.
+Right-click **Twin-tine fork arm** under **Parts**, then choose **Export…**.
 
-![Onshape’s export dialog with STL, Binary, Millimeter, Medium, and Download selected.](../../assets/robotics/fellowship-of-the-bot/08-onshape-stl-settings-closeup.jpg){width=560}
+```{=html}
+<figure class="robotics-shot" style="--shot-width:373px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/export-command.png" width="373" height="369" alt="The selected Twin-tine fork arm part is at the bottom of the Parts list. Export is in its right-click menu.">
+    <span class="robotics-target" aria-hidden="true" style="--x:6%;--y:93%;--w:46%;--h:6%"></span>
+    <span class="robotics-target" aria-hidden="true" style="--x:36%;--y:44%;--w:22%;--h:7%"></span>
+  </div>
+</figure>
+```
+
+Set **Format** to **STL**, **STL Format** to **Binary**, **Units** to **Millimeter**, **Resolution** to **Medium**, and **Options** to **Download**. Leave **Y axis up** unchecked.
+
+![Export settings for the Claw Lab upload. The Y axis up checkbox is clear and Units is set to Millimeter.](../../assets/robotics/fellowship-of-the-bot/stl-options.png){width=302}
+
+Type `Twin-tine fork 25 mm` in **File name** and click **Export**. Check your Downloads folder for `Twin-tine fork 25 mm.stl`.
+
+![The blue Export button at the bottom of the Onshape export dialog.](../../assets/robotics/fellowship-of-the-bot/export-confirmation.png){width=182}
 
 ## 5. Upload and run in Claw Lab
 
-1. Under **Upload an Onshape arm**, use **STL file from Downloads** to select your export.
-2. Wait for **Loaded** and the filename. **Your upload** becomes selected, and the fork appears on both servo pivots. Claw Lab mirrors the uploaded arm on the right side.
-3. Click **Test lift**. Watch the tines raise the tile. The tile starts blue side up and ends orange side up after a successful flip.
+Click **Choose File** under **Upload an Onshape arm**. Open Downloads, select your `.stl`, and click **Open**. To try the upload before editing CAD, use the original 23 mm STL from this page.
 
-![The original fork STL loaded in Claw Lab with the mounted teal arms and the tile blue side up.](../../assets/robotics/fellowship-of-the-bot/03-claw-lab-upload.jpg)
+```{=html}
+<figure class="robotics-shot" style="--shot-width:333px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/file-input.png" width="333" height="167" alt="Choose File is directly under STL file from Downloads in the Upload an Onshape arm panel.">
+    <span class="robotics-target" aria-hidden="true" style="--x:5%;--y:69%;--w:29%;--h:21%"></span>
+  </div>
+</figure>
+```
 
-![During the Webots lift test, both tines are raised and the tile has turned orange side up.](../../assets/robotics/fellowship-of-the-bot/04-claw-lab-in-motion.jpg)
+Check that **Loaded** shows your filename and **Your upload** is selected. Click **Test lift**. The teal forks rise and a successful flip leaves the tile orange side up.
 
-## 6. Compare the designs
+```{=html}
+<figure class="robotics-shot" style="--shot-width:333px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/fellowship-of-the-bot/run-upload.png" width="333" height="364" alt="Your upload is selected, Test lift is enabled, and the status reads Loaded twin-tine-fork-23mm.stl.">
+    <span class="robotics-target" aria-hidden="true" style="--x:5%;--y:88%;--w:74%;--h:7%"></span>
+    <span class="robotics-target" aria-hidden="true" style="--x:6%;--y:30%;--w:88%;--h:11%"></span>
+  </div>
+  <figcaption>The example shows the 23 mm file. Check for the 25 mm filename if you uploaded your own export.</figcaption>
+</figure>
+```
 
-Check **Tile** and **Peak rise** in the results table. This example run used the stock arm and the original 23 mm fork. Both flipped the tile. The stock arm lifted it **11.8 mm**, and the 23 mm fork lifted it **12.0 mm**.
+## 6. Check and compare the results
 
-![Finished Claw Lab trial showing both the stock arm and the original 23 mm fork flipped the tile.](../../assets/robotics/fellowship-of-the-bot/05-claw-lab-result.jpg)
+Read **Tile** and **Peak rise** for both rows. In this run, the stock arm and original 23 mm fork both flipped the tile. Peak rise was **11.8 mm** for the stock arm and **12.0 mm** for the fork.
 
-Run both the 23 mm and 25 mm forks on the same tile. Write down each result before the next upload replaces the **Your upload** row. Did the wider fork change the flip outcome or peak rise?
+```{=html}
+<div class="robotics-result-views">
+  <figure class="robotics-shot" style="--shot-width:410px">
+    <div class="robotics-shot-frame">
+      <img src="../../assets/robotics/fellowship-of-the-bot/tile-flipped.png" width="950" height="601" alt="The MiniBot fork is raised and the tile is orange side up.">
+    </div>
+    <figcaption>A successful flip ends with the tile orange side up.</figcaption>
+  </figure>
+  <figure class="robotics-shot" style="--shot-width:333px">
+    <div class="robotics-shot-frame">
+      <img src="../../assets/robotics/fellowship-of-the-bot/result-table.png" width="333" height="185" alt="Both rows say Flipped. Peak rise is 11.8 mm for Base version and 12.0 mm for Your upload.">
+      <span class="robotics-target" aria-hidden="true" style="--x:5%;--y:50%;--w:89%;--h:37%"></span>
+    </div>
+    <figcaption>Use the same results table for every design.</figcaption>
+  </figure>
+</div>
+```
+
+Run the 23 mm and 25 mm forks on the same tile. Record **Tile** and **Peak rise** after each run. The next upload replaces the **Your upload** row.
+
+## Common issues
+
+- **The fork looks sideways or the wrong size.** Export again with **Millimeter** selected and **Y axis up** unchecked.
+- **Test lift is disabled.** Wait for the current test to finish and for the new fork to load. Check that the filename appears after **Loaded**.
+
+## Other arm designs
+
+The same Onshape document includes a [beveled scoop](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/19d26b853b7bd633bf43b9e5) and a [side-catch claw](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/5176be6accfc9a33b3004e1c).
 
 *The test uses the [Lord of Robots MiniBot Kit TT assembly](https://cad.onshape.com/documents/3821d813ccfc3d4d241e7a12/w/0bb73b0b388ba008cc6a641d/e/90ed3010d4a8efcc292a8378). The screenshots show the Onshape editor and the Webots R2025a Claw Lab test.*
