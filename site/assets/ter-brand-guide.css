@@ -65,3 +65,31 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.ter-brand-page .brand-marks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.ter-brand-page .brand-marks .brand-logo-card > section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ter-brand-page .brand-marks .brand-downloads {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.ter-brand-page .brand-downloads p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.ter-brand-page .brand-downloads a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-weight: 600;
+}

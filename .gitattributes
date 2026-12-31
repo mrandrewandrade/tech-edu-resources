@@ -10,6 +10,9 @@ LICENSES/*.txt text eol=lf whitespace=-blank-at-eof,-trailing-space
 *.odt binary
 *.zip binary
 
+# Match the SVG bytes in the downloadable logo archive across platforms.
+site/assets/branding/marks/*.svg text eol=lf
+
 # Shell scripts must remain executable on Linux without CRLF interpreter errors.
 *.sh text eol=lf
 

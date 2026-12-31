@@ -1,6 +1,14 @@
 # Website Asset Provenance and Regeneration
 
-## Approved brand sources
+## TechEd Commons and PCSS ENG
+
+The active site logo is `site/assets/branding/marks/teched.svg`. Andrew chose the AI-generated four hands and TechEd artwork saved as `teched-original.png`. The PCSS ENG mark keeps the lighthouse artwork from `site/assets/branding/emblem/technology-commons-hands.png`. The original PNGs remain available alongside the vector traces.
+
+The two full-colour SVGs are the editable masters. Their paths include the lettering, so no font installation is needed. The one-colour copies use the same paths with a single navy fill. Inkscape exported each master as a 1254 px transparent PNG and a vector PDF. The site uses `teched-tab.svg` for browser tabs and `teched-icon.svg` for the padded app icons.
+
+Both pages use `site/includes/_logo-downloads.qmd`. After replacing any of its files, run `python scripts/package_logos.py` and commit the refreshed ZIP with the artwork. Project licensing does not grant trademark rights in these brand assets.
+
+## Historical brand sources
 
 The approved project-owned favicon and app-icon sources are retained in `favicons_logos_icons/`. They entered the repository before this task and were normalized to that path in commit `5c75b59`. The 2026-07-22 website context identifies this directory as the approved source and directs that the files be integrated without redrawing, resizing, recolouring, or destructive renaming.
 
@@ -15,7 +23,7 @@ The public copies are byte-for-byte copies in `site/assets/icons/`. The web mani
 | `web-app-manifest-192x192.png` | 192×192 PNG | `1D963A64265183EF4A0365325A0C01C3197AF11998F28C8B924A615950A8561C` |
 | `web-app-manifest-512x512.png` | 512×512 PNG | `E07359CE7AB15D11E1712F7E442B00082D91F0E3A45E997191DDF16187F4F4C3` |
 
-The active site logo, `site/assets/logo.svg`, is the approved `favicons_logos_icons/logo-clean.svg` file byte-for-byte (SHA-256 `F088025AB8E60FF0FF8677C8997FEBE3CD25283360B9E0FE013ADE85DD32E585`). Project licensing does not grant trademark rights in these brand assets.
+The former site logo, `site/assets/logo.svg`, was a byte-for-byte copy of `favicons_logos_icons/logo-clean.svg` (SHA-256 `F088025AB8E60FF0FF8677C8997FEBE3CD25283360B9E0FE013ADE85DD32E585`).
 
 ## Social previews
 

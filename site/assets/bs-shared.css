@@ -966,22 +966,3 @@ body.bs-not-found main#quarto-document-content {
     grid-template-columns: 1fr;
   }
 }
-
-@media (max-width: 350px) {
-  .navbar-brand-container > .navbar-brand:not(.navbar-brand-logo) {
-    flex-basis: auto;
-    width: auto;
-  }
-
-  .navbar-title {
-    max-width: none;
-    font-size: 0;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .navbar-title::after {
-    content: "BS";
-    font-size: 0.9rem;
-  }
-}
