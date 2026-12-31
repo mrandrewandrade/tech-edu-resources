@@ -4,7 +4,7 @@ import html
 import re
 import unittest
 import json
-import zipfile
+from xml.etree import ElementTree
 from pathlib import Path
 
 import yaml
@@ -364,7 +364,6 @@ class DesignFabricationTests(unittest.TestCase):
         materials = self.read("teaching-materials/index.qmd")
         slides = self.read("teacher-slides/index.qmd")
         personal_brand = self.read("design-fabrication/logo-design/personal-brand-graphic-photopea.qmd")
-        sport_mom = self.read("design-fabrication/logo-design/sport-mom-outline-icons-photopea.qmd")
         course_notes = self.read("data/course-notes.json")
         worksheet_id = "1-wqGI8FIPJ-cW7bpEiIhJqWkCEuuI4CPLDTlg5gm6xM"
         for heading in (
@@ -400,48 +399,27 @@ class DesignFabricationTests(unittest.TestCase):
             self.assertIn("emotions/index.qmd", source)
         self.assertIn(f"{worksheet_id}/copy", notes)
 
-        for expected in (
-            "Examples with a complete tutorial",
-            "All ten cleaned student designs",
-            "FULL TUTORIAL",
+    def test_current_ornament_pathways_and_icon_downloads(self) -> None:
+        folder = "design-fabrication/logo-design"
+        personal_brand = self.read(f"{folder}/personal-brand-graphic-photopea.qmd")
+        for tutorial in (
             "easy-sketch-tracing-vectorpea.qmd",
-            "christmas-ornament-cut-score-photopea.qmd#real-example-clean-a-student-reindeer-sketch",
-            "sport-mom-outline-icons-photopea.qmd",
+            "interior-cutouts-vectorpea.qmd",
+            "tool-dad-outline-icons-photopea.qmd",
         ):
-            self.assertIn(expected, personal_brand)
-        self.assertEqual(
-            personal_brand.count("{.ornament-pair-card .has-tutorial}"),
-            3,
-        )
-        self.assertEqual(personal_brand.count("{.ornament-pair-card}"), 10)
-        for number in range(1, 11):
-            self.assertIn(
-                f"original-sketches/{number:02d}-",
-                personal_brand,
-            )
-        for expected in (
-            "Tabler Icons",
-            "File > Open & Place",
-            "black vector strokes",
-            "add raster graphics",
-            "03-sport-mom-finished.svg",
-            "tabler-outline-icons-3.57.0.zip",
-            "5,561 Tabler outline icons",
-            "source code beginning with `<svg`",
-        ):
-            self.assertIn(expected, sport_mom)
-        icon_zip = (
-            SITE
-            / "assets/personal-logo-photopea/student-selected-ornaments"
-            / "sport-mom-library-tutorial/tabler-outline-icons-3.57.0.zip"
-        )
-        with zipfile.ZipFile(icon_zip) as archive:
-            svg_names = [name for name in archive.namelist() if name.endswith(".svg")]
-            self.assertEqual(len(svg_names), 5561)
-            self.assertIn(
-                "tabler-outline-icons-3.57.0/TABLER-LICENSE.txt",
-                archive.namelist(),
-            )
+            self.assertIn(f"({tutorial})", personal_brand)
+            self.assertTrue((SITE / folder / tutorial).is_file())
+
+        lesson = self.read(f"{folder}/tool-dad-outline-icons-photopea.qmd")
+        self.assertIn("Tabler Icons", lesson)
+        self.assertIn("File > Open & Place", lesson)
+        icons = "assets/personal-logo-photopea/tool-dad-icons-tutorial"
+        for name in ("hammer-score", "wrench-score", "ruler-score", "tool-dad-finished"):
+            self.assertIn(f"(../../{icons}/{name}.svg)", lesson)
+            root = ElementTree.parse(SITE / icons / f"{name}.svg").getroot()
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertIn(f"(../../{icons}/TABLER-LICENSE.txt)", lesson)
+        self.assertIn("MIT License", self.read(f"{icons}/TABLER-LICENSE.txt"))
 
     def test_about_page_links_live_projects_and_tools(self) -> None:
         about = self.read("about.qmd")

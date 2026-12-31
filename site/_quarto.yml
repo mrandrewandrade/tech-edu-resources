@@ -90,19 +90,20 @@ filters:
   - bs-image-alt
 
 website:
-  title: "Technological Education Resources"
+  title: "TechEdu Commons"
   site-url: "https://andrewandrade.ca/tech-edu-resources/"
   repo-url: "https://github.com/mrandrewandrade/tech-edu-resources"
   description: "Open Ontario Technological Education classroom resources, slides, assignments, collaborative notes, and reusable teaching materials."
+  image: assets/branding/marks/techedu-original.png
   open-graph: true
   twitter-card: true
   search:
     location: navbar
     type: overlay
   navbar:
-    logo: assets/branding/pcss/tech-edu-resources.png
-    logo-alt: "Technological Education Resources"
-    title: "Tech Edu"
+    logo: assets/branding/marks/techedu.svg
+    logo-alt: "TechEdu Commons"
+    title: "TechEdu Commons"
     collapse-below: xl
     left:
       - text: Educator Resources
