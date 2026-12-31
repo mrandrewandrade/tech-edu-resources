@@ -1,0 +1,109 @@
+---
+title: "Design a flared tile guide"
+subtitle: "The Fellowship of the Bot · Advanced mechanical workshop"
+description: "Change a MiniBot scoop’s guide-rail angle in Onshape, export two versions, and measure which one flips tiles from off-center positions in Webots."
+image: ../../assets/robotics/flared-tile-guide/flared-rails.jpg
+page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
+execute: {enabled: false}
+---
+
+## Learning goals
+
+- I can change the angle of two guide rails on a complete MiniBot lift arm.
+- I can compare two designs at the same starting offsets and choose which one to test next.
+
+In Sector Siege, a tile scores when it flips and stays flat long enough to lock. A useful guide should help the scoop engage even when the driver lines up imperfectly. The flared rails give the scoop a wider entrance, while the bevel helps get under the tile. Test whether the flare helps or pushes the tile away. [Lord of Robots · Sector Siege](https://lordofrobots.com/pages/sector-siege)
+
+## Before you start
+
+[Open Design 4 in Onshape](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/dddaec8d3de6a0ac844f7727){.btn .btn-primary}
+
+Use the club’s Claw Lab with **Off-center tests** available. If this is your first STL upload, start with the [beginner walkthrough](index.qmd). You can also use the two Onshape exports below and start at Step 4.
+
+[Download the 0° guide](../../assets/robotics/flared-tile-guide/tile-guide-0deg.stl){download="tile-guide-0deg.stl"} · [Download the 12° guide](../../assets/robotics/flared-tile-guide/tile-guide-12deg.stl){download="tile-guide-12deg.stl"}
+
+## 1. Copy the design and find the rail control
+
+1. Sign in to Onshape. In the top-left document menu, choose **Copy workspace…** and name your copy.
+2. Open **Design 4 - Flared tile guide** in your copy.
+3. Under **Features**, double-click **Complete MiniBot lift arm 1**. Find **Guide flare** below **Catcher height**.
+
+## 2. Export a straight-rail control
+
+1. Set **Guide flare** to `0 deg` so the two rails are parallel. Click the green check.
+2. Under **Parts**, right-click **Flared tile guide** and choose **Export…**.
+3. Set **Format** to **STL**, **STL Format** to **Binary**, and **Units** to **Millimeter**. Keep **Y axis up** unchecked. Choose **Download** and name the file `tile-guide-0deg`.
+
+![Straight guide rails in the 0° Onshape version. The entrance and back of the scoop are about the same width between the rails.](../../assets/robotics/flared-tile-guide/straight-rails.jpg){width=380}
+
+## 3. Flare the rails and export again
+
+Reopen **Complete MiniBot lift arm 1**. Enter `12 deg` in **Guide flare**, press **Tab**, and click the green check.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:240px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/flared-tile-guide/guide-flare-field.jpg" width="240" height="228" alt="Onshape’s Guide flare field shows 12 deg. The green check saves the edit.">
+    <span class="robotics-target" aria-hidden="true" style="--x:2%;--y:73%;--w:81%;--h:12%"></span>
+    <span class="robotics-target" aria-hidden="true" style="--x:69%;--y:2%;--w:13%;--h:12%"></span>
+  </div>
+  <figcaption>Set <strong>Guide flare</strong> to 12° and save with the green check.</figcaption>
+</figure>
+```
+
+Keep **Arm reach**, **Arm width**, **Body thickness**, and **Catcher height** at the same values. Each rail turns outward about its back end. Over about 20 mm of rail length, that moves each tip roughly 4 mm outward.
+
+Export the same part with the same settings. Name it `tile-guide-12deg`.
+
+![The 12° Onshape version. The ends of the rails spread apart at the mouth while their roots stay near the back of the scoop.](../../assets/robotics/flared-tile-guide/flared-rails.jpg){width=380}
+
+## 4. Test both designs at the same offsets
+
+1. In Claw Lab, upload `tile-guide-0deg.stl` and wait for **Loaded**.
+2. Open **Off-center tests** and set **Sideways tile offset** to **Centered**. Click **Test lift**.
+
+```{=html}
+<figure class="robotics-shot" style="--shot-width:333px">
+  <div class="robotics-shot-frame">
+    <img src="../../assets/robotics/flared-tile-guide/offset-controls.png" width="333" height="140" alt="The expanded Off-center tests section is below Test lift. Its Sideways tile offset menu shows minus 30 millimeters.">
+    <span class="robotics-target" aria-hidden="true" style="--x:5%;--y:68%;--w:29%;--h:24%"></span>
+  </div>
+  <figcaption>Use the same offset settings for both versions. The screenshot shows a −30 mm trial.</figcaption>
+</figure>
+```
+
+3. Wait for **Ready**. Record **Tile** and **Peak rise**. A successful flip shows the tile settled orange side up.
+4. Repeat with offsets on both sides of center. Try `−20 mm`, `+20 mm`, `−30 mm`, and `+30 mm`.
+5. Upload `tile-guide-12deg.stl` and repeat those same offsets. Record each result before starting the next run, since the next trial replaces the row for that design.
+
+## 5. Choose which design to iterate
+
+Count the successful flips across the same offsets. If a design lifts the tile high but leaves it on its edge, it missed the goal. Use peak rise to diagnose what happened, then use the settled flip result to choose the design.
+
+In one Webots sweep, the straight guide flipped the tile at **9 of 9** starting offsets. The flared guide flipped it at **8 of 9**. At −30 mm, the flared guide lifted the tile 1 mm higher, but the tile fell back blue side up. Both guides used the same beveled nose.
+
+| Starting tile offset | 0° rails | 12° rails |
+|---|---|---|
+| Centered | Flipped · 12.0 mm rise | Flipped · 12.0 mm rise |
+| −30 mm | Flipped · 10.9 mm rise | Did not flip · 11.9 mm rise |
+| +30 mm | Flipped · 10.9 mm rise | Flipped · 11.9 mm rise |
+
+The 12° guide flipped the tile at −30 mm when the trial was repeated. Repeat uncertain offsets before choosing a design. If the straight guide keeps winning, try a smaller flare and compare at the same starting positions. [Download the 18-trial Webots sweep](../../assets/robotics/flared-tile-guide/webots-alignment-trials.csv)
+
+![On the repeated minus 30 millimeter trial, the 12 degree guide flipped the tile and recorded 11.8 millimeters of peak rise.](../../assets/robotics/flared-tile-guide/offset-result.png){width=333}
+
+Claw Lab uses a single practice tile and reports a settled flip. In Sector Siege, the real tile must stay flat and undisturbed for three seconds to lock the capture. Check your best prototype on the real tile and with the starting-size gauge before competition. [Sector Siege rules and field reference](https://lordofrobots.com/pages/sector-siege)
+
+## Design a servo-driven keeper
+
+If the tile slides out before it turns over, sketch a small **servo-driven keeper** above the scoop that can close just enough to retain the tile and open for release.
+
+1. Measure the microservo you plan to use. In Onshape, model its case envelope and shaft axis. Leave room for the horn, fasteners, and wire exit.
+2. Create a separate keeper part and a mount. In an Assembly, fasten the servo case to the mount and use a **Revolute mate** at the keeper’s shaft. Set the mate limits from the positions you can reach without hitting the tile, scoop, or frame.
+3. Drag the assembly through **open → retain → release**. Check that the keeper clears the tile as you drive in and can open without dragging the tile back after the flip.
+4. Test the second motion on a bench prototype or in a simulator that imports the assembly and its joints. The Claw Lab STL upload mounts a single rigid arm on the existing lift pivots. Use an articulated assembly export to carry a second joint into a simulator.
+
+The MiniBot Technical Rules list micro hobby servos as an allowed actuator class and define a 152.4 mm starting cube. Check the current rules and your event’s inspection requirements for your complete robot. [MiniBot Technical Rules v1.4](https://cdn.shopify.com/s/files/1/0705/1755/5499/files/MiniBot_Technical_Rules_2026-2027_v1.4.pdf?v=1790232888)
