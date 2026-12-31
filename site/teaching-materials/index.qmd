@@ -73,6 +73,24 @@ Filters are saved in the page URL as you select them, so you can copy the addres
   <article class="bs-slide-card" data-slide-card
     data-collection="General"
     data-courses="TAS|TEJ"
+    data-tags="robotics|CAD|Onshape|Webots"
+    data-search="robotics MiniBot Onshape CAD Webots Claw Lab STL fork arm tile lift simulation">
+    <a class="bs-slide-thumb" href="robotics/index.qmd" aria-label="Open The Fellowship of the Bot robotics workshop">
+      <img src="../assets/robotics/fellowship-of-the-bot/05-claw-lab-result.jpg" alt="MiniBot with its twin-tine fork raised and the test tile flipped orange side up" loading="lazy">
+    </a>
+    <div class="bs-slide-card-body">
+      <p class="bs-slide-card-collection">General</p>
+      <h2 class="bs-slide-card-title"><a href="robotics/index.qmd">The Fellowship of the Bot</a></h2>
+      <p class="bs-slide-card-description">Modify a MiniBot lift arm in Onshape, export the STL, and compare it with the stock arm in Webots.</p>
+      <div class="bs-slide-card-courses" aria-label="Courses"><button type="button" data-slide-card-course="TAS">TAS</button><button type="button" data-slide-card-course="TEJ">TEJ</button></div>
+      <div class="bs-slide-card-tags" aria-label="Topics"><button type="button" data-slide-card-tag="robotics">Robotics</button><button type="button" data-slide-card-tag="CAD">CAD</button><button type="button" data-slide-card-tag="Webots">Webots</button></div>
+      <a class="bs-slide-open" href="robotics/index.qmd">Open the robotics workshop</a>
+    </div>
+  </article>
+
+  <article class="bs-slide-card" data-slide-card
+    data-collection="General"
+    data-courses="TAS|TEJ"
     data-tags="laser cutting|gallery|SVG|vector design|digital fabrication|tool organizers|French cleat|stands|joints"
     data-search="laser cut gallery visual ideas SVG tool organizers French cleat stands joints calibration themed starters TAS TEJ">
     <a class="bs-slide-thumb" href="../design-fabrication/laser-cutting/gallery.qmd" aria-label="Browse the Laser-Cut Gallery">

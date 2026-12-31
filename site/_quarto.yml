@@ -19,6 +19,7 @@ project:
     - "teaching-materials/emotions/**/*.qmd"
     - "teaching-materials/laser-cutting/**/*.qmd"
     - "teaching-materials/nice-design-process/**/*.qmd"
+    - "teaching-materials/robotics/**/*.qmd"
     # The PC ENG world is generated from every public note in these two
     # course trees, so every generated route must also be published.
     - "design-fabrication/**/*.qmd"
@@ -64,6 +65,7 @@ project:
     - "assets/phone-holder/**"
     - "assets/linux/**"
     - "assets/nice-design-process/**"
+    - "assets/robotics/**"
     - "assets/personal-logo-photopea/**"
     - "assets/animate-your-logo/**"
     - "assets/laser-cutting/**"
@@ -120,6 +122,8 @@ website:
         menu:
           - href: learning-worlds/index.qmd
             text: Learning Worlds Map
+          - href: teaching-materials/robotics/index.qmd
+            text: Robotics
           - href: slides/tas.qmd
             text: TAS Slides
           - href: slides/tej.qmd
