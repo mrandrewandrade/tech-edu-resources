@@ -4,11 +4,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 BRANDING = Path(__file__).resolve().parents[1] / 'site/assets/branding'
 MARKS = BRANDING / 'marks'
-ARCHIVE = MARKS / 'teched-commons-logos.zip'
+ARCHIVE = MARKS / 'techedu-commons-logos.zip'
 
 
 def logo_files():
-    for name in ('teched', 'pcss-eng'):
+    for name in ('techedu', 'pcss-eng'):
         for suffix in ('.svg', '-one-colour.svg', '.png', '.pdf', '-original.png'):
             source = MARKS / (name + suffix)
             if source.name == 'pcss-eng-original.png':

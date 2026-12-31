@@ -15,7 +15,7 @@ class LogoDownloads(unittest.TestCase):
                                 f'{name} changed. Run python scripts/package_logos.py')
 
     def test_one_colour_artwork_retains_all_paths(self):
-        for logo in ('teched', 'pcss-eng'):
+        for logo in ('techedu', 'pcss-eng'):
             with self.subTest(logo=logo):
                 colour, mono = [
                     ElementTree.parse(MARKS / (logo + suffix)).findall('{*}path')

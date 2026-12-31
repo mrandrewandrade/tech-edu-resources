@@ -1,10 +1,10 @@
 # Website Asset Provenance and Regeneration
 
-## TechEd Commons and PCSS ENG
+## TechEdu Commons and PCSS ENG
 
-The active site logo is `site/assets/branding/marks/teched.svg`. Andrew chose the AI-generated four hands and TechEd artwork saved as `teched-original.png`. The PCSS ENG mark keeps the lighthouse artwork from `site/assets/branding/emblem/technology-commons-hands.png`. The original PNGs remain available alongside the vector traces.
+The active site logo is `site/assets/branding/marks/techedu.svg`. Andrew chose the AI-generated four hands and TechEdu artwork saved as `techedu-original.png`. The PCSS ENG mark keeps the lighthouse artwork from `site/assets/branding/emblem/technology-commons-hands.png`. The original PNGs remain available alongside the vector traces.
 
-The two full-colour SVGs are the editable masters. Their paths include the lettering, so no font installation is needed. The one-colour copies use the same paths with a single navy fill. Inkscape exported each master as a 1254 px transparent PNG and a vector PDF. The site uses `teched-tab.svg` for browser tabs and `teched-icon.svg` for the padded app icons.
+The two full-colour SVGs are the editable masters. Their paths include the lettering, so no font installation is needed. The one-colour copies use the same paths with a single navy fill. Inkscape exported each master as a 1254 px transparent PNG and a vector PDF. The site uses `techedu-tab.svg` for browser tabs and `techedu-icon.svg` for the padded app icons.
 
 Both pages use `site/includes/_logo-downloads.qmd`. After replacing any of its files, run `python scripts/package_logos.py` and commit the refreshed ZIP with the artwork. Project licensing does not grant trademark rights in these brand assets.
 
