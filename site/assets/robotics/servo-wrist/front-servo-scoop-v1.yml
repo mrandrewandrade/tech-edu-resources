@@ -1,0 +1,26 @@
+schema: 1
+name: Front Servo Scoop
+version: v1
+onshape: https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/60fa85cb0837dfd7a00976cc
+mesh:
+  file: front-servo-shoulder-carrier.stl
+  sha256: f5f4b7c6a19dec634190f3a05686be18bd4e01ca43b813fb15326ba8495f34dd
+wrist:
+  file: front-servo-wrist-scoop.stl
+  sha256: b35e731b0f28093428c6ade126a31f06218df363fa2c6da331838979fffa1e06
+buttons:
+  A: |-
+    MotorPosition_Set(7, 45);
+    delay(1250);
+  B: |-
+    MotorPosition_Set(7, 0);
+    delay(1250);
+  C: |-
+    MotorPosition_Set(5, 28);
+    delay(600);
+    MotorPosition_Set(7, 45);
+    delay(1250);
+  D: |-
+    MotorPosition_Set(7, 0);
+    delay(600);
+    MotorPosition_Set(5, 0);

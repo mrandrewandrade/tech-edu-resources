@@ -1,0 +1,74 @@
+---
+title: "Add a servo-driven wrist to a MiniBot"
+subtitle: "The Fellowship of the Bot · Advanced mechanical workshop"
+description: "Animate a second joint in Onshape, change the scoop reach, and control both joints with student-written match buttons in Webots."
+image: ../../assets/robotics/servo-wrist/onshape-assembly.jpg
+page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
+execute: {enabled: false}
+---
+
+The MiniBot’s left lift servo raises the blue carrier. An extra servo at the end of that carrier tips the scoop. With two joints, you can position the lift and then change the scoop angle as you approach a Sector Siege tile.
+
+[Open Design 5 in Onshape](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/60fa85cb0837dfd7a00976cc){.btn .btn-primary}
+
+![The blue carrier connects to the existing lift at the round eye on the upper right. The gray scoop pivots between the carrier’s two ears, next to the blue servo enclosure.](../../assets/robotics/servo-wrist/onshape-assembly.jpg){width=470}
+
+## 1. Find the two axes
+
+1. Sign in to Onshape. Use the document menu’s **Copy workspace…** to create an editable copy. Open **Design 5 - Front servo wrist** in your copy.
+2. In the assembly tree, expand **Wrist scoop** and **Shoulder carrier**. Each part owns a mate connector on the same shaft line. The carrier is fixed for this assembly check.
+3. Right-click **Wrist servo 0 to 45 deg** and select **Animate…**. Check the range of **0° to 45°** and click Play. Watch the scoop rotate while the carrier stays still.
+4. To recreate the joint, choose **Revolute mate**, select the scoop connector first and carrier connector second, and set the same angular limits. The blue Z arrow of each mate connector lies along the shaft. Use **Animate** to confirm the scoop rises through that range.
+
+When modelling your own carrier, give the servo case a fixed mount and give the scoop its own part. Leave room for the horn, screws and wire exit. The blue rectangular block in this example represents the servo envelope. Measure those details from your intended hardware before fabricating the bracket. [LoR MG90 position servo](https://lordofrobots.com/products/mg90-servo-motor-pre-order-pricing)
+
+## 2. Make a longer scoop
+
+1. Right-click the **front-servo-arm parts** tab and select **Duplicate**. Open the copy and give it a version name.
+2. Under **Parts**, right-click **Wrist scoop**, then choose **Hide other parts**. Zoom in on the mouth of the scoop.
+3. Choose **Move face**, leave **Offset** selected, and select the narrow upright face across the scoop’s leading edge. Set **Distance** to `3 mm`. Make sure the preview extends the nose forward, then accept with the green check.
+4. The change increases the reach from the wrist shaft from **35 mm to 38 mm**. The shaft, carrier and servo mount stay in the same place. The [completed longer scoop](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/d84292174a6a73c41b821669) shows this edit as **Move face 1**.
+
+![The narrow leading face is selected in orange. Offset this face by 3 mm to extend the nose.](../../assets/robotics/servo-wrist/onshape-scoop-nose.jpg){width=300}
+
+## 3. Export the two moving parts
+
+In the original **front-servo-arm parts** Part Studio, export **Shoulder carrier** and **Wrist scoop** one at a time from the **Parts** list. For each export choose **STL**, **Binary**, **Millimeter**, **Medium**, and **Download**. Leave **Y axis up** unchecked. Export the longer **Wrist scoop** separately from the duplicate.
+
+The carrier’s part origin is its shoulder pivot. The scoop’s part origin is its wrist pivot. The two files keep the solids in their individual joint frames. Match Practice uses the wrist mount 12 mm inboard, 40 mm forward and 1 mm below the left shoulder pivot, with the shaft across the robot. Keep those axes and the mount location when revising the scoop.
+
+![The Onshape Export dialog shows Binary STL in millimetres with Y axis up unchecked.](../../assets/robotics/servo-wrist/onshape-stl-export.jpg){width=375}
+
+Use the exported examples if you want to start with the match test.
+
+- [Shoulder carrier STL](../../assets/robotics/servo-wrist/front-servo-shoulder-carrier.stl)
+- [Original scoop STL](../../assets/robotics/servo-wrist/front-servo-wrist-scoop.stl) and [v1 config](../../assets/robotics/servo-wrist/front-servo-scoop-v1.yml)
+- [Extended scoop STL](../../assets/robotics/servo-wrist/front-servo-wrist-scoop-v2.stl) and [v2 config](../../assets/robotics/servo-wrist/front-servo-scoop-v2.yml)
+
+## 4. Drive and trigger the wrist in Match Practice
+
+1. Start the club’s updated **MiniBot Match** launcher. On the machine running Webots, open [Match Practice](http://127.0.0.1:8767/) and expand **Robot config and button code**.
+2. For the example, open the `v1.yml` file and choose its matching carrier and scoop STLs. The config selects **Independent wrist servo on port 7**. For fresh exports, enter your own robot name and version, tick that option, and choose both new files.
+3. Select **Apply config**. Select **Close-up** and **Start 90-second match**. Press **1** or click **A**. The wrist tips while the shoulder stays at its starting angle. Read **Wrist servo** next to the robot name. Press **2** or **B** to lower the wrist.
+4. Press **3** or **C** to raise the shoulder and tip the wrist. Try the routine as you line up with a tile. **4** or **D** brings both joints back down. The driver still controls the wheels during these actions.
+5. Reset the field before editing code or switching designs. Choose **New version**, name it `v2`, and select the same carrier and the longer scoop. Apply and download the new `.yml`. Keep each config with the exports it matches.
+
+![Blue 1 in Webots with the orange scoop raised on the separate wrist joint.](../../assets/robotics/servo-wrist/webots-wrist.jpg){width=730}
+
+## 5. Write a useful match button
+
+Use **Button to edit** to select C. The example raises the left shoulder to 28°, waits for it to move, then tips the wrist to 45°.
+
+```cpp
+MotorPosition_Set(5, 28);
+delay(600);
+MotorPosition_Set(7, 45);
+delay(1250);
+```
+
+Change the wrist target to **30°** for a gentler tip. Test the same tile approach with both scoop versions. Start at the same distance and heading each time. Record whether the nose gets under the tile, whether the tile flips, and which face settles. Change one dimension or one angle at a time so you can tell what helped. [Sector Siege rules and scoring](https://lordofrobots.com/pages/sector-siege)
+
+Use the port numbers in this lesson for the simulator. Verify the available output, clearance, and servo travel on your real robot before applying power.
