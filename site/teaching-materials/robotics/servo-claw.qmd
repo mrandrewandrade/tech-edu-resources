@@ -1,0 +1,64 @@
+---
+title: "Build a servo claw that holds a tile"
+subtitle: "The Fellowship of the Bot · Mechanical workshop"
+description: "Inspect a servo, horn, pivot, and lead in Onshape, then drive a fork and powered keeper in Webots."
+image: ../../assets/robotics/servo-claw/onshape-claw-open.jpg
+page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
+execute: {enabled: false}
+---
+
+In Sector Siege, a lift has to reach under a tile, retain it while the robot moves, and let go without dragging it back. This claw uses two low tines to carry the tile and a servo-driven upper keeper to close over it.
+
+[Open Design 6 in Onshape](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/98387f65e6bf03fa19330ee3){.btn .btn-primary}
+
+::: {.columns}
+::: {.column width="50%"}
+![Closed position. The blue keeper sits just above the two gray fork tines.](../../assets/robotics/servo-claw/onshape-claw-closed.jpg)
+:::
+::: {.column width="50%"}
+![Open position. The yellow servo body and three-pin connector stay on the gray carrier as the blue keeper swings up.](../../assets/robotics/servo-claw/onshape-claw-open.jpg)
+:::
+:::
+
+## 1. Work out what moves
+
+1. Copy the workspace in Onshape. Open **Design 6 - Servo keeper claw** and expand **Instances**. Find the lower fork, upper keeper, MG90 position-servo envelope, screws, horn, opposite pivot pin, three wires, and three-pin plug.
+2. Right-click **Keeper hinge 0 to 45 deg** and choose **Animate…**. The horn turns with the keeper. The servo body, wiring and pivot support stay with the fork. The entire fork assembly can later rise on the MiniBot’s existing left shoulder.
+3. Inspect the two limits. At **45°**, look for space for the tile to enter. At **0°**, check the gap between the lower tines and the upper contact pad. Look down the shaft and confirm the horn and opposite pin share its axis.
+
+## 2. Plan the hardware
+
+| Part | What to check on the physical robot |
+|---|---|
+| MG90 **position** servo | Use the mounting flanges to locate the case. Measure the actual shaft offset, horn and screw fit before making the bracket. The CAD uses an MG90-sized envelope and simplified hardware. |
+| Horn and opposite pivot pin | Fasten the horn to the keeper. The opposite pin supports the far side so the servo shaft does not have to carry the jaw by itself. |
+| Three-wire lead and plug | With power off, match signal, servo supply and ground to the markings for your chosen LoR Core output and the servo documentation. The CAD shows the plug at the free end of the lead. Leave slack at the shoulder pivot and secure the lead away from both hinges and the wheels. |
+| Tile contact surfaces | Keep the tine tips low and blunt. Check that the claw can release a tile freely at the raised position and fit inside the event’s starting-size gauge with the whole robot. |
+
+Check the power budget with the chosen servo and Core board. LoR lists higher current under stall than during unloaded movement. A jaw that presses against a mechanical stop can stall even when it looks stationary. [LoR MG90 specifications](https://lordofrobots.com/products/mg90-servo-motor-pre-order-pricing) · [MiniBot Technical Rules](https://cdn.shopify.com/s/files/1/0705/1755/5499/files/MiniBot_Technical_Rules_2026-2027_v1.4.pdf?v=1790232888)
+
+## 3. Change how the keeper contacts the tile
+
+Duplicate **front-servo-claw parts**. In the copy, hide the other parts to expose **Claw upper keeper**. Start with the flat contact pad across the two fingers. Use **Move face** to move its underside 1 mm toward the tines, then check that the closed gap still clears the fork and that the pad releases cleanly. Keep the pivot and mounting holes in the same place.
+
+For an alignment experiment, test a shallow chamfer on the outer front corners of the fork tips. Compare that design with the original using the same starting offsets.
+
+## 4. Export and open it in Match Practice
+
+1. Open [the claw Part Studio](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/79652b4a61127e610a6f7e78) and export each print part from its **Parts** list. Use **STL**, **Binary**, **Millimeter**, **Medium**, and **Download**. Leave **Y axis up** unchecked. Export the lower fork and upper keeper separately. The simulator provides the motor and uses the two structural STLs for contact.
+2. In [Match Practice](http://127.0.0.1:8767/), open **Robot config and button code**. Load the example config and select the exact two files it names. The lower fork goes in **Shoulder carrier STL** and the keeper goes in **Moving wrist part STL**. Select **Apply config**.
+3. Start a match. **A / 1** opens the keeper. Drive the fork under the tile, then press **C / 3** to close the keeper and raise the shoulder. **B / 2** lets you test closing by itself. **D / 4** opens the keeper, then lowers the lift. Try releasing after the tile is clear of the fork.
+4. For your revised design, reset the field. Choose **New version**, upload the matching exports, apply, and download the new YAML.
+
+![Export the lower fork as an individual part. The dialog shows binary STL in millimetres.](../../assets/robotics/servo-claw/onshape-claw-export.jpg){width=350}
+
+[Claw config](../../assets/robotics/servo-claw/front-servo-claw-v1.yml) · [Lower fork STL](../../assets/robotics/servo-claw/front-claw-fork.stl) · [Upper keeper STL](../../assets/robotics/servo-claw/front-claw-keeper.stl) · [Complete STEP assembly](../../assets/robotics/servo-claw/front-servo-claw.step)
+
+## 5. Test whether the keeper helps
+
+In a stationary Webots test using the two Onshape exports, the claw lifted the 150 g tile **34.4 mm with the keeper closed** and **33.7 mm with it open** at a 145 mm center-to-center start. At 155 mm, both lifted it 14.7 mm. Those single trials show the fork can lift a tile and give no clear keeper advantage. The 12 stationary trials recorded zero scored captures. Test whether the keeper makes a difference when you reverse or turn with a lifted tile. [Download the Webots measurements](../../assets/robotics/servo-claw/webots-claw-trials.json)
+
+Run the [repeatable tile test](tile-trials.qmd) to measure whether your change helps. Use the [LoR button workshop](lor-match-buttons.qmd) to turn the pickup and release into driver-triggered routines.

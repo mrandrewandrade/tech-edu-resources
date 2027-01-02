@@ -1,0 +1,26 @@
+schema: 1
+name: Front Servo Claw
+version: v1
+onshape: https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/98387f65e6bf03fa19330ee3
+mesh:
+  file: front-claw-fork.stl
+  sha256: 04bfafe1c22bbf39ba52e9daf676388a01945110765dcf58d47d7e032a52c2c0
+wrist:
+  file: front-claw-keeper.stl
+  sha256: a73bedf6e0a871681881a38338435d1e344c203503f4f7d3c3cf9e271bba3590
+buttons:
+  A: |-
+    MotorPosition_Set(7, 45);
+    delay(1250);
+  B: |-
+    MotorPosition_Set(7, 0);
+    delay(900);
+  C: |-
+    MotorPosition_Set(7, 0);
+    delay(900);
+    MotorPosition_Set(5, 35);
+    delay(1250);
+  D: |-
+    MotorPosition_Set(7, 45);
+    delay(1100);
+    MotorPosition_Set(5, 0);

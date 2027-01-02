@@ -1,0 +1,49 @@
+---
+title: "Program LoR match buttons"
+subtitle: "The Fellowship of the Bot · Controls workshop"
+description: "Give the driver useful claw actions, test the timing in Webots, and map the behavior to LoR Core V3 firmware."
+page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
+execute: {enabled: false}
+---
+
+LoR’s Core V3 web-control example gives the driver a joystick and four programmable buttons. **A–D** call **functionA()** through **functionD()** in the Arduino sketch. Keep the driver focused on lining up with the tile. Give each button one action with a predictable result. [Official LoR V3 browser-controller source](https://github.com/lordofrobots/lor_v3_web_buttons)
+
+## 1. Plan the driver actions
+
+| Button | Driver uses it to |
+|---|---|
+| A | Open the keeper before approaching a tile |
+| B | Close the keeper while practising alignment |
+| C | Close, then lift to a chosen shoulder angle |
+| D | Release, then lower after the tile clears the claw |
+
+Ask a teammate to drive while you write the code. If either of you has to count seconds or guess whether a button finished, use that observation to improve the routine.
+
+## 2. Run one motion at a time
+
+Load the [servo claw](servo-claw.qmd) in Match Practice. The simulator uses **port 5** for the shoulder and **port 7** for the keeper. Start with **A** and **B** and identify the actual open and closed positions. Then edit **C** under **Robot config and button code**.
+
+```cpp
+MotorPosition_Set(7, 0);
+delay(900);
+MotorPosition_Set(5, 35);
+delay(1250);
+```
+
+Match Practice schedules the wait and keeps reading steering commands. Drive slowly while the routine runs. Press **Brake** halfway through one test and check that the routine stops. Change one wait or angle, then repeat the same approach and record what changed. Save the version with the exact STL pair.
+
+## 3. Bring the behavior to the Arduino sketch
+
+1. Start with LoR’s **web-control** example. Read **Left_Group_Write**, **Right_Group_Write** and **Motor_STOP**. The starter sketch writes to whole banks. Assign explicit wheel slots and separate mechanism slots, so a centered joystick only stops the wheels. Handle mechanism safe positions explicitly on disable or loss of link. [LoR V3 sketch](https://raw.githubusercontent.com/LordofRobots/LoR_v3_Web_buttons/main/LoR_v3_Web_buttons.ino)
+2. Connect your position servo using the board and servo markings. Configure each mechanism slot as a positional output with a safe startup angle and a pulse range appropriate to your servo. The example uses **ConfigureMotorOutput** for setup and **MotorOutput[slot].write(angle)** to set the angle. With the mechanism unloaded and the robot secured, calibrate open, closed and shoulder targets for your horn installation.
+3. Map the student routine into the firmware hooks. For example, **functionC()** requests a pickup. In the main loop, close the keeper, save the current `millis()`, and advance to raising the shoulder when the elapsed time reaches your tested wait. Keep updating the joystick and link status every loop. Use the same timing idea for release.
+4. Give an operator stop or disable priority over a sequence. Clear a pending action if the active control link is lost or the match ends. Verify stopping and driver takeover on the bench before running with a tile. The technical rules require interruptible autonomous functions and a safe state after loss of control. [MiniBot Technical Rules, §9](https://cdn.shopify.com/s/files/1/0705/1755/5499/files/MiniBot_Technical_Rules_2026-2027_v1.4.pdf?v=1790232888)
+
+The `.yml` is the simulator’s design and action file. The hardware runs the Arduino sketch on the LoR Core. Use the same behavior and calibrate the servo positions on your own build.
+
+## 4. Test like a driver
+
+Compare a **close-and-lift** button with operating the two joints separately. Use the same approach and tile, and count retained tiles and clean releases. Keep the routine only if it helps the driver. [Use the tile-test sheet](tile-trials.qmd)

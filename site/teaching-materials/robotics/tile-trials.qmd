@@ -1,0 +1,40 @@
+---
+title: "Run a repeatable tile test"
+subtitle: "The Fellowship of the Bot · Competition workshop"
+description: "Compare two MiniBot mechanisms or button routines using the same approach, then record lifts, flips, and scored captures."
+page-layout: article
+format:
+  html:
+    css: ../../assets/robotics/fellowship-of-the-bot/walkthrough.css
+execute: {enabled: false}
+---
+
+A strong design works when the driver is a little off-center. Use the same approach each time and record the lift, the settled face, and the field’s capture result separately. The official tile has a nominal mass of 150 g. A qualifying flip needs three seconds of stability to lock the capture. [Sector Siege Game Manual, §§2 and 4](https://cdn.shopify.com/s/files/1/0705/1755/5499/files/Sector_Siege_Game_Manual_2026_Rev1.1_Official_HQ_Images_Fixed.pdf?v=1790259322)
+
+[Download the trial sheet](../../assets/robotics/servo-claw/tile-trial-sheet.csv){.btn .btn-primary}
+
+## 1. Choose one test variable
+
+- **Retention** — Use the same fork and lift angle. Compare the upper keeper held open and closed.
+- **Alignment** — Use the same routine. Compare straight tips with chamfered tips, or compare two guide-rail angles in the [flared-guide workshop](flared-tile-guide.qmd).
+- **Release** — Use the same geometry. Compare two shoulder angles at release. Record whether the nose drags the tile back after it turns.
+
+Set a success criterion before you start. For a retention test, one example is holding the tile clear for one second and releasing it without dragging it back. For a scoring test, require the opposite face to settle and the field to award the points.
+
+## 2. Reset and repeat
+
+1. With the [servo claw](servo-claw.qmd) or another uploaded design loaded, choose one tile and a nearby field landmark for your approach. Use the same camera, driver, drive setting and heading in every run. On a practice field you can mark the chassis and tile starting positions.
+2. Try an aligned approach and both left and right offsets. On a measured fixture, start with **−20 mm, 0 mm, and +20 mm**. In a browser match, use consistent references on the field and note that the offsets are estimates.
+3. Test both versions at every offset. Alternate the versions to reduce practice effects. Aim for five attempts per setting before deciding which version works better.
+4. Record **held off the floor**, **opposite face settled**, and **capture awarded** separately. Use **Reset field** to repeat the same start. If another bot strikes the test tile before the routine ends, mark that attempt as interrupted and repeat it.
+
+## 3. Let the result choose the next edit
+
+| What happened | What to try next |
+|---|---|
+| The nose shoved the tile away | Lower or bevel the tip, slow the approach, or add lead-in clearance. |
+| The tile slipped when the arm rose | Compare the keeper open and closed or move its contact pad to meet the tile sooner. |
+| The tile turned but landed on its edge | Change release timing or lift angle, then allow the tile to settle. |
+| A fast timed routine worked only from one exact approach | Give the driver separate close and release buttons and test the same offsets again. |
+
+Report attempts and successes together, such as **4 of 5**. Describe the most common failure and the single change you’d test next. Finish with a normal match to see if that change still helps while other robots are moving.
