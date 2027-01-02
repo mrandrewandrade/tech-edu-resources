@@ -50,7 +50,7 @@ For an alignment experiment, test a shallow chamfer on the outer front corners o
 
 1. Open [the claw Part Studio](https://cad.onshape.com/documents/2043ff73fac7acf4eef90762/w/13df7b0a0ee5a258f186e6a8/e/79652b4a61127e610a6f7e78) and export each print part from its **Parts** list. Use **STL**, **Binary**, **Millimeter**, **Medium**, and **Download**. Leave **Y axis up** unchecked. Export the lower fork and upper keeper separately. The simulator provides the motor and uses the two structural STLs for contact.
 2. In [Match Practice](http://127.0.0.1:8767/), open **Robot config and button code**. Load the example config and select the exact two files it names. The lower fork goes in **Shoulder carrier STL** and the keeper goes in **Moving wrist part STL**. Select **Apply config**.
-3. Start a match. **A / 1** opens the keeper. Drive the fork under the tile, then press **C / 3** to close the keeper and raise the shoulder. **B / 2** lets you test closing by itself. **D / 4** opens the keeper, then lowers the lift. Try releasing after the tile is clear of the fork.
+3. Start a match. **A / 1** opens the keeper. Approach the tile slowly and watch whether the fork reaches under the bevel or pushes the tile away. Press **C / 3** to close the keeper and raise the shoulder. **B / 2** lets you test closing by itself. **D / 4** opens the keeper, then lowers the lift.
 4. For your revised design, reset the field. Choose **New version**, upload the matching exports, apply, and download the new YAML.
 
 ![Export the lower fork as an individual part. The dialog shows binary STL in millimetres.](../../assets/robotics/servo-claw/onshape-claw-export.jpg){width=350}
@@ -59,6 +59,6 @@ For an alignment experiment, test a shallow chamfer on the outer front corners o
 
 ## 5. Test whether the keeper helps
 
-In a stationary Webots test using the two Onshape exports, the claw lifted the 150 g tile **34.4 mm with the keeper closed** and **33.7 mm with it open** at a 145 mm center-to-center start. At 155 mm, both lifted it 14.7 mm. Those single trials show the fork can lift a tile and give no clear keeper advantage. The 12 stationary trials recorded zero scored captures. Test whether the keeper makes a difference when you reverse or turn with a lifted tile. [Download the Webots measurements](../../assets/robotics/servo-claw/webots-claw-trials.json)
+The current Webots test starts with the 150 g beveled tile resting flat on the floor. In the closest approach tested, the closed keeper lifted the tile center **20.4 mm** and held it there before release. With the keeper open, it briefly rose **6.1 mm** and fell back before release. At the next starting distance, both versions fell back to the floor before release. All 12 approaches earned **zero tile points**. A separate scoring check released the tile inverted and earned **5 points** after three seconds of settling. [Download the Webots measurements](../../assets/robotics/servo-claw/webots-claw-trials.json) · [Official tile CAD](https://cad.onshape.com/documents/d1893a39c6b26dcbbb650e27/w/f43e39e82c66a6d626f8c0f9/e/1e00844bde5d43cfc436eefc)
 
 Run the [repeatable tile test](tile-trials.qmd) to measure whether your change helps. Use the [LoR button workshop](lor-match-buttons.qmd) to turn the pickup and release into driver-triggered routines.

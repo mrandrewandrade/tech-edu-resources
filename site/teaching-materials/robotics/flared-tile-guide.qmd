@@ -83,7 +83,9 @@ Export the same part with the same settings. Name it `tile-guide-12deg`.
 
 Count the successful flips across the same offsets. If a design lifts the tile high but leaves it on its edge, it missed the goal. Use peak rise to diagnose what happened, then use the settled flip result to choose the design.
 
-In one Webots sweep, the straight guide flipped the tile at **9 of 9** starting offsets. The flared guide flipped it at **8 of 9**. At −30 mm, the flared guide lifted the tile 1 mm higher, but the tile fell back blue side up. Both guides used the same beveled nose.
+The example sweep below used an earlier raised test tile. The current Claw Lab uses a 150 g beveled tile resting on the floor. Run your own sweep with the current tile before comparing designs.
+
+In the earlier sweep, the straight guide flipped the tile at **9 of 9** starting offsets. The flared guide flipped it at **8 of 9**. At −30 mm, the flared guide lifted the tile 1 mm higher, but the tile fell back blue side up. Both guides used the same beveled nose.
 
 | Starting tile offset | 0° rails | 12° rails |
 |---|---|---|
